@@ -1,0 +1,60 @@
+# UCSN-Wallet – ötlet- és követelményjegyzék
+
+2026-12-14 · W-IDEAS-001 · élő tervezési jegyzék, nem protokollspecifikáció.
+
+Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó javaslat; NYITOTT = még nincs végleges döntés; ELVETETT = nem tervezendő újra; HALASZTVA = későbbi kutatás.
+
+## W01 – Önállóság és tulajdon
+- ALAP: kizárólagos tulajdonosi rendelkezés; külső fél nem költhet a tulajdonos helyett.
+- ALAP: tulajdonos által kezdeményezett automatizálás megengedett; nincs általános okosszerződésre utaltság.
+- ELVETETT: tárcakapacitás-plafon, minimális egyenlegkövetelmény, tartási díj és inaktivitás miatti vagyonelvonás (G01/M05).
+- ÖTLET: egyetlen egységes tárcatechnológia; elkülönített, visszavonható helyi beállítások és szerepkörök.
+
+## W02 – Tárcaazonosítás és kulcskezelés
+- ALAP: általános felhasználói személyazonosítás nem kötelező; szerepköri hitelesítés elkülönítve.
+- NYITOTT: konszenzusszinten igazolható tárcalétrehozás, tárcaazonosító és címek kapcsolata, több cím, helyreállítás, címadatvédelem, aláírási séma.
+- ÖTLET: HD kulcskezelés, titkosított helyi tárolás, biztonsági mentés, helyi biometrikus vagy PIN-védelem, QR-címzés, címjegyzék; szabványok és kompatibilitás vizsgálandó.
+
+## W03 – Tárcastátuszok
+- ALAP: azonos alapvető gazdasági jogok minden szereplőnek; a státusz nem kiváltság.
+- ÖTLET: normál, vállalati, szervezeti, segélyfogadói, állami, bányászati és hitelesítői szerepek; adományozó mint megjeleníthető tevékenység, nem külön gazdasági jogosultság.
+- NYITOTT: egy tárca több szerepe, felvétel, váltás, visszavonás, hitelesítési bizonyíték, nyilvános és helyi adatok határa. A szerepek felsorolása nem elfogadott végleges típuslista.
+- ALAP: önkéntes állami részvétel, kötelező GDP-arányos hozzájárulás nélkül (G15).
+
+## W04 – Tranzakciók és gazdasági megjelenítés
+- ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
+- ALAP: M01 szerint a címzett a szánt összeget kapja, a küldő viseli a jutalékot és az esetleges külön üzemeltetési díjat; az M06/M10 egységes/dinamikus díj modellirány még vizsgálandó.
+- ALAP: G14 szerint általános díjválasztás; normál 0,50%, kedvezményes 0,25%, önkéntesen emelt mint kiinduló értékek; a végleges kulcs és fenntartási díj nyitott.
+- ALAP: M02 gördülő referencia legfeljebb 365 nap; elsődlegesen beérkező gazdasági forgalom, hiányában kimenő, a közösségi jóváírások kizárva. M03 forgalomarányos, összeadódó kizárás.
+- ALAP: M05 30 napos tulajdonosi inaktivitás után jogosultságszünet; automatikus közösségi jóváírás nem tulajdonosi aktivitás. Új aktivitás esetén helyreállhat, ha nincs fennmaradó kizárás.
+- ÖTLET: a tárca jelenítse meg a referenciaforgalmat, jogosultságot, kizárási időt, megszerzett és kifizetett közösségi járandóságokat; ezek hiteles forrása a hálózat, nem a helyi alkalmazás.
+
+## W05 – Közösségi elszámolás
+- ALAP: egyenlő és időarányos részesedés, a közösségi hányad kifizetése díjmentes.
+- NYITOTT: G09 egyéni 30 napos kifizetési esedékessége a korábbi alapváltozat; nem tekintendő végleges technológiai előírásnak.
+- ÖTLET: M06 december 9-i folyamatos követelésalapú elszámolás, részfizetés, tárcalétrehozási sorrend, lezárt listájú időablakos kiosztás; PROPOSED, nincs formálisan véglegesítve. A megszerzett és elkölthető összegek elkülönítendők; pontos időablak és kerekítés nyitott.
+- ALAP: az M06 hálózati 30 napos gazdasági ciklus és a 210 000 blokkos kibocsátási kiinduló ciklus nem azonos a tárcakifizetéssel vagy M05 aktivitási ablakkal.
+
+## W06 – Segélyezés és hitelesítés
+- ALAP: önkéntes adományozás, nincs automatikus külön jutalom vagy kiváltság; egységes gazdasági feltételek.
+- ÖTLET: hitelesített segélykérők és szervezetek kereshető vagy megosztható profilja, adományfogadás, átlátható támogatási előzmények, önkéntes felhasználási beszámoló.
+- NYITOTT: személyes adatok köre, tárolási hely, tulajdonosi hozzájárulás és szerepköri bizonyítékok.
+
+## W07 – Beállítások és automatizálás
+- ÖTLET: alapértelmezett jutalékválasztás, címjegyzék, értesítések, időzített vagy ismétlődő tulajdonosi utalások, jóváhagyási és visszavonási lehetőség.
+- NYITOTT: offline alkalmazás esetén időzítés, aláírás és végrehajtási feltételek; nincs külső rendelkezési jog.
+
+## W08 – Felület, platformok és modulok
+- ÖTLET: mobil (iOS, Android) és asztali (macOS, Windows, Linux) célplatformok; végleges platformlista és sorrend nyitott.
+- ÖTLET: meglévő nyílt forrású tárcafelület és kulcskezelés adaptációja; saját UCSN-adapter és közös SDK/API.
+- ÖTLET: fejlesztői/diagnosztikai tárca külön szerepben; hálózati állapot és bizonyíték ellenőrzése.
+
+## W09 – Későbbi integrációk
+- HALASZTVA: külön logikai kommunikációs csatorna, láncon kívüli titkosított üzenetek, külön kommunikációs kulcsok.
+- HALASZTVA: szolgáltatófüggetlen UCSN API/SDK, Revolut és más pénzügyi szolgáltatók, Open Banking és fiat/kripto átváltás (POST-R001). Nincs igazolt partnerkapcsolat vagy támogatás.
+
+## Irányadó források
+- [UCSN-Coin aktuális forrástérkép](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/09_AKTUALIS_FORRASOK.md)
+- [Gazdasági konszenzusok](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md)
+- [M01–M10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md)
+- [POST-R001](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-14_mukodokepes_verzio_utani_integraciok.md)

@@ -1,0 +1,60 @@
+# UCSN-Wallet – ideas and requirements register
+
+2026-12-14 · W-IDEAS-001 · living design register, not a protocol specification.
+
+Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN = no final decision; REJECTED = not to be redesigned; DEFERRED = later research.
+
+## W01 – Autonomy and ownership
+- BASELINE: exclusive owner control; external parties cannot spend on behalf of the owner without owner authorization.
+- BASELINE: owner-initiated automation is permitted; no dependency on general-purpose smart contracts.
+- REJECTED: wallet capacity cap, minimum balance requirement, holding fees and asset confiscation for inactivity (G01/M05).
+- IDEA: a single common wallet technology; separate revocable local settings and roles.
+
+## W02 – Wallet identity and keys
+- BASELINE: general user identification is not mandatory; role verification is separate.
+- OPEN: consensus-verifiable creation, wallet identity/address relationship, multiple addresses, recovery, address privacy, signature scheme.
+- IDEA: HD keys, encrypted local storage, backups, local biometric/PIN protection, QR addressing and address book; standards and compatibility to be assessed.
+
+## W03 – Wallet roles
+- BASELINE: equal fundamental economic rights; roles do not confer privilege.
+- IDEA: ordinary, business, organization, aid recipient, state, miner and validator roles; donor as a displayable activity, not a separate economic entitlement.
+- OPEN: multiple roles, enrollment, change, revocation, verification evidence and boundary between public and local data. The list is not an approved final taxonomy.
+- BASELINE: voluntary state participation without mandatory GDP-proportional contribution (G15).
+
+## W04 – Transactions and economic display
+- IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
+- BASELINE: under M01, the recipient receives the intended amount; the sender bears commission and any separate operating fee. The M06/M10 unified/dynamic fee direction remains under study.
+- BASELINE: universal fee choice under G14; normal 0.50%, discounted 0.25% and voluntarily increased as starting values; final rate and operating fee remain open.
+- BASELINE: M02 rolling reference up to 365 days; incoming economic turnover first, outgoing if absent, excluding community credits. M03 proportional cumulative exclusion.
+- BASELINE: M05 suspends eligibility after 30 days of owner inactivity; automatic community credits are not owner activity. New activity may restore eligibility absent remaining exclusion.
+- IDEA: show reference turnover, eligibility, exclusion duration, accrued and paid community shares; verified network state, not the local app, is authoritative.
+
+## W05 – Community settlement
+- BASELINE: equal and time-proportional shares; fee-free payment of the designated community share.
+- OPEN: G09 individual staggered 30-day payout dates are the prior baseline, not a final technical requirement.
+- IDEA: December 9 M06 continuous claim-based settlement, partial payments, wallet creation order and time-windowed frozen-list rounds; PROPOSED, not finalized. Separate earned and spendable amounts; exact window and rounding remain open.
+- BASELINE: M06 network-wide 30-day economic cycle and 210,000-block issuance baseline are distinct from wallet payout and M05 activity window.
+
+## W06 – Aid and verification
+- BASELINE: voluntary donations without automatic special rewards or privileges; common economic terms.
+- IDEA: searchable/shareable verified aid recipient and organization profiles, donation receipt, transparent aid history, voluntary use reports.
+- OPEN: personal data scope, storage location, owner consent and role evidence.
+
+## W07 – Settings and automation
+- IDEA: default commission choice, address book, notifications, scheduled or recurring owner-directed transfers, authorization and revocation.
+- OPEN: scheduling, signing and execution while the app is offline; no external spending authority.
+
+## W08 – Interface, platforms and modules
+- IDEA: mobile (iOS, Android) and desktop (macOS, Windows, Linux) targets; final platform list and priority open.
+- IDEA: adapt an existing open-source wallet interface and key management; native UCSN adapter and common SDK/API.
+- IDEA: separate developer/diagnostic wallet role; verification of network state and proofs.
+
+## W09 – Later integrations
+- DEFERRED: separate logical communications channel, off-chain encrypted messaging, separate communication keys.
+- DEFERRED: provider-independent UCSN API/SDK, Revolut and other financial providers, Open Banking and fiat/crypto conversion (POST-R001). No verified partnership or support.
+
+## Governing sources
+- [UCSN-Coin current source map](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/09_CURRENT_SOURCES.md)
+- [Economic consensus](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md)
+- [M01–M10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-07_mathematical_economic_concept.md)
+- [POST-R001](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-14_post_working_version_integrations.md)
