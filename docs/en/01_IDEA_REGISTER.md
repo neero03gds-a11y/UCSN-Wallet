@@ -93,6 +93,15 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Example (illustrative): data verification, 24/25 = 96% confirming a match; trust assessment, 128/140 = 91.43% rating the organization reliable. The two percentages are not combined.
 - OPEN: voter eligibility, vote validity, modification, withdrawal, possible minimum participation, exact data-verification state transitions and network implementation. No complex scoring is planned for the simple percentage tally.
 
+### W03.8 – Opinion button on recipient contact card
+2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's decision enabling the sender to verify and vote from the contact card.
+
+- The W03.2/W03.6 recipient contact card contains an “Opinion” button through which the sender can check the published information, cast a data-verification vote and assess recipient reliability.
+- Under W03.5–W03.7, data verification and trust rating are separate decisions and votes; neither automatically implies the other.
+- IDEA (simple interface example): data verification options “Data match” / “Data do not match”; trust rating options “Reliable” / “Not reliable”. The sender can open the published sources needed for checking. One assessment may be submitted independently; the other is not mandatory.
+- IDEA: following explicit confirmation, display the sender's submitted opinion and, after network acceptance, the updated tally. Sending funds and expressing an opinion are separate operations.
+- OPEN: actual voting eligibility, possible transaction or timing requirements, modification/withdrawal, verification evidence, signing and network recording. The button placement does not determine eligibility rules.
+
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
 - BASELINE: under M01, the recipient receives the intended amount; the sender bears commission and any separate operating fee. The M06/M10 unified/dynamic fee direction remains under study.

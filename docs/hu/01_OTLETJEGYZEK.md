@@ -93,6 +93,15 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - Példa (illusztráció): adathitelesítésnél 24/25 = 96% egyezést megerősítő; bizalmi értékelésnél 128/140 = 91,43% megbízhatónak ítélő. A két százalék nem vonható össze.
 - NYITOTT: a jogosult szavazók köre, a szavazatok érvényessége, módosítása, visszavonása, esetleges minimum részvétel, adathitelesítés pontos állapotváltása és a hálózati megvalósítás. Az egyszerű százalékos összesítéshez nem tervezünk összetett pontozást.
 
+### W03.8 – Vélemény gomb a fogadói névjegyen
+2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai döntés a feladó névjegyről indítható hitelesítéséről és szavazásáról.
+
+- A W03.2/W03.6 fogadói névjegykártyán egy „Vélemény” gomb jelenik meg, amelyen keresztül a feladó ellenőrizheti a közzétett adatokat, adathitelesítési szavazatot adhat le és értékelheti a fogadó megbízhatóságát.
+- A W03.5–W03.7 elvek szerint az adathitelesítés és a bizalmi értékelés külön döntés és külön szavazat; egyik sem jelenti automatikusan a másikat.
+- ÖTLET (egyszerű felületi minta): adathitelesítésnél „Az adatok egyeznek” / „Az adatok nem egyeznek”; bizalmi értékelésnél „Megbízható” / „Nem megbízható”. A feladó megnyithatja az ellenőrzéshez szükséges közzétett forrásokat. Egy értékelés önállóan is leadható; a másik nem kötelező.
+- ÖTLET: egyértelmű jóváhagyás után jelenjen meg a feladó leadott véleménye és – a hálózati elfogadást követően – a frissített összesítés. Az utalás és a véleményezés két külön művelet.
+- NYITOTT: a tényleges szavazási jogosultság, esetleges tranzakcióhoz vagy időhöz kötöttség, módosítás/visszavonás, hitelesítési bizonyíték, aláírás és a hálózati rögzítés módja. A gomb helye nem dönt a jogosultsági szabályokról.
+
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
 - ALAP: M01 szerint a címzett a szánt összeget kapja, a küldő viseli a jutalékot és az esetleges külön üzemeltetési díjat; az M06/M10 egységes/dinamikus díj modellirány még vizsgálandó.
