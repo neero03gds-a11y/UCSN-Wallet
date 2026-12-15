@@ -170,7 +170,18 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 The first financial action after payer authorization and validation is to reserve the full debit immediately. For ordinary M01 transfers this includes the amount, levy and any U. On certified hold, enqueue the authenticated transaction details and start settlement in parallel. Neither delivery nor a storage acknowledgement is a prerequisite. A payment request alone reserves nothing. Failed holds cannot trigger positive notices. A retry retains the same transaction ID.
 
-The wallet displays a verified notice as pending. Verify the reference, recipient, amount and hold proof together. Missing ACK alone cannot release funds or create a second debit. A delayed notice must never revert an already credited payment to pending. Early guarantee and spendability remain open.
+The wallet displays a verified notice as pending. Verify the reference, recipient, amount and hold proof together. Missing ACK alone cannot release funds or create a second debit. A delayed notice must never revert an already credited payment to pending. See [W04.6](#w04-6) for the obligation and spendability.
+
+<a id="w04-6"></a>
+### W04.6 – Irrevocable settlement obligation
+
+2026-12-15 · ACCEPTED (owner decision, protocol requirement) · [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [Q01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q01) · [Q02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q02) · [Restart experiment](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/experiments/hold_notice/COMMITMENT.md#english)
+
+After a durable certified hold and the launch of notification and settlement, the network must irrevocably credit the original amount to the original recipient exactly once. Launch means scheduling both operations. Delivery and acknowledgement are independent. Neither party disconnecting, message loss, timeouts nor restart can cancel the obligation. Only a certified debit for that same payment may consume the hold. After interruption the network resumes from retained evidence with the same identity and no new owner approval.
+
+A request, intent or delivery ACK alone proves no guarantee. The receiver may see “Guaranteed, awaiting credit” only after verification of the obligation bound to the amount, recipient and transaction. Only verified final credit makes the funds spendable. When evidence cannot be verified the wallet shows pending. Late notices cannot reverse a credit.
+
+The obligation survives outages. Completion requires available evidence, connectivity and a functioning quorum. No fixed deadline is guaranteed. The restart experiment does not validate production wallet guarantees. W04.6 resolves the open policy in W04.5.
 
 <a id="w05"></a>
 ## W05 – Community settlement

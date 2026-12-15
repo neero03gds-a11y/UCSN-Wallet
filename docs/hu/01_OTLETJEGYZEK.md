@@ -170,7 +170,18 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 A fizető jóváhagyása és az ellenőrzés után az első pénzügyi lépés a teljes terhelés azonnali lefoglalása. Normál M01 utalásnál ez az összeg, a jutalék és az esetleges U együtt. Az igazolt foglaláskor párhuzamosan indítjuk a hiteles tranzakciós adatok küldését és az elszámolást. A fizetés nem vár kézbesítésre vagy tárolási nyugtára. A fizetési kérelem önmagában nem foglal. Sikertelen foglalásról nem küldhető sikeres jelzés. Újraküldéskor az azonosító változatlan.
 
-A tárca az ellenőrzött jelzést függő tételként mutatja. Az azonosítót, a címzettet, az összeget és a foglalási bizonyítékot együtt ellenőrzi. A nyugta hiánya önmagában nem oldhatja fel a foglalást és nem okozhat újabb terhelést. A későn érkező értesítés nem állíthatja vissza függőre a már jóváírt fizetést. A korai garancia és az elkölthetőség feltételei nyitottak.
+A tárca az ellenőrzött jelzést függő tételként mutatja. Az azonosítót, a címzettet, az összeget és a foglalási bizonyítékot együtt ellenőrzi. A nyugta hiánya önmagában nem oldhatja fel a foglalást és nem okozhat újabb terhelést. A későn érkező értesítés nem állíthatja vissza függőre a már jóváírt fizetést. A teljesítésről és az elkölthetőségről a [W04.6](#w04-6) rendelkezik.
+
+<a id="w04-6"></a>
+### W04.6 – Visszavonhatatlan teljesítési kötelezettség
+
+2026-12-15 · ACCEPTED (projektgazdai döntés, protokollkövetelmény) · [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [Q01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q01) · [Q02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q02) · [Újraindítási kísérlet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/experiments/hold_notice/COMMITMENT.md)
+
+A hitelesített, tartós foglalás és az értesítés, illetve az elszámolás elindítása után a hálózat visszavonhatatlanul köteles az eredeti címzettnek az eredeti összeget pontosan egyszer jóváírni. Az indítás a két feladat ütemezése, a kézbesítés és a nyugta nem feltétel. A küldő vagy a fogadó kilépése, az üzenet elvesztése, az időtúllépés és az újraindítás nem törölheti a kötelezettséget. A foglalás csak az azonos fizetés igazolt terhelésével fogyhat el. Megszakításkor a hálózat a megőrzött bizonyítékokból, azonos azonosítóval folytatja az elszámolást, új tulajdonosi jóváhagyás nélkül.
+
+Az egyszerű kérelem, az indítási szándék és a kézbesítési nyugta önmagában nem alapoz meg garanciát. A fogadó az összeghez, címzetthez és tranzakcióhoz kötött kötelezettség ellenőrzése után láthatja a „Garantált, jóváírásra vár” állapotot. Az összeg csak igazolt végleges jóváírás után költhető. Ha a bizonyíték nem ellenőrizhető, a tárca függő állapotot mutat. A késői értesítés nem írhatja felül a jóváírást.
+
+A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető bizonyíték, kommunikáció és döntésképes hálózat szükséges. Nincs garantált időhatár. Az újraindítási kísérlet a tárca éles garanciajelzését még nem igazolja. A W04.6 pontosítja a W04.5 nyitott kérdését.
 
 <a id="w05"></a>
 ## W05 – Közösségi elszámolás
