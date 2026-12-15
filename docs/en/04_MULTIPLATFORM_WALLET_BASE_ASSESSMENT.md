@@ -2,6 +2,8 @@
 
 2026-12-15 · PROPOSED · preliminary source-code and documentation review; no fork, compilation, security audit or actual UCSN integration measurement.
 
+> **2026-12-15 – Project owner approval (W08.2):** the proposed order is accepted; Cake Wallet is the primary starting point, with actual integration still subject to compatibility and licensing assessment. The assessment does not establish verified compatibility.
+
 ## Goal and selection criteria
 Under W08.1 and the project owner's expanded request, the common wallet for iOS, Android, macOS, Windows and Linux should start from an existing, preferably shared codebase. The main goal is minimizing the code that must actually be rewritten and unnecessary external service dependencies. The platform list is the assessment target; final release priority is open. Licensing and local owner control are screening criteria.
 

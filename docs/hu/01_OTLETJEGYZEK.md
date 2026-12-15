@@ -164,6 +164,14 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A meglévő funkciókhoz illesszük a W03 szerinti egységes tárcaprofilt, fogadói névjegyet, adathitelesítést és bizalmi indexet, valamint az UCSN gazdasági és segélyezési funkcióit.
 - A kód tényleges újrahasználatát a licenc, biztonság, karbantarthatóság és hálózati kompatibilitás vizsgálata előzi meg. A dokumentációs szakaszban továbbra sincs fork vagy implementáció; a fejlesztés megkezdése külön egyeztetendő.
 
+### W08.2 – Cake Wallet elsődleges alap és Apple-kiadás
+2026-12-15 · ACCEPTED (kiválasztási és munkaszervezési irány, nem igazolt kompatibilitás vagy kész kiadás) · Forrás: projektgazdai jóváhagyás a [W-R001 vizsgálat](04_TOEBBPLATFORMOS_TARCAALAP_VIZSGALAT.md) eredményére és jelzett Apple-kiadási lehetőségére.
+
+- A Cake Wallet az UCSN-Wallet elsődleges kiindulási alapja a kompatibilitási és licencvizsgálat feltételével; Stack Wallet tartalékjelölt, Coin Wallet harmadik alternatíva.
+- Cél a közös kódbázis és az iOS, Android, macOS, Windows, Linux lefedettség. A végleges upstream verziót, a ténylegesen átvehető kódot és a kiadási sorrendet a W-R001 mérési kapu után határozzuk meg.
+- A projektgazda jelezte, hogy az Apple-platformokra történő kiadást maga is meg tudja valósítani. Ez későbbi munkaszervezési lehetőség, nem megtörtént kiadás, aláírás vagy jóváhagyás.
+- A dokumentációs szakasz egyelőre nem változik: nincs fork vagy alkalmazásimplementáció; a fejlesztés indítása és a tényleges platformkiadás külön egyeztetendő.
+
 ## W09 – Későbbi integrációk
 - HALASZTVA: külön logikai kommunikációs csatorna, láncon kívüli titkosított üzenetek, külön kommunikációs kulcsok.
 - HALASZTVA: szolgáltatófüggetlen UCSN API/SDK, Revolut és más pénzügyi szolgáltatók, Open Banking és fiat/kripto átváltás (POST-R001). Nincs igazolt partnerkapcsolat vagy támogatás.

@@ -2,6 +2,8 @@
 
 2026-12-15 · PROPOSED · forráskód- és dokumentációalapú előszűrés; nincs fork, fordítás, biztonsági audit vagy tényleges UCSN-integrációs mérés.
 
+> **2026-12-15 – Projektgazdai jóváhagyás (W08.2):** a javasolt sorrend elfogadva; Cake Wallet az elsődleges kiindulási alap, a tényleges integráció feltétele továbbra is a kompatibilitási és licencvizsgálat. A vizsgálat nem minősül igazolt kompatibilitásnak.
+
 ## Cél és döntési szempontok
 A W08.1 és a projektgazda kiegészített kérése alapján az iOS, Android, macOS, Windows és Linux platformokra készülő egységes tárca felépítése meglévő, lehetőleg közös kódbázisból történjen. A fő cél a ténylegesen újraírandó kód és a külső szolgáltatásoktól való szükségtelen függés minimalizálása. A platformlista a felmérés célja; a végleges kiadási sorrend nyitott. A licenc és a helyi tulajdonosi rendelkezés feltételei előszűrési kritériumok.
 

@@ -164,6 +164,14 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Extend existing functionality with the W03 common wallet profile, recipient contact card, data verification and trust index, and UCSN economic and aid features.
 - Actual code reuse requires prior licensing, security, maintainability and network compatibility assessment. The documentation stage still excludes forking and implementation; beginning development requires a separate decision.
 
+### W08.2 – Cake Wallet as primary base and Apple release
+2026-12-15 · ACCEPTED (selection and work-organization direction, not verified compatibility or a completed release) · Source: project owner's approval of the [W-R001 assessment](04_MULTIPLATFORM_WALLET_BASE_ASSESSMENT.md) and stated Apple publishing capability.
+
+- Cake Wallet is the primary UCSN-Wallet starting point subject to compatibility and licensing assessment; Stack Wallet is the fallback candidate and Coin Wallet the third alternative.
+- Target a shared codebase covering iOS, Android, macOS, Windows and Linux. Determine the final upstream version, actually reusable code and release order after the W-R001 measurement gate.
+- The project owner stated that they can handle publishing for Apple platforms. This is a future work-organization option, not a completed release, signing or approval.
+- The documentation stage remains unchanged for now: no fork or app implementation; beginning development and actual platform releases require separate coordination.
+
 ## W09 – Later integrations
 - DEFERRED: separate logical communications channel, off-chain encrypted messaging, separate communication keys.
 - DEFERRED: provider-independent UCSN API/SDK, Revolut and other financial providers, Open Banking and fiat/crypto conversion (POST-R001). No verified partnership or support.
