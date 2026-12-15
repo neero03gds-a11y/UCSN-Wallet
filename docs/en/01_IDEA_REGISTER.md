@@ -110,6 +110,15 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - BASELINE: M05 suspends eligibility after 30 days of owner inactivity; automatic community credits are not owner activity. New activity may restore eligibility absent remaining exclusion.
 - IDEA: show reference turnover, eligibility, exclusion duration, accrued and paid community shares; verified network state, not the local app, is authoritative.
 
+### W04.1 – Payment request with shared levy
+2026-12-15 · PROPOSED (wallet feature idea, protocol integration not approved) · Source: project owner's suggestion for payment requests in the Receive menu; [ECO-R004 – Joint community levy](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md).
+
+- Alongside ordinary payment requests in the Receive menu, allow preparation of a request proposing voluntary sharing of the community levy with the payer.
+- IDEA: the recipient enters the requested amount and proposed levy split (e.g. 50/50); the request recipient, i.e. prospective sender, sees the terms, their total debit and the recipient's net credit in advance. Both parties separately authorize their own contribution; the sender may decline the request.
+- Under the illustrative ECO-R004 gross model, T=1000 UCSN, r=0.5%, equal contributions from both parties give a total levy of 5 UCSN, sender contribution of 2.5 UCSN and recipient contribution of 2.5 UCSN. The sender's total debit is 1002.5 UCSN + U (if a separate operating fee exists), and the recipient's net credit is 997.5 UCSN. The total community levy is not reduced.
+- OPEN: meaning of net or gross requested amount, levy rate and split handling, separate operating fee liability, rounding, expiry, withdrawal, reference turnover and eligibility implications, protocol-level atomic settlement of both parties' authorizations.
+- The accepted M01 default (sender pays the full levy and recipient receives the intended amount) remains unchanged. Shared levy can become an operational wallet feature only after separate approval of ECO-R004 and necessary network support.
+
 ## W05 – Community settlement
 - BASELINE: equal and time-proportional shares; fee-free payment of the designated community share.
 - OPEN: G09 individual staggered 30-day payout dates are the prior baseline, not a final technical requirement.

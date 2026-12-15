@@ -110,6 +110,15 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ALAP: M05 30 napos tulajdonosi inaktivitás után jogosultságszünet; automatikus közösségi jóváírás nem tulajdonosi aktivitás. Új aktivitás esetén helyreállhat, ha nincs fennmaradó kizárás.
 - ÖTLET: a tárca jelenítse meg a referenciaforgalmat, jogosultságot, kizárási időt, megszerzett és kifizetett közösségi járandóságokat; ezek hiteles forrása a hálózat, nem a helyi alkalmazás.
 
+### W04.1 – Fizetési kérelem megosztott jutalékkal
+2026-12-15 · PROPOSED (tárcafunkció ötlete, protokollintegráció nem jóváhagyott) · Forrás: projektgazdai felvetés a Fogadás menüben létrehozható fizetési kérelemről; [ECO-R004 – Közösen vállalt közösségi jutalék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md).
+
+- A Fogadás menüben a normál fizetési kérelem mellett legyen lehetőség olyan kérelem előkészítésére, amely önkéntesen megosztott közösségi jutalékot ajánl a fizető félnek.
+- ÖTLET: a fogadó megadja a kért összeget és a vállalt jutalékarányt (pl. 50/50); a kérelem címzettje, vagyis a leendő küldő a feltételeket, a saját teljes terhelését és a fogadó nettó jóváírását előre látja. Mindkét fél saját hozzájárulását külön jóváhagyja; a küldő elutasíthatja a kérelmet.
+- Az ECO-R004 szemléltető bruttó modellje szerint T=1000 UCSN, r=0,5%, a két fél egyenlő arányú hozzájárulásával a teljes jutalék 5 UCSN, a küldő jutalékrésze 2,5 UCSN, a fogadóé 2,5 UCSN. A küldő teljes terhelése 1002,5 UCSN + U (ha van külön üzemeltetési díj), a fogadó nettó jóváírása 997,5 UCSN. A teljes közösségi jutalék nem csökken.
+- NYITOTT: a kérelem nettó vagy bruttó összegének jelentése, jutalékkulcs és arány kezelése, külön üzemeltetési díj viselése, kerekítés, lejárat, visszavonás, referenciaforgalom és jogosultsági következmények, mindkét fél jóváhagyásának protokollszintű atomi elszámolása.
+- Az elfogadott M01 alapértelmezés (küldő fizeti a teljes jutalékot, a fogadó a szánt összeget kapja) nem változik. A megosztott jutalék csak az ECO-R004 külön jóváhagyását és szükséges hálózati támogatását követően válhat működő tárcafunkcióvá.
+
 ## W05 – Közösségi elszámolás
 - ALAP: egyenlő és időarányos részesedés, a közösségi hányad kifizetése díjmentes.
 - NYITOTT: G09 egyéni 30 napos kifizetési esedékessége a korábbi alapváltozat; nem tekintendő végleges technológiai előírásnak.
