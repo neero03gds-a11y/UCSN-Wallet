@@ -32,6 +32,16 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: exact status catalogue and concurrent statuses, data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
 - IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
+### W03.2 – Recipient contact card and community trust status
+2026-12-15 · PROPOSED (project owner's wallet concept, not a final protocol rule) · Source: project owner's idea for a recipient contact card on address entry and community trust.
+
+- When the sender enters (or pastes) a recipient address, the public wallet profile associated with that address should be displayed as a contact card before transaction approval.
+- The card should show the recipient's selected status, published identifying information, public documents and source references, and community verification status.
+- The sender should be able to open the linked sources and independently check the published information; displaying a source alone does not constitute verification.
+- The verification marker should be able to show how many distinct community participants have verified the profile; it should also indicate if the community has withdrawn its trust. Community trust status is not a self-declaration by the owner.
+- IDEA: distinguish active verification, not yet verified, community trust withdrawn, and unavailable/stale status on the card; withdrawal of trust alone does not restrict owner control. An address without a profile remains usable.
+- OPEN: address-to-profile resolution and verifiable binding, data freshness, verifier eligibility and uniqueness, counting active and withdrawn attestations, conditions for granting and withdrawing collective trust, and querying authoritative network state. The trust marker is not a payment guarantee.
+
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
 - BASELINE: under M01, the recipient receives the intended amount; the sender bears commission and any separate operating fee. The M06/M10 unified/dynamic fee direction remains under study.

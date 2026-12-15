@@ -32,6 +32,16 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: a státuszok pontos listája és többes használata, az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
+### W03.2 – Fogadói névjegykártya és közösségi bizalmi állapot
+2026-12-15 · PROPOSED (projektgazdai tárcaelképzelés, nem végleges protokollszabály) · Forrás: projektgazdai ötlet a cím megadásakor megjelenő fogadói névjegyről és közösségi bizalomról.
+
+- A küldő a fogadó címének beírásakor (vagy beillesztésekor) még a tranzakció jóváhagyása előtt láthassa a címhez tartozó nyilvános tárcaprofilt, névjegykártya formájában.
+- A névjegy mutassa a fogadó választott státuszát, közzétett azonosító adatait, nyilvános dokumentumait és forráshivatkozásait, valamint a közösségi hitelesítés állapotát.
+- A küldő megnyithassa a linkelt forrásokat és a közzétett információkat saját maga ellenőrizhesse; a forrás megjelenítése nem jelent önmagában hitelesítést.
+- A hitelesítési jelzés mutathassa, hány különböző közösségi résztvevő hitelesítette a profilt; látható legyen az is, ha a közösség megvonta a bizalmát. A közösségi bizalmi állapot nem a tulajdonos saját kijelentése.
+- ÖTLET: a névjegyen különbözzön az aktív hitelesítés, a még nem hitelesített állapot, a megvont közösségi bizalom és a nem elérhető/frissíthető állapot; a bizalom megvonása önmagában nem korlátozza a tulajdonosi rendelkezést. A profil nélküli cím továbbra is használható.
+- NYITOTT: cím–profil feloldás és bizonyítható összerendelés, adatok aktualitása, a hitelesítők jogosultsága és egyedisége, az aktív és visszavont hitelesítések számlálása, a közösségi bizalom megszerzésének és megvonásának feltételei, valamint a hiteles állapot hálózati lekérdezése. A bizalmi jelzés nem fizetési garancia.
+
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
 - ALAP: M01 szerint a címzett a szánt összeget kapja, a küldő viseli a jutalékot és az esetleges külön üzemeltetési díjat; az M06/M10 egységes/dinamikus díj modellirány még vizsgálandó.
