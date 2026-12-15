@@ -56,15 +56,27 @@ case "$1" in
     fi
     flutter test --no-pub -j 1 -r expanded "${flags[@]}" test/settings_test.dart
     ;;
-  desktop)
+  desktop|onboarding)
     cp ../integration/cake/test/transfer_flow.dart ../integration/cake/checks/{settings_flow,ucsn_linux_test}.dart integration_test/
     # Keep Cake's data outside the runner's default profile. No imported wallet.
     profile=$(mktemp -d "$RUNNER_TEMP/ucsn-profile.XXXXXXXX")
     export XDG_CONFIG_HOME="$profile/config" XDG_DATA_HOME="$profile/data"
     export XDG_CACHE_HOME="$profile/cache" GDK_BACKEND=x11 LIBGL_ALWAYS_SOFTWARE=1
     mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
-    timeout 10m xvfb-run -a dbus-run-session -- flutter test -d linux --no-pub \
-      -r expanded --dart-define=UCSN_LAB=true integration_test/ucsn_linux_test.dart
+    if [[ "$1" == onboarding ]]; then
+      trap 'rm -rf -- "$profile"' EXIT
+      cp ../integration/cake/checks/ucsn_onboarding_test.dart integration_test/
+      export CAKE_WALLET_DIR="$profile/wallet"
+      mkdir -m 700 "$CAKE_WALLET_DIR"
+      # The upstream launcher may include finder contents in test failures.
+      # Only allow known milestones through. pipefail retains the Flutter exit.
+      timeout 10m xvfb-run -a dbus-run-session -- flutter test -d linux --no-pub \
+        -r expanded --dart-define=UCSN_LAB=true integration_test/ucsn_onboarding_test.dart \
+        2>&1 | python3 ../integration/cake/tool/onboarding_log.py
+    else
+      timeout 10m xvfb-run -a dbus-run-session -- flutter test -d linux --no-pub \
+        -r expanded --dart-define=UCSN_LAB=true integration_test/ucsn_linux_test.dart
+    fi
     ;;
   *) exit 2 ;;
 esac

@@ -7,6 +7,7 @@ on:
       - .github/workflows/cake-linux.yml
       - integration/cake/tool/linux-build.sh
       - integration/cake/checks/**
+      - integration/cake/tool/onboarding_log.py
       - integration/cake/test/transfer_flow.dart
 permissions:
   contents: read
@@ -61,3 +62,6 @@ jobs:
       - name: Launch native Cake and repeat the payment in its navigator
         if: ${{ !cancelled() && steps.compiled.outcome == 'success' }}
         run: bash integration/cake/tool/linux-build.sh desktop
+      - name: Create an empty temporary wallet and reach UCSN from the dashboard
+        if: ${{ !cancelled() && steps.compiled.outcome == 'success' }}
+        run: bash integration/cake/tool/linux-build.sh onboarding
