@@ -1,6 +1,6 @@
 # UCSN-Wallet – ötlet- és követelményjegyzék
 
-2026-12-14 · W-IDEAS-001 · élő tervezési jegyzék, nem protokollspecifikáció.
+2026-12-14 · frissítve: 2026-12-15 · W-IDEAS-001 · élő tervezési jegyzék, nem protokollspecifikáció.
 
 Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó javaslat; NYITOTT = még nincs végleges döntés; ELVETETT = nem tervezendő újra; HALASZTVA = későbbi kutatás.
 
@@ -8,7 +8,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ALAP: kizárólagos tulajdonosi rendelkezés; külső fél nem költhet a tulajdonos helyett.
 - ALAP: tulajdonos által kezdeményezett automatizálás megengedett; nincs általános okosszerződésre utaltság.
 - ELVETETT: tárcakapacitás-plafon, minimális egyenlegkövetelmény, tartási díj és inaktivitás miatti vagyonelvonás (G01/M05).
-- ÖTLET: egyetlen egységes tárcatechnológia; elkülönített, visszavonható helyi beállítások és szerepkörök.
+- ÖTLET (2026-12-14): egyetlen egységes tárcatechnológia; elkülönített, visszavonható helyi beállítások és szerepkörök. Az egységes tárca elvét a W03.1 döntés megerősítette.
 
 ## W02 – Tárcaazonosítás és kulcskezelés
 - ALAP: általános felhasználói személyazonosítás nem kötelező; szerepköri hitelesítés elkülönítve.
@@ -20,6 +20,17 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ÖTLET: normál, vállalati, szervezeti, segélyfogadói, állami, bányászati és hitelesítői szerepek; adományozó mint megjeleníthető tevékenység, nem külön gazdasági jogosultság.
 - NYITOTT: egy tárca több szerepe, felvétel, váltás, visszavonás, hitelesítési bizonyíték, nyilvános és helyi adatok határa. A szerepek felsorolása nem elfogadott végleges típuslista.
 - ALAP: önkéntes állami részvétel, kötelező GDP-arányos hozzájárulás nélkül (G15).
+
+### W03.1 – Egységes tárca, nyilvános státusz és közösségi hitelesítés
+2026-12-15 · ACCEPTED (tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai döntés a tárca ötletgyűjtése során.
+
+- Minden résztvevő ugyanazt az egységes tárcát használhatja; nem készül külön tárcatípus a magánszemélyek, vállalatok, szervezetek, államok vagy egyéb szereplők számára.
+- A tulajdonos választott státusza kívülről megtekinthető, a tárcához kapcsolt nyilvános adatokkal együtt.
+- A státuszhoz kapcsolhatók nyilvános hivatkozások (pl. hivatalos honlap, cégnyilvántartási bejegyzés) vagy csatolt nyilvános cég-/szervezeti információk.
+- A közösségi hitelesítés ténye külön, kívülről látható jelzéssel jelenik meg. A választott státusz önmagában nem azonos a közösségi hitelesítéssel.
+- A W03 szereplistája továbbra is példa, nem végleges státuszkatalógus. Az általános személyazonosítás nem válik kötelezővé (W02); a státusz önmagában nem ad gazdasági jogosultságot.
+- NYITOTT: a státuszok pontos listája és többes használata, az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
+- ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.

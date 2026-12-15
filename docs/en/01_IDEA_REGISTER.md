@@ -1,6 +1,6 @@
 # UCSN-Wallet – ideas and requirements register
 
-2026-12-14 · W-IDEAS-001 · living design register, not a protocol specification.
+2026-12-14 · updated: 2026-12-15 · W-IDEAS-001 · living design register, not a protocol specification.
 
 Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN = no final decision; REJECTED = not to be redesigned; DEFERRED = later research.
 
@@ -8,7 +8,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - BASELINE: exclusive owner control; external parties cannot spend on behalf of the owner without owner authorization.
 - BASELINE: owner-initiated automation is permitted; no dependency on general-purpose smart contracts.
 - REJECTED: wallet capacity cap, minimum balance requirement, holding fees and asset confiscation for inactivity (G01/M05).
-- IDEA: a single common wallet technology; separate revocable local settings and roles.
+- IDEA (2026-12-14): a single common wallet technology; separate revocable local settings and roles. The common wallet principle was confirmed by decision W03.1.
 
 ## W02 – Wallet identity and keys
 - BASELINE: general user identification is not mandatory; role verification is separate.
@@ -20,6 +20,17 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - IDEA: ordinary, business, organization, aid recipient, state, miner and validator roles; donor as a displayable activity, not a separate economic entitlement.
 - OPEN: multiple roles, enrollment, change, revocation, verification evidence and boundary between public and local data. The list is not an approved final taxonomy.
 - BASELINE: voluntary state participation without mandatory GDP-proportional contribution (G15).
+
+### W03.1 – Common wallet, public status and community verification
+2026-12-15 · ACCEPTED (wallet design direction, not a final protocol rule) · Source: project owner's decision during wallet idea collection.
+
+- All participants can use the same common wallet; no separate wallet types are to be built for individuals, businesses, organizations, states or other participants.
+- The owner's selected status is externally visible, together with the public data associated with the wallet.
+- Public references (e.g. official website or company registry entry) or attached public company/organization information can be associated with the status.
+- Community verification is indicated by a separate, externally visible marker. A selected status alone is not equivalent to community verification.
+- The W03 role list remains illustrative, not a final status catalogue. General identity verification does not become mandatory (W02); status alone does not grant economic entitlements.
+- OPEN: exact status catalogue and concurrent statuses, data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
+- IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
