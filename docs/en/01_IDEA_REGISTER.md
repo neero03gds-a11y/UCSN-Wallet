@@ -179,6 +179,17 @@ The wallet displays a verified notice as pending. Verify the reference, recipien
 - IDEA: December 9 M06 continuous claim-based settlement, partial payments, wallet creation order and time-windowed frozen-list rounds; PROPOSED, not finalized. Separate earned and spendable amounts; exact window and rounding remain open.
 - BASELINE: M06 network-wide 30-day economic cycle and 210,000-block issuance baseline are distinct from wallet payout and M05 activity window.
 
+<a id="w05-1"></a>
+
+### W05.1 – My Profile: personal settings and community economic overview
+2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's approval of a single Profile menu for information and profile settings concerning the owner's own wallet and identity.
+
+- My Profile enables the owner to configure their own wallet profile and review information concerning them. The common wallet provides the same menu to every participant.
+- Public profile: edit selected status, published name and details, source links and attachments; display data-verification status and vote count, community trust index and rating count (W03).
+- Community economy overview: redistribution eligibility and status, reference turnover, earned, paid and outstanding community shares, last owner activity, any suspension/exclusion (W04–W05). Earned and actually spendable funds are separate; network rules govern decisions and settlement.
+- IDEA: include a public contact-card preview and a separate personal economic view within Profile; fields in the personal view do not automatically become part of the public recipient card. This is not a claim of on-chain data confidentiality.
+- OPEN: final fields, visibility and editing rules, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.
+
 <a id="w06"></a>
 ## W06 – Aid and verification
 - BASELINE: voluntary donations without automatic special rewards or privileges; common economic terms.

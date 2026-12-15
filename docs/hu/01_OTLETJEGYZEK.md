@@ -179,6 +179,17 @@ A tárca az ellenőrzött jelzést függő tételként mutatja. Az azonosítót,
 - ÖTLET: M06 december 9-i folyamatos követelésalapú elszámolás, részfizetés, tárcalétrehozási sorrend, lezárt listájú időablakos kiosztás; PROPOSED, nincs formálisan véglegesítve. A megszerzett és elkölthető összegek elkülönítendők; pontos időablak és kerekítés nyitott.
 - ALAP: az M06 hálózati 30 napos gazdasági ciklus és a 210 000 blokkos kibocsátási kiinduló ciklus nem azonos a tárcakifizetéssel vagy M05 aktivitási ablakkal.
 
+<a id="w05-1"></a>
+
+### W05.1 – Saját Profil: személyes beállítások és közösségi gazdasági áttekintés
+2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai jóváhagyás, hogy a saját tárcával és tulajdonossal kapcsolatos információk és profilbeállítások egyetlen Profil menüben legyenek elérhetők.
+
+- A saját Profil menü a tulajdonos saját tárcaprofiljának beállítására és a rá vonatkozó információk áttekintésére szolgál. Az egységes tárca minden résztvevő számára ugyanazt a menüt biztosítja.
+- Nyilvános profil: választott státusz, közzétett név és adatok, forráslinkek és csatolmányok szerkesztése, adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03).
+- Közösségi gazdasági áttekintés: visszaosztási jogosultság és annak állapota, referenciaforgalom, megszerzett, kifizetett és még kifizetendő közösségi járandóság, utolsó tulajdonosi aktivitás, esetleges jogosultságszünet/kizárás (W04–W05). A megszerzett és ténylegesen elkölthető összeg elkülönítendő; a hálózat döntési és elszámolási szabályai irányadók.
+- ÖTLET: a Profilon belül nyilvános névjegy előnézete és külön saját gazdasági nézet; a saját nézet mezői nem válnak automatikusan a fogadói nyilvános névjegy részévé. Ez nem állítás a láncszintű adatok titkosságáról.
+- NYITOTT: a végleges mezők, láthatósági és szerkesztési szabályok, a hálózati állapotok elnevezése és API-leképezése. A megjelenítés nem vezet be új gazdasági jogosultságot vagy kifizetési időpontot.
+
 <a id="w06"></a>
 ## W06 – Segélyezés és hitelesítés
 - ALAP: önkéntes adományozás, nincs automatikus külön jutalom vagy kiváltság; egységes gazdasági feltételek.
