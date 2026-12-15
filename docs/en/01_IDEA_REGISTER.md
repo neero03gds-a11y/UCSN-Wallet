@@ -239,7 +239,7 @@ Publishing an **Entrepreneur/company**, **Aid organization** or **State** card r
 
 Owners may supply both links in [My Profile](#w05-1). After [Info request](#w03-9), the sender can open each source separately. Providing a link alone does not establish that the data match. The community votes on that question. Publishing a change to a source link follows [W03.15](#w03-15).
 
-State cards require the official page specified in [W03.20](#w03-20). Accepting an official registry entry for an aid organization remains a proposal. Must businesses and aid organizations also display the UCSN wallet address on their own website when they use it as a verification source? ([WQ03](06_QUESTIONS.md#wq03))
+State cards require the official page specified in [W03.20](#w03-20). For business and aid organization channels, see the recommendation in [W03.21](#w03-21). Can an aid organization’s official registry entry serve as its sole verification source? ([WQ03](06_QUESTIONS.md#wq03))
 
 <a id="w03-19"></a>
 ### W03.19 – Tax number and registration number
@@ -273,6 +273,16 @@ State cards follow the institutional identifier rule in [W03.20](#w03-20).
 The sender can open the official page from the card and compare its published address with the address entered in the wallet. A missing or different address fails the requirement. If the page is unavailable, the match cannot be checked. A match alone does not grant a verified badge. Community data verification and trust remain separate assessments.
 
 For State cards, the official page is the required source under [W03.18](#w03-18). Changes to published details follow [W03.15](#w03-15).
+
+<a id="w03-21"></a>
+### W03.21 – Publishing the wallet address on an organization’s own channels
+2026-12-15 · ACCEPTED · Project owner decision · [WQ03](06_QUESTIONS.md#wq03)
+
+**Businesses and aid organizations are strongly encouraged to display their UCSN wallet address on their website and other public channels they manage.** Examples include the organization’s official social media profile and fundraising page. Senders can compare the address they received with the one published by the organization.
+
+- The recommendation also applies when the organization uses its own website as a verification source. An address missing from that site alone does not block card publication or community data verification.
+- At least one [verifiable public source](#w03-18) is still required. Publishing a wallet address alone does not grant a verified badge.
+- For [State cards](#w03-20), the official government or institutional page must display the matching UCSN wallet address.
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display
@@ -384,7 +394,7 @@ Current eligibility follows from rules in effect at the relevant time and verifi
 ### W06.1 – Donations directly to a wallet address with external web information
 2026-12-15 · ACCEPTED (design requirement) · Source: project owner's decision.
 
-- An organization voluntarily publishes its UCSN wallet address alongside transfer information on its own website; anyone can transfer to that address under common economic terms (M01). Donation purposes, descriptions and optional reports remain on the organization's website.
+- Aid organizations are strongly encouraged to include their UCSN wallet address in payment details on their website and other public channels they manage ([W03.21](#w03-21)). Anyone can transfer to the address under the common economic terms (M01). Donation purposes, descriptions and optional reports remain on the organization’s website.
 - The sender enters or pastes the recipient's wallet address into their own UCSN-Wallet. When the Info request button is pressed, the wallet requests the W03 contact card directly from the recipient and displays it if a reply arrives (W03.9), including selected public status and details, linked sources, community data verification and the separate trust index, where available. Recipient details can therefore be checked using the existing address-based feature; no separate aid menu or browsable network directory is needed. Under W03.11, a graph-published profile remains retrievable while its recipient is offline.
 - A donation is an ordinary UCSN transfer, not a distinct transaction type; no recipient-initiated receive operation is needed (W04.3). No automatic special rewards or privileges, new consensus data fields or aid database are introduced. Ordinary transaction history remains available.
 - External services may independently publish information or list public wallet addresses; any later API connection under W09.1 / POST-R001 is optional and not required for core operation.
