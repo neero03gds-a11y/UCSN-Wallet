@@ -75,6 +75,14 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: az ellenőrizhető források és egyezés kritériumai, a hitelesítés hatóköre és aktualitása, a tárcacímhez való bizonyítható összerendelés, a hitelesítési és bizalmi szavazatok jogosultsági/felülvizsgálati feltételei, illetve a bizalmi index képlete és skálája.
 - Az egységes tárca, az általános személyazonosítás önkéntessége és a tulajdonosi rendelkezés változatlan. A W03.4 hitelesítési jelzés kiváltására vonatkozó alternatívája e döntéssel SUPERSEDED; a számszerű bizalmi index ötlete megmarad.
 
+### W03.6 – Fogadói névjegy egyszerű megjelenítése
+2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfelület) · Forrás: projektgazdai jóváhagyás a W03.5 szemléltető névjegyre.
+
+- A cím megadásakor megjelenő, egyszerű névjegykártya felül mutatja a nyilvános nevet és a választott státuszt, alatta az adathitelesítési jelzést és a hitelesítők számát.
+- Ettől elkülönítve jelenik meg a közösségi bizalmi index számszerűen és egyszerű vizuális sávval, valamint a bizalmi értékelések száma.
+- A nyilvános források és csatolt információk a névjegyen megnyithatók.
+- A mintában szereplő név és számok (Minta Kft., 24 hitelesítő, 91,4/100, 140 értékelés) illusztrációk; nem valós adatok, követelmények vagy végleges indexskála. Az adatszerkezet, megjelenési részletek, indexképlet és állapotok kezelésének szabályai nyitottak.
+
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
 - ALAP: M01 szerint a címzett a szánt összeget kapja, a küldő viseli a jutalékot és az esetleges külön üzemeltetési díjat; az M06/M10 egységes/dinamikus díj modellirány még vizsgálandó.

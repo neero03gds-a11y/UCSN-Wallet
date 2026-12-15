@@ -75,6 +75,14 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: criteria for verifiable sources and matches, verification scope and freshness, verifiable binding to the wallet address, eligibility/review rules for verification and trust votes, and trust-index formula and scale.
 - The common wallet, optional general identity verification and owner control remain unchanged. The W03.4 alternative of replacing the verification marker is SUPERSEDED by this decision; the numeric trust index idea remains.
 
+### W03.6 – Simple recipient contact card presentation
+2026-12-15 · ACCEPTED (interface design direction, not a finished application interface) · Source: project owner's approval of the illustrative W03.5 card.
+
+- The simple contact card shown on address entry displays the public name and selected status at the top, followed by the data verification marker and verifier count.
+- Separately display the community trust index as a number and a simple visual bar, together with the trust rating count.
+- Public sources and attached information can be opened from the card.
+- The example name and figures (Minta Kft., 24 verifiers, 91.4/100, 140 ratings) are illustrations, not actual data, requirements or a final index scale. The data structure, presentation details, index formula and state-handling rules remain open.
+
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
 - BASELINE: under M01, the recipient receives the intended amount; the sender bears commission and any separate operating fee. The M06/M10 unified/dynamic fee direction remains under study.
