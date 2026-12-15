@@ -1,0 +1,71 @@
+"""Verify Cake v6.6.1 source files and prepare a local, offline test target."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SETTINGS = "lib/new-ui/pages/settings_page.dart"
+ANCHOR = "                  for (final (index, section) in _sections(context).indexed) ...["
+IMPORTS = """import "package:flutter/foundation.dart" show kDebugMode;
+import "package:cake_wallet/ucsn_lab/lab_page.dart";
+"""
+TILE = """                  if (kDebugMode && const bool.fromEnvironment('UCSN_LAB'))
+                    const UcsnLabTile(),
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cake", type=Path, help="Unmodified Cake v6.6.1 source directory")
+    parser.add_argument("--stage", type=Path, help="Create a new Cake source copy with the debug menu")
+    args = parser.parse_args()
+    base = args.cake.resolve()
+    if (base / "lib").is_symlink() or (base / "lib/new-ui").is_symlink() or (base / "lib/new-ui/pages").is_symlink():
+        parser.error("Use an unmodified Cake checkout without linked menu directories")
+    files = json.loads((ROOT / "tool" / "sources.json").read_text())
+    for name, expected in files.items():
+        path = base / name
+        if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            parser.error(f"Missing or changed Cake v6.6.1 source: {name}")
+    settings = (base / SETTINGS).read_text()
+    if settings.count(ANCHOR) != 1:
+        parser.error("Expected a single settings menu insertion point")
+
+    # Keep upstream files byte-identical. Only include the Money/Balance import
+    # closure so these tests need neither unrelated native coins nor a node.
+    target = ROOT / ".cake" / "cw_core"
+    for name in files:
+        if name.startswith("cw_core/lib/") or name == "LICENSE.md":
+            output = target / name.removeprefix("cw_core/")
+            output.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(base / name, output)
+    (target / "pubspec.yaml").write_text("""name: cw_core
+publish_to: none
+version: 0.0.1
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+dependencies:
+  collection: 1.19.1
+  intl: 0.20.2
+""")
+    print(f"Verified {len(files)} Cake source files, prepared Money and Balance")
+    if args.stage:
+        dest = args.stage.resolve()
+        if dest.exists() or dest.is_relative_to(base):
+            parser.error("Choose a new path outside the Cake source tree")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+            tree = Path(tmp) / "cake"
+            shutil.copytree(base, tree, symlinks=True,
+                            ignore=shutil.ignore_patterns(".git", ".dart_tool", "build"))
+            shutil.copytree(ROOT / "lib/ucsn_lab", tree / "lib/ucsn_lab")
+            (tree / SETTINGS).write_text(IMPORTS + settings.replace(ANCHOR, TILE + ANCHOR))
+            tree.rename(dest)
+        print(f"Staged Cake debug sources in {dest}. Original unchanged.")
+
+
+if __name__ == "__main__":
+    main()

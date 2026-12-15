@@ -522,6 +522,13 @@ Current eligibility follows from rules in effect at the relevant time and verifi
 - Document the integration sprint first. As soon as the base version is ready, [connect it to the UCSN-Coin test environment](07_CAKE_INTEGRATION_SPRINT.md#coin). Joint testing precedes external release.
 - The W08.2 revision and compatibility assessment remains open. The detailed technical plan is proposed. Documentation alone starts no fork, implementation or test run.
 
+<a id="w08-4"></a>
+### W08.4 – Parallel development starts
+
+2026-12-15 · ACCEPTED · [First local payment trial](09_LOCAL_PAYMENT_TRIAL.md)
+
+The owner authorized Wallet development in parallel with Coin. Local trials use isolated fixtures. Wallet work leaves Coin code and sprint plans unchanged. This supersedes the earlier documentation-only phase in W08.1–W08.3. External release remains a separate decision.
+
 <a id="w09"></a>
 ## W09 – Later integrations
 - DEFERRED: separate logical communications channel, off-chain encrypted messaging, separate communication keys.

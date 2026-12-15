@@ -2,14 +2,14 @@
 
 [Wallet-sprintek](05_SPRINTEK.md) · [Wallet-kérdések](06_KERDESEK.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Coin-sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Coin-kérdések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
 
-2026-12-14 · projektgazdai irány: külön tároló, egyelőre csak ötletgyűjtés.
+2026-12-14 · A kezdeti dokumentációs szakaszt a W08.4 szerinti fejlesztés követi.
 
 - Az UCSN-Coin gazdasági döntései, kutatási dokumentációja, tényleges kódja és kapcsolódó bizonyítékai saját státuszuk szerint irányadók. [Forrástérkép](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/09_AKTUALIS_FORRASOK.md).
 - Az eltérést helyben jelölni kell, közvetlen hivatkozással; eredeti történeti szöveg és korábbi döntések megőrzendők. A kód nem írhatja felül hallgatólagosan az elfogadott szabályokat.
 - PROPOSED, ACCEPTED, SUPERSEDED, IMPLEMENTED és VERIFIED külön állapot. A mérések csak igazolt hatókörükben értelmezhetők.
 - Magyar elsődleges, angol tartalmilag egyező. Minden új ötlet kapjon azonosítót, dátumot, státuszt és forrást; jóváhagyás szükséges az elfogadott szabályok megváltoztatásához.
 - A tárcakutatás követi a hálózat alakulását: nyitott tárcaazonosítás, tranzakcióformátum, aláírás, állapotbizonyítás, API és gazdasági állapot leképezése. Ezek nem rögzíthetők véglegesnek a hálózati specifikáció előtt.
-- A jelenlegi dokumentációs szakaszban nincs alkalmazáskód, fork, új tesztfutás vagy hálózati módosítás. A folyamatban lévő UCSN-Coin I1–I6/T10 integráció és későbbi I7 nem változik. Az implementáció megkezdése külön egyeztetendő.
+- 2026-12-15 · [W08.4](01_OTLETJEGYZEK.md#w08-4) · A projektgazda engedélyezte a Wallet fejlesztését a Coin hálózattal párhuzamosan. A helyi próba elkülönített tesztadatokat használ. A Coin kódját és sprintjeit a Wallet fejlesztése nem módosítja. [Első helyi fizetési próba](09_HELYI_FIZETESI_PROBA.md).
 - Későbbi sorrend (javaslat): kompatibilitási felmérés → közös adapter és teszthálózati prototípus → felhasználói felület → ellenőrzés és platformtesztek → kiadási döntés.
 - A POST-R001 kommunikációs és pénzügyi szolgáltatói integrációk csak működőképes alapverzió után kutatandók.
 - A projekt saját anyagainak javasolt licence MIT; átvett kódra az upstream feltételek és értesítések megmaradnak.
@@ -23,7 +23,7 @@ A [Wallet-sprinteket](05_SPRINTEK.md) és a [saját kérdésjegyzéket](06_KERDE
 
 2026. december 15. · [Közös térkép és ellenőrzési rend](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Coin M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-testnet-miner-cost) · [A Wallet ellenőrzi a Coint](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/workflows/ucsn-peer-docs.yml) · [A Coin ellenőrzi a Walletet](https://github.com/neero03gds-a11y/UCSN-Coin/actions/workflows/ucsn-peer-docs.yml)
 
-A Wallet main ága a Coin main ágán a gazdasági döntéseket, a prototype ágon a sprinteket, a megvalósítást és a bizonyítékokat követi. A Coin main a Wallet main tárcaterveit figyeli. Az ellenőrzések naponta, saját main ági frissítéskor és kézzel indítva futnak. Figyelmeztetésnél vessük össze az érintett W/S/Q/M tételeket, frissítsük mindkét nyelvet vagy rögzítsük az érintetlenség indokát. Ezután léptessük az érintett ág áttekintett verzióját a [helyi jegyzékben](../../.github/ucsn-reviewed.json). Nincs automatikus átírás vagy jóváhagyás. Az alkalmazás megvalósítása külön döntés marad.
+A Wallet main ága a Coin main ágán a gazdasági döntéseket, a prototype ágon a sprinteket, a megvalósítást és a bizonyítékokat követi. A Coin main a Wallet main tárcaterveit figyeli. Az ellenőrzések naponta, saját main ági frissítéskor és kézzel indítva futnak. Figyelmeztetésnél vessük össze az érintett W/S/Q/M tételeket, frissítsük mindkét nyelvet vagy rögzítsük az érintetlenség indokát. Ezután léptessük az érintett ág áttekintett verzióját a [helyi jegyzékben](../../.github/ucsn-reviewed.json). Nincs automatikus átírás vagy jóváhagyás. A külső kiadás külön döntés marad.
 
 | Wallet | Sprint | ID | Döntés és hatókör |
 |---|---|---|---|

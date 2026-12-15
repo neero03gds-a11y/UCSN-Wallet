@@ -2,14 +2,14 @@
 
 [Wallet sprints](05_SPRINTS.md) · [Wallet questions](06_QUESTIONS.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Coin sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Coin questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
 
-2026-12-14 · owner direction: separate repository, idea collection only for now.
+2026-12-14 · W08.4 development follows the original documentation phase.
 
 - UCSN-Coin economic decisions, research documents, actual code and supporting evidence govern within their respective status. [Source map](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/09_CURRENT_SOURCES.md).
 - Flag differences in place with direct references; preserve historical text and earlier decisions. Code must not silently override approved rules.
 - PROPOSED, ACCEPTED, SUPERSEDED, IMPLEMENTED and VERIFIED are distinct. Measurements apply only within their verified scope.
 - Hungarian primary, English semantically equivalent. Each new idea should have an identifier, date, status and source; changing approved rules requires approval.
 - Wallet research follows the network: open wallet identity, transaction format, signature, state proof, API and economic state mapping. Do not finalize these before the network specification.
-- No application code, fork, new test run or network modification during the current documentation stage. Existing UCSN-Coin I1–I6/T10 integration and later I7 remain unchanged. Starting implementation requires separate agreement.
+- 2026-12-15 · [W08.4](01_IDEA_REGISTER.md#w08-4) · The owner authorized Wallet development in parallel with Coin. Local trials use isolated fixtures. Wallet work leaves Coin code and sprint plans unchanged. [First local payment trial](09_LOCAL_PAYMENT_TRIAL.md).
 - Later sequence (proposal): compatibility assessment → common adapter and test-network prototype → user interface → verification and platform testing → release decision.
 - POST-R001 communications and financial-provider integrations are deferred until after a working baseline.
 - Proposed MIT license for project-owned materials; upstream terms and notices remain applicable to reused code.
@@ -23,7 +23,7 @@ Maintain [Wallet sprints](05_SPRINTS.md) and [Wallet questions](06_QUESTIONS.md)
 
 15 December 2026 · [Joint map and review procedure](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Coin M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-testnet-miner-cost) · [Wallet checks Coin](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/workflows/ucsn-peer-docs.yml) · [Coin checks Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/actions/workflows/ucsn-peer-docs.yml)
 
-Wallet main tracks Coin main for economic decisions and Coin prototype for sprint tasks, implementation and evidence. Coin main tracks Wallet main for application design. Both checks run daily, on their own main pushes and on manual dispatch. For warnings, compare the affected W/S/Q/M IDs, update both languages or record why no change applies. Then advance the reviewed commit for the affected branch in [the local record](../../.github/ucsn-reviewed.json). No automatic edits or approvals. Application implementation remains a separate decision.
+Wallet main tracks Coin main for economic decisions and Coin prototype for sprint tasks, implementation and evidence. Coin main tracks Wallet main for application design. Both checks run daily, on their own main pushes and on manual dispatch. For warnings, compare the affected W/S/Q/M IDs, update both languages or record why no change applies. Then advance the reviewed commit for the affected branch in [the local record](../../.github/ucsn-reviewed.json). No automatic edits or approvals. External release remains a separate decision.
 
 | Wallet | Sprint | ID | Decision and scope |
 |---|---|---|---|

@@ -1,0 +1,50 @@
+# WS02 · First local payment trial
+
+2026-12-15 · [Magyar](../hu/09_HELYI_FIZETESI_PROBA.md) · [Decision](01_IDEA_REGISTER.md#w08-4) · [Sprint](05_SPRINTS.md#ws02) · [Source code](../../integration/cake)
+
+**The local two-wallet transfer matches the [Coin reference case](https://github.com/neero03gds-a11y/UCSN-Coin/blob/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c/simulations/computational/system_lab/test_wallet_baseline.py).** Wallet ran independently. The Coin lab signs its own payment. This Wallet trial neither signs nor transmits anything. Wallet development can therefore proceed alongside the network.
+
+## What the tester sees
+
+The “UCSN • Helyi próba” screen switches between A and B. Each starts with 0.90000000 UCSN. The default transfer is 0.00100000 UCSN with 0.50% commission and no separate operating fee. After “Előnézet” (preview), approve a hold and inspect the pending receipt on the other wallet. “Jóváírás szimulálása” simulates the next local event. This is a test control only. Ordinary incoming transfers require no recipient approval.
+
+| Operation 2 in atoms | A available | A held | B available | B pending |
+|---|---:|---:|---:|---:|
+| Opening and preview | 90,000,000 | 0 | 90,000,000 | 0 |
+| Hold | 89,899,500 | 100,500 | 90,000,000 | 100,000 |
+| Credit | 89,899,500 | 0 | 90,100,000 | 0 |
+| Repeated credit followed by late hold notice | 89,899,500 | 0 | 90,100,000 | 0 |
+
+Opening and closing balances, the 100,000-atom transfer, the 500-atom commission and a single recipient credit come from the Coin trial. Intermediate UI state and duplicate events are local checks. The alternative 0.25% rate is a fixture only. Wallet makes no eligibility decision here. Leaving the trial discards its in-memory state.
+
+## Evidence
+
+- **IMPLEMENTED** · The [payment model](../../integration/cake/lib/ucsn_lab/payment.dart) uses integer atoms. The [Cake bridge](../../integration/cake/lib/ucsn_lab/cake_balance.dart) uses the original [v6.6.1](https://github.com/cake-tech/cake_wallet/tree/aca188cc41874c86157f5bfa88364626188861b5) `Money` and `Balance` types. Input supports up to eight decimal places. The test screen has no access to the user's wallet.
+- **VERIFIED locally** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 model tests](../../integration/cake/test/payment_test.dart) and [2 widget tests](../../integration/cake/test/lab_page_test.dart) passed, repeated from a clean copy. Flutter analysis found no issues. Checks cover the signed 64-bit boundary, 180 billion reference, rounding, insufficient funds, switching, duplicate approval and out-of-order events. The widget test opened the trial from the menu tile at 360 × 740.
+- **Source check** · Compared 14 source file IDs against the Cake Git tree. [Preparation](../../integration/cake/tool/prepare.py) checks their SHA-256 digests and copies 11 unmodified Dart files with the license for testing. The reduced package uses hosted intl 0.20.2 and collection 1.19.1. The full Cake Git dependency graph remains to be verified.
+- **Open** · Building the entire Cake app and exercising the injected menu in it are pending. The [Linux build](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/docs/builds/LINUX.md) requires Docker, unavailable here. After direct source configuration, Git TLS certificate verification blocked retrieval of `zkool2`. Verification remained enabled. No installer was produced.
+
+## Reproduce from a clean workspace
+
+Use Python 3.10+, Git and the Flutter SDK above. Start in the Wallet repository root. With cached dependencies, `flutter pub get` also accepts `--offline`.
+
+```bash
+cd integration/cake
+git clone --branch v6.6.1 --depth 1 https://github.com/cake-tech/cake_wallet.git .cake/source
+python3 tool/prepare.py .cake/source
+flutter pub get --enforce-lockfile
+flutter analyze --no-pub lib test
+flutter test --no-pub -j 1 -r expanded
+```
+
+The optional next step makes a separate source copy for testing the Cake menu. Use a new destination. Preparation rejects changes in any of the 14 checked files.
+
+```bash
+python3 tool/prepare.py .cake/source --stage .cake/debug-cake
+```
+
+Only `lib/new-ui/pages/settings_page.dart` changes in the copy, with three new Dart files under `lib/ucsn_lab`. After the full Cake build preparation, use `flutter run --debug --dart-define=UCSN_LAB=true` from the copy to enable the Settings tile. Live wallets, real keys and network transfers are outside this trial.
+
+## Joint trial requirements
+
+For the [next trial](07_CAKE_INTEGRATION_SPRINT.md#coin), verifiable network data must replace fixture identities and local events. This requires [WQ07](06_QUESTIONS.md#wq07) address and signature vectors, [WQ06](06_QUESTIONS.md#wq06) versioned operations, on-device signing and [WQ10](06_QUESTIONS.md#wq10) reconnection. Switching sample accounts does not implement wallet creation or key recovery. Shared commission, profiles and community features remain separate development tasks.

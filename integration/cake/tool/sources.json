@@ -1,0 +1,16 @@
+{
+  "LICENSE.md": "f08b20f3b78cabb245bc51241121f0953dee784f69afe23996cd45291b6f31cf",
+  "cw_core/lib/amount/money.dart": "93716ccbbddd69cc6d69d0a72d00a57e79c1d2baf8c1cfd76757581648c47154",
+  "cw_core/lib/amount/money_local.dart": "232735fe8ef6c574c1a6bd71ce541d8fd6793b9e0e351ddc316a50c8f04f44d9",
+  "cw_core/lib/amount/utils.dart": "ece531c8f63b895f4d56e3326b90140be66208085a464890e1a547d6ea2479a8",
+  "cw_core/lib/balance.dart": "d9981976071a19a69dceee27593b4479f6c0f1aa01e1e0d1099e0a7ec05e5f60",
+  "cw_core/lib/crypto_amount_format.dart": "4e359769abfe2809f3be8851e968cd60af204ff95e48b1ef709dcb62aa39c28d",
+  "cw_core/lib/crypto_currency.dart": "8351c0aeec88d8a495e85b7e65b4f519ecaf7fa08d2a85915e06c6338f1b2a4b",
+  "cw_core/lib/currency.dart": "6dd0f14a1ce87ab11960af84f7437c455e44c70b089aca10963f92953bb0f078",
+  "cw_core/lib/currency_groups.dart": "f4423929871d03b0182c4b47ae0bbebce075fc34d85648d8ced14e2d66ff8215",
+  "cw_core/lib/enumerable_item.dart": "ec343a9517e93da09b76cff0ca6754d7238b84b9d6c0385c753593c653fc6719",
+  "cw_core/lib/format_fixed.dart": "89efbab18e928732f63227b9a39eff6c8aac10484037626e28d0d0b226f4f401",
+  "cw_core/lib/parse_fixed.dart": "cb14eac1880e269fc0e24771c788473d4d1d706d4dc9a437007e90cf689c4746",
+  "lib/new-ui/pages/settings_page.dart": "1a644a9aa4aa46234c311614117e4ba29758d6d3ebae41daf4e5794bd189cb47",
+  "pubspec.lock": "ec241fdd1bc678fe9e4ab67abc907f128da2be6d8748bca1dcf234c13c2a6df0"
+}

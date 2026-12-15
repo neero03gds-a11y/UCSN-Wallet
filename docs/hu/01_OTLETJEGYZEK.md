@@ -522,6 +522,13 @@ Az aktuális állapotot az adott időpontban hatályos szabály és az igazolt t
 - Először az integrációs sprintet dokumentáljuk. Amint az alapváltozat elkészül, [bekötjük az UCSN-Coin tesztkörnyezetébe](07_CAKE_INTEGRACIOS_SPRINT.md#coin). A közös próba megelőzi a külső tesztkiadást.
 - A W08.2 szerinti verzió- és kompatibilitásvizsgálat nyitott. A részletes műszaki terv javaslat. A dokumentálás nem indít forkot, fejlesztést vagy tesztfutást.
 
+<a id="w08-4"></a>
+### W08.4 – A párhuzamos fejlesztés indítása
+
+2026-12-15 · ACCEPTED · [Első helyi fizetési próba](09_HELYI_FIZETESI_PROBA.md)
+
+A projektgazda engedélyezte a Wallet fejlesztését a Coin hálózattal párhuzamosan. A helyi próba elkülönített tesztadatokat használ. A Coin kódját és sprintjeit a Wallet fejlesztése nem módosítja. Ez felváltja a W08.1–W08.3 korábbi, kizárólag dokumentációra vonatkozó szakaszát. A külső kiadásról külön döntünk.
+
 <a id="w09"></a>
 ## W09 – Későbbi integrációk
 - HALASZTVA: külön logikai kommunikációs csatorna, láncon kívüli titkosított üzenetek, külön kommunikációs kulcsok.
