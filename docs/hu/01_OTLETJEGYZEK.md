@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Kérdésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
 
-**2026. december 15.** A két külön értékelésnél a [W03.5](#w03-5) és [W03.7](#w03-7), a Fogadás menünél a [W04.3](#w04-3), a tárcaalapnál a [W08.2](#w08-2) az irányadó. A korábbi alternatívák előzményként olvashatók. A [W04.4](#w04-4) a díj megjelenítését és mérését határozza meg. Az [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és a [pótdíj képlete](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q39) nyitott.
+**2026. december 15.** A két külön értékelésnél a [W03.5](#w03-5) és [W03.7](#w03-7), a Fogadás menünél a [W04.3](#w04-3), a tárcaalapnál a [W08.2](#w08-2) az irányadó. A [W06.1](#w06-1) kizárja a külön hálózati segélykatalógust; a cím alapú névjegy és a normál utalás elegendő. A korábbi alternatívák előzményként olvashatók. A [W04.4](#w04-4) a díj megjelenítését és mérését határozza meg. Az [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és a [pótdíj képlete](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q39) nyitott.
 
 2026-12-14 · frissítve: 2026-12-15 · W-IDEAS-001 · élő tervezési jegyzék, nem protokollspecifikáció.
 
@@ -204,8 +204,17 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 <a id="w06"></a>
 ## W06 – Segélyezés és hitelesítés
 - ALAP: önkéntes adományozás, nincs automatikus külön jutalom vagy kiváltság; egységes gazdasági feltételek.
-- ÖTLET: hitelesített segélykérők és szervezetek kereshető vagy megosztható profilja, adományfogadás, átlátható támogatási előzmények, önkéntes felhasználási beszámoló.
-- NYITOTT: személyes adatok köre, tárolási hely, tulajdonosi hozzájárulás és szerepköri bizonyítékok.
+- ELVETETT (W06.1): külön hálózati segélykérői és szervezeti katalógus, kereshető kampányadatbázis, elkülönített támogatástörténet és beszámoló-adathalmaz. A W03 szerinti egységes nyilvános profil megmarad.
+- NYITOTT: a W03 szerinti nyilvános profil személyes adatainak köre, tárolási helye, tulajdonosi hozzájárulás és szerepköri bizonyítékok.
+
+<a id="w06-1"></a>
+### W06.1 – Adományozás közvetlen tárcacímre, külső webes tájékoztatással
+2026-12-15 · ACCEPTED (tervezési követelmény) · Forrás: projektgazdai döntés.
+
+- A szervezet saját weboldalán, az utalási információk között önkéntesen közzéteszi UCSN-tárcacímét; bárki utalhat erre a címre az egységes gazdasági feltételek szerint (M01). Az adomány célja, leírása és az esetleges beszámoló a szervezet weboldalán marad.
+- A küldő a címzett tárcacímét beírja vagy beilleszti a saját UCSN-Wallet alkalmazásába. A tárca a W03 szerinti névjegykártyát jeleníti meg, beleértve a választott nyilvános státuszt és adatokat, kapcsolt forrásokat, az adatok közösségi hitelesítését és a külön bizalmi indexet, ha rendelkezésre állnak. A címzett adatai így a meglévő cím alapú funkcióval ellenőrizhetők; nincs szükség önálló segélyezési menüre vagy hálózati böngészhető katalógusra.
+- A támogatás normál UCSN-utalás, nem külön tranzakciótípus; a címzettnek nem kell fogadási műveletet kezdeményeznie (W04.3). Nincs automatikus külön jutalom vagy kiváltság, új konszenzus-adatmező vagy segélyezési adatbázis. A szokásos tranzakciós előzmények megmaradnak.
+- Külső szolgáltatások önállóan tájékoztathatnak vagy listázhatnak nyilvános tárcacímeket; esetleges későbbi API-kapcsolat a W09.1 / POST-R001 szerint opcionális, az alapműködéshez nem szükséges.
 
 <a id="w07"></a>
 ## W07 – Beállítások és automatizálás

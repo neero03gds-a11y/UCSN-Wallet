@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
 
-**15 December 2026.** The current design follows [W03.5](#w03-5) and [W03.7](#w03-7) for separate data verification and trust votes, [W04.3](#w04-3) for Receive and [W08.2](#w08-2) for the primary candidate. Earlier alternatives remain for history. [W04.4](#w04-4) defines display and measurement. [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) and the [supplementary fee formula](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q39) remain open.
+**15 December 2026.** The current design follows [W03.5](#w03-5) and [W03.7](#w03-7) for separate data verification and trust votes, [W04.3](#w04-3) for Receive and [W08.2](#w08-2) for the primary candidate. [W06.1](#w06-1) excludes a separate network-native aid directory; the address-based contact card and ordinary transfer suffice. Earlier alternatives remain for history. [W04.4](#w04-4) defines display and measurement. [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) and the [supplementary fee formula](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q39) remain open.
 
 2026-12-14 · updated: 2026-12-15 · W-IDEAS-001 · living design register, not a protocol specification.
 
@@ -204,8 +204,17 @@ The obligation survives outages. Completion requires available evidence, connect
 <a id="w06"></a>
 ## W06 – Aid and verification
 - BASELINE: voluntary donations without automatic special rewards or privileges; common economic terms.
-- IDEA: searchable/shareable verified aid recipient and organization profiles, donation receipt, transparent aid history, voluntary use reports.
-- OPEN: personal data scope, storage location, owner consent and role evidence.
+- REJECTED (W06.1): a separate network-native aid recipient and organization directory, searchable campaign database, dedicated donation-history and reporting dataset. The common W03 public profile remains.
+- OPEN: scope and storage of personal data in the W03 public profile, owner consent and role evidence.
+
+<a id="w06-1"></a>
+### W06.1 – Donations directly to a wallet address with external web information
+2026-12-15 · ACCEPTED (design requirement) · Source: project owner's decision.
+
+- An organization voluntarily publishes its UCSN wallet address alongside transfer information on its own website; anyone can transfer to that address under common economic terms (M01). Donation purposes, descriptions and optional reports remain on the organization's website.
+- The sender enters or pastes the recipient's wallet address into their own UCSN-Wallet. The wallet displays the W03 contact card, including selected public status and details, linked sources, community data verification and the separate trust index, where available. Recipient details can therefore be checked using the existing address-based feature; no separate aid menu or browsable network directory is needed.
+- A donation is an ordinary UCSN transfer, not a distinct transaction type; no recipient-initiated receive operation is needed (W04.3). No automatic special rewards or privileges, new consensus data fields or aid database are introduced. Ordinary transaction history remains available.
+- External services may independently publish information or list public wallet addresses; any later API connection under W09.1 / POST-R001 is optional and not required for core operation.
 
 <a id="w07"></a>
 ## W07 – Settings and automation
