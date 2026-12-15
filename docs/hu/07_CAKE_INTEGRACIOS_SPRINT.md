@@ -2,6 +2,8 @@
 
 [English](../en/07_CAKE_INTEGRATION_SPRINT.md) · [WS02](05_SPRINTEK.md#ws02) · [W08.3](01_OTLETJEGYZEK.md#w08-3) · [WQ04](06_KERDESEK.md#wq04) · [Közös próba](#coin)
 
+[W-R002 · Részletes kompatibilitási vizsgálat](08_CAKE_KOMPATIBILITAS.md) · A v6.6.1 az első próba javasolt alapja. A korábbi kódhivatkozások a W-R001 pillanatképéhez tartoznak.
+
 **A cél egyetlen, Cake Walletre épülő UCSN-tárca.** A tíz funkció ugyanabban az alkalmazásban kap helyet. Amint az alapváltozat elkészül, a következő lépés a közös próba az UCSN-Coin tesztkörnyezetében. A külső tesztkiadás később, a WS10-ben következik.
 
 2026-12-15 · W08.3 · **ACCEPTED** a funkciók köre és a sorrend a projektgazda döntése alapján. **PROPOSED** a technikai megoldás és az ellenőrzés menete. Most a sprintet dokumentáltuk. Az alkalmazás fejlesztése, a fork létrehozása, a fordítás és a közös próba még hátravan.

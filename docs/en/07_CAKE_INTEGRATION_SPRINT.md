@@ -2,6 +2,8 @@
 
 [Magyar](../hu/07_CAKE_INTEGRACIOS_SPRINT.md) · [WS02](05_SPRINTS.md#ws02) · [W08.3](01_IDEA_REGISTER.md#w08-3) · [WQ04](06_QUESTIONS.md#wq04) · [Joint trial](#coin)
 
+[W-R002 · Detailed compatibility assessment](08_CAKE_COMPATIBILITY.md) · v6.6.1 is the proposed first trial revision. Earlier code links refer to the W-R001 snapshot.
+
 **The goal is a single UCSN wallet built on Cake Wallet.** All ten features belong in the same application. As soon as the base version is ready, the next step is a joint trial in the UCSN-Coin test environment. External testing follows later in WS10.
 
 2026-12-15 · W08.3 · **ACCEPTED** feature scope and sequence by project owner decision. **PROPOSED** implementation and acceptance checks. This sprint is documented. Application code, a fork, builds and joint tests are still pending.
