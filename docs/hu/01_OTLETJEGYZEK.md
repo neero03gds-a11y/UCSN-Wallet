@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Kérdésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
 
-**2026. december 15.** A két külön értékelésnél a [W03.5](#w03-5) és [W03.7](#w03-7), a Fogadás menünél a [W04.3](#w04-3), a tárcaalapnál a [W08.2](#w08-2) az irányadó. A [W06.1](#w06-1) kizárja a külön hálózati segélykatalógust; a cím alapú névjegy és a normál utalás elegendő. A [W03.9](#w03-9) szerint a névjegy csak az Infó lekérés gomb megnyomásakor, közvetlen címzetti kérésre jelenik meg. A [W03.10](#w03-10) kizárja a közösségi index tulajdonosi átírását, a profilváltozás gráfbeli tranzakciós üzenetét pedig vizsgálandó javaslatként rögzíti. A korábbi alternatívák előzményként olvashatók. A [W04.4](#w04-4) a díj megjelenítését és mérését határozza meg. Az [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és a [pótdíj képlete](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q39) nyitott.
+**2026. december 15.** A két külön értékelésnél a [W03.5](#w03-5) és [W03.7](#w03-7), a Fogadás menünél a [W04.3](#w04-3), a tárcaalapnál a [W08.2](#w08-2) az irányadó. A [W06.1](#w06-1) kizárja a külön hálózati segélykatalógust; a cím alapú névjegy és a normál utalás elegendő. A [W03.9](#w03-9) szerint a névjegy csak az Infó lekérés gomb megnyomásakor, közvetlen címzetti kérésre jelenik meg. A [W03.10](#w03-10) kizárja a közösségi index tulajdonosi átírását, a profilváltozás gráfbeli tranzakciós üzenetét pedig vizsgálandó javaslatként rögzíti. A [W03.11](#w03-11) elfogadja a tényleges nyilvános profil gráfbeli közzétételét a közzétevő adatköltségére és az offline címzett profiljának lekérdezhetőségét. A korábbi alternatívák előzményként olvashatók. A [W04.4](#w04-4) a díj megjelenítését és mérését határozza meg. Az [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és a [pótdíj képlete](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q39) nyitott.
 
 2026-12-14 · frissítve: 2026-12-15 · W-IDEAS-001 · élő tervezési jegyzék, nem protokollspecifikáció.
 
@@ -119,6 +119,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 <a id="w03-9"></a>
 ### W03.9 – Közvetlen, kérésre történő névjegylekérés
+> Offline elérhetőség pontosítva W03.11 szerint: közzétett profil a gráfból is visszaolvasható.
 2026-12-15 · ACCEPTED (tervezési irány, nem kész protokoll) · Forrás: projektgazdai döntés.
 
 - Érvényes cím beírásakor vagy beillesztésekor jelenjen meg az „Infó lekérés” gomb; a cím megadása önmagában nem indít adatlekérést. Ez pontosítja W03.2, W03.6 és W06.1 megjelenítési folyamatát.
@@ -129,12 +130,23 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 <a id="w03-10"></a>
 ### W03.10 – Közösségi index tulajdonosi módosításának kizárása; profilváltozás mint tranzakciós üzenet
+> A gráfbeli közzététel tervezési irányát a W03.11 döntés elfogadta; a csak hash-t tároló alternatíva önmagában nem felel meg az offline elérhetőségnek.
 2026-12-15 · ACCEPTED (index tulajdonosi szerkesztésének kizárása); PROPOSED (gráfbeli profilváltozás-rögzítés) · Forrás: projektgazdai döntés és felvetés.
 
 - A saját nyilvános profil tulajdonosa nem írhatja át a közösségi bizalmi indexét vagy a közösségi adathitelesítési összesítését. Ezek a hálózat által érvényesnek elfogadott külön szavazatokból, a W03.7 szerinti számlálással képzett állapotok; a címzett tárca válaszában közölt önálló érték nem bizonyíték. A szavazói jogosultság Q52 szerint nyitott.
 - PROPOSED: a tulajdonos profilváltoztatása egy külön típusú, aláírt tranzakciószerű adathordozó üzenetként kerülhet a hitelesített gráf/állapotnyilvántartás sorába; nem szükségszerűen pénzátutalás. A kiválasztott státusz és a nyilvános adatok változtatása nem jogosít fel közösségi szavazatok módosítására.
 - Vizsgálandó a teljes minimális profilváltozás-adatcsomag és a kisebb, címhez/tárcaazonosítóhoz kötött verzió + profilhash + aláírás megoldása. Az új üzenet az előző elfogadott változatra hivatkozhat, a W03.9 közvetlen névjegylekérdezésnél a visszakapott profil egyezése és aktualitása ellenőrizhető. A profilhash önmagában nem szolgáltatja a névjegyet offline címzettnél.
 - Nyitott: a két vizsgált blokkarchitektúrában való leképezés (R2-P9 / DAG2), az adatmezők, az állapotfrissítés sorrendje, frissítési és visszavonási szabályok, a megváltozott adatokhoz kötött hitelesítések érvényessége a bizalmi index külön kezelésével, üzenetméret, tárolási/kommunikációs terhelés és díj (Q52, Q62, Q66). A javaslat nem jelent külön böngészhető katalógust és nem dönt a végleges gráfarchitektúráról.
+
+<a id="w03-11"></a>
+### W03.11 – Nyilvános profil közzététele a gráfban, közzétevő által fizetett adatköltség
+2026-12-15 · ACCEPTED (tervezési követelmény, nem kész protokoll) · Forrás: projektgazdai döntés.
+
+- A szervezet a nyilvánosságra szánt profilját a saját tárcájából, tranzakciószerű adathordozó üzenetként beküldi a gráf hitelesített állapotnyilvántartásába. A közzététel és a későbbi profiladat-frissítés adatköltségét a közzétevő viseli. A nyilvános profil önkéntes, a közös tárca és a normál utalás változatlan.
+- A gráfban tárolandó a névjegy ténylegesen visszaolvasható nyilvános tartalma, nem csupán annak hash-e; a tárcacímhez/tárcaazonosítóhoz rendelés, tulajdonosi aláírás és a legfrissebb elfogadott verzió ellenőrizhetősége szükséges. ÖTLET: a kompakt szöveges mezők és forráshivatkozások kerüljenek ide, a terjedelmes eredeti dokumentumok maradjanak a hivatkozott forrásnál; a pontos mezők és csatolmánykezelés nyitottak.
+- Az Infó lekérés gomb továbbra is kézi indítású (W03.9). Az aktuális, közzétett profilt a hitelesített gráfállapotot kiszolgáló hálózati csomópontoktól is le lehessen kérni a címzett tárcájának offline állapotában. A közvetlen címzetti válasz lehetősége megmarad; a gráfból való lekérdezés és a közvetlen út használatának sorrendje nyitott. Ha nincs közzétett vagy elérhető adat, egyértelmű állapotjelzést kell adni. Ez pontosítja W03.9 és W06.1 offline esetét.
+- A két közösségi értékelési összesítés független a tulajdonosi profiladattól (W03.10); mindkettőt a hálózat elfogadott szavazataiból kell ellenőrizhetően megjeleníteni. Nincs külön böngészhető segélykatalógus (W06.1).
+- A profilüzenet adatköltségét a teszthálózaton kell mérni: tényleges kódolt méret, átvitel, ellenőrzés, tartós tárolás, frissítés és offline lekérdezés. NYITOTT: díjképlet és elszámolás, bányászi költséghez illesztés, a lekérdezés költségének kezelése, adattárolás és visszaállítás, cím/verzió bizonyíték, adattartalom és felső mérethatár, törlés/visszavonás és régiek kezelése, R2-P9/DAG2 leképezés (Q39, Q62, Q66). A W03.10 csak hash-t tároló alternatívája nem elegendő az elfogadott offline funkcióhoz; a hash továbbra is használható bizonyítékként. A publikálás díjának pontosítása nem módosítja az M01 vagy a 33/67 megosztás szabályait.
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
@@ -231,7 +243,7 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 2026-12-15 · ACCEPTED (tervezési követelmény) · Forrás: projektgazdai döntés.
 
 - A szervezet saját weboldalán, az utalási információk között önkéntesen közzéteszi UCSN-tárcacímét; bárki utalhat erre a címre az egységes gazdasági feltételek szerint (M01). Az adomány célja, leírása és az esetleges beszámoló a szervezet weboldalán marad.
-- A küldő a címzett tárcacímét beírja vagy beilleszti a saját UCSN-Wallet alkalmazásába. Az Infó lekérés gomb megnyomásakor a tárca a W03.9 szerint közvetlenül a címzettől kéri be és válasz esetén jeleníti meg a W03 névjegykártyát, beleértve a választott nyilvános státuszt és adatokat, kapcsolt forrásokat, az adatok közösségi hitelesítését és a külön bizalmi indexet, ha rendelkezésre állnak. A címzett adatai így a meglévő cím alapú funkcióval ellenőrizhetők; nincs szükség önálló segélyezési menüre vagy hálózati böngészhető katalógusra.
+- A küldő a címzett tárcacímét beírja vagy beilleszti a saját UCSN-Wallet alkalmazásába. Az Infó lekérés gomb megnyomásakor a tárca a W03.9 szerint közvetlenül a címzettől kéri be és válasz esetén jeleníti meg a W03 névjegykártyát, beleértve a választott nyilvános státuszt és adatokat, kapcsolt forrásokat, az adatok közösségi hitelesítését és a külön bizalmi indexet, ha rendelkezésre állnak. A címzett adatai így a meglévő cím alapú funkcióval ellenőrizhetők; nincs szükség önálló segélyezési menüre vagy hálózati böngészhető katalógusra. A W03.11 alapján a gráfban közzétett profil a címzett offline állapotában is lekérdezhető.
 - A támogatás normál UCSN-utalás, nem külön tranzakciótípus; a címzettnek nem kell fogadási műveletet kezdeményeznie (W04.3). Nincs automatikus külön jutalom vagy kiváltság, új konszenzus-adatmező vagy segélyezési adatbázis. A szokásos tranzakciós előzmények megmaradnak.
 - Külső szolgáltatások önállóan tájékoztathatnak vagy listázhatnak nyilvános tárcacímeket; esetleges későbbi API-kapcsolat a W09.1 / POST-R001 szerint opcionális, az alapműködéshez nem szükséges.
 
