@@ -72,10 +72,10 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 2026-12-15 · ACCEPTED (wallet design direction, not a final protocol rule) · Source: project owner's approval of the W03.2 concept and the voting-majority principle.
 
-- Community verification and withdrawal of community trust are based on a voting majority, rather than a single verifier's decision.
+- Data verification uses a majority of valid votes. Trust is a separate percentage rating ([W03.7](#w03-7), [W03.26](#w03-26)).
 - IDEA (simplest interpretation of the majority principle): compare valid supporting and opposing votes. A supporting majority points towards verification; an opposing majority points towards withdrawal of trust. With no votes there is no established majority; a tie provides no majority.
 - IDEA: the W03.2 contact card should show supporting and opposing vote counts, the resulting community status and, optionally, the share of supporting votes.
-- OPEN: remaining validity rules after W03.7 and W03.13, minimum participation, possible qualified majority, withdrawal, voting window or continuous evaluation, treatment of ties and an opposing majority for a profile that has never been verified. Collective withdrawal of trust and withdrawal of individual votes are distinct concepts.
+- [W03.26](#w03-26) clarifies the original majority rule. A single valid vote counts. Vote lifetime and how to label an opposing majority on a never-verified card remain open.
 - Verification status is informational; the common wallet and owner control principles of W03.1–W03.2 remain unchanged.
 
 <a id="w03-4"></a>
@@ -97,7 +97,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - **Community data verification:** attests that published profile data have been checked and match verifiable sources. The verification marker concerns the data, not the organization's reliability.
 - **Community trust index:** reflects the community's assessment of the organization's reliability. It is not evidence that published data match the sources, nor a payment guarantee.
 - The W03.2 recipient card displays the two independently, alongside the chosen status and accessible public sources. Verified data may be accompanied by a high or low trust index, or an unrated status.
-- The W03.3 voting-majority principle remains an accepted design direction for data verification decisions; calculation of the trust index is separate. Exact rules for the two assessment processes remain open.
+- The W03.3 voting-majority principle remains an accepted design direction for data verification decisions; calculation of the trust index is separate. See [W03.7](#w03-7) and [W03.26](#w03-26) for tally rules.
 - IDEA: display the number of data verifiers and the number of trust ratings separately; allow re-evaluation of the validity of prior verification for modified published data.
 - OPEN: criteria for verifiable sources and matches, verification scope and freshness, verifiable binding to the wallet address, eligibility/review rules for verification and trust votes, and trust-index formula and scale.
 - The common wallet, optional general identity verification and owner control remain unchanged. The W03.4 alternative of replacing the verification marker is SUPERSEDED by this decision; the numeric trust index idea remains.
@@ -117,10 +117,10 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 - Data verification and trust votes are tallied separately as two distinct assessment processes, using simple vote counts without additional vote weighting in the percentage metric.
 - Each response's share is 100 × valid votes for that response / total valid votes in that assessment. With zero votes, there is no rating rather than 0%.
-- For data verification, display the share and count of votes confirming or rejecting the data match; the W03.3 majority principle informs verification status, with exact participation and validity conditions to be determined later.
+- For data verification, display the share and count of votes confirming or rejecting the data match; the W03.3 majority principle informs verification status under [W03.26](#w03-26).
 - The trust index is the percentage of votes supporting the organization's reliability. The simple W03.4 formula is accepted in this respect. The card also shows the total number of votes; details show how many people voted for each response.
 - Example (illustrative): data verification, 24/25 = 96% confirming a match; trust assessment, 128/140 = 91.43% rating the organization reliable. The two percentages are not combined.
-- OPEN: proof of W03.13 eligibility, vote lifetime, withdrawal, possible minimum participation, exact data-verification state transitions and network implementation. No complex scoring is planned for the simple percentage tally.
+- OPEN: proof of W03.13 eligibility, vote lifetime, network proof of withdrawal, exact data-verification state transitions and network implementation. No complex scoring is planned for the simple percentage tally.
 
 <a id="w03-8"></a>
 ### W03.8 – Opinion button on recipient contact card
@@ -130,7 +130,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Under W03.5–W03.7, data verification and trust rating are separate decisions and votes; neither automatically implies the other.
 - IDEA (simple interface example): data verification options “Data match” / “Data do not match”; trust rating options “Reliable” / “Not reliable”. The sender can open the published sources needed for checking. One assessment may be submitted independently; the other is not mandatory.
 - IDEA: following explicit confirmation, display the sender's submitted opinion and, after network acceptance, the updated tally. Sending funds and expressing an opinion are separate operations.
-- OPEN: verification of W03.13 eligibility, timing, withdrawal, verification evidence, signing and network recording. The button placement does not determine eligibility rules.
+- OPEN: verification of W03.13 eligibility, timing, network proof of withdrawal, verification evidence, signing and network recording. The button placement does not determine eligibility rules.
 
 <a id="w03-9"></a>
 ### W03.9 – Direct on-demand contact-card request
@@ -181,7 +181,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - **Trust index.** At least one transfer between the voting and rated wallets must already have completed. A request, hold or pending transfer alone is insufficient. A completed transfer never enables a trust vote about an Individual ([W03.17](#w03-17)).
 - **Revision.** A voting wallet may have one valid vote of each type per rated wallet. A newly accepted response replaces the previous one of the same type. Additional transfers carry no extra voting weight. The [two percentage tallies](#w03-7) remain independent.
 - **Implementation.** The [lab](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) already stores votes by type, rated wallet and voting wallet. Sequence numbers retain the latest accepted response. Checks for activity and completed transfers are pending.
-- [W03.14](#w03-14) defines the activity rule. [W03.15](#w03-15) covers profile updates. Vote withdrawal, minimum participation and ties remain open ([WQ25](06_QUESTIONS.md#wq25)).
+- [W03.14](#w03-14) defines the activity rule. [W03.15](#w03-15) covers profile updates. [W03.26](#w03-26) covers withdrawal, participation and ties.
 
 <a id="w03-14"></a>
 ### W03.14 – How activity affects voting
@@ -344,6 +344,22 @@ Owners set their activity in [My Profile](#w05-1). They indicate whether they ar
 Both tallies for a new activity start with zero votes. Each shows “No ratings” until its first valid vote under [W03.7](#w03-7). Neither a prior verification badge nor positive or negative votes carry over. The [Individual exemption](#w03-17) still applies. Restarting ratings does not affect the balance or transfer history.
 
 **Changing activity requires no transfer.** The wallet does not infer the change date from transfer history. The [existing trust voting condition](#w03-13) still applies. A voter with a prior completed transfer between the two wallets may cast a fresh vote without another transfer. The old vote remains in history.
+
+<a id="w03-26"></a>
+### W03.26 – Vote withdrawal, participation and ties
+2026-12-15 · ACCEPTED · Project owner decision · [WQ25](06_QUESTIONS.md#wq25)
+
+- In [Opinion](#w03-8), voters can withdraw their own data verification or trust vote at any time. Remove the withdrawn response from its tally and leave the other tally unchanged. Withdrawal does not count as a negative vote.
+- There is no minimum participation threshold. Calculate each [assessment](#w03-7) from its first valid vote. Always display each assessment’s valid vote count, including zero. [Individual cards](#w03-17) remain exempt from both assessments.
+- The two tallies are independent. A tie in one does not change the other.
+
+| Valid votes in the relevant assessment | Data verification | Trust index |
+|---|---|---|
+| 0, including after the last vote is withdrawn | No ratings | No ratings |
+| 1 in favor, 0 against | Majority in favor (1/1) | 100% (1/1) |
+| 1 in favor, 1 against | No verification majority (1/2) | 50% (1/2) |
+
+A tie requires equal positive counts on both sides. Show no percentage when there are zero votes.
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display

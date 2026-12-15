@@ -72,10 +72,10 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 2026-12-15 · ACCEPTED (tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai jóváhagyás a W03.2 elképzeléshez és a szavazati többlet elvéhez.
 
-- A közösségi hitelesítés és a közösségi bizalom megvonása szavazati többleten alapul, nem egyetlen hitelesítő döntésén.
+- Az adathitelesítésnél az érvényes szavazatok többsége számít. A bizalmi index külön százalékos értékelés ([W03.7](#w03-7), [W03.26](#w03-26)).
 - ÖTLET (a többségi elv legegyszerűbb értelmezése): a támogató és az ellenző érvényes szavazatok összevetése. Támogatói többlet a hitelesítés felé, ellenzői többlet a bizalom megvonása felé mutat. Szavazatok hiányában nincs igazolt többség; egyenlő állásnál nincs szavazati többlet.
 - ÖTLET: a W03.2 névjegy mutassa a támogató és az ellenző szavazatok számát, a kialakult közösségi állapotot és opcionálisan a támogató szavazatok arányát.
-- NYITOTT: a W03.7 és W03.13 után fennmaradó érvényességi feltételek, minimumrészvétel, esetleges minősített többség, visszavonás, szavazási időablak vagy folyamatos értékelés, a döntetlen és a korábban még nem hitelesített profil ellenzői többségének kezelése. A bizalom megvonása és az egyes szavazatok visszavonása külön fogalom.
+- A [W03.26](#w03-26) pontosítja az eredeti többségi elvet. Már egyetlen érvényes szavazat is számít. Az időbeli érvényesség és a korábban még nem hitelesített profil ellenzői többségének megjelenítése nyitott.
 - A hitelesítési állapot tájékoztatás; a W03.1–W03.2 szerinti egységes tárca és tulajdonosi rendelkezés elve változatlan.
 
 <a id="w03-4"></a>
@@ -97,7 +97,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - **Közösségi adathitelesítés:** a közzétett profiladatok ellenőrzését és az ellenőrizhető forrásokkal való egyezését igazolja. A hitelesítési jelzés az adatokra vonatkozik, nem a szervezet megbízhatóságára.
 - **Közösségi bizalmi index:** a szervezet megbízhatóságának közösségi megítélését mutatja. Nem az adatok egyezésének bizonyítéka és nem fizetési garancia.
 - A W03.2 fogadói névjegyen a két információ egymástól elkülönítve jelenik meg, a választott státusz és a megnyitható nyilvános források mellett. Hitelesített adatokhoz egyaránt tartozhat magas vagy alacsony bizalmi index, illetve még nem értékelt állapot.
-- A W03.3 szavazati többlet elve az adathitelesítési döntésre vonatkozó elfogadott tervezési irányként marad meg; az index számítása ettől elkülönül. A két értékelési folyamat pontos szabályai nyitottak.
+- A W03.3 szavazati többlet elve az adathitelesítési döntésre vonatkozó elfogadott tervezési irányként marad meg; az index számítása ettől elkülönül. Az összesítést a [W03.7](#w03-7) és a [W03.26](#w03-26) részletezi.
 - ÖTLET: az adathitelesítők számát és a bizalmi értékelések számát külön jelenítse meg a névjegy; a közzétett adatok módosítása esetén az érintett adatok korábbi hitelesítésének érvényességét újra lehessen vizsgálni.
 - NYITOTT: az ellenőrizhető források és egyezés kritériumai, a hitelesítés hatóköre és aktualitása, a tárcacímhez való bizonyítható összerendelés, a hitelesítési és bizalmi szavazatok jogosultsági/felülvizsgálati feltételei, illetve a bizalmi index képlete és skálája.
 - Az egységes tárca, az általános személyazonosítás önkéntessége és a tulajdonosi rendelkezés változatlan. A W03.4 hitelesítési jelzés kiváltására vonatkozó alternatívája e döntéssel SUPERSEDED; a számszerű bizalmi index ötlete megmarad.
@@ -117,10 +117,10 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 - Az adathitelesítési és bizalmi szavazatokat két külön értékelési folyamatban, egyszerű darabszám alapján, külön-külön összesítjük; nincs külön szavazati súlyozás a százalékos mutatóban.
 - Minden válaszlehetőség aránya: 100 × az adott válaszra leadott érvényes szavazatok száma / az adott értékelés összes érvényes szavazatának száma. Nulla szavazat esetén nincs értékelés, nem 0%.
-- Az adathitelesítésnél az adatok egyezését megerősítő és elutasító szavazatok aránya és száma jelenik meg; a W03.3 többségi elv alapján állapítható meg a hitelesítési állapot, a pontos részvételi és érvényességi feltételek később meghatározandók.
+- Az adathitelesítésnél az adatok egyezését megerősítő és elutasító szavazatok aránya és száma jelenik meg; a W03.3 többségi elv alapján állapítható meg a hitelesítési állapot a [W03.26](#w03-26) szerint.
 - A bizalmi index a megbízhatóságot támogató szavazatok százalékos aránya. A W03.4 egyszerű képlete e tekintetben elfogadott. A névjegy mutatja az összes szavazat számát is; részletezésben látható, hányan melyik válaszra szavaztak.
 - Példa (illusztráció): adathitelesítésnél 24/25 = 96% egyezést megerősítő; bizalmi értékelésnél 128/140 = 91,43% megbízhatónak ítélő. A két százalék nem vonható össze.
-- NYITOTT: a W03.13 szerinti jogosultság igazolása, az érvényesség időtartama, visszavonás, esetleges minimum részvétel, adathitelesítés pontos állapotváltása és a hálózati megvalósítás. Az egyszerű százalékos összesítéshez nem tervezünk összetett pontozást.
+- NYITOTT: a W03.13 szerinti jogosultság igazolása, az érvényesség időtartama, a visszavonás hálózati igazolása, az adathitelesítés pontos állapotváltása és a hálózati megvalósítás. Az egyszerű százalékos összesítéshez nem tervezünk összetett pontozást.
 
 <a id="w03-8"></a>
 ### W03.8 – Vélemény gomb a fogadói névjegyen
@@ -130,7 +130,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A W03.5–W03.7 elvek szerint az adathitelesítés és a bizalmi értékelés külön döntés és külön szavazat; egyik sem jelenti automatikusan a másikat.
 - ÖTLET (egyszerű felületi minta): adathitelesítésnél „Az adatok egyeznek” / „Az adatok nem egyeznek”; bizalmi értékelésnél „Megbízható” / „Nem megbízható”. A feladó megnyithatja az ellenőrzéshez szükséges közzétett forrásokat. Egy értékelés önállóan is leadható; a másik nem kötelező.
 - ÖTLET: egyértelmű jóváhagyás után jelenjen meg a feladó leadott véleménye és – a hálózati elfogadást követően – a frissített összesítés. Az utalás és a véleményezés két külön művelet.
-- NYITOTT: a W03.13 szerinti feltételek ellenőrzése, időbeli érvényesség, visszavonás, hitelesítési bizonyíték, aláírás és a hálózati rögzítés módja. A gomb helye nem dönt a jogosultsági szabályokról.
+- NYITOTT: a W03.13 szerinti feltételek ellenőrzése, időbeli érvényesség, a visszavonás hálózati igazolása, hitelesítési bizonyíték, aláírás és a hálózati rögzítés módja. A gomb helye nem dönt a jogosultsági szabályokról.
 
 <a id="w03-9"></a>
 ### W03.9 – Közvetlen, kérésre történő névjegylekérés
@@ -181,7 +181,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - **Bizalmi index.** A szavazó és az értékelt tárca között legalább egy utalásnak már teljesülnie kellett. A puszta fizetési kérelem, a foglalás és a függő utalás önmagában nem elegendő. Magánszemélyről teljesült utalás után sem lehet szavazni ([W03.17](#w03-17)).
 - **Módosítás.** Minden szavazó tárcának ugyanarra az értékelt tárcára típusonként egy érvényes szavazata lehet. Az újonnan elfogadott válasz az adott típus előző válaszát váltja fel. Több utalás sem növeli a szavazati súlyt. A [két százalékos összesítés](#w03-7) független marad.
 - **Megvalósítás.** A [laborban](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) a szavazatok tárolása már típus, értékelt tárca és szavazó szerint történik. A sorrendszám alapján a legutóbbi elfogadott válasz marad érvényben. Az aktivitás és a teljesült utalás ellenőrzése még fejlesztési feladat.
-- Az aktivitás szabályát a [W03.14](#w03-14) rögzíti. A névjegy frissítésére a [W03.15](#w03-15) vonatkozik. A szavazat visszavonása, a minimumrészvétel és a döntetlen kezelése nyitott ([WQ25](06_KERDESEK.md#wq25)).
+- Az aktivitás szabályát a [W03.14](#w03-14) rögzíti. A névjegy frissítésére a [W03.15](#w03-15) vonatkozik. A szavazat visszavonását, a részvételt és a döntetlent a [W03.26](#w03-26) szabályozza.
 
 <a id="w03-14"></a>
 ### W03.14 – Az aktivitás hatása a szavazásra
@@ -344,6 +344,22 @@ A tulajdonos a [Saját Profil](#w05-1) menüben maga állítja be a tevékenysé
 Az új tevékenység mindkét összesítése nulla szavazattal indul. Az első érvényes szavazatig az adott sorban „Nincs értékelés” jelenik meg a [W03.7](#w03-7) szerint. Az új profil nem örökli sem a régi hitelesítési jelzést, sem a korábbi pozitív vagy negatív szavazatokat. A [magánszemélyekre vonatkozó kivétel](#w03-17) változatlan. Az értékelések újraindítása nem érinti az egyenleget vagy az utalási előzményeket.
 
 **A tevékenységváltáshoz nem kell utalás.** A váltás időpontját a tárca nem az utalási előzményekből állapítja meg. A [bizalmi szavazás korábbi feltétele](#w03-13) változatlan. Ha a két tárca között már teljesült utalás, a szavazó újabb utalás nélkül is leadhat új véleményt. A régi szavazata az előzményekben marad.
+
+<a id="w03-26"></a>
+### W03.26 – Szavazat visszavonása, részvétel és döntetlen
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ25](06_KERDESEK.md#wq25)
+
+- A szavazó a [Vélemény](#w03-8) alatt bármikor visszavonhatja a saját adathitelesítési vagy bizalmi szavazatát. A visszavont válasz kikerül az adott összesítésből. A másik szavazás eredménye változatlan marad. A visszavonás nem számít ellenszavazatnak.
+- Nincs minimális részvételi küszöb. A [két értékelés](#w03-7) mindegyikénél az első érvényes szavazattól számítjuk az arányt. A névjegy mindig mutatja az adott értékelés érvényes szavazatainak számát, a nullát is. A [magánszemélyek névjegyére](#w03-17) továbbra sem kerül értékelés.
+- A két összesítés egymástól független. Az egyik döntetlenje nem változtatja meg a másik eredményét.
+
+| Érvényes szavazatok az adott értékelésben | Adathitelesítés | Bizalmi index |
+|---|---|---|
+| 0, az utolsó szavazat visszavonása után is | Nincs értékelés | Nincs értékelés |
+| 1 támogató, 0 ellenző | Támogatói többség (1/1) | 100% (1/1) |
+| 1 támogató, 1 ellenző | Nincs hitelesítési többség (1/2) | 50% (1/2) |
+
+A döntetlenhez mindkét oldalon azonos, nullánál nagyobb szavazatszám szükséges. A tárca nulla szavazatnál nem ír ki százalékot.
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
