@@ -332,6 +332,8 @@ A visszavonás igazolása és az üzenetek sorrendjének ellenőrzése a [WQ14](
 ### W03.25 – Teljesen új tevékenység ugyanazon a tárcacímen
 2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ03](06_KERDESEK.md#wq03)
 
+A tulajdonos a [Saját Profil](#w05-1) menüben maga állítja be a tevékenységét. Ő jelzi, hogy a meglévő névjegyet frissíti vagy új tevékenységet kezd. Új tevékenységnél ismét megadja a [választott státuszhoz előírt adatokat](#w03-16) és a [nyilvános forrásokat](#w03-18). A közösség külön szavaz az adatok egyezéséről és a szervezet megbízhatóságáról.
+
 **Teljesen új tevékenységnél az adathitelesítés és a bizalmi index is újraindul. A korábbi értékelések csak az előzményekben maradnak meg.** Ez akkor is érvényes, ha a tulajdonos a [visszavonás](#w03-24) után ugyanazon a címen teszi közzé az új tevékenység névjegyét.
 
 | Változás | Adathitelesítés | Bizalmi index |
@@ -342,8 +344,6 @@ A visszavonás igazolása és az üzenetek sorrendjének ellenőrzése a [WQ14](
 Az új tevékenység mindkét összesítése nulla szavazattal indul. Az első érvényes szavazatig az adott sorban „Nincs értékelés” jelenik meg a [W03.7](#w03-7) szerint. Az új profil nem örökli sem a régi hitelesítési jelzést, sem a korábbi pozitív vagy negatív szavazatokat. A [magánszemélyekre vonatkozó kivétel](#w03-17) változatlan. Az értékelések újraindítása nem érinti az egyenleget vagy az utalási előzményeket.
 
 **A tevékenységváltáshoz nem kell utalás.** A váltás időpontját a tárca nem az utalási előzményekből állapítja meg. A [bizalmi szavazás korábbi feltétele](#w03-13) változatlan. Ha a két tárca között már teljesült utalás, a szavazó újabb utalás nélkül is leadhat új véleményt. A régi szavazata az előzményekben marad.
-
-**Nyitott kérdés** · Ki és milyen adatok alapján állapítja meg a teljes tevékenységváltást? ([WQ03](06_KERDESEK.md#wq03))
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
@@ -423,7 +423,7 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 ### W05.1 – Saját Profil: személyes beállítások és közösségi gazdasági áttekintés
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai jóváhagyás, hogy a saját tárcával és tulajdonossal kapcsolatos információk és profilbeállítások egyetlen Profil menüben legyenek elérhetők.
 
-- A saját Profil menü a tulajdonos saját tárcaprofiljának beállítására és a rá vonatkozó információk áttekintésére szolgál. Az egységes tárca minden résztvevő számára ugyanazt a menüt biztosítja. A tulajdonos itt vonhatja vissza a nyilvános profilját ([W03.24](#w03-24)).
+- A saját Profil menü a tulajdonos saját tárcaprofiljának beállítására és a rá vonatkozó információk áttekintésére szolgál. Az egységes tárca minden résztvevő számára ugyanazt a menüt biztosítja. A tulajdonos itt vonhatja vissza a nyilvános profilját ([W03.24](#w03-24)). A tulajdonos itt állítja be a [tevékenységét](#w03-25) is.
 - Nyilvános profil: választott státusz, közzétett név és adatok, forrás- és dokumentumhivatkozások szerkesztése ([W03.23](#w03-23)), adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemély esetén mindkét értékelés kimarad. Az önkéntes közzététel szabályait a [W03.17](#w03-17) tartalmazza. A szervezeti névjegyhez legalább egy ellenőrizhető nyilvános forrás szükséges ([W03.18](#w03-18)). A vállalkozásoknak és a segélyszervezeteknek külön mezőben kell megadniuk a meglévő adószámukat és nyilvántartási számukat ([W03.19](#w03-19)). Állam státusznál a [W03.20](#w03-20) szerinti adatokat kell megadni.
 - Közösségi gazdasági áttekintés: visszaosztási jogosultság és annak állapota, referenciaforgalom, megszerzett, kifizetett és még kifizetendő közösségi járandóság, utolsó tulajdonosi aktivitás, esetleges jogosultságszünet/kizárás (W04–W05). A megszerzett és ténylegesen elkölthető összeg elkülönítendő; a hálózat döntési és elszámolási szabályai irányadók.
 - ÖTLET: a Profilon belül nyilvános névjegy előnézete és külön saját gazdasági nézet; a saját nézet mezői nem válnak automatikusan a fogadói nyilvános névjegy részévé. Ez nem állítás a láncszintű adatok titkosságáról.

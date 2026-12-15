@@ -332,6 +332,8 @@ The sender can open the entry from the card and compare the registered details w
 ### W03.25 – An entirely new activity at the same wallet address
 2026-12-15 · ACCEPTED · Project owner decision · [WQ03](06_QUESTIONS.md#wq03)
 
+Owners set their activity in [My Profile](#w05-1). They indicate whether they are updating the current card or starting a new activity. For each new activity they provide the [details required for the selected status](#w03-16) and [public sources](#w03-18) again. The community votes separately on data accuracy and the organization’s reliability.
+
 **An entirely new line of activity starts fresh data verification and trust ratings. Previous ratings remain in history only.** This also applies when the owner publishes a card for an entirely new activity at the same address after [withdrawal](#w03-24).
 
 | Change | Data verification | Trust index |
@@ -342,8 +344,6 @@ The sender can open the entry from the card and compare the registered details w
 Both tallies for a new activity start with zero votes. Each shows “No ratings” until its first valid vote under [W03.7](#w03-7). Neither a prior verification badge nor positive or negative votes carry over. The [Individual exemption](#w03-17) still applies. Restarting ratings does not affect the balance or transfer history.
 
 **Changing activity requires no transfer.** The wallet does not infer the change date from transfer history. The [existing trust voting condition](#w03-13) still applies. A voter with a prior completed transfer between the two wallets may cast a fresh vote without another transfer. The old vote remains in history.
-
-**Open question** · Who determines that the activity has changed completely, and on what evidence? ([WQ03](06_QUESTIONS.md#wq03))
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display
@@ -423,7 +423,7 @@ The obligation survives outages. Completion requires available evidence, connect
 ### W05.1 – My Profile: personal settings and community economic overview
 2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's approval of a single Profile menu for information and profile settings concerning the owner's own wallet and identity.
 
-- My Profile enables the owner to configure their own wallet profile and review information concerning them. The common wallet provides the same menu to every participant. Owners can withdraw their public profile here ([W03.24](#w03-24)).
+- My Profile enables the owner to configure their own wallet profile and review information concerning them. The common wallet provides the same menu to every participant. Owners can withdraw their public profile here ([W03.24](#w03-24)). Owners also [set their activity](#w03-25) here.
 - Public profile: edit selected status, published name and details, links to sources and documents ([W03.23](#w03-23)), and display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17). Organizational cards require at least one verifiable public source ([W03.18](#w03-18)). Businesses and aid organizations must enter the identifiers they hold in separate tax and registration number fields ([W03.19](#w03-19)). State cards require the fields in [W03.20](#w03-20).
 - Community economy overview: redistribution eligibility and status, reference turnover, earned, paid and outstanding community shares, last owner activity, any suspension/exclusion (W04–W05). Earned and actually spendable funds are separate; network rules govern decisions and settlement.
 - IDEA: include a public contact-card preview and a separate personal economic view within Profile; fields in the personal view do not automatically become part of the public recipient card. This is not a claim of on-chain data confidentiality.
