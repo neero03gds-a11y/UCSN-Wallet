@@ -33,7 +33,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
 ### W03.2 – Fogadói névjegykártya és közösségi bizalmi állapot
-2026-12-15 · PROPOSED (projektgazdai tárcaelképzelés, nem végleges protokollszabály) · Forrás: projektgazdai ötlet a cím megadásakor megjelenő fogadói névjegyről és közösségi bizalomról.
+2026-12-15 · PROPOSED → ACCEPTED (projektgazdai jóváhagyás, 2026-12-15; tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai ötlet a cím megadásakor megjelenő fogadói névjegyről és közösségi bizalomról.
 
 - A küldő a fogadó címének beírásakor (vagy beillesztésekor) még a tranzakció jóváhagyása előtt láthassa a címhez tartozó nyilvános tárcaprofilt, névjegykártya formájában.
 - A névjegy mutassa a fogadó választott státuszát, közzétett azonosító adatait, nyilvános dokumentumait és forráshivatkozásait, valamint a közösségi hitelesítés állapotát.
@@ -41,6 +41,15 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A hitelesítési jelzés mutathassa, hány különböző közösségi résztvevő hitelesítette a profilt; látható legyen az is, ha a közösség megvonta a bizalmát. A közösségi bizalmi állapot nem a tulajdonos saját kijelentése.
 - ÖTLET: a névjegyen különbözzön az aktív hitelesítés, a még nem hitelesített állapot, a megvont közösségi bizalom és a nem elérhető/frissíthető állapot; a bizalom megvonása önmagában nem korlátozza a tulajdonosi rendelkezést. A profil nélküli cím továbbra is használható.
 - NYITOTT: cím–profil feloldás és bizonyítható összerendelés, adatok aktualitása, a hitelesítők jogosultsága és egyedisége, az aktív és visszavont hitelesítések számlálása, a közösségi bizalom megszerzésének és megvonásának feltételei, valamint a hiteles állapot hálózati lekérdezése. A bizalmi jelzés nem fizetési garancia.
+
+### W03.3 – Közösségi hitelesítés szavazati többlettel
+2026-12-15 · ACCEPTED (tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai jóváhagyás a W03.2 elképzeléshez és a szavazati többlet elvéhez.
+
+- A közösségi hitelesítés és a közösségi bizalom megvonása szavazati többleten alapul, nem egyetlen hitelesítő döntésén.
+- ÖTLET (a többségi elv legegyszerűbb értelmezése): a támogató és az ellenző érvényes szavazatok összevetése. Támogatói többlet a hitelesítés felé, ellenzői többlet a bizalom megvonása felé mutat. Szavazatok hiányában nincs igazolt többség; egyenlő állásnál nincs szavazati többlet.
+- ÖTLET: a W03.2 névjegy mutassa a támogató és az ellenző szavazatok számát, a kialakult közösségi állapotot és opcionálisan a támogató szavazatok arányát.
+- NYITOTT: a szavazásra jogosultak köre, a szavazatok súlya és érvényessége, minimum részvétel, esetleges minősített többség, szavazat módosítása/visszavonása, szavazási időablak vagy folyamatos értékelés, a döntetlen és a korábban még nem hitelesített profil ellenzői többségének kezelése. A bizalom megvonása és az egyes szavazatok visszavonása külön fogalom.
+- A hitelesítési állapot tájékoztatás; a W03.1–W03.2 szerinti egységes tárca és tulajdonosi rendelkezés elve változatlan.
 
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.

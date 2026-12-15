@@ -33,7 +33,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
 ### W03.2 – Recipient contact card and community trust status
-2026-12-15 · PROPOSED (project owner's wallet concept, not a final protocol rule) · Source: project owner's idea for a recipient contact card on address entry and community trust.
+2026-12-15 · PROPOSED → ACCEPTED (project owner approval, 2026-12-15; wallet design direction, not a final protocol rule) · Source: project owner's idea for a recipient contact card on address entry and community trust.
 
 - When the sender enters (or pastes) a recipient address, the public wallet profile associated with that address should be displayed as a contact card before transaction approval.
 - The card should show the recipient's selected status, published identifying information, public documents and source references, and community verification status.
@@ -41,6 +41,15 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - The verification marker should be able to show how many distinct community participants have verified the profile; it should also indicate if the community has withdrawn its trust. Community trust status is not a self-declaration by the owner.
 - IDEA: distinguish active verification, not yet verified, community trust withdrawn, and unavailable/stale status on the card; withdrawal of trust alone does not restrict owner control. An address without a profile remains usable.
 - OPEN: address-to-profile resolution and verifiable binding, data freshness, verifier eligibility and uniqueness, counting active and withdrawn attestations, conditions for granting and withdrawing collective trust, and querying authoritative network state. The trust marker is not a payment guarantee.
+
+### W03.3 – Community verification by voting majority
+2026-12-15 · ACCEPTED (wallet design direction, not a final protocol rule) · Source: project owner's approval of the W03.2 concept and the voting-majority principle.
+
+- Community verification and withdrawal of community trust are based on a voting majority, rather than a single verifier's decision.
+- IDEA (simplest interpretation of the majority principle): compare valid supporting and opposing votes. A supporting majority points towards verification; an opposing majority points towards withdrawal of trust. With no votes there is no established majority; a tie provides no majority.
+- IDEA: the W03.2 contact card should show supporting and opposing vote counts, the resulting community status and, optionally, the share of supporting votes.
+- OPEN: voter eligibility, vote weight and validity, minimum participation, possible qualified majority, vote change/withdrawal, voting window or continuous evaluation, treatment of ties and an opposing majority for a profile that has never been verified. Collective withdrawal of trust and withdrawal of individual votes are distinct concepts.
+- Verification status is informational; the common wallet and owner control principles of W03.1–W03.2 remain unchanged.
 
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
