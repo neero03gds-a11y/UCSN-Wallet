@@ -32,13 +32,24 @@ case "$1" in
     ;;
   lab)
     test -x build/linux/x64/release/bundle/cake_wallet
+    # Cake's compile_graphics.sh only scans res/pictures. The first-run
+    # page also asks for compiled copies of four older assets/images SVGs.
+    icons=$(mktemp -d "$RUNNER_TEMP/ucsn-welcome.XXXXXXXX")
+    cp assets/images/{welcome_dark_theme,welcome_light_theme,cake_logo_dark,cake_logo_light}.svg "$icons/"
+    compiled=$(mktemp -d "$RUNNER_TEMP/ucsn-vector.XXXXXXXX")
+    dart run vector_graphics_compiler --input-dir "$icons" --out-dir "$compiled"
+    for icon in "$icons"/*.svg; do
+      asset="$compiled/$(basename "$icon").vec"
+      test -s "$asset"
+      cp "$asset" assets/images/
+    done
     cp -R "$RUNNER_TEMP/staged/lib/ucsn_lab" lib/
     cp "$RUNNER_TEMP/staged/lib/new-ui/pages/settings_page.dart" lib/new-ui/pages/
     flutter build linux --debug --dart-define=UCSN_LAB=true
     test -x build/linux/x64/debug/bundle/cake_wallet
     ;;
   settings-off|settings-on)
-    cp ../integration/cake/checks/settings_{flow,test}.dart test/
+    cp ../integration/cake/test/transfer_flow.dart ../integration/cake/checks/settings_{flow,test}.dart test/
     flags=()
     if [[ "$1" == settings-on ]]; then
       flags=(--dart-define=UCSN_LAB=true --dart-define=WS02_EXPECT_VISIBLE=true)
@@ -46,7 +57,7 @@ case "$1" in
     flutter test --no-pub -j 1 -r expanded "${flags[@]}" test/settings_test.dart
     ;;
   desktop)
-    cp ../integration/cake/checks/{settings_flow,ucsn_linux_test}.dart integration_test/
+    cp ../integration/cake/test/transfer_flow.dart ../integration/cake/checks/{settings_flow,ucsn_linux_test}.dart integration_test/
     # Keep Cake's data outside the runner's default profile. No imported wallet.
     profile=$(mktemp -d "$RUNNER_TEMP/ucsn-profile.XXXXXXXX")
     export XDG_CONFIG_HOME="$profile/config" XDG_DATA_HOME="$profile/data"

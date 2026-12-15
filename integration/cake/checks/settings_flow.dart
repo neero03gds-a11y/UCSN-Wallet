@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import 'transfer_flow.dart';
+
 class _Dashboard extends Mock implements DashboardViewModel {}
 
 class _Wallet extends Mock
@@ -44,15 +46,7 @@ Future<void> exerciseSettings(
   WidgetTester tester, {
   required bool enabled,
 }) async {
-  // Avoid waiting for unrelated recurring animations in the running app.
-  Future<void> frames() async {
-    await tester.pump();
-    for (var i = 0; i < 8; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-  }
-
-  await frames();
+  await advanceFrames(tester);
   final settings = find.byType(SettingsMainPage);
   expect(settings, findsOneWidget);
   expect(find.text('WS02 Fixture'), findsOneWidget);
@@ -68,56 +62,5 @@ Future<void> exerciseSettings(
     debugPrint('WS02 PASS: real Cake settings visible, UCSN absent by default');
     return;
   }
-  expect(tile, findsOneWidget);
-  await tester.tap(tile);
-  await frames();
-  final page = find.byType(UcsnLabPage);
-  expect(page, findsOneWidget);
-  expect(find.text('Próbautalás • A → B'), findsOneWidget);
-  final list = find.descendant(of: page, matching: find.byType(ListView));
-  final scroll = find
-      .descendant(of: list, matching: find.byType(Scrollable))
-      .first;
-  Future<void> tap(String label, {bool up = false}) async {
-    final item = find.descendant(of: page, matching: find.text(label));
-    await tester.scrollUntilVisible(item, up ? -140 : 140, scrollable: scroll);
-    await frames();
-    await tester.tap(item);
-    await frames();
-  }
-
-  expect(find.text('0,90000000 UCSN'), findsNWidgets(2));
-  await tap('Előnézet');
-  expect(find.text('0,00000500 UCSN'), findsOneWidget);
-  expect(find.text('0,00100500 UCSN'), findsOneWidget);
-  await tap('Próbafoglalás jóváhagyása');
-  expect(find.text('0,89899500 UCSN'), findsOneWidget);
-  expect(find.text('0,00100500 UCSN'), findsOneWidget);
-  await tap('B tárca', up: true);
-  expect(find.text('0,00100000 UCSN'), findsOneWidget);
-  expect(find.text('0,90000000 UCSN'), findsNWidgets(2));
-  await tap('Jóváírás szimulálása');
-  expect(find.text('Jóváírva • szimulált'), findsOneWidget);
-  expect(find.text('Jóváírás szimulálása'), findsNothing);
-  await tester.drag(list, const Offset(0, 1000));
-  await frames();
-  expect(find.text('0,90100000 UCSN'), findsNWidgets(2));
-  debugPrint('WS02 PASS: A 0.89899500, fee 0.00000500, B 0.90100000');
-  await tester.tap(
-    find.descendant(of: page, matching: find.byType(BackButton)),
-  );
-  await frames();
-  expect(page, findsNothing);
-  expect(tile, findsOneWidget);
-  await tester.tap(tile);
-  await frames();
-  expect(page, findsOneWidget);
-  expect(find.text('0,90000000 UCSN'), findsNWidgets(2));
-  expect(find.text('Még nincs próbautalás.'), findsOneWidget);
-  await tester.tap(
-    find.descendant(of: page, matching: find.byType(BackButton)),
-  );
-  await frames();
-  expect(tile, findsOneWidget);
-  debugPrint('WS02 PASS: back to settings and reopen with a fresh session');
+  await checkPayment(tester, tile, find.byType(UcsnLabPage));
 }

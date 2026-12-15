@@ -9,6 +9,7 @@ import 'package:integration_test/integration_test.dart';
 
 import 'core/app_launcher.dart';
 import 'settings_flow.dart';
+import 'transfer_flow.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -36,10 +37,7 @@ void main() {
     await exerciseSettings(tester, enabled: true);
     expect(route.isCurrent, isTrue);
     navigator.pop();
-    await tester.pump();
-    for (var i = 0; i < 10 && route.isActive; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
+    await advanceFrames(tester);
     expect(route.isActive, isFalse);
   });
 }
