@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
 
-**15 December 2026.** The current design follows [W03.5](#w03-5) and [W03.7](#w03-7) for separate data verification and trust votes, [W04.3](#w04-3) for Receive and [W08.2](#w08-2) for the primary candidate. [W06.1](#w06-1) excludes a separate network-native aid directory; the address-based contact card and ordinary transfer suffice. Under [W03.9](#w03-9), the contact card is displayed only after the Info request button initiates a direct request to the recipient. Earlier alternatives remain for history. [W04.4](#w04-4) defines display and measurement. [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) and the [supplementary fee formula](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q39) remain open.
+**15 December 2026.** The current design follows [W03.5](#w03-5) and [W03.7](#w03-7) for separate data verification and trust votes, [W04.3](#w04-3) for Receive and [W08.2](#w08-2) for the primary candidate. [W06.1](#w06-1) excludes a separate network-native aid directory; the address-based contact card and ordinary transfer suffice. Under [W03.9](#w03-9), the contact card is displayed only after the Info request button initiates a direct request to the recipient. [W03.10](#w03-10) excludes owner editing of the community index and proposes researching profile changes as graph transaction messages. Earlier alternatives remain for history. [W04.4](#w04-4) defines display and measurement. [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) and the [supplementary fee formula](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q39) remain open.
 
 2026-12-14 · updated: 2026-12-15 · W-IDEAS-001 · living design register, not a protocol specification.
 
@@ -126,6 +126,15 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - PROPOSED: an available recipient wallet automatically replies with its public profile. The reply-to-address binding must be verifiable; separate network-verifiable evidence is required for data-verification and trust tallies, rather than relying on the recipient's assertions.
 - A request is not a payment and creates no separate browsable profile directory. If no reply arrives, display unavailability; this alone must not restrict ordinary M01 transfers.
 - OPEN: offline recipient behavior and later replies, message format, address-bound signature/revision, verifiable voting state, possible storage or cache, expiry, resource and fee costs. Previously suggested public-profile replication is not an accepted baseline requirement. Test actual message traffic and the impact on financial progress (Q61–62, Q66).
+
+<a id="w03-10"></a>
+### W03.10 – Owner cannot edit community index; profile changes as transaction messages
+2026-12-15 · ACCEPTED (no owner editing of the index); PROPOSED (recording profile changes in the graph) · Source: project owner's decision and suggestion.
+
+- A public-profile owner cannot overwrite their own community trust index or community data-verification tally. These are states calculated from separate network-accepted valid votes using the W03.7 counts; a value asserted in a recipient wallet reply is not evidence. Voter eligibility remains open under Q52.
+- PROPOSED: an owner-initiated profile change may enter the certified graph/state register as a separate type of signed transaction-like data message, not necessarily a payment. Changing the selected status or public data does not confer authority to change community votes.
+- Compare a minimal full profile-change payload with a smaller address/wallet-ID-bound revision + profile hash + signature. The new message may refer to the prior accepted revision, allowing the W03.9 direct contact-card request to check that the returned profile matches and is current. A profile hash alone cannot supply the profile when the recipient is offline.
+- Open: representation in both researched block architectures (R2-P9 / DAG2), data fields, state-update ordering, updates and revocation, applicability of verification votes to changed data while keeping trust separate, message size, storage/communication load and fees (Q52, Q62, Q66). This proposal does not introduce a separate browsable directory or select the final graph architecture.
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display
