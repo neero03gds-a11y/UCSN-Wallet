@@ -43,6 +43,8 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: address-to-profile resolution and verifiable binding, data freshness, verifier eligibility and uniqueness, counting active and withdrawn attestations, conditions for granting and withdrawing collective trust, and querying authoritative network state. The trust marker is not a payment guarantee.
 
 ### W03.3 – Community verification by voting majority
+> Clarified by decision W03.5: verification of published data and assessment of reliability are separate. Historical text is retained.
+
 2026-12-15 · ACCEPTED (wallet design direction, not a final protocol rule) · Source: project owner's approval of the W03.2 concept and the voting-majority principle.
 
 - Community verification and withdrawal of community trust are based on a voting majority, rather than a single verifier's decision.
@@ -52,6 +54,8 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Verification status is informational; the common wallet and owner control principles of W03.1–W03.2 remain unchanged.
 
 ### W03.4 – Community trust index
+> Partially SUPERSEDED by W03.5: replacing the verification marker is rejected; the separate trust index and open formula proposal remain. Historical text is retained.
+
 2026-12-15 · PROPOSED (alternative wallet design direction) · Source: project owner's suggestion that a trust index alone may suffice instead of a community verification classification.
 
 - On the W03.2 recipient card, a continuously changing numeric trust index could express the community's opinion instead of binary verification and withdrawal-of-trust labels. The owner's chosen status and public sources remain visible.
@@ -59,6 +63,17 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - IDEA: display the total number of votes beside the index, with P and N in the details. Distinguish the absence of votes from unavailable or stale data. The metric represents voters' opinions, not independent identity proof or a payment guarantee.
 - OPEN: final index formula, scale, vote weighting and treatment over time, and whether the W03.1–W03.3 verification marker should disappear entirely or remain as separate evidence. The relationship between the W03.3 majority principle and the W03.4 index is not yet finalized.
 - The trust index is informational; it does not confer special economic entitlements or restrict owner control.
+
+### W03.5 – Separation of data verification and trust index
+2026-12-15 · ACCEPTED (wallet design direction, not a final protocol rule) · Source: project owner's clarification of the distinct meanings of the two concepts.
+
+- **Community data verification:** attests that published profile data have been checked and match verifiable sources. The verification marker concerns the data, not the organization's reliability.
+- **Community trust index:** reflects the community's assessment of the organization's reliability. It is not evidence that published data match the sources, nor a payment guarantee.
+- The W03.2 recipient card displays the two independently, alongside the chosen status and accessible public sources. Verified data may be accompanied by a high or low trust index, or an unrated status.
+- The W03.3 voting-majority principle remains an accepted design direction for data verification decisions; calculation of the trust index is separate. Exact rules for the two assessment processes remain open.
+- IDEA: display the number of data verifiers and the number of trust ratings separately; allow re-evaluation of the validity of prior verification for modified published data.
+- OPEN: criteria for verifiable sources and matches, verification scope and freshness, verifiable binding to the wallet address, eligibility/review rules for verification and trust votes, and trust-index formula and scale.
+- The common wallet, optional general identity verification and owner control remain unchanged. The W03.4 alternative of replacing the verification marker is SUPERSEDED by this decision; the numeric trust index idea remains.
 
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.

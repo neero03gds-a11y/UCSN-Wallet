@@ -43,6 +43,8 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: cím–profil feloldás és bizonyítható összerendelés, adatok aktualitása, a hitelesítők jogosultsága és egyedisége, az aktív és visszavont hitelesítések számlálása, a közösségi bizalom megszerzésének és megvonásának feltételei, valamint a hiteles állapot hálózati lekérdezése. A bizalmi jelzés nem fizetési garancia.
 
 ### W03.3 – Közösségi hitelesítés szavazati többlettel
+> Pontosítva a W03.5 döntésben: a közzétett adatok hitelesítése és a megbízhatóság értékelése különválik. A történeti szöveg megmarad.
+
 2026-12-15 · ACCEPTED (tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai jóváhagyás a W03.2 elképzeléshez és a szavazati többlet elvéhez.
 
 - A közösségi hitelesítés és a közösségi bizalom megvonása szavazati többleten alapul, nem egyetlen hitelesítő döntésén.
@@ -52,6 +54,8 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A hitelesítési állapot tájékoztatás; a W03.1–W03.2 szerinti egységes tárca és tulajdonosi rendelkezés elve változatlan.
 
 ### W03.4 – Közösségi bizalmi index
+> Részben SUPERSEDED a W03.5 döntés szerint: a hitelesítési jelzés kiváltása elvetve; az önálló bizalmi index és a nyitott képletjavaslat megmarad. A történeti szöveg megmarad.
+
 2026-12-15 · PROPOSED (alternatív tárcatervezési irány) · Forrás: projektgazdai felvetés, hogy a közösségi hitelesítési besorolás helyett elegendő lehet egy bizalmi index.
 
 - A W03.2 fogadói névjegyen a közösség véleményét egy folyamatosan változó, számszerű bizalmi index fejezhetné ki az igen/nem jellegű hitelesítési és bizalommegvonási címkék helyett. A tulajdonos választott státusza és nyilvános forrásai változatlanul megjelennek.
@@ -59,6 +63,17 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ÖTLET: az index mellett megjeleníthető a szavazatok összesített száma, részletezésben pedig P és N. A megjelenítés különböztesse meg a szavazatok hiányát a lekérdezhetetlen vagy elavult állapottól. A mutató a szavazók véleménye, nem önálló személyazonossági igazolás vagy fizetési garancia.
 - NYITOTT: az index végleges képlete, skálája, szavazatok súlya és időbeli kezelése, valamint hogy a W03.1–W03.3 hitelesítési jelzése teljesen megszűnjön-e vagy külön bizonyítékként megmaradjon. A W03.3 többségi elv és a W03.4 index viszonyáról még nincs végleges döntés.
 - A bizalmi index tájékoztatási célú; nem ad külön gazdasági jogosultságot és nem korlátozza a tulajdonosi rendelkezést.
+
+### W03.5 – Adathitelesítés és bizalmi index különválasztása
+2026-12-15 · ACCEPTED (tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai pontosítás a két fogalom eltérő jelentéséről.
+
+- **Közösségi adathitelesítés:** a közzétett profiladatok ellenőrzését és az ellenőrizhető forrásokkal való egyezését igazolja. A hitelesítési jelzés az adatokra vonatkozik, nem a szervezet megbízhatóságára.
+- **Közösségi bizalmi index:** a szervezet megbízhatóságának közösségi megítélését mutatja. Nem az adatok egyezésének bizonyítéka és nem fizetési garancia.
+- A W03.2 fogadói névjegyen a két információ egymástól elkülönítve jelenik meg, a választott státusz és a megnyitható nyilvános források mellett. Hitelesített adatokhoz egyaránt tartozhat magas vagy alacsony bizalmi index, illetve még nem értékelt állapot.
+- A W03.3 szavazati többlet elve az adathitelesítési döntésre vonatkozó elfogadott tervezési irányként marad meg; az index számítása ettől elkülönül. A két értékelési folyamat pontos szabályai nyitottak.
+- ÖTLET: az adathitelesítők számát és a bizalmi értékelések számát külön jelenítse meg a névjegy; a közzétett adatok módosítása esetén az érintett adatok korábbi hitelesítésének érvényességét újra lehessen vizsgálni.
+- NYITOTT: az ellenőrizhető források és egyezés kritériumai, a hitelesítés hatóköre és aktualitása, a tárcacímhez való bizonyítható összerendelés, a hitelesítési és bizalmi szavazatok jogosultsági/felülvizsgálati feltételei, illetve a bizalmi index képlete és skálája.
+- Az egységes tárca, az általános személyazonosítás önkéntessége és a tulajdonosi rendelkezés változatlan. A W03.4 hitelesítési jelzés kiváltására vonatkozó alternatívája e döntéssel SUPERSEDED; a számszerű bizalmi index ötlete megmarad.
 
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
