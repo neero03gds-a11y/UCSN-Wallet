@@ -341,7 +341,9 @@ The sender can open the entry from the card and compare the registered details w
 
 Both tallies for a new activity start with zero votes. Each shows “No ratings” until its first valid vote under [W03.7](#w03-7). Neither a prior verification badge nor positive or negative votes carry over. The [Individual exemption](#w03-17) still applies. Restarting ratings does not affect the balance or transfer history.
 
-**Open questions** · Who determines that the activity has changed completely, and on what evidence? Can a transfer from the previous activity qualify a voter to rate the new activity? ([WQ03](06_QUESTIONS.md#wq03))
+**Changing activity requires no transfer.** The wallet does not infer the change date from transfer history. The [existing trust voting condition](#w03-13) still applies. A voter with a prior completed transfer between the two wallets may cast a fresh vote without another transfer. The old vote remains in history.
+
+**Open question** · Who determines that the activity has changed completely, and on what evidence? ([WQ03](06_QUESTIONS.md#wq03))
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display

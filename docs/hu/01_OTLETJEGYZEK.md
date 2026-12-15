@@ -341,7 +341,9 @@ A visszavonás igazolása és az üzenetek sorrendjének ellenőrzése a [WQ14](
 
 Az új tevékenység mindkét összesítése nulla szavazattal indul. Az első érvényes szavazatig az adott sorban „Nincs értékelés” jelenik meg a [W03.7](#w03-7) szerint. Az új profil nem örökli sem a régi hitelesítési jelzést, sem a korábbi pozitív vagy negatív szavazatokat. A [magánszemélyekre vonatkozó kivétel](#w03-17) változatlan. Az értékelések újraindítása nem érinti az egyenleget vagy az utalási előzményeket.
 
-**Nyitott kérdések** · Ki és milyen adatok alapján állapítja meg a teljes tevékenységváltást? Számít-e az előző tevékenység idején teljesült utalás a bizalmi szavazásra való jogosultságnál? ([WQ03](06_KERDESEK.md#wq03))
+**A tevékenységváltáshoz nem kell utalás.** A váltás időpontját a tárca nem az utalási előzményekből állapítja meg. A [bizalmi szavazás korábbi feltétele](#w03-13) változatlan. Ha a két tárca között már teljesült utalás, a szavazó újabb utalás nélkül is leadhat új véleményt. A régi szavazata az előzményekben marad.
+
+**Nyitott kérdés** · Ki és milyen adatok alapján állapítja meg a teljes tevékenységváltást? ([WQ03](06_KERDESEK.md#wq03))
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
