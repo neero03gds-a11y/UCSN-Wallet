@@ -37,5 +37,23 @@ case "$1" in
     flutter build linux --debug --dart-define=UCSN_LAB=true
     test -x build/linux/x64/debug/bundle/cake_wallet
     ;;
+  settings-off|settings-on)
+    cp ../integration/cake/checks/settings_{flow,test}.dart test/
+    flags=()
+    if [[ "$1" == settings-on ]]; then
+      flags=(--dart-define=UCSN_LAB=true --dart-define=WS02_EXPECT_VISIBLE=true)
+    fi
+    flutter test --no-pub -j 1 -r expanded "${flags[@]}" test/settings_test.dart
+    ;;
+  desktop)
+    cp ../integration/cake/checks/{settings_flow,ucsn_linux_test}.dart integration_test/
+    # Keep Cake's data outside the runner's default profile. No imported wallet.
+    profile=$(mktemp -d "$RUNNER_TEMP/ucsn-profile.XXXXXXXX")
+    export XDG_CONFIG_HOME="$profile/config" XDG_DATA_HOME="$profile/data"
+    export XDG_CACHE_HOME="$profile/cache" GDK_BACKEND=x11 LIBGL_ALWAYS_SOFTWARE=1
+    mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
+    timeout 10m xvfb-run -a dbus-run-session -- flutter test -d linux --no-pub \
+      -r expanded --dart-define=UCSN_LAB=true integration_test/ucsn_linux_test.dart
+    ;;
   *) exit 2 ;;
 esac
