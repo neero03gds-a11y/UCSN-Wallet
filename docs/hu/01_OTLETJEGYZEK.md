@@ -33,7 +33,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A [nyilvános profil visszavonása](#w03-24), a helyi zárolás és az [M05 szerinti gazdasági inaktivitás](#w03-14) külön esemény. Ezek egyike sem helyettesíti a tulajdonos kilépési döntését.
 - A [már visszavonhatatlanul elindított fizetések](#w04-6) teljesítési kötelezettsége fennmarad. A foglalt összeget és az elkölthető egyenleget külön kell megjeleníteni.
 
-**Nyitott kérdések** · Az újrabelépés feltételei, a kilépés hálózati igazolása és a kilépés előtt megszerzett, de még ki nem fizetett közösségi járandóság kezelése még tisztázandó ([WQ26](06_KERDESEK.md#wq26)).
+**Közösségi részvétel.** A gazdasági jogosultságokat és a járandóságokat az UCSN-Coin gazdasági motorja határozza meg. A tárca a hálózat által igazolt eredményt jeleníti meg. A tulajdonos részvételi szándékát a tárca továbbítja. Visszalépéskor is a motor szabályai érvényesek, beleértve a korábban megszerzett, még ki nem fizetett járandóságok kezelését. A tárca nem ír elő saját várakozási időt, és nem számolja újra a jogosultságokat. Az állapotváltás hálózati visszaigazolását a [WQ26](06_KERDESEK.md#wq26) követi.
 
 <a id="w03"></a>
 ## W03 – Tárcastátuszok
@@ -189,7 +189,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 - **Adathitelesítés.** A [W03.13](#w03-13) szerinti aktivitást az M05 alapján állapítjuk meg. Folyamatos 30 napos tulajdonosi gazdasági inaktivitás után az új adathitelesítési szavazat leadása és a korábbi módosítása szünetel. Az automatikus közösségi jóváírás önmagában nem számít tulajdonosi aktivitásnak.
 - **Korábbi szavazatok.** Az inaktivitás önmagában nem érvényteleníti a már elfogadott szavazatokat. Az összesítésekben továbbra is szerepelnek. Az adathitelesítési szavazat mindig arra a névjegyverzióra érvényes, amelynek adatait a szavazó ellenőrizte ([W03.15](#w03-15)).
-- **Újraaktiválás.** Amint a hálózat ismét tulajdonosi gazdasági aktivitást igazol, az adathitelesítési jogosultság automatikusan helyreáll. Az M03 szerinti időarányos gazdasági kizárás egyik szavazási jogosultságot sem korlátozza. Ez az automatikus helyreállás az M05 szerinti inaktivitásra vonatkozik. Az [önkéntes kilépés](#w02-1) utáni visszatérés külön kérdés.
+- **Újraaktiválás.** Amint a hálózat ismét tulajdonosi gazdasági aktivitást igazol, az adathitelesítési jogosultság automatikusan helyreáll. Az M03 szerinti időarányos gazdasági kizárás egyik szavazási jogosultságot sem korlátozza. Ez az automatikus helyreállás az M05 szerinti inaktivitásra vonatkozik. [Önkéntes kilépés](#w02-1) után a tárca a részvétel hálózaton igazolt állapotát veszi alapul.
 - **Bizalmi szavazat.** Továbbra is legalább egy korábban teljesült utalás szükséges az értékelt és a szavazó tárca között. Az adathitelesítés 30 napos feltétele erre nem vonatkozik.
 - **Megvalósítás.** A [jogosultsági nézet](#w05-2) külön mutassa a szavazási lehetőségeket és a visszaosztási jogosultságot. Az aktivitást igazoló hálózati események, az időhatár ellenőrzése és a teljesült utalás bizonyítása [WQ15](06_KERDESEK.md#wq15) feladata. A tárca az ismeretlen állapotot külön jelzi.
 
@@ -432,6 +432,7 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 2026-12-15 · ACCEPTED · Projektgazdai döntés
 
 - A fejlesztés végén összesíteni kell minden feltételhez kötött jogosultságot. Az összesítés a tárcán belül legyen elérhető és közérthető. A feltételeket a fejlesztés során folyamatosan gyűjtjük.
+- A gazdasági jogosultságokat és a járandóságokat az UCSN-Coin gazdasági motorja határozza meg. A tárca a hálózat által igazolt eredményt jeleníti meg.
 - **Felületi javaslat.** A Profil → Jogosultságok nézetben minden tételnél jelenjen meg a művelet neve, feltétele, aktuális állapota, a hiányzó feltétel és a következő lehetséges lépés. Ha az állapot még nem ellenőrizhető, ezt külön jelöljük. Az időpont csak ismert hálózati adat alapján jelenjen meg.
 - Az első lista a [sprinttervben](05_SPRINTEK.md#eligibility) található. A WS07 feladata a nézet, a WS09 az egyezést ellenőrzi, a WS10 a kiadás előtti teljes körű összevetést végzi. Az összesítés a hatályos szabályokat mutatja, és önmagában nem keletkeztet jogosultságot.
 

@@ -4,7 +4,7 @@
 
 2026-12-15 · 2 lezárt döntés és 24 nyitott tétel. **D** projektgazdai döntést, **C** a Coinból szükséges adatot vagy interfészt, **M** Wallet-mérést vagy próbát jelöl. Az azonosító állandó. Lezáráskor a sor mellé kerüljön a döntés vagy eredmény dátuma és hivatkozása, és frissüljön a sprintnapló. A Coin-kérdések hivatkozások, a nyilvántartást a Walletben vezetjük.
 
-**Következő döntés** · [WQ26](#wq26) – Hogyan léphet vissza a tulajdonos a közösségi rendszerbe az önkéntes kilépés után?
+**Hálózati függőség** · [WQ26](#wq26) – A részvétel és a gazdasági jogosultságok igazolt állapotának megjelenítése.
 
 ## [WS01](05_SPRINTEK.md#ws01) · Követelmények és nyitott kérdések
 
@@ -29,7 +29,7 @@
 |---|---|---|---|
 | <a id="wq07"></a>WQ07 | C | **Hogyan tartoznak a címek és a kulcsok egy tárcához?** Egyeztetett tesztpéldák kellenek több címre, kulcsváltásra és helyreállításra. | [W02](01_OTLETJEGYZEK.md#w02) · [Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q21) |
 | <a id="wq08"></a>WQ08 | D | **Hogyan kezeljük a több saját tárcát és a helyi védelmet?** Döntés kell az importálásról, mentésről, váltásról, PIN-ről, biometrikus feloldásról és a sikertelen helyreállítás jelzéséről. | [W01](01_OTLETJEGYZEK.md#w01) · [W02](01_OTLETJEGYZEK.md#w02) · [Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q21) · [Q70](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q70) |
-| <a id="wq26"></a>WQ26 | D | **RÉSZBEN ELDÖNTVE · 2026-12-15** · A tulajdonos önként lemond minden közösségi és gazdasági részvételi jogosultságáról. A tárcán maradhat egyenleg. A kulccsal továbbra is rendelkezhet a pénzével, küldhet és fogadhat, a megfelelő helyreállító adatokkal pedig visszaállíthatja a tárcát. **Hogyan léphet vissza a tulajdonos a közösségi rendszerbe az önkéntes kilépés után?** Tisztázandó a kilépés hálózati igazolása és a korábban megszerzett, ki nem fizetett járandóság is. | [W02.1](01_OTLETJEGYZEK.md#w02-1) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.2](01_OTLETJEGYZEK.md#w05-2) |
+| <a id="wq26"></a>WQ26 | C | **Hogyan igazolja vissza a hálózat a részvétel megváltozását?** A gazdasági jogosultságokat és a járandóságokat az UCSN-Coin gazdasági motorja határozza meg. A tárca a hálózat által igazolt eredményt jeleníti meg. Ellenőrizzük a kilépés és a visszalépés utáni állapotot, az indoklást és a még ki nem fizetett járandóságok megjelenítését. | [W02.1](01_OTLETJEGYZEK.md#w02-1) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.2](01_OTLETJEGYZEK.md#w05-2) |
 
 ## [WS04](05_SPRINTEK.md#ws04) · UCSN-kapcsolat és közös API
 

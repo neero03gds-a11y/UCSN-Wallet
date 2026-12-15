@@ -33,7 +33,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - [Public profile withdrawal](#w03-24), local locking and [M05 economic inactivity](#w03-14) are separate events. None constitutes an owner’s decision to exit.
 - [Irrevocably initiated payments](#w04-6) must still settle. Show reserved funds separately from the spendable balance.
 
-**Open questions** · Re-entry, network confirmation of exit and the handling of community shares earned but unpaid before exit remain open ([WQ26](06_QUESTIONS.md#wq26)).
+**Community participation.** The UCSN-Coin economic engine determines economic eligibility and entitlements. The wallet displays the network-confirmed result. The wallet communicates the owner’s participation choice. The engine’s rules also apply on re-entry, including the treatment of previously earned but unpaid entitlements. The wallet sets no waiting period of its own and does not recalculate eligibility. [WQ26](06_QUESTIONS.md#wq26) tracks network confirmation of participation changes.
 
 <a id="w03"></a>
 ## W03 – Wallet statuses
@@ -189,7 +189,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 - **Data verification.** Apply M05 to the activity requirement in [W03.13](#w03-13). After 30 continuous days without owner-initiated economic activity, the wallet loses the ability to cast or revise data verification votes until activity resumes. An automatic community credit alone does not count as owner activity.
 - **Existing votes.** Inactivity alone leaves previously accepted votes valid and included in the tallies. Data verification votes apply only to the version reviewed ([W03.15](#w03-15)).
-- **Reactivation.** Data verification rights return automatically when the network confirms renewed economic activity by the owner. An M03 time-based economic exclusion restricts neither type of vote. This automatic restoration concerns M05 inactivity. Re-entry after [voluntary exit](#w02-1) is a separate question.
+- **Reactivation.** Data verification rights return automatically when the network confirms renewed economic activity by the owner. An M03 time-based economic exclusion restricts neither type of vote. This automatic restoration concerns M05 inactivity. After [voluntary exit](#w02-1) the wallet uses the network-confirmed participation state.
 - **Trust votes.** At least one completed transfer between the voting and rated wallets is still required. The 30-day condition applies only to data verification.
 - **Implementation.** The [eligibility overview](#w05-2) should distinguish voting rights from redistribution eligibility. [WQ15](06_QUESTIONS.md#wq15) tracks network evidence of owner activity, verification of the time boundary and proof of a completed transfer. The wallet shows unknown status separately.
 
@@ -432,6 +432,7 @@ The obligation survives outages. Completion requires available evidence, connect
 2026-12-15 · ACCEPTED · Project owner decision
 
 - Consolidate all conditional eligibility rules at the end of development. Make the overview accessible and understandable inside the wallet. Collect conditions throughout development.
+- The UCSN-Coin economic engine determines economic eligibility and entitlements. The wallet displays the network-confirmed result.
 - **Interface proposal.** Under Profile → Eligibility, list the action, its conditions, current state, unmet requirements and next available step. Distinguish an unverified state. Show dates only when supported by network data.
 - The [sprint plan](05_SPRINTS.md#eligibility) contains the initial list. WS07 covers the view, WS09 checks consistency and WS10 performs the final completeness review before release. The overview reflects applicable rules and grants no additional entitlements.
 

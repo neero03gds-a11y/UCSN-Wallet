@@ -4,7 +4,7 @@
 
 2026-12-15 · 2 closed decisions and 24 open items. **D** requires an owner decision, **C** depends on Coin data or an interface, and **M** requires a Wallet measurement or test. Keep IDs stable. When closing an item, record the date and a link to the decision or result next to the entry and update the sprint log. Coin questions are references. Track Wallet work here.
 
-**Next decision** · [WQ26](#wq26) – How can owners rejoin the community system after voluntary exit?
+**Network dependency** · [WQ26](#wq26) – Displaying verified participation and economic eligibility.
 
 ## [WS01](05_SPRINTS.md#ws01) · Requirements and open questions
 
@@ -29,7 +29,7 @@
 |---|---|---|---|
 | <a id="wq07"></a>WQ07 | C | **How do addresses and keys map to a wallet?** Obtain agreed test vectors for multiple addresses, key rotation and recovery. | [W02](01_IDEA_REGISTER.md#w02) · [Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q21) |
 | <a id="wq08"></a>WQ08 | D | **How should multiple wallets and local protection work?** Specify import, backup, switching, PIN, biometric unlock and recovery failure feedback. | [W01](01_IDEA_REGISTER.md#w01) · [W02](01_IDEA_REGISTER.md#w02) · [Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q21) · [Q70](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q70) |
-| <a id="wq26"></a>WQ26 | D | **PARTIALLY DECIDED · 2026-12-15** · Owners voluntarily relinquish all community and economic participation rights. Balances may remain in the wallet. Owners retain control of the funds, can send and receive, and can restore the wallet with the correct recovery material. **How can owners rejoin the community system after voluntary exit?** Network confirmation of exit and previously earned but unpaid shares also remain open. | [W02.1](01_IDEA_REGISTER.md#w02-1) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.2](01_IDEA_REGISTER.md#w05-2) |
+| <a id="wq26"></a>WQ26 | C | **How does the network confirm a change in participation?** The UCSN-Coin economic engine determines economic eligibility and entitlements. The wallet displays the network-confirmed result. Check the state, reasons and outstanding entitlements displayed after exit and re-entry. | [W02.1](01_IDEA_REGISTER.md#w02-1) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.2](01_IDEA_REGISTER.md#w05-2) |
 
 ## [WS04](05_SPRINTS.md#ws04) · UCSN connectivity and shared API
 
