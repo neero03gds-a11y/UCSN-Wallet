@@ -113,7 +113,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 ### W04.1 – Payment request with shared levy
 2026-12-15 · PROPOSED (wallet feature idea, protocol integration not approved) · Source: project owner's suggestion for payment requests in the Receive menu; [ECO-R004 – Joint community levy](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md).
 
-- Alongside ordinary payment requests in the Receive menu, allow preparation of a request proposing voluntary sharing of the community levy with the payer.
+- SUPERSEDED (W04.3 – only the parallel ordinary request option): alongside ordinary payment requests in the Receive menu, allow preparation of a request proposing voluntary sharing of the community levy with the payer.
 - IDEA: the recipient enters the requested amount and proposed levy split (e.g. 50/50); the request recipient, i.e. prospective sender, sees the terms, their total debit and the recipient's net credit in advance. Both parties separately authorize their own contribution; the sender may decline the request.
 - Under the illustrative ECO-R004 gross model, T=1000 UCSN, r=0.5%, equal contributions from both parties give a total levy of 5 UCSN, sender contribution of 2.5 UCSN and recipient contribution of 2.5 UCSN. The sender's total debit is 1002.5 UCSN + U (if a separate operating fee exists), and the recipient's net credit is 997.5 UCSN. The total community levy is not reduced.
 - OPEN: meaning of net or gross requested amount, levy rate and split handling, separate operating fee liability, rounding, expiry, withdrawal, reference turnover and eligibility implications, protocol-level atomic settlement of both parties' authorizations.
@@ -127,6 +127,14 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 3. The actual sender receives the request in their own wallet, reviews the recipient contact card, amount, levy split and total debit (W03, W04.1), and may approve or decline it.
 4. After the payer approves, the payment transaction is initiated from their own wallet. The network verifies both parties' authorizations and settles the payment and levy under the approved terms; successful fulfillment is indicated based on verified network state.
 - OPEN: request delivery by address, notification, identifier and authentication, expiry, withdrawal, single-use fulfillment and the W04.1 settlement and protocol conditions. Existing network support is not assumed.
+
+### W04.3 – Receive menu exclusively for shared-levy payment requests
+2026-12-15 · ACCEPTED (wallet workflow design direction; ECO-R004 protocol integration remains unapproved) · Source: project owner's clarification that there is no separate ordinary receive action or ordinary payment request.
+
+- For an ordinary transfer, the sender transfers funds to the address; the recipient does not need to create a request or approve the transfer. The incoming transaction and credit appear under the network rules.
+- The wallet's “Receive” action is used exclusively to initiate a shared-levy payment request addressed to the actual payer, as described in W04.1–W04.2.
+- There is no separate ordinary payment request option in this menu. The earlier parallel ordinary-request proposal in the first bullet of W04.1 is SUPERSEDED.
+- The M01 ordinary sending and settlement rule remains unchanged. Actual shared-levy functionality remains contingent on ECO-R004 integration approval and network support.
 
 ## W05 – Community settlement
 - BASELINE: equal and time-proportional shares; fee-free payment of the designated community share.

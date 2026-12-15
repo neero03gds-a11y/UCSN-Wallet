@@ -113,7 +113,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 ### W04.1 – Fizetési kérelem megosztott jutalékkal
 2026-12-15 · PROPOSED (tárcafunkció ötlete, protokollintegráció nem jóváhagyott) · Forrás: projektgazdai felvetés a Fogadás menüben létrehozható fizetési kérelemről; [ECO-R004 – Közösen vállalt közösségi jutalék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md).
 
-- A Fogadás menüben a normál fizetési kérelem mellett legyen lehetőség olyan kérelem előkészítésére, amely önkéntesen megosztott közösségi jutalékot ajánl a fizető félnek.
+- SUPERSEDED (W04.3 – csak a normál kérelem párhuzamos lehetősége): a Fogadás menüben a normál fizetési kérelem mellett legyen lehetőség olyan kérelem előkészítésére, amely önkéntesen megosztott közösségi jutalékot ajánl a fizető félnek.
 - ÖTLET: a fogadó megadja a kért összeget és a vállalt jutalékarányt (pl. 50/50); a kérelem címzettje, vagyis a leendő küldő a feltételeket, a saját teljes terhelését és a fogadó nettó jóváírását előre látja. Mindkét fél saját hozzájárulását külön jóváhagyja; a küldő elutasíthatja a kérelmet.
 - Az ECO-R004 szemléltető bruttó modellje szerint T=1000 UCSN, r=0,5%, a két fél egyenlő arányú hozzájárulásával a teljes jutalék 5 UCSN, a küldő jutalékrésze 2,5 UCSN, a fogadóé 2,5 UCSN. A küldő teljes terhelése 1002,5 UCSN + U (ha van külön üzemeltetési díj), a fogadó nettó jóváírása 997,5 UCSN. A teljes közösségi jutalék nem csökken.
 - NYITOTT: a kérelem nettó vagy bruttó összegének jelentése, jutalékkulcs és arány kezelése, külön üzemeltetési díj viselése, kerekítés, lejárat, visszavonás, referenciaforgalom és jogosultsági következmények, mindkét fél jóváhagyásának protokollszintű atomi elszámolása.
@@ -127,6 +127,14 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 3. A tényleges küldő a saját tárcájában fogadja a kérelmet, áttekinti a fogadó névjegyét, az összeget, a jutalékmegosztást és a teljes terhelést (W03, W04.1), majd jóváhagyhatja vagy elutasíthatja.
 4. A fizető jóváhagyása után a saját tárcájából indul a fizetési tranzakció. A hálózat mindkét fél hozzájárulását ellenőrizve, a jóváhagyott feltételek szerint számolja el a fizetést és a jutalékot; sikeres teljesítés az igazolt hálózati állapot alapján jelezhető.
 - NYITOTT: a kérelem címre történő továbbításának módja, értesítése, azonosítója és hitelesítése, lejárata, visszavonása, egyszeri teljesíthetősége, valamint a W04.1 szerinti elszámolási és protokollfeltételek. Nem feltételezünk meglévő hálózati támogatást.
+
+### W04.3 – A Fogadás menü kizárólag megosztott jutalékú fizetési kérelem
+2026-12-15 · ACCEPTED (tárca munkafolyamatának tervezési iránya; az ECO-R004 protokollintegráció továbbra sem jóváhagyott) · Forrás: projektgazdai pontosítás, hogy nincs külön normál fogadási művelet vagy normál fizetési kérelem.
+
+- Normál átutalás esetén a küldő a címre utal; a fogadónak nem kell kérelmet létrehoznia vagy az utalást jóváhagynia. A beérkező tranzakció és jóváírás a hálózati szabályok szerint jelenik meg.
+- A tárca „Fogadás” művelete kizárólag a W04.1–W04.2 szerinti, a tényleges fizető címére küldött megosztott jutalékú fizetési kérelem indítására szolgál.
+- Nincs külön normál fizetési kérelem opció ebben a menüben. A W04.1 első pontjának korábbi, párhuzamos normál kérelemre vonatkozó elképzelése SUPERSEDED.
+- Az M01 normál küldési és elszámolási szabálya változatlan. A megosztott jutalék tényleges alkalmazása továbbra is az ECO-R004 integrációs jóváhagyásától és hálózati támogatásától függ.
 
 ## W05 – Közösségi elszámolás
 - ALAP: egyenlő és időarányos részesedés, a közösségi hányad kifizetése díjmentes.
