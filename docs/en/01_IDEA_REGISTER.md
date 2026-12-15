@@ -166,7 +166,17 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - **Trust index.** At least one transfer between the voting and rated wallets must already have completed. A request, hold or pending transfer alone is insufficient.
 - **Revision.** A voting wallet may have one valid vote of each type per rated wallet. A newly accepted response replaces the previous one of the same type. Additional transfers carry no extra voting weight. The [two percentage tallies](#w03-7) remain independent.
 - **Implementation.** The [lab](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) already stores votes by type, rated wallet and voting wallet. Sequence numbers retain the latest accepted response. Checks for activity and completed transfers are pending.
-- **Open details.** How should activity and completed transfers be proven? Reuse of the M05 economic activity rule is undecided. Inactivity, profile revisions, withdrawal, minimum participation and ties still require policy decisions.
+- [W03.14](#w03-14) defines the activity rule. Profile changes, withdrawal, minimum participation and ties remain open.
+
+<a id="w03-14"></a>
+### W03.14 – How activity affects voting
+2026-12-15 · ACCEPTED · Project owner decision · [WQ01](06_QUESTIONS.md#wq01)
+
+- **Data verification.** Apply M05 to the activity requirement in [W03.13](#w03-13). After 30 continuous days without owner-initiated economic activity, the wallet loses the ability to cast or revise data verification votes until activity resumes. An automatic community credit alone does not count as owner activity.
+- **Existing votes.** Inactivity alone leaves previously accepted votes valid and included in the tallies. The effect of a contact card revision is tracked separately ([WQ02](06_QUESTIONS.md#wq02)).
+- **Reactivation.** Data verification rights return automatically when the network confirms renewed economic activity by the owner. An M03 time-based economic exclusion restricts neither type of vote.
+- **Trust votes.** At least one completed transfer between the voting and rated wallets is still required. The 30-day condition applies only to data verification.
+- **Implementation.** The [eligibility overview](#w05-2) should distinguish voting rights from redistribution eligibility. [WQ15](06_QUESTIONS.md#wq15) tracks network evidence of owner activity, verification of the time boundary and proof of a completed transfer. The wallet shows unknown status separately.
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display

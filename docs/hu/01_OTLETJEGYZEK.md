@@ -166,7 +166,17 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - **Bizalmi index.** A szavazó és az értékelt tárca között legalább egy utalásnak már teljesülnie kellett. A puszta fizetési kérelem, a foglalás és a függő utalás önmagában nem elegendő.
 - **Módosítás.** Minden szavazó tárcának ugyanarra az értékelt tárcára típusonként egy érvényes szavazata lehet. Az újonnan elfogadott válasz az adott típus előző válaszát váltja fel. Több utalás sem növeli a szavazati súlyt. A [két százalékos összesítés](#w03-7) független marad.
 - **Megvalósítás.** A [laborban](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) a szavazatok tárolása már típus, értékelt tárca és szavazó szerint történik. A sorrendszám alapján a legutóbbi elfogadott válasz marad érvényben. Az aktivitás és a teljesült utalás ellenőrzése még fejlesztési feladat.
-- **Nyitott részletek.** Hogyan igazoljuk az aktivitást és a teljesült utalást? Az M05 gazdasági aktivitási szabályának átvételéről nincs döntés. Tisztázandó az inaktívvá válás, a profilfrissítés, a visszavonás, a minimumrészvétel és a döntetlen kezelése.
+- Az aktivitás szabályát a [W03.14](#w03-14) rögzíti. A profilváltozás, a visszavonás, a minimumrészvétel és a döntetlen kezelése még nyitott.
+
+<a id="w03-14"></a>
+### W03.14 – Az aktivitás hatása a szavazásra
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ01](06_KERDESEK.md#wq01)
+
+- **Adathitelesítés.** A [W03.13](#w03-13) szerinti aktivitást az M05 alapján állapítjuk meg. Folyamatos 30 napos tulajdonosi gazdasági inaktivitás után az új adathitelesítési szavazat leadása és a korábbi módosítása szünetel. Az automatikus közösségi jóváírás önmagában nem számít tulajdonosi aktivitásnak.
+- **Korábbi szavazatok.** Az inaktivitás önmagában nem érvényteleníti a már elfogadott szavazatokat. Az összesítésekben továbbra is szerepelnek. A névjegy változásának hatását külön vizsgáljuk ([WQ02](06_KERDESEK.md#wq02)).
+- **Újraaktiválás.** Amint a hálózat ismét tulajdonosi gazdasági aktivitást igazol, az adathitelesítési jogosultság automatikusan helyreáll. Az M03 szerinti időarányos gazdasági kizárás egyik szavazási jogosultságot sem korlátozza.
+- **Bizalmi szavazat.** Továbbra is legalább egy korábban teljesült utalás szükséges az értékelt és a szavazó tárca között. Az adathitelesítés 30 napos feltétele erre nem vonatkozik.
+- **Megvalósítás.** A [jogosultsági nézet](#w05-2) külön mutassa a szavazási lehetőségeket és a visszaosztási jogosultságot. Az aktivitást igazoló hálózati események, az időhatár ellenőrzése és a teljesült utalás bizonyítása [WQ15](06_KERDESEK.md#wq15) feladata. A tárca az ismeretlen állapotot külön jelzi.
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés

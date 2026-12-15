@@ -4,7 +4,7 @@
 
 2026-12-15 · A projektgazda által elfogadott WS01–WS10 munkaterv. A részfeladatok és lezárási próbák tervezési javaslatok. A Wallet jelenleg dokumentációs szakaszban van. Az alkalmazás fejlesztése és a fork külön döntést igényel.
 
-**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. Következő döntés az [adathitelesítési aktivitás](06_KERDESEK.md#wq01). Ezzel párhuzamosan a nyilvános profil mezőlistája és a jogosultsági nézet vázlata a Coin módosítása nélkül tervezhető.
+**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. [WQ01](06_KERDESEK.md#wq01) lezárva. A következő döntés a névjegy módosításának hatása a hitelesítésre ([WQ02](06_KERDESEK.md#wq02)). Ezzel párhuzamosan a nyilvános profil mezőlistája és a jogosultsági nézet vázlata a Coin módosítása nélkül tervezhető.
 
 | Sprint | Feladat | Állapot | Coin-függőség |
 |---|---|---|---|
@@ -28,7 +28,7 @@
 <a id="ws01"></a>
 ## WS01 · Követelmények és nyitott kérdések
 
-[W01](01_OTLETJEGYZEK.md#w01) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W08.2](01_OTLETJEGYZEK.md#w08-2) · [WQ01](06_KERDESEK.md#wq01) · [WQ02](06_KERDESEK.md#wq02) · [WQ03](06_KERDESEK.md#wq03) · [WQ04](06_KERDESEK.md#wq04) · [WQ18](06_KERDESEK.md#wq18)
+[W01](01_OTLETJEGYZEK.md#w01) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W08.2](01_OTLETJEGYZEK.md#w08-2) · [WQ01](06_KERDESEK.md#wq01) · [WQ02](06_KERDESEK.md#wq02) · [WQ03](06_KERDESEK.md#wq03) · [WQ04](06_KERDESEK.md#wq04) · [WQ18](06_KERDESEK.md#wq18)
 
 Különítsük el az elfogadott elveket, a javaslatokat és a prototípus eredményeit. Határozzuk meg az első tesztkiadás funkcióit és az elhalasztható elemeket.
 
@@ -73,7 +73,7 @@ Cím vagy QR megadása után mutassuk az összeget, a jutalékot, az esetleges U
 <a id="ws06"></a>
 ## WS06 · Nyilvános profil és közösségi értékelés
 
-[W03](01_OTLETJEGYZEK.md#w03) · [W03.7](01_OTLETJEGYZEK.md#w03-7) · [W03.8](01_OTLETJEGYZEK.md#w03-8) · [W03.9](01_OTLETJEGYZEK.md#w03-9) · [W03.10](01_OTLETJEGYZEK.md#w03-10) · [W03.11](01_OTLETJEGYZEK.md#w03-11) · [W03.12](01_OTLETJEGYZEK.md#w03-12) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W06.1](01_OTLETJEGYZEK.md#w06-1) · [WQ14](06_KERDESEK.md#wq14) · [WQ15](06_KERDESEK.md#wq15) · [WQ16](06_KERDESEK.md#wq16)
+[W03](01_OTLETJEGYZEK.md#w03) · [W03.7](01_OTLETJEGYZEK.md#w03-7) · [W03.8](01_OTLETJEGYZEK.md#w03-8) · [W03.9](01_OTLETJEGYZEK.md#w03-9) · [W03.10](01_OTLETJEGYZEK.md#w03-10) · [W03.11](01_OTLETJEGYZEK.md#w03-11) · [W03.12](01_OTLETJEGYZEK.md#w03-12) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W06.1](01_OTLETJEGYZEK.md#w06-1) · [WQ14](06_KERDESEK.md#wq14) · [WQ15](06_KERDESEK.md#wq15) · [WQ16](06_KERDESEK.md#wq16)
 
 A Profil menüből szerkeszthető névjegy közzétételi költségét a közzétevő viseli. A cím megadására az Infó lekérés gomb jelenik meg. A Vélemény alatt külön kezeljük az adategyezést és a bizalmat. Az adományozás normál utalás a szervezet által közzétett címre.
 
@@ -128,9 +128,9 @@ A [W05.2](01_OTLETJEGYZEK.md#w05-2) szerinti összesítés a tárcában lesz el�
 
 | Művelet | Mit kell megmutatni a felhasználónak? | Még tisztázandó |
 |---|---|---|
-| Adathitelesítés | Aktív tárca szükséges. A felek között nem kell korábbi utalás. | Az aktivitás meghatározása és igazolása |
+| Adathitelesítés | 30 nap folyamatos gazdasági inaktivitás után a szavazás és a módosítás szünetel. Új aktivitáskor automatikusan helyreáll. M03 alatt is elérhető aktív tárcával, korábbi közös utalás nélkül. | [W03.14](01_OTLETJEGYZEK.md#w03-14) · Hálózati igazolás ([WQ15](06_KERDESEK.md#wq15)) |
 | Bizalmi szavazat | A két tárca között legalább egy teljesült utalás szükséges. A függő tétel még nem elég. | A teljesítés hálózati igazolása |
-| Szavazat módosítása | Típusonként és tárcapáronként egy válasz számít. Az új elfogadott válasz felváltja a régit. | Inaktivitás és profilváltozás hatása |
+| Szavazat módosítása | Tárcapáronként és típusonként az utolsó elfogadott válasz számít. Az inaktivitás önmagában nem törli a korábbi szavazatot. | Névjegyváltozás hatása ([WQ02](06_KERDESEK.md#wq02)) |
 | Közösségi visszaosztás | M05 szerint 30 nap folyamatos gazdasági inaktivitás után szünetel. Meg kell jeleníteni az esetleges M03 kizárást is. | Határidő és állapot az API-ból |
 | Profil közzététele és frissítése | A közzétevő viseli az adatköltséget. | Díjelőnézet és elérhető fedezet |
 | Megosztott jutalékú kérelem | A hálózati támogatás és a fizető jóváhagyása külön feltétel. | ECO-R004 és az elérhetetlenség jelzése |
@@ -144,5 +144,6 @@ Változáskor frissítsük mindkét nyelven a sprint állapotát, az érintett W
 | Dátum | Sprint | Eredmény | Következő lépés |
 |---|---|---|---|
 | 2026-12-15 | WS01 | Önálló munkaterv, 24 kérdés és első jogosultsági lista elkészült. | WQ01, WQ02 és WQ03 tisztázása, majd WQ04 szerinti kiadási határok. |
+| 2026-12-15 | WS01 | [WQ01](06_KERDESEK.md#wq01) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · Az aktivitási szabály elfogadva. Hálózati igazolás és próba még szükséges. | [WQ02](06_KERDESEK.md#wq02) · A névjegyfrissítés hatása a hitelesítésre. |
 
 Áttekintett források · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)
