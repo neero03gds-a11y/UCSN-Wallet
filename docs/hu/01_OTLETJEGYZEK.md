@@ -1,26 +1,34 @@
 # UCSN-Wallet – ötlet- és követelményjegyzék
 
+[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Kérdésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
+
+**2026. december 15.** A két külön értékelésnél a [W03.5](#w03-5) és [W03.7](#w03-7), a Fogadás menünél a [W04.3](#w04-3), a tárcaalapnál a [W08.2](#w08-2) az irányadó. A korábbi alternatívák előzményként olvashatók. A [W04.4](#w04-4) a díj megjelenítését és mérését határozza meg. Az [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és a [pótdíj képlete](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q39) nyitott.
+
 2026-12-14 · frissítve: 2026-12-15 · W-IDEAS-001 · élő tervezési jegyzék, nem protokollspecifikáció.
 
 Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó javaslat; NYITOTT = még nincs végleges döntés; ELVETETT = nem tervezendő újra; HALASZTVA = későbbi kutatás.
 
+<a id="w01"></a>
 ## W01 – Önállóság és tulajdon
 - ALAP: kizárólagos tulajdonosi rendelkezés; külső fél nem költhet a tulajdonos helyett.
 - ALAP: tulajdonos által kezdeményezett automatizálás megengedett; nincs általános okosszerződésre utaltság.
 - ELVETETT: tárcakapacitás-plafon, minimális egyenlegkövetelmény, tartási díj és inaktivitás miatti vagyonelvonás (G01/M05).
 - ÖTLET (2026-12-14): egyetlen egységes tárcatechnológia; elkülönített, visszavonható helyi beállítások és szerepkörök. Az egységes tárca elvét a W03.1 döntés megerősítette.
 
+<a id="w02"></a>
 ## W02 – Tárcaazonosítás és kulcskezelés
 - ALAP: általános felhasználói személyazonosítás nem kötelező; szerepköri hitelesítés elkülönítve.
 - NYITOTT: konszenzusszinten igazolható tárcalétrehozás, tárcaazonosító és címek kapcsolata, több cím, helyreállítás, címadatvédelem, aláírási séma.
 - ÖTLET: HD kulcskezelés, titkosított helyi tárolás, biztonsági mentés, helyi biometrikus vagy PIN-védelem, QR-címzés, címjegyzék; szabványok és kompatibilitás vizsgálandó.
 
+<a id="w03"></a>
 ## W03 – Tárcastátuszok
 - ALAP: azonos alapvető gazdasági jogok minden szereplőnek; a státusz nem kiváltság.
 - ÖTLET: normál, vállalati, szervezeti, segélyfogadói, állami, bányászati és hitelesítői szerepek; adományozó mint megjeleníthető tevékenység, nem külön gazdasági jogosultság.
 - NYITOTT: egy tárca több szerepe, felvétel, váltás, visszavonás, hitelesítési bizonyíték, nyilvános és helyi adatok határa. A szerepek felsorolása nem elfogadott végleges típuslista.
 - ALAP: önkéntes állami részvétel, kötelező GDP-arányos hozzájárulás nélkül (G15).
 
+<a id="w03-1"></a>
 ### W03.1 – Egységes tárca, nyilvános státusz és közösségi hitelesítés
 2026-12-15 · ACCEPTED (tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai döntés a tárca ötletgyűjtése során.
 
@@ -32,6 +40,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: a státuszok pontos listája és többes használata, az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
+<a id="w03-2"></a>
 ### W03.2 – Fogadói névjegykártya és közösségi bizalmi állapot
 2026-12-15 · PROPOSED → ACCEPTED (projektgazdai jóváhagyás, 2026-12-15; tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai ötlet a cím megadásakor megjelenő fogadói névjegyről és közösségi bizalomról.
 
@@ -42,6 +51,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ÖTLET: a névjegyen különbözzön az aktív hitelesítés, a még nem hitelesített állapot, a megvont közösségi bizalom és a nem elérhető/frissíthető állapot; a bizalom megvonása önmagában nem korlátozza a tulajdonosi rendelkezést. A profil nélküli cím továbbra is használható.
 - NYITOTT: cím–profil feloldás és bizonyítható összerendelés, adatok aktualitása, a hitelesítők jogosultsága és egyedisége, az aktív és visszavont hitelesítések számlálása, a közösségi bizalom megszerzésének és megvonásának feltételei, valamint a hiteles állapot hálózati lekérdezése. A bizalmi jelzés nem fizetési garancia.
 
+<a id="w03-3"></a>
 ### W03.3 – Közösségi hitelesítés szavazati többlettel
 > Pontosítva a W03.5 döntésben: a közzétett adatok hitelesítése és a megbízhatóság értékelése különválik. A történeti szöveg megmarad.
 
@@ -53,6 +63,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: a szavazásra jogosultak köre, a szavazatok súlya és érvényessége, minimum részvétel, esetleges minősített többség, szavazat módosítása/visszavonása, szavazási időablak vagy folyamatos értékelés, a döntetlen és a korábban még nem hitelesített profil ellenzői többségének kezelése. A bizalom megvonása és az egyes szavazatok visszavonása külön fogalom.
 - A hitelesítési állapot tájékoztatás; a W03.1–W03.2 szerinti egységes tárca és tulajdonosi rendelkezés elve változatlan.
 
+<a id="w03-4"></a>
 ### W03.4 – Közösségi bizalmi index
 > Részben SUPERSEDED a W03.5 döntés szerint: a hitelesítési jelzés kiváltása elvetve; az önálló bizalmi index és a nyitott képletjavaslat megmarad. A történeti szöveg megmarad.
 
@@ -64,6 +75,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: az index végleges képlete, skálája, szavazatok súlya és időbeli kezelése, valamint hogy a W03.1–W03.3 hitelesítési jelzése teljesen megszűnjön-e vagy külön bizonyítékként megmaradjon. A W03.3 többségi elv és a W03.4 index viszonyáról még nincs végleges döntés.
 - A bizalmi index tájékoztatási célú; nem ad külön gazdasági jogosultságot és nem korlátozza a tulajdonosi rendelkezést.
 
+<a id="w03-5"></a>
 ### W03.5 – Adathitelesítés és bizalmi index különválasztása
 2026-12-15 · ACCEPTED (tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai pontosítás a két fogalom eltérő jelentéséről.
 
@@ -75,6 +87,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: az ellenőrizhető források és egyezés kritériumai, a hitelesítés hatóköre és aktualitása, a tárcacímhez való bizonyítható összerendelés, a hitelesítési és bizalmi szavazatok jogosultsági/felülvizsgálati feltételei, illetve a bizalmi index képlete és skálája.
 - Az egységes tárca, az általános személyazonosítás önkéntessége és a tulajdonosi rendelkezés változatlan. A W03.4 hitelesítési jelzés kiváltására vonatkozó alternatívája e döntéssel SUPERSEDED; a számszerű bizalmi index ötlete megmarad.
 
+<a id="w03-6"></a>
 ### W03.6 – Fogadói névjegy egyszerű megjelenítése
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfelület) · Forrás: projektgazdai jóváhagyás a W03.5 szemléltető névjegyre.
 
@@ -83,6 +96,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A nyilvános források és csatolt információk a névjegyen megnyithatók.
 - A mintában szereplő név és számok (Minta Kft., 24 hitelesítő, 91,4/100, 140 értékelés) illusztrációk; nem valós adatok, követelmények vagy végleges indexskála. Az adatszerkezet, megjelenési részletek, indexképlet és állapotok kezelésének szabályai nyitottak.
 
+<a id="w03-7"></a>
 ### W03.7 – Egyszerű, százalékos szavazati arányok
 2026-12-15 · ACCEPTED (tárcatervezési számítási elv, nem végleges protokollszabály) · Forrás: projektgazdai döntés az egyszerű, százalékos szavazatösszesítésről.
 
@@ -93,6 +107,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - Példa (illusztráció): adathitelesítésnél 24/25 = 96% egyezést megerősítő; bizalmi értékelésnél 128/140 = 91,43% megbízhatónak ítélő. A két százalék nem vonható össze.
 - NYITOTT: a jogosult szavazók köre, a szavazatok érvényessége, módosítása, visszavonása, esetleges minimum részvétel, adathitelesítés pontos állapotváltása és a hálózati megvalósítás. Az egyszerű százalékos összesítéshez nem tervezünk összetett pontozást.
 
+<a id="w03-8"></a>
 ### W03.8 – Vélemény gomb a fogadói névjegyen
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai döntés a feladó névjegyről indítható hitelesítéséről és szavazásáról.
 
@@ -102,6 +117,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ÖTLET: egyértelmű jóváhagyás után jelenjen meg a feladó leadott véleménye és – a hálózati elfogadást követően – a frissített összesítés. Az utalás és a véleményezés két külön művelet.
 - NYITOTT: a tényleges szavazási jogosultság, esetleges tranzakcióhoz vagy időhöz kötöttség, módosítás/visszavonás, hitelesítési bizonyíték, aláírás és a hálózati rögzítés módja. A gomb helye nem dönt a jogosultsági szabályokról.
 
+<a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
 - ALAP: M01 szerint a címzett a szánt összeget kapja, a küldő viseli a jutalékot és az esetleges külön üzemeltetési díjat; az M06/M10 egységes/dinamikus díj modellirány még vizsgálandó.
@@ -110,6 +126,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ALAP: M05 30 napos tulajdonosi inaktivitás után jogosultságszünet; automatikus közösségi jóváírás nem tulajdonosi aktivitás. Új aktivitás esetén helyreállhat, ha nincs fennmaradó kizárás.
 - ÖTLET: a tárca jelenítse meg a referenciaforgalmat, jogosultságot, kizárási időt, megszerzett és kifizetett közösségi járandóságokat; ezek hiteles forrása a hálózat, nem a helyi alkalmazás.
 
+<a id="w04-1"></a>
 ### W04.1 – Fizetési kérelem megosztott jutalékkal
 2026-12-15 · PROPOSED (tárcafunkció ötlete, protokollintegráció nem jóváhagyott) · Forrás: projektgazdai felvetés a Fogadás menüben létrehozható fizetési kérelemről; [ECO-R004 – Közösen vállalt közösségi jutalék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md).
 
@@ -119,6 +136,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: a kérelem nettó vagy bruttó összegének jelentése, jutalékkulcs és arány kezelése, külön üzemeltetési díj viselése, kerekítés, lejárat, visszavonás, referenciaforgalom és jogosultsági következmények, mindkét fél jóváhagyásának protokollszintű atomi elszámolása.
 - Az elfogadott M01 alapértelmezés (küldő fizeti a teljes jutalékot, a fogadó a szánt összeget kapja) nem változik. A megosztott jutalék csak az ECO-R004 külön jóváhagyását és szükséges hálózati támogatását követően válhat működő tárcafunkcióvá.
 
+<a id="w04-2"></a>
 ### W04.2 – Címzett fizetési kérelem és jóváhagyás
 2026-12-15 · ACCEPTED (tárca munkafolyamatának tervezési iránya; az ECO-R004 protokollintegráció továbbra sem jóváhagyott) · Forrás: projektgazdai pontosítás a megosztott jutalékú fizetési kérelem elküldéséről és teljesítéséről.
 
@@ -128,6 +146,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 4. A fizető jóváhagyása után a saját tárcájából indul a fizetési tranzakció. A hálózat mindkét fél hozzájárulását ellenőrizve, a jóváhagyott feltételek szerint számolja el a fizetést és a jutalékot; sikeres teljesítés az igazolt hálózati állapot alapján jelezhető.
 - NYITOTT: a kérelem címre történő továbbításának módja, értesítése, azonosítója és hitelesítése, lejárata, visszavonása, egyszeri teljesíthetősége, valamint a W04.1 szerinti elszámolási és protokollfeltételek. Nem feltételezünk meglévő hálózati támogatást.
 
+<a id="w04-3"></a>
 ### W04.3 – A Fogadás menü kizárólag megosztott jutalékú fizetési kérelem
 2026-12-15 · ACCEPTED (tárca munkafolyamatának tervezési iránya; az ECO-R004 protokollintegráció továbbra sem jóváhagyott) · Forrás: projektgazdai pontosítás, hogy nincs külön normál fogadási művelet vagy normál fizetési kérelem.
 
@@ -136,6 +155,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - Nincs külön normál fizetési kérelem opció ebben a menüben. A W04.1 első pontjának korábbi, párhuzamos normál kérelemre vonatkozó elképzelése SUPERSEDED.
 - Az M01 normál küldési és elszámolási szabálya változatlan. A megosztott jutalék tényleges alkalmazása továbbra is az ECO-R004 integrációs jóváhagyásától és hálózati támogatásától függ.
 
+<a id="w04-4"></a>
 ### W04.4 – Feltételes tranzakciós üzemeltetési díj
 2026-12-15 · ACCEPTED (mérési és megjelenítési követelmény, nem végleges díjalgoritmus) · Forrás: projektgazdai döntés és [UCSN-Coin M10/G12 teszthálózati költségmérés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-testnet-miner-cost).
 
@@ -143,26 +163,31 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A tárca az esetleges külön üzemeltetési díjat a közösségi jutaléktól elkülönítve, a teljes terhelésbe beleértve mutassa meg még a tranzakció jóváhagyása előtt. A számítás hiteles forrása a hálózat. A megosztott jutalékú fizetési kérelem esetleges külön díjviselése W04.1 szerint nyitott.
 - A mérési eredmény, díjképlet és paraméterek még nem állnak rendelkezésre; a tárca nem határoz meg önálló díjat.
 
+<a id="w05"></a>
 ## W05 – Közösségi elszámolás
 - ALAP: egyenlő és időarányos részesedés, a közösségi hányad kifizetése díjmentes.
 - NYITOTT: G09 egyéni 30 napos kifizetési esedékessége a korábbi alapváltozat; nem tekintendő végleges technológiai előírásnak.
 - ÖTLET: M06 december 9-i folyamatos követelésalapú elszámolás, részfizetés, tárcalétrehozási sorrend, lezárt listájú időablakos kiosztás; PROPOSED, nincs formálisan véglegesítve. A megszerzett és elkölthető összegek elkülönítendők; pontos időablak és kerekítés nyitott.
 - ALAP: az M06 hálózati 30 napos gazdasági ciklus és a 210 000 blokkos kibocsátási kiinduló ciklus nem azonos a tárcakifizetéssel vagy M05 aktivitási ablakkal.
 
+<a id="w06"></a>
 ## W06 – Segélyezés és hitelesítés
 - ALAP: önkéntes adományozás, nincs automatikus külön jutalom vagy kiváltság; egységes gazdasági feltételek.
 - ÖTLET: hitelesített segélykérők és szervezetek kereshető vagy megosztható profilja, adományfogadás, átlátható támogatási előzmények, önkéntes felhasználási beszámoló.
 - NYITOTT: személyes adatok köre, tárolási hely, tulajdonosi hozzájárulás és szerepköri bizonyítékok.
 
+<a id="w07"></a>
 ## W07 – Beállítások és automatizálás
 - ÖTLET: alapértelmezett jutalékválasztás, címjegyzék, értesítések, időzített vagy ismétlődő tulajdonosi utalások, jóváhagyási és visszavonási lehetőség.
 - NYITOTT: offline alkalmazás esetén időzítés, aláírás és végrehajtási feltételek; nincs külső rendelkezési jog.
 
+<a id="w08"></a>
 ## W08 – Felület, platformok és modulok
 - ÖTLET: mobil (iOS, Android) és asztali (macOS, Windows, Linux) célplatformok; végleges platformlista és sorrend nyitott.
 - ÖTLET: meglévő nyílt forrású tárcafelület és kulcskezelés adaptációja; saját UCSN-adapter és közös SDK/API.
 - ÖTLET: fejlesztői/diagnosztikai tárca külön szerepben; hálózati állapot és bizonyíték ellenőrzése.
 
+<a id="w08-1"></a>
 ### W08.1 – Meglévő tárcából kiinduló tervezés
 2026-12-15 · ACCEPTED (tervezési irány, nem végleges technológiai választás) · Forrás: projektgazdai döntés, hogy a tárca tervezése egy meglévő tárcából induljon ki.
 
@@ -171,6 +196,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A meglévő funkciókhoz illesszük a W03 szerinti egységes tárcaprofilt, fogadói névjegyet, adathitelesítést és bizalmi indexet, valamint az UCSN gazdasági és segélyezési funkcióit.
 - A kód tényleges újrahasználatát a licenc, biztonság, karbantarthatóság és hálózati kompatibilitás vizsgálata előzi meg. A dokumentációs szakaszban továbbra sincs fork vagy implementáció; a fejlesztés megkezdése külön egyeztetendő.
 
+<a id="w08-2"></a>
 ### W08.2 – Cake Wallet elsődleges alap és Apple-kiadás
 2026-12-15 · ACCEPTED (kiválasztási és munkaszervezési irány, nem igazolt kompatibilitás vagy kész kiadás) · Forrás: projektgazdai jóváhagyás a [W-R001 vizsgálat](04_TOEBBPLATFORMOS_TARCAALAP_VIZSGALAT.md) eredményére és jelzett Apple-kiadási lehetőségére.
 
@@ -179,6 +205,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A projektgazda jelezte, hogy az Apple-platformokra történő kiadást maga is meg tudja valósítani. Ez későbbi munkaszervezési lehetőség, nem megtörtént kiadás, aláírás vagy jóváhagyás.
 - A dokumentációs szakasz egyelőre nem változik: nincs fork vagy alkalmazásimplementáció; a fejlesztés indítása és a tényleges platformkiadás külön egyeztetendő.
 
+<a id="w09"></a>
 ## W09 – Későbbi integrációk
 - HALASZTVA: külön logikai kommunikációs csatorna, láncon kívüli titkosított üzenetek, külön kommunikációs kulcsok.
 - HALASZTVA: szolgáltatófüggetlen UCSN API/SDK, Revolut és más pénzügyi szolgáltatók, Open Banking és fiat/kripto átváltás (POST-R001). Nincs igazolt partnerkapcsolat vagy támogatás.

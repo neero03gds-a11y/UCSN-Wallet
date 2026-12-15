@@ -1,5 +1,7 @@
 # W-R001 – Többplatformos tárcaalap kiválasztása
 
+[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Kérdésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
+
 2026-12-15 · PROPOSED · forráskód- és dokumentációalapú előszűrés; nincs fork, fordítás, biztonsági audit vagy tényleges UCSN-integrációs mérés.
 
 > **2026-12-15 – Projektgazdai jóváhagyás (W08.2):** a javasolt sorrend elfogadva; Cake Wallet az elsődleges kiindulási alap, a tényleges integráció feltétele továbbra is a kompatibilitási és licencvizsgálat. A vizsgálat nem minősül igazolt kompatibilitásnak.

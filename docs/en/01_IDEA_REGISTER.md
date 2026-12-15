@@ -1,26 +1,34 @@
 # UCSN-Wallet – ideas and requirements register
 
+[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
+
+**15 December 2026.** The current design follows [W03.5](#w03-5) and [W03.7](#w03-7) for separate data verification and trust votes, [W04.3](#w04-3) for Receive and [W08.2](#w08-2) for the primary candidate. Earlier alternatives remain for history. [W04.4](#w04-4) defines display and measurement. [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) and the [supplementary fee formula](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q39) remain open.
+
 2026-12-14 · updated: 2026-12-15 · W-IDEAS-001 · living design register, not a protocol specification.
 
 Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN = no final decision; REJECTED = not to be redesigned; DEFERRED = later research.
 
+<a id="w01"></a>
 ## W01 – Autonomy and ownership
 - BASELINE: exclusive owner control; external parties cannot spend on behalf of the owner without owner authorization.
 - BASELINE: owner-initiated automation is permitted; no dependency on general-purpose smart contracts.
 - REJECTED: wallet capacity cap, minimum balance requirement, holding fees and asset confiscation for inactivity (G01/M05).
 - IDEA (2026-12-14): a single common wallet technology; separate revocable local settings and roles. The common wallet principle was confirmed by decision W03.1.
 
+<a id="w02"></a>
 ## W02 – Wallet identity and keys
 - BASELINE: general user identification is not mandatory; role verification is separate.
 - OPEN: consensus-verifiable creation, wallet identity/address relationship, multiple addresses, recovery, address privacy, signature scheme.
 - IDEA: HD keys, encrypted local storage, backups, local biometric/PIN protection, QR addressing and address book; standards and compatibility to be assessed.
 
+<a id="w03"></a>
 ## W03 – Wallet roles
 - BASELINE: equal fundamental economic rights; roles do not confer privilege.
 - IDEA: ordinary, business, organization, aid recipient, state, miner and validator roles; donor as a displayable activity, not a separate economic entitlement.
 - OPEN: multiple roles, enrollment, change, revocation, verification evidence and boundary between public and local data. The list is not an approved final taxonomy.
 - BASELINE: voluntary state participation without mandatory GDP-proportional contribution (G15).
 
+<a id="w03-1"></a>
 ### W03.1 – Common wallet, public status and community verification
 2026-12-15 · ACCEPTED (wallet design direction, not a final protocol rule) · Source: project owner's decision during wallet idea collection.
 
@@ -32,6 +40,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: exact status catalogue and concurrent statuses, data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
 - IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
+<a id="w03-2"></a>
 ### W03.2 – Recipient contact card and community trust status
 2026-12-15 · PROPOSED → ACCEPTED (project owner approval, 2026-12-15; wallet design direction, not a final protocol rule) · Source: project owner's idea for a recipient contact card on address entry and community trust.
 
@@ -42,6 +51,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - IDEA: distinguish active verification, not yet verified, community trust withdrawn, and unavailable/stale status on the card; withdrawal of trust alone does not restrict owner control. An address without a profile remains usable.
 - OPEN: address-to-profile resolution and verifiable binding, data freshness, verifier eligibility and uniqueness, counting active and withdrawn attestations, conditions for granting and withdrawing collective trust, and querying authoritative network state. The trust marker is not a payment guarantee.
 
+<a id="w03-3"></a>
 ### W03.3 – Community verification by voting majority
 > Clarified by decision W03.5: verification of published data and assessment of reliability are separate. Historical text is retained.
 
@@ -53,6 +63,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: voter eligibility, vote weight and validity, minimum participation, possible qualified majority, vote change/withdrawal, voting window or continuous evaluation, treatment of ties and an opposing majority for a profile that has never been verified. Collective withdrawal of trust and withdrawal of individual votes are distinct concepts.
 - Verification status is informational; the common wallet and owner control principles of W03.1–W03.2 remain unchanged.
 
+<a id="w03-4"></a>
 ### W03.4 – Community trust index
 > Partially SUPERSEDED by W03.5: replacing the verification marker is rejected; the separate trust index and open formula proposal remain. Historical text is retained.
 
@@ -64,6 +75,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: final index formula, scale, vote weighting and treatment over time, and whether the W03.1–W03.3 verification marker should disappear entirely or remain as separate evidence. The relationship between the W03.3 majority principle and the W03.4 index is not yet finalized.
 - The trust index is informational; it does not confer special economic entitlements or restrict owner control.
 
+<a id="w03-5"></a>
 ### W03.5 – Separation of data verification and trust index
 2026-12-15 · ACCEPTED (wallet design direction, not a final protocol rule) · Source: project owner's clarification of the distinct meanings of the two concepts.
 
@@ -75,6 +87,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: criteria for verifiable sources and matches, verification scope and freshness, verifiable binding to the wallet address, eligibility/review rules for verification and trust votes, and trust-index formula and scale.
 - The common wallet, optional general identity verification and owner control remain unchanged. The W03.4 alternative of replacing the verification marker is SUPERSEDED by this decision; the numeric trust index idea remains.
 
+<a id="w03-6"></a>
 ### W03.6 – Simple recipient contact card presentation
 2026-12-15 · ACCEPTED (interface design direction, not a finished application interface) · Source: project owner's approval of the illustrative W03.5 card.
 
@@ -83,6 +96,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Public sources and attached information can be opened from the card.
 - The example name and figures (Minta Kft., 24 verifiers, 91.4/100, 140 ratings) are illustrations, not actual data, requirements or a final index scale. The data structure, presentation details, index formula and state-handling rules remain open.
 
+<a id="w03-7"></a>
 ### W03.7 – Simple percentage-based vote ratios
 2026-12-15 · ACCEPTED (wallet design calculation principle, not a final protocol rule) · Source: project owner's decision in favor of simple percentage-based vote totals.
 
@@ -93,6 +107,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Example (illustrative): data verification, 24/25 = 96% confirming a match; trust assessment, 128/140 = 91.43% rating the organization reliable. The two percentages are not combined.
 - OPEN: voter eligibility, vote validity, modification, withdrawal, possible minimum participation, exact data-verification state transitions and network implementation. No complex scoring is planned for the simple percentage tally.
 
+<a id="w03-8"></a>
 ### W03.8 – Opinion button on recipient contact card
 2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's decision enabling the sender to verify and vote from the contact card.
 
@@ -102,6 +117,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - IDEA: following explicit confirmation, display the sender's submitted opinion and, after network acceptance, the updated tally. Sending funds and expressing an opinion are separate operations.
 - OPEN: actual voting eligibility, possible transaction or timing requirements, modification/withdrawal, verification evidence, signing and network recording. The button placement does not determine eligibility rules.
 
+<a id="w04"></a>
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
 - BASELINE: under M01, the recipient receives the intended amount; the sender bears commission and any separate operating fee. The M06/M10 unified/dynamic fee direction remains under study.
@@ -110,6 +126,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - BASELINE: M05 suspends eligibility after 30 days of owner inactivity; automatic community credits are not owner activity. New activity may restore eligibility absent remaining exclusion.
 - IDEA: show reference turnover, eligibility, exclusion duration, accrued and paid community shares; verified network state, not the local app, is authoritative.
 
+<a id="w04-1"></a>
 ### W04.1 – Payment request with shared levy
 2026-12-15 · PROPOSED (wallet feature idea, protocol integration not approved) · Source: project owner's suggestion for payment requests in the Receive menu; [ECO-R004 – Joint community levy](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md).
 
@@ -119,6 +136,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: meaning of net or gross requested amount, levy rate and split handling, separate operating fee liability, rounding, expiry, withdrawal, reference turnover and eligibility implications, protocol-level atomic settlement of both parties' authorizations.
 - The accepted M01 default (sender pays the full levy and recipient receives the intended amount) remains unchanged. Shared levy can become an operational wallet feature only after separate approval of ECO-R004 and necessary network support.
 
+<a id="w04-2"></a>
 ### W04.2 – Addressed payment request and approval
 2026-12-15 · ACCEPTED (wallet workflow design direction; ECO-R004 protocol integration remains unapproved) · Source: project owner's clarification of delivery and fulfillment of a shared-levy payment request.
 
@@ -128,6 +146,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 4. After the payer approves, the payment transaction is initiated from their own wallet. The network verifies both parties' authorizations and settles the payment and levy under the approved terms; successful fulfillment is indicated based on verified network state.
 - OPEN: request delivery by address, notification, identifier and authentication, expiry, withdrawal, single-use fulfillment and the W04.1 settlement and protocol conditions. Existing network support is not assumed.
 
+<a id="w04-3"></a>
 ### W04.3 – Receive menu exclusively for shared-levy payment requests
 2026-12-15 · ACCEPTED (wallet workflow design direction; ECO-R004 protocol integration remains unapproved) · Source: project owner's clarification that there is no separate ordinary receive action or ordinary payment request.
 
@@ -136,6 +155,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - There is no separate ordinary payment request option in this menu. The earlier parallel ordinary-request proposal in the first bullet of W04.1 is SUPERSEDED.
 - The M01 ordinary sending and settlement rule remains unchanged. Actual shared-levy functionality remains contingent on ECO-R004 integration approval and network support.
 
+<a id="w04-4"></a>
 ### W04.4 – Conditional transaction operating fee
 2026-12-15 · ACCEPTED (measurement and display requirement, not a final fee algorithm) · Source: project owner's decision and [UCSN-Coin M10/G12 test-network cost measurement](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-testnet-miner-cost).
 
@@ -143,26 +163,31 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - If a separate operating fee applies, the wallet shows it separately from the community levy, included in total debit before transaction approval. The network is authoritative for the calculation. Responsibility for any separate fee in a shared-levy request remains open under W04.1.
 - Measurement results, fee formula and parameters are not yet available; the wallet does not independently set fees.
 
+<a id="w05"></a>
 ## W05 – Community settlement
 - BASELINE: equal and time-proportional shares; fee-free payment of the designated community share.
 - OPEN: G09 individual staggered 30-day payout dates are the prior baseline, not a final technical requirement.
 - IDEA: December 9 M06 continuous claim-based settlement, partial payments, wallet creation order and time-windowed frozen-list rounds; PROPOSED, not finalized. Separate earned and spendable amounts; exact window and rounding remain open.
 - BASELINE: M06 network-wide 30-day economic cycle and 210,000-block issuance baseline are distinct from wallet payout and M05 activity window.
 
+<a id="w06"></a>
 ## W06 – Aid and verification
 - BASELINE: voluntary donations without automatic special rewards or privileges; common economic terms.
 - IDEA: searchable/shareable verified aid recipient and organization profiles, donation receipt, transparent aid history, voluntary use reports.
 - OPEN: personal data scope, storage location, owner consent and role evidence.
 
+<a id="w07"></a>
 ## W07 – Settings and automation
 - IDEA: default commission choice, address book, notifications, scheduled or recurring owner-directed transfers, authorization and revocation.
 - OPEN: scheduling, signing and execution while the app is offline; no external spending authority.
 
+<a id="w08"></a>
 ## W08 – Interface, platforms and modules
 - IDEA: mobile (iOS, Android) and desktop (macOS, Windows, Linux) targets; final platform list and priority open.
 - IDEA: adapt an existing open-source wallet interface and key management; native UCSN adapter and common SDK/API.
 - IDEA: separate developer/diagnostic wallet role; verification of network state and proofs.
 
+<a id="w08-1"></a>
 ### W08.1 – Design starting from an existing wallet
 2026-12-15 · ACCEPTED (design direction, not a final technology choice) · Source: project owner's decision to start wallet design from an existing wallet.
 
@@ -171,6 +196,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Extend existing functionality with the W03 common wallet profile, recipient contact card, data verification and trust index, and UCSN economic and aid features.
 - Actual code reuse requires prior licensing, security, maintainability and network compatibility assessment. The documentation stage still excludes forking and implementation; beginning development requires a separate decision.
 
+<a id="w08-2"></a>
 ### W08.2 – Cake Wallet as primary base and Apple release
 2026-12-15 · ACCEPTED (selection and work-organization direction, not verified compatibility or a completed release) · Source: project owner's approval of the [W-R001 assessment](04_MULTIPLATFORM_WALLET_BASE_ASSESSMENT.md) and stated Apple publishing capability.
 
@@ -179,6 +205,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - The project owner stated that they can handle publishing for Apple platforms. This is a future work-organization option, not a completed release, signing or approval.
 - The documentation stage remains unchanged for now: no fork or app implementation; beginning development and actual platform releases require separate coordination.
 
+<a id="w09"></a>
 ## W09 – Later integrations
 - DEFERRED: separate logical communications channel, off-chain encrypted messaging, separate communication keys.
 - DEFERRED: provider-independent UCSN API/SDK, Revolut and other financial providers, Open Banking and fiat/crypto conversion (POST-R001). No verified partnership or support.

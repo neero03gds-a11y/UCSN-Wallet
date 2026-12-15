@@ -1,5 +1,7 @@
 # Technology candidates
 
+[Current W08.2 decision](01_IDEA_REGISTER.md#w08-2) · [Compatibility trial](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q65) · [Platforms](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q70)
+
 2026-12-14 · PROPOSED · preliminary ideas; no fork or compatibility measurements.
 
 | Candidate | Potential reuse to investigate |

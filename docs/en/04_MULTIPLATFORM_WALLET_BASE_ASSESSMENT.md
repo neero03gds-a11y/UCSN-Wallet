@@ -1,5 +1,7 @@
 # W-R001 – Selection of a multi-platform wallet base
 
+[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
+
 2026-12-15 · PROPOSED · preliminary source-code and documentation review; no fork, compilation, security audit or actual UCSN integration measurement.
 
 > **2026-12-15 – Project owner approval (W08.2):** the proposed order is accepted; Cake Wallet is the primary starting point, with actual integration still subject to compatibility and licensing assessment. The assessment does not establish verified compatibility.

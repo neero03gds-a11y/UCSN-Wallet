@@ -1,5 +1,7 @@
 # Technológiai jelöltek
 
+[Irányadó W08.2 döntés](01_OTLETJEGYZEK.md#w08-2) · [Kompatibilitási próba](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q65) · [Platformok](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q70)
+
 2026-12-14 · PROPOSED · előzetes ötletlista; nincs forkolás vagy kompatibilitási mérés.
 
 | Jelölt | Vizsgálandó felhasználás |
