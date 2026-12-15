@@ -4,7 +4,7 @@
 
 2026-12-15 · A projektgazda által elfogadott WS01–WS10 munkaterv. A részfeladatok és lezárási próbák tervezési javaslatok. A Wallet jelenleg dokumentációs szakaszban van. Az alkalmazás fejlesztése és a fork külön döntést igényel.
 
-**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). Magánszemélynél a nyilvános profil önkéntes, adathitelesítés és bizalmi index nincs ([W03.17](01_OTLETJEGYZEK.md#w03-17)). A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező. ([W03.18](01_OTLETJEGYZEK.md#w03-18)) A [WQ03](06_KERDESEK.md#wq03) következő kérdése a tárcacím és a saját weboldal kapcsolata. A szavazás további szabályait a [WQ25](06_KERDESEK.md#wq25) alatt vezetjük. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
+**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). Magánszemélynél a nyilvános profil önkéntes, adathitelesítés és bizalmi index nincs ([W03.17](01_OTLETJEGYZEK.md#w03-17)). A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező ([W03.18](01_OTLETJEGYZEK.md#w03-18)). A vállalkozások és segélyszervezetek két azonosítóját külön kérjük ([W03.19](01_OTLETJEGYZEK.md#w03-19)). A [WQ03](06_KERDESEK.md#wq03) alatt még nyitott, hogy mely azonosítók szükségesek a közzétételhez, és szerepeljen-e a tárcacím a saját weboldalon. A szavazás további szabályait a [WQ25](06_KERDESEK.md#wq25) alatt vezetjük. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
 
 | Sprint | Feladat | Állapot | Coin-függőség |
 |---|---|---|---|
@@ -28,7 +28,7 @@
 <a id="ws01"></a>
 ## WS01 · Követelmények és nyitott kérdések
 
-[W01](01_OTLETJEGYZEK.md#w01) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W03.18](01_OTLETJEGYZEK.md#w03-18) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W08.2](01_OTLETJEGYZEK.md#w08-2) · [WQ01](06_KERDESEK.md#wq01) · [WQ02](06_KERDESEK.md#wq02) · [WQ03](06_KERDESEK.md#wq03) · [WQ04](06_KERDESEK.md#wq04) · [WQ18](06_KERDESEK.md#wq18) · [WQ25](06_KERDESEK.md#wq25)
+[W01](01_OTLETJEGYZEK.md#w01) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W03.18](01_OTLETJEGYZEK.md#w03-18) · [W03.19](01_OTLETJEGYZEK.md#w03-19) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W08.2](01_OTLETJEGYZEK.md#w08-2) · [WQ01](06_KERDESEK.md#wq01) · [WQ02](06_KERDESEK.md#wq02) · [WQ03](06_KERDESEK.md#wq03) · [WQ04](06_KERDESEK.md#wq04) · [WQ18](06_KERDESEK.md#wq18) · [WQ25](06_KERDESEK.md#wq25)
 
 Különítsük el az elfogadott elveket, a javaslatokat és a prototípus eredményeit. Határozzuk meg az első tesztkiadás funkcióit és az elhalasztható elemeket.
 
@@ -73,7 +73,7 @@ Cím vagy QR megadása után mutassuk az összeget, a jutalékot, az esetleges U
 <a id="ws06"></a>
 ## WS06 · Nyilvános profil és közösségi értékelés
 
-[W03](01_OTLETJEGYZEK.md#w03) · [W03.7](01_OTLETJEGYZEK.md#w03-7) · [W03.8](01_OTLETJEGYZEK.md#w03-8) · [W03.9](01_OTLETJEGYZEK.md#w03-9) · [W03.10](01_OTLETJEGYZEK.md#w03-10) · [W03.11](01_OTLETJEGYZEK.md#w03-11) · [W03.12](01_OTLETJEGYZEK.md#w03-12) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W03.18](01_OTLETJEGYZEK.md#w03-18) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W06.1](01_OTLETJEGYZEK.md#w06-1) · [WQ14](06_KERDESEK.md#wq14) · [WQ15](06_KERDESEK.md#wq15) · [WQ16](06_KERDESEK.md#wq16) · [WQ25](06_KERDESEK.md#wq25)
+[W03](01_OTLETJEGYZEK.md#w03) · [W03.7](01_OTLETJEGYZEK.md#w03-7) · [W03.8](01_OTLETJEGYZEK.md#w03-8) · [W03.9](01_OTLETJEGYZEK.md#w03-9) · [W03.10](01_OTLETJEGYZEK.md#w03-10) · [W03.11](01_OTLETJEGYZEK.md#w03-11) · [W03.12](01_OTLETJEGYZEK.md#w03-12) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W03.18](01_OTLETJEGYZEK.md#w03-18) · [W03.19](01_OTLETJEGYZEK.md#w03-19) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W06.1](01_OTLETJEGYZEK.md#w06-1) · [WQ14](06_KERDESEK.md#wq14) · [WQ15](06_KERDESEK.md#wq15) · [WQ16](06_KERDESEK.md#wq16) · [WQ25](06_KERDESEK.md#wq25)
 
 A Profil menüből szerkeszthető névjegy közzétételi költségét a közzétevő viseli. A cím megadására az Infó lekérés gomb jelenik meg. A Vélemény alatt külön kezeljük az adategyezést és a bizalmat. Az adományozás normál utalás a szervezet által közzétett címre.
 
@@ -84,6 +84,8 @@ A Profil menüből szerkeszthető névjegy közzétételi költségét a közzé
 **Magánszemély mint szavazó** — Egy magánszemély teljesült utalás után értékelhesse a támogatott segélyszervezet megbízhatóságát. Ugyanez az utalás ne tegye értékelhetővé a magánszemélyt.
 
 **Források ellenőrzése** — Forrás nélkül egyik szervezeti státuszú névjegyet se lehessen közzétenni. Magánszemélynél ne legyen ilyen feltétel. Próbáljuk ki a hivatalos cégadatlapot és a saját weboldalt külön-külön, majd együtt. A küldő mindkét linket meg tudja nyitni, és a hivatkozásoktól a névjegy még nem kap hitelesített jelzést. Egy link cseréjének közzététele után az adathitelesítés induljon újra, a bizalmi index maradjon meg.
+
+**Szervezeti azonosítók** — Vállalkozás és segélyszervezet névjegyén is adjunk meg eltérő adószámot és nyilvántartási számot. Ellenőrizzük a feliratokat és az értékeket a szerkesztőben és a címzett lekért névjegyén. Módosítsuk külön-külön az azonosítókat. A másik mező értéke maradjon változatlan. Közzétételkor az adathitelesítés induljon újra, a bizalmi index maradjon meg. Magánszemélytől a tárca egyik számot se kérje.
 
 <a id="ws07"></a>
 ## WS07 · Gazdasági adatok és jogosultságok
@@ -157,5 +159,6 @@ Változáskor frissítsük mindkét nyelven a sprint állapotát, az érintett W
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · A magánszemély anonim maradhat. A névjegyére nem vonatkozik a közösségi adathitelesítés. | A mezőlista és a többi státusz közzétételi feltételei nyitottak. |
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · Magánszemélynek nincs bizalmi indexe, és róla nem lehet bizalmi szavazatot leadni. | A magánszemély szavazási joga változatlan. Az ellenőrzés a [WS06](#ws06) része. |
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.18](01_OTLETJEGYZEK.md#w03-18) · A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező. | A forrásokat a [WS06](#ws06) ellenőrzi. Nyitott a tárcacím feltüntetése a saját weboldalon. |
+| 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.19](01_OTLETJEGYZEK.md#w03-19) · Az adószámot és a nyilvántartási számot két külön mezőben kérjük. | A közzététel feltételei és az állami intézmények azonosítói még nyitottak. Próba a [WS06](#ws06) részeként. |
 
 Áttekintett források · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)
