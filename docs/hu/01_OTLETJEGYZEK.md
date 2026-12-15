@@ -163,6 +163,15 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A tárca az esetleges külön üzemeltetési díjat a közösségi jutaléktól elkülönítve, a teljes terhelésbe beleértve mutassa meg még a tranzakció jóváhagyása előtt. A számítás hiteles forrása a hálózat. A megosztott jutalékú fizetési kérelem esetleges külön díjviselése W04.1 szerint nyitott.
 - A mérési eredmény, díjképlet és paraméterek még nem állnak rendelkezésre; a tárca nem határoz meg önálló díjat.
 
+<a id="w04-5"></a>
+### W04.5 – Azonnali foglalás és párhuzamos elszámolás
+
+2026-12-15 · ACCEPTED (projektgazdai döntés az indítás sorrendjéről) · [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [Q01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q01) · [Külön kísérlet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/experiments/hold_notice/PARALLEL.md)
+
+A fizető jóváhagyása és az ellenőrzés után az első pénzügyi lépés a teljes terhelés azonnali lefoglalása. Normál M01 utalásnál ez az összeg, a jutalék és az esetleges U együtt. Az igazolt foglaláskor párhuzamosan indítjuk a hiteles tranzakciós adatok küldését és az elszámolást. A fizetés nem vár kézbesítésre vagy tárolási nyugtára. A fizetési kérelem önmagában nem foglal. Sikertelen foglalásról nem küldhető sikeres jelzés. Újraküldéskor az azonosító változatlan.
+
+A tárca az ellenőrzött jelzést függő tételként mutatja. Az azonosítót, a címzettet, az összeget és a foglalási bizonyítékot együtt ellenőrzi. A nyugta hiánya önmagában nem oldhatja fel a foglalást és nem okozhat újabb terhelést. A későn érkező értesítés nem állíthatja vissza függőre a már jóváírt fizetést. A korai garancia és az elkölthetőség feltételei nyitottak.
+
 <a id="w05"></a>
 ## W05 – Közösségi elszámolás
 - ALAP: egyenlő és időarányos részesedés, a közösségi hányad kifizetése díjmentes.

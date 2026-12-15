@@ -163,6 +163,15 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - If a separate operating fee applies, the wallet shows it separately from the community levy, included in total debit before transaction approval. The network is authoritative for the calculation. Responsibility for any separate fee in a shared-levy request remains open under W04.1.
 - Measurement results, fee formula and parameters are not yet available; the wallet does not independently set fees.
 
+<a id="w04-5"></a>
+### W04.5 – Immediate reservation and parallel settlement
+
+2026-12-15 · ACCEPTED (owner decision on launch order) · [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [Q01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q01) · [Isolated test](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/experiments/hold_notice/PARALLEL.md)
+
+The first financial action after payer authorization and validation is to reserve the full debit immediately. For ordinary M01 transfers this includes the amount, levy and any U. On certified hold, enqueue the authenticated transaction details and start settlement in parallel. Neither delivery nor a storage acknowledgement is a prerequisite. A payment request alone reserves nothing. Failed holds cannot trigger positive notices. A retry retains the same transaction ID.
+
+The wallet displays a verified notice as pending. Verify the reference, recipient, amount and hold proof together. Missing ACK alone cannot release funds or create a second debit. A delayed notice must never revert an already credited payment to pending. Early guarantee and spendability remain open.
+
 <a id="w05"></a>
 ## W05 – Community settlement
 - BASELINE: equal and time-proportional shares; fee-free payment of the designated community share.
