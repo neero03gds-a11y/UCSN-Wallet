@@ -206,7 +206,7 @@ In the first release, [My Profile](#w05-1) will offer four public contact card o
 
 Under [W03.15](#w03-15), the new card requires fresh data verification unless its status is Individual ([W03.17](#w03-17)). Previous trust votes are retained, but Individuals have no trust index. The previous status remains visible on the historical card.
 
-[W03.18](#w03-18) specifies the required source and [W03.19](#w03-19) the two requested identifiers. Other fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
+[W03.18](#w03-18) covers sources, [W03.19](#w03-19) covers business and aid organization identifiers, and [W03.20](#w03-20) defines the State card requirements. Other fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
 
 <a id="w03-17"></a>
 ### W03.17 – Individual contact cards and anonymity
@@ -219,14 +219,14 @@ Under [W03.15](#w03-15), the new card requires fresh data verification unless it
 - **Status changes.** Switching to Individual removes both assessments from the new card. Under [W03.15](#w03-15), existing votes about the organization are retained without becoming personal ratings. Switching to any of the other three statuses starts fresh data verification for the new card.
 - **Limits of anonymity.** Owners need not disclose their identity. Wallet addresses and transfers may still be linkable. Previous public cards remain retrievable from the graph, so changing status cannot anonymize information already published.
 
-**Public contact card fields** · [W03.18](#w03-18) defines the source requirement and [W03.19](#w03-19) specifies when each identifier is required. Additional fields are proposals ([WQ03](06_QUESTIONS.md#wq03)).
+**Public contact card fields** · The [source requirement](#w03-18), [identifier rules](#w03-19) and [State card fields](#w03-20) are approved. For other statuses the last column lists proposals ([WQ03](06_QUESTIONS.md#wq03)).
 
-| Status | Identifiers required if held | Additional suggested fields |
+| Status | Identifiers required if held | Additional information |
 |---|---|---|
 | Individual | Neither | Name or nickname, bio, website. All may be omitted. |
 | Entrepreneur/company | Tax number, registration number | Business name, registered office, website, company information |
 | Aid organization | Tax number, registration number | Organization name, registered office, activities, website |
-| State | Institutional identifiers remain open | Country name, official institution, government website |
+| State | Institutional identifier if one exists | Required fields include the official country name, acting institution’s name, official website and UCSN wallet address published there ([W03.20](#w03-20)). |
 
 <a id="w03-18"></a>
 ### W03.18 – Verifiable sources for organizational cards
@@ -239,7 +239,7 @@ Publishing an **Entrepreneur/company**, **Aid organization** or **State** card r
 
 Owners may supply both links in [My Profile](#w05-1). After [Info request](#w03-9), the sender can open each source separately. Providing a link alone does not establish that the data match. The community votes on that question. Publishing a change to a source link follows [W03.15](#w03-15).
 
-**Proposal** · An official registry entry could serve as a source for an aid organization, and a government or institutional page for a state. The precise list remains open. Must an organization’s own website also show its wallet address when used as a verification source? ([WQ03](06_QUESTIONS.md#wq03))
+State cards require the official page specified in [W03.20](#w03-20). Accepting an official registry entry for an aid organization remains a proposal. Must businesses and aid organizations also display the UCSN wallet address on their own website when they use it as a verification source? ([WQ03](06_QUESTIONS.md#wq03))
 
 <a id="w03-19"></a>
 ### W03.19 – Tax number and registration number
@@ -256,7 +256,23 @@ Owners may supply both links in [My Profile](#w05-1). After [Info request](#w03-
 
 Show each published identifier under its own label on the recipient card so the sender can check it against [public sources](#w03-18). Supplying the numbers does not replace the required source or establish community verification. Publishing a change to either identifier restarts data verification and preserves the trust index under [W03.15](#w03-15).
 
-**Open question** · For State cards, should the wallet ask for the identifiers of the public institution using it? ([WQ03](06_QUESTIONS.md#wq03))
+State cards follow the institutional identifier rule in [W03.20](#w03-20).
+
+<a id="w03-20"></a>
+### W03.20 – Required information for State cards
+2026-12-15 · ACCEPTED · Project owner decision · [WQ03](06_QUESTIONS.md#wq03)
+
+| Field | Publication requirement |
+|---|---|
+| Country | Provide the official country name. |
+| Acting public institution | Provide the institution’s name separately from the country name. |
+| Official website | Link to the official government or institutional page. |
+| UCSN wallet address | The linked official page must display the full UCSN wallet address associated with the card. |
+| Institutional identifier | Provide the identifier if the acting institution has one. |
+
+The sender can open the official page from the card and compare its published address with the address entered in the wallet. A missing or different address fails the requirement. If the page is unavailable, the match cannot be checked. A match alone does not grant a verified badge. Community data verification and trust remain separate assessments.
+
+For State cards, the official page is the required source under [W03.18](#w03-18). Changes to published details follow [W03.15](#w03-15).
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display
@@ -337,7 +353,7 @@ The obligation survives outages. Completion requires available evidence, connect
 2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's approval of a single Profile menu for information and profile settings concerning the owner's own wallet and identity.
 
 - My Profile enables the owner to configure their own wallet profile and review information concerning them. The common wallet provides the same menu to every participant.
-- Public profile: edit selected status, published name and details, source links and attachments; display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17). Organizational cards require at least one verifiable public source ([W03.18](#w03-18)). Businesses and aid organizations must enter the identifiers they hold in separate tax and registration number fields ([W03.19](#w03-19)).
+- Public profile: edit selected status, published name and details, source links and attachments; display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17). Organizational cards require at least one verifiable public source ([W03.18](#w03-18)). Businesses and aid organizations must enter the identifiers they hold in separate tax and registration number fields ([W03.19](#w03-19)). State cards require the fields in [W03.20](#w03-20).
 - Community economy overview: redistribution eligibility and status, reference turnover, earned, paid and outstanding community shares, last owner activity, any suspension/exclusion (W04–W05). Earned and actually spendable funds are separate; network rules govern decisions and settlement.
 - IDEA: include a public contact-card preview and a separate personal economic view within Profile; fields in the personal view do not automatically become part of the public recipient card. This is not a claim of on-chain data confidentiality.
 - OPEN: final fields, visibility and editing rules, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.
