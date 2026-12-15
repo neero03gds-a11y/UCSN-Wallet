@@ -4,7 +4,7 @@
 
 **Recommendation · Pin [v6.6.1](https://github.com/cake-tech/cake_wallet/releases/tag/v6.6.1) for the first trial.** Retain the wallet picker, history list, locking and payment confirmation UI where practical. UCSN needs its own wallet type, an exact fee preview and a module that verifies Coin state. The most important gap is the amount conversion during fee estimation. The second is distinguishing successful submission from certified credit.
 
-2026-12-15 · **WS02 in progress.** Source and dependency review requested by the project owner. The technical choice is PROPOSED. The [ten accepted features](07_CAKE_INTEGRATION_SPRINT.md#scope) are unchanged. This review establishes no build, security audit, completed Coin adapter or working UCSN release.
+2026-12-15 · **WS02 in progress.** Source and dependency review requested by the project owner. The technical choice is PROPOSED. The [ten accepted features](07_CAKE_INTEGRATION_SPRINT.md#scope) are unchanged. Separate [Linux x64 checks](09_LOCAL_PAYMENT_TRIAL.md#linux) confirmed both v6.6.1 builds after the source review. The security audit, Coin adapter and release are separate tasks.
 
 <a id="versions"></a>
 ## Which revision should we start from?

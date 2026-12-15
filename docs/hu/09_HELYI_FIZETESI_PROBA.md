@@ -22,7 +22,18 @@ A Coin-próbából a nyitó és záró összegeket, a 100 000 atomos átutalást
 - **IMPLEMENTED** · A [fizetési modell](../../integration/cake/lib/ucsn_lab/payment.dart) egész atomokkal számol. A [Cake-illesztés](../../integration/cake/lib/ucsn_lab/cake_balance.dart) a [v6.6.1](https://github.com/cake-tech/cake_wallet/tree/aca188cc41874c86157f5bfa88364626188861b5) eredeti `Money` és `Balance` típusait használja. Az összeg nyolc tizedesjegyig adható meg. A tesztképernyő nem fér hozzá a felhasználó tárcájához.
 - **VERIFIED helyben** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 modellteszt](../../integration/cake/test/payment_test.dart) és [2 felületi teszt](../../integration/cake/test/lab_page_test.dart) sikeres, tiszta másolatból megismételve. A Flutter statikus elemzője nem jelzett hibát. A tesztek lefedik a 64 bites előjeles határt, a 180 milliárdos referenciaértéket, a díj kerekítését, a fedezethiányt, a tárcaváltást, a többszörös jóváhagyást és az eltérő sorrendű eseményeket. A felületi próba 360 × 740-es nézetben is megnyitotta a tesztet a menüelemről.
 - **Forrásellenőrzés** · 14 forrásfájl azonosítóját összevetettük a Cake Git-fájával. A [helyi előkészítés](../../integration/cake/tool/prepare.py) SHA-256-tal ellenőrzi őket, és a teszthez 11 eredeti Dart-fájlt másol át a licenccel. A szűkített csomag az intl 0.20.2 és a collection 1.19.1 csomagtári kiadását használja. A teljes Cake Git-függőségei külön ellenőrzést igényelnek.
-- **Nyitott** · A teljes Cake alkalmazás fordítása és a beillesztett menü futtatása hátravan. A [Linux build](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/docs/builds/LINUX.md) Docker-környezete itt hiányzik. A közvetlen előkészítés után a Git TLS-tanúsítvány ellenőrzése megállította a `zkool2` letöltését. A tanúsítvány-ellenőrzést bekapcsolva hagytuk. Telepítő nem készült.
+- **[Teljes Linux-fordítás sikerült](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49638657002)** · Az eredeti Cake Wallet 6.6.1 kiadási változatából és az UCSN-menüs fejlesztői változatból is elkészült a `cake_wallet` futtatható fájl. A GitHub gépe a korábban helyben elakadt `zkool2` függőséget is letöltötte. A teljes futás 31 perc 26 másodpercig tartott. A CI csak a fordítást ellenőrizte, a teljes alkalmazás csomagjait nem őrizte meg.
+- **Saját kód a próbához** · Az átmeneti Cake-másolatban három új Dart-fájl összesen 408 sor, a beállítások oldalán további 4 sor. A két tesztfájl 214 sor. A fizikai sorszám az üres sorokat is tartalmazza. A fordítási segédprogramok és a külön előnézet nincsenek benne.
+- **Nyitott** · Tiszta tesztkörnyezetben meg kell nyitni az új Cake felület Beállítások menüjéből az „UCSN • Helyi próba” képernyőt és megismételni az A → B próbát. Ellenőrizni kell azt is, hogy a kapcsoló nélkül a menüelem rejtett marad. A kulcskezelést és a Coin-kapcsolatot ez a fordítás nem vizsgálta.
+
+<a id="linux"></a>
+## Linux x64 · két külön próba
+
+**[Sikeres ablakpróba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49639448669)** · 2026-12-15. A GitHub Ubuntu 24.04 gépén mind a 10 teszt sikerült. A Linux x64 csomag lefordult, és az alkalmazás ablaka megjelent a virtuális kijelzőn. A külön, helyben fordított csomagon kicsomagolás után ellenőriztük a fájlokat és a dinamikus függőségeket.
+
+Az [önálló előnézet](../../.github/workflows/cake-preview.yml) a fizetési képernyőt egy ideiglenes Flutter-alkalmazásban futtatja. Ugyanazt a három Dart-fájlt használja, mint a Cake menüjébe illesztett változat. Az előnézetben nincs kulcskezelés, hálózati kapcsolat vagy tartós tárolás. A tíz teszt a fizetést ellenőrzi. Az ablakpróba külön azt vizsgálja, hogy a folyamat megjelenítette-e az első képkockát, és két másodperc múlva is fut-e.
+
+A [teljes fordítás](../../.github/workflows/cake-linux.yml) külön GitHub Actions feladat. A [segédprogram](../../integration/cake/tool/linux-build.sh) a Cake v6.6.1 natív függőségeit a Cake saját csomagjából veszi át. A `linux-deps-amd64-final-c15939-f2a85d` csomagot SHA-256 azonosító rögzíti. A CI tesztértékekkel generálja a konfigurációt. Először az eredeti Cake kiadási változatát fordítja, majd siker esetén a tesztmenüvel kiegészített fejlesztői változatot. A beillesztett képernyő megnyitása és az aláírás külön ellenőrzés. A feladat egyik csomagot sem publikálja.
 
 ## Megismétlés tiszta munkakönyvtárból
 
@@ -35,6 +46,13 @@ python3 tool/prepare.py .cake/source
 flutter pub get --enforce-lockfile
 flutter analyze --no-pub lib test
 flutter test --no-pub -j 1 -r expanded
+```
+
+A fenti parancsok után Linuxon a következő két sorral indítható az önálló előnézet. A fordításhoz Clang, CMake, Ninja, pkg-config és a GTK 3 fejlesztői csomagja szükséges. A célmappa minden futáskor új legyen. A program indításához grafikus munkamenet kell.
+
+```bash
+bash tool/preview-linux.sh "$PWD/.cake/preview"
+.cake/preview/build/linux/x64/release/bundle/ucsn_cake_lab
 ```
 
 A következő opcionális lépés külön forrásmásolatot készít a Cake menüjének ellenőrzéséhez. A célmappa legyen új. Az előkészítő elutasítja a forrást, ha a 14 ellenőrzött fájl bármelyike eltér.

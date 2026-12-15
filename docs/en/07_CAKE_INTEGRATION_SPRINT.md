@@ -6,7 +6,7 @@
 
 **The goal is a single UCSN wallet built on Cake Wallet.** All ten features belong in the same application. As soon as the base version is ready, the next step is a joint trial in the UCSN-Coin test environment. External testing follows later in WS10.
 
-2026-12-15 · W08.3 · **ACCEPTED** feature scope and sequence by project owner decision. **PROPOSED** implementation and acceptance checks. [First local payment trial](09_LOCAL_PAYMENT_TRIAL.md) · Local development started. The full application build and joint trial are pending.
+2026-12-15 · W08.3 · **ACCEPTED** feature scope and sequence by project owner decision. **PROPOSED** implementation and acceptance checks. [First local payment trial](09_LOCAL_PAYMENT_TRIAL.md) · Local development started. [Linux x64 checks](09_LOCAL_PAYMENT_TRIAL.md#linux) · Both full app builds passed. Embedded navigation and the joint trial are pending.
 
 ## What comes first?
 

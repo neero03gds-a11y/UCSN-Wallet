@@ -6,7 +6,7 @@
 
 **A cél egyetlen, Cake Walletre épülő UCSN-tárca.** A tíz funkció ugyanabban az alkalmazásban kap helyet. Amint az alapváltozat elkészül, a következő lépés a közös próba az UCSN-Coin tesztkörnyezetében. A külső tesztkiadás később, a WS10-ben következik.
 
-2026-12-15 · W08.3 · **ACCEPTED** a funkciók köre és a sorrend a projektgazda döntése alapján. **PROPOSED** a technikai megoldás és az ellenőrzés menete. [Első helyi fizetési próba](09_HELYI_FIZETESI_PROBA.md) · A helyi fejlesztés megkezdődött. A teljes alkalmazás fordítása és a közös teszt még hátravan.
+2026-12-15 · W08.3 · **ACCEPTED** a funkciók köre és a sorrend a projektgazda döntése alapján. **PROPOSED** a technikai megoldás és az ellenőrzés menete. [Első helyi fizetési próba](09_HELYI_FIZETESI_PROBA.md) · A helyi fejlesztés megkezdődött. [Linux x64 próba](09_HELYI_FIZETESI_PROBA.md#linux) · A teljes alkalmazás mindkét változata lefordult. A beillesztett menü kipróbálása és a közös teszt még hátravan.
 
 ## Mit kell először elkészíteni?
 

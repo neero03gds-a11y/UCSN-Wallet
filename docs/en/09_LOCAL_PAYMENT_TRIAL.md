@@ -22,7 +22,18 @@ Opening and closing balances, the 100,000-atom transfer, the 500-atom commission
 - **IMPLEMENTED** · The [payment model](../../integration/cake/lib/ucsn_lab/payment.dart) uses integer atoms. The [Cake bridge](../../integration/cake/lib/ucsn_lab/cake_balance.dart) uses the original [v6.6.1](https://github.com/cake-tech/cake_wallet/tree/aca188cc41874c86157f5bfa88364626188861b5) `Money` and `Balance` types. Input supports up to eight decimal places. The test screen has no access to the user's wallet.
 - **VERIFIED locally** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 model tests](../../integration/cake/test/payment_test.dart) and [2 widget tests](../../integration/cake/test/lab_page_test.dart) passed, repeated from a clean copy. Flutter analysis found no issues. Checks cover the signed 64-bit boundary, 180 billion reference, rounding, insufficient funds, switching, duplicate approval and out-of-order events. The widget test opened the trial from the menu tile at 360 × 740.
 - **Source check** · Compared 14 source file IDs against the Cake Git tree. [Preparation](../../integration/cake/tool/prepare.py) checks their SHA-256 digests and copies 11 unmodified Dart files with the license for testing. The reduced package uses hosted intl 0.20.2 and collection 1.19.1. The full Cake Git dependency graph remains to be verified.
-- **Open** · Building the entire Cake app and exercising the injected menu in it are pending. The [Linux build](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/docs/builds/LINUX.md) requires Docker, unavailable here. After direct source configuration, Git TLS certificate verification blocked retrieval of `zkool2`. Verification remained enabled. No installer was produced.
+- **[Full Linux build passed](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49638657002)** · Both original Cake Wallet 6.6.1 in release mode and the debug build with the UCSN menu produced a `cake_wallet` executable. GitHub fetched the `zkool2` dependency that previously blocked local preparation. The run took 31 minutes and 26 seconds. CI checked the builds without retaining full application bundles.
+- **Custom trial code** · Three new Dart files total 408 lines in the temporary Cake copy, plus four lines on the settings page. The two test files total 214 lines. Physical line counts include blank lines and exclude build helpers and the standalone host.
+- **Open** · In a clean test environment, open “UCSN • Helyi próba” from the new Cake settings page and repeat the A → B trial. Check that the menu item stays hidden when the flag is omitted. This build did not exercise key handling or the Coin connection.
+
+<a id="linux"></a>
+## Linux x64 · two separate checks
+
+**[Window check passed](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49639448669)** · 2026-12-15. All ten tests passed on GitHub’s Ubuntu 24.04 runner. The Linux x64 build produced an executable that opened a window on the virtual display. The separately compiled local bundle passed file integrity and dynamic dependency checks after extraction.
+
+The [standalone preview](../../.github/workflows/cake-preview.yml) runs the payment screen inside a temporary Flutter host. It shares all three Dart files with the staged Cake menu. The preview has no key management, network connection or persistent storage. The ten tests cover payment behavior. A separate window check waits for the first visible frame and verifies that the process is still alive two seconds later.
+
+The [full build](../../.github/workflows/cake-linux.yml) runs separately on GitHub Actions. Its [helper](../../integration/cake/tool/linux-build.sh) extracts the native dependencies for Cake v6.6.1 from Cake’s own `linux-deps-amd64-final-c15939-f2a85d` image pinned by SHA-256 digest. The runner generates placeholder configuration, builds the original Cake release and proceeds to a debug build with the test menu on success. Opening the injected screen and signing require separate checks. Neither build is published.
 
 ## Reproduce from a clean workspace
 
@@ -35,6 +46,13 @@ python3 tool/prepare.py .cake/source
 flutter pub get --enforce-lockfile
 flutter analyze --no-pub lib test
 flutter test --no-pub -j 1 -r expanded
+```
+
+After the commands above, use these two lines to build and start the standalone preview on Linux. Install Clang, CMake, Ninja, pkg-config and GTK 3 development files first. Choose an unused destination for each build. Launch the binary from a graphical session.
+
+```bash
+bash tool/preview-linux.sh "$PWD/.cake/preview"
+.cake/preview/build/linux/x64/release/bundle/ucsn_cake_lab
 ```
 
 The optional next step makes a separate source copy for testing the Cake menu. Use a new destination. Preparation rejects changes in any of the 14 checked files.

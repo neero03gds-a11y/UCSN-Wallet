@@ -4,7 +4,7 @@
 
 **Javaslat · A [v6.6.1 kiadás](https://github.com/cake-tech/cake_wallet/releases/tag/v6.6.1) legyen az első próba rögzített alapja.** A meglévő tárcaválasztót, előzménylistát, zárolást és a küldés jóváhagyási felületét érdemes megtartani. Az UCSN saját tárcatípust, pontos díjelőnézetet és a Coin állapotát ellenőrző modult igényel. A legfontosabb eltérés a pénzösszegek kezelése a díjbecslésnél. A második az, hogy a sikeres beküldést el kell választani az igazolt jóváírástól.
 
-2026-12-15 · **WS02 folyamatban.** Forrás- és függőségvizsgálat a projektgazda kérésére. A műszaki választás PROPOSED. A [tíz elfogadott funkció](07_CAKE_INTEGRACIOS_SPRINT.md#scope) változatlan. Az eredmény nem igazol fordítást, biztonsági auditot, kész Coin-adaptert vagy működő UCSN-kiadást.
+2026-12-15 · **WS02 folyamatban.** Forrás- és függőségvizsgálat a projektgazda kérésére. A műszaki választás PROPOSED. A [tíz elfogadott funkció](07_CAKE_INTEGRACIOS_SPRINT.md#scope) változatlan. A forrásvizsgálatot külön [Linux x64 próba](09_HELYI_FIZETESI_PROBA.md#linux) követte. A v6.6.1 mindkét változata lefordult. A biztonsági audit, a Coin-adapter és a kiadás külön feladat.
 
 <a id="versions"></a>
 ## Melyik változatból érdemes indulni?
