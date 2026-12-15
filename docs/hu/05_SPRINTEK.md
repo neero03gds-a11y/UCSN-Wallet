@@ -4,7 +4,7 @@
 
 2026-12-15 · A projektgazda által elfogadott WS01–WS10 munkaterv. A részfeladatok és lezárási próbák tervezési javaslatok. A Wallet jelenleg dokumentációs szakaszban van. Az alkalmazás fejlesztése és a fork külön döntést igényel.
 
-**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). A [WQ03](06_KERDESEK.md#wq03) következő kérdése a státuszonként megjelenő nyilvános adatok köre. A szavazás további szabályait a [WQ25](06_KERDESEK.md#wq25) alatt vezetjük. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
+**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). Magánszemélynek nem kell nyilvános profil vagy adathitelesítés ([W03.17](01_OTLETJEGYZEK.md#w03-17)). A [WQ03](06_KERDESEK.md#wq03) következő kérdése a státuszonként megjelenő nyilvános adatok köre. A szavazás további szabályait a [WQ25](06_KERDESEK.md#wq25) alatt vezetjük. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
 
 | Sprint | Feladat | Állapot | Coin-függőség |
 |---|---|---|---|
@@ -28,7 +28,7 @@
 <a id="ws01"></a>
 ## WS01 · Követelmények és nyitott kérdések
 
-[W01](01_OTLETJEGYZEK.md#w01) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W08.2](01_OTLETJEGYZEK.md#w08-2) · [WQ01](06_KERDESEK.md#wq01) · [WQ02](06_KERDESEK.md#wq02) · [WQ03](06_KERDESEK.md#wq03) · [WQ04](06_KERDESEK.md#wq04) · [WQ18](06_KERDESEK.md#wq18) · [WQ25](06_KERDESEK.md#wq25)
+[W01](01_OTLETJEGYZEK.md#w01) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W08.2](01_OTLETJEGYZEK.md#w08-2) · [WQ01](06_KERDESEK.md#wq01) · [WQ02](06_KERDESEK.md#wq02) · [WQ03](06_KERDESEK.md#wq03) · [WQ04](06_KERDESEK.md#wq04) · [WQ18](06_KERDESEK.md#wq18) · [WQ25](06_KERDESEK.md#wq25)
 
 Különítsük el az elfogadott elveket, a javaslatokat és a prototípus eredményeit. Határozzuk meg az első tesztkiadás funkcióit és az elhalasztható elemeket.
 
@@ -73,13 +73,13 @@ Cím vagy QR megadása után mutassuk az összeget, a jutalékot, az esetleges U
 <a id="ws06"></a>
 ## WS06 · Nyilvános profil és közösségi értékelés
 
-[W03](01_OTLETJEGYZEK.md#w03) · [W03.7](01_OTLETJEGYZEK.md#w03-7) · [W03.8](01_OTLETJEGYZEK.md#w03-8) · [W03.9](01_OTLETJEGYZEK.md#w03-9) · [W03.10](01_OTLETJEGYZEK.md#w03-10) · [W03.11](01_OTLETJEGYZEK.md#w03-11) · [W03.12](01_OTLETJEGYZEK.md#w03-12) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W06.1](01_OTLETJEGYZEK.md#w06-1) · [WQ14](06_KERDESEK.md#wq14) · [WQ15](06_KERDESEK.md#wq15) · [WQ16](06_KERDESEK.md#wq16) · [WQ25](06_KERDESEK.md#wq25)
+[W03](01_OTLETJEGYZEK.md#w03) · [W03.7](01_OTLETJEGYZEK.md#w03-7) · [W03.8](01_OTLETJEGYZEK.md#w03-8) · [W03.9](01_OTLETJEGYZEK.md#w03-9) · [W03.10](01_OTLETJEGYZEK.md#w03-10) · [W03.11](01_OTLETJEGYZEK.md#w03-11) · [W03.12](01_OTLETJEGYZEK.md#w03-12) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W06.1](01_OTLETJEGYZEK.md#w06-1) · [WQ14](06_KERDESEK.md#wq14) · [WQ15](06_KERDESEK.md#wq15) · [WQ16](06_KERDESEK.md#wq16) · [WQ25](06_KERDESEK.md#wq25)
 
 A Profil menüből szerkeszthető névjegy közzétételi költségét a közzétevő viseli. A cím megadására az Infó lekérés gomb jelenik meg. A Vélemény alatt külön kezeljük az adategyezést és a bizalmat. Az adományozás normál utalás a szervezet által közzétett címre.
 
-**Lezárás** — Próbáljuk ki a lekérést offline címzettel, hiányzó és frissített profillal. Ellenőrizzük mindkét jogosultságot, a darabszámokat, százalékokat, a nulla szavazatot és a korábbi válasz cseréjét. A tulajdonos nem írhatja át a közösségi eredményt. A korábbi névjegy legyen azonosítható és visszakereshető. Új változat közzétételekor csak az adathitelesítést kell újrakezdeni. Ellenőrizzük, hogy a Profil pontosan a négy elfogadott státuszt kínálja, és az adathitelesítéshez nem kér külön státuszt.
+**Lezárás** — Próbáljuk ki a lekérést offline címzettel, hiányzó és frissített profillal. Ellenőrizzük mindkét jogosultságot, a darabszámokat, százalékokat, a nulla szavazatot és a korábbi válasz cseréjét. A tulajdonos nem írhatja át a közösségi eredményt. A korábbi névjegy legyen azonosítható és visszakereshető. A hitelesíthető névjegy új változatán csak az adathitelesítést kell újrakezdeni. Ellenőrizzük, hogy a Profil pontosan a négy elfogadott státuszt kínálja, és az adathitelesítéshez nem kér külön státuszt.
 
-**Státuszváltási próba** — Váltsunk Magánszemélyről Vállalkozó/vállalatra. A szerkesztőben csak az új választás legyen kijelölve. A címzett névjegyén közzététel előtt csak a régi, utána csak az új státusz jelenjen meg. Ellenőrizzük az adathitelesítés újraindulását és a bizalmi index változatlanságát.
+**Magánszemély és státuszváltás** — Nyilvános profil nélkül is működjön a küldés és a beérkező utalás jóváírása. Önként közzétett magánnévjegyen se legyen adathitelesítési jelzés vagy ilyen szavazási lehetőség. Váltsunk Magánszemélyről Vállalkozó/vállalatra, majd vissza. A szerkesztőben csak egy státusz legyen kijelölve. A nyilvános névjegy csak közzétételkor változzon. Az adathitelesítés csak a vállalkozói névjegyen jelenjen meg, a bizalmi index mindkét váltásnál maradjon meg.
 
 <a id="ws07"></a>
 ## WS07 · Gazdasági adatok és jogosultságok
@@ -130,7 +130,7 @@ A [W05.2](01_OTLETJEGYZEK.md#w05-2) szerinti összesítés a tárcában lesz el�
 
 | Művelet | Mit kell megmutatni a felhasználónak? | Még tisztázandó |
 |---|---|---|
-| Adathitelesítés | 30 nap folyamatos gazdasági inaktivitás után a szavazás és a módosítás szünetel. Új aktivitáskor automatikusan helyreáll. M03 alatt is elérhető aktív tárcával, korábbi közös utalás nélkül. | [W03.14](01_OTLETJEGYZEK.md#w03-14) · Hálózati igazolás ([WQ15](06_KERDESEK.md#wq15)) |
+| Adathitelesítés | 30 nap folyamatos gazdasági inaktivitás után a szavazás és a módosítás szünetel. Új aktivitáskor automatikusan helyreáll. M03 alatt is elérhető aktív tárcával, korábbi közös utalás nélkül. A célprofil nem lehet Magánszemély. | [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · Hálózati igazolás ([WQ15](06_KERDESEK.md#wq15)) |
 | Bizalmi szavazat | A két tárca között legalább egy teljesült utalás szükséges. A függő tétel még nem elég. | A teljesítés hálózati igazolása |
 | Szavazat módosítása | Tárcapáronként és típusonként az utolsó elfogadott válasz számít. Az inaktivitás önmagában nem törli a korábbi szavazatot. Az adathitelesítésnél csak az aktuális névjegyverzió szavazatai számítanak. A bizalmi index frissítéskor megmarad. | [W03.15](01_OTLETJEGYZEK.md#w03-15) · [WQ25](06_KERDESEK.md#wq25) |
 | Közösségi visszaosztás | M05 szerint 30 nap folyamatos gazdasági inaktivitás után szünetel. Meg kell jeleníteni az esetleges M03 kizárást is. | Határidő és állapot az API-ból |
@@ -150,5 +150,6 @@ Változáskor frissítsük mindkét nyelven a sprint állapotát, az érintett W
 | 2026-12-15 | WS01 | [WQ02](06_KERDESEK.md#wq02) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · Új névjegyverzióhoz új adathitelesítés kell. A bizalmi index és a korábbi névjegy megmarad. | [WQ03](06_KERDESEK.md#wq03) · Státuszok és mezők. További szavazási szabályok → [WQ25](06_KERDESEK.md#wq25). |
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · A négy nyilvános státusz elfogadva. | Nyitott a többes választás, a mezők és a közzététel szabályozása. |
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · Egy tárcának egyszerre egy nyilvános státusza lehet. | Következnek a státuszonkénti nyilvános adatmezők. |
+| 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · A magánszemély anonim maradhat. A névjegyére nem vonatkozik a közösségi adathitelesítés. | A mezőlista és a többi státusz közzétételi feltételei nyitottak. |
 
 Áttekintett források · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)

@@ -36,7 +36,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - Minden résztvevő ugyanazt az egységes tárcát használhatja; nem készül külön tárcatípus a magánszemélyek, vállalatok, szervezetek, államok vagy egyéb szereplők számára.
 - A tulajdonos választott státusza kívülről megtekinthető, a tárcához kapcsolt nyilvános adatokkal együtt.
 - A státuszhoz kapcsolhatók nyilvános hivatkozások (pl. hivatalos honlap, cégnyilvántartási bejegyzés) vagy csatolt nyilvános cég-/szervezeti információk.
-- A közösségi hitelesítés ténye külön, kívülről látható jelzéssel jelenik meg. A választott státusz önmagában nem azonos a közösségi hitelesítéssel.
+- A közösségi hitelesítés ténye külön, kívülről látható jelzéssel jelenik meg. A választott státusz önmagában nem azonos a közösségi hitelesítéssel. A Magánszemély státusz kivétel ([W03.17](#w03-17)).
 - A státuszlistát a [W03.16](#w03-16) rögzíti. Az általános személyazonosítás nem válik kötelezővé (W02); a státusz önmagában nem ad gazdasági jogosultságot.
 - NYITOTT: az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
@@ -92,7 +92,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 ### W03.6 – Fogadói névjegy egyszerű megjelenítése
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfelület) · Forrás: projektgazdai jóváhagyás a W03.5 szemléltető névjegyre.
 
-- A cím megadásakor megjelenő, egyszerű névjegykártya felül mutatja a nyilvános nevet és a választott státuszt, alatta az adathitelesítési jelzést és a hitelesítők számát.
+- A névjegy felül a közzétett nevet és a választott státuszt mutatja, ha rendelkezésre állnak. Az adathitelesítési jelzés és a szavazatszám csak a hitelesíthető névjegyeken jelenik meg ([W03.17](#w03-17)).
 - Ettől elkülönítve jelenik meg a közösségi bizalmi index számszerűen és egyszerű vizuális sávval, valamint a bizalmi értékelések száma.
 - A nyilvános források és csatolt információk a névjegyen megnyithatók.
 - A mintában szereplő név és számok (Minta Kft., 24 hitelesítő, 91,4/100, 140 értékelés) illusztrációk; nem valós adatok, követelmények vagy végleges indexskála. Az adatszerkezet, megjelenési részletek, indexképlet és állapotok kezelésének szabályai nyitottak.
@@ -112,7 +112,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 ### W03.8 – Vélemény gomb a fogadói névjegyen
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai döntés a feladó névjegyről indítható hitelesítéséről és szavazásáról.
 
-- A W03.2/W03.6 fogadói névjegykártyán egy „Vélemény” gomb jelenik meg, amelyen keresztül a feladó ellenőrizheti a közzétett adatokat, adathitelesítési szavazatot adhat le és értékelheti a fogadó megbízhatóságát.
+- A W03.2/W03.6 fogadói névjegykártyán egy „Vélemény” gomb jelenik meg, amelyen keresztül a feladó ellenőrizheti a közzétett adatokat, adathitelesítési szavazatot adhat le és értékelheti a fogadó megbízhatóságát. Magánszemély névjegyén az adathitelesítési művelet kimarad ([W03.17](#w03-17)).
 - A W03.5–W03.7 elvek szerint az adathitelesítés és a bizalmi értékelés külön döntés és külön szavazat; egyik sem jelenti automatikusan a másikat.
 - ÖTLET (egyszerű felületi minta): adathitelesítésnél „Az adatok egyeznek” / „Az adatok nem egyeznek”; bizalmi értékelésnél „Megbízható” / „Nem megbízható”. A feladó megnyithatja az ellenőrzéshez szükséges közzétett forrásokat. Egy értékelés önállóan is leadható; a másik nem kötelező.
 - ÖTLET: egyértelmű jóváhagyás után jelenjen meg a feladó leadott véleménye és – a hálózati elfogadást követően – a frissített összesítés. Az utalás és a véleményezés két külön művelet.
@@ -163,7 +163,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 ### W03.13 – Ki szavazhat a névjegyen?
 2026-12-15 · ACCEPTED · Projektgazdai döntés a [Q52](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q52) jogosultsági részéről.
 
-- **Adathitelesítés.** Bármely aktív tárca tulajdonosa szavazhat egy másik tárca nyilvános adatainak egyezéséről. Ehhez nem szükséges korábbi utalás a két tárca között.
+- **Adathitelesítés.** Bármely aktív tárca tulajdonosa szavazhat egy másik tárca nyilvános adatainak egyezéséről. Ehhez nem szükséges korábbi utalás a két tárca között. A célprofilra a [W03.17](#w03-17) kivétele érvényes.
 - **Bizalmi index.** A szavazó és az értékelt tárca között legalább egy utalásnak már teljesülnie kellett. A puszta fizetési kérelem, a foglalás és a függő utalás önmagában nem elegendő.
 - **Módosítás.** Minden szavazó tárcának ugyanarra az értékelt tárcára típusonként egy érvényes szavazata lehet. Az újonnan elfogadott válasz az adott típus előző válaszát váltja fel. Több utalás sem növeli a szavazati súlyt. A [két százalékos összesítés](#w03-7) független marad.
 - **Megvalósítás.** A [laborban](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) a szavazatok tárolása már típus, értékelt tárca és szavazó szerint történik. A sorrendszám alapján a legutóbbi elfogadott válasz marad érvényben. Az aktivitás és a teljesült utalás ellenőrzése még fejlesztési feladat.
@@ -183,7 +183,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 ### W03.15 – Mi történik a névjegy frissítésekor?
 2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ02](06_KERDESEK.md#wq02)
 
-- **Adathitelesítés.** Amikor a tulajdonos közzéteszi a módosított névjegyet, a korábbi hitelesítés nem terjed ki az új változatra. A közösségnek újra ellenőriznie kell az adatokat. Csak az új változatra leadott szavazatok számítanak. Az első szavazatig a tárca „Nincs értékelés” jelzést mutat a [W03.7](#w03-7) szerint. A helyi piszkozat mentése nem érinti a közzétett névjegyet.
+- **Adathitelesítés.** Amikor a tulajdonos közzéteszi a módosított névjegyet, a korábbi hitelesítés nem terjed ki az új változatra. Az új adathitelesítés csak a hitelesíthető névjegyekre vonatkozik ([W03.17](#w03-17)). Csak az új változatra leadott szavazatok számítanak. Az első szavazatig a tárca „Nincs értékelés” jelzést mutat a [W03.7](#w03-7) szerint. A helyi piszkozat mentése nem érinti a közzétett névjegyet.
 - **Bizalmi index.** A bizalmi szavazatok az értékelt tárcához kapcsolódnak. A névjegy frissítése önmagában sem a darabszámokat, sem az arányokat nem változtatja meg.
 - **Előzmények.** A korábbi nyilvános névjegy maradjon visszakereshető a gráfból. A tárca egyértelműen jelezze, ha a felhasználó egy korábbi változatot néz.
 
@@ -204,9 +204,27 @@ A „Vállalkozó/vállalat” egy közös választási lehetőség. A „Bány�
 
 **Egy tárcának egyszerre egy nyilvános státusza lehet.** A [Saját Profil](#w05-1) menüben a négy lehetőség közül egyszerre csak egy jelölhető ki. Másik státusz választása a piszkozatban lecseréli az előző kijelölést. A nyilvános névjegyen az új státusz a módosítás közzétételekor váltja fel a régit.
 
-A [W03.15](#w03-15) szerint az új névjegy ismételt adathitelesítést igényel. A bizalmi index megmarad. A korábbi státusz a régi névjegyen visszakereshető.
+A [W03.15](#w03-15) szerint az új névjegy ismételt adathitelesítést igényel, kivéve a Magánszemély státuszt ([W03.17](#w03-17)). A bizalmi index megmarad. A korábbi státusz a régi névjegyen visszakereshető.
 
 A nyilvános adatmezők és a szerkesztési szabályok még nyitottak ([WQ03](06_KERDESEK.md#wq03)).
+
+<a id="w03-17"></a>
+### W03.17 – Magánszemély névjegye és anonimitása
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ03](06_KERDESEK.md#wq03)
+
+- **A nyilvános profil önkéntes.** Magánszemély név, becenév, bemutatkozás, weboldal és nyilvános névjegy nélkül is küldhet és fogadhat utalást. Ha nincs közzétett névjegy, a tárca a megadott címet mutatja. Helyben tárolt személyes adatot nem tesz közzé automatikusan.
+- **Nincs közösségi adathitelesítés.** A Magánszemély státuszú névjegyen akkor sincs adathitelesítési jelzés, szavazatszám vagy ilyen szavazási lehetőség, ha a tulajdonos önként megad adatokat. A tárca nem jelöli „hitelesítésre váróként” a magánszemélyt.
+- **Státuszváltás.** Magánszemélyre váltáskor az új névjegyen nincs adathitelesítés. A másik három státusz valamelyikére váltáskor az új névjegy adathitelesítése a [W03.15](#w03-15) szerint indul. A váltás önmagában nem törli a bizalmi indexet. A magánszemély továbbra is szavazhat mások hitelesíthető névjegyéről a [W03.13](#w03-13) és a [W03.14](#w03-14) feltételeivel.
+- **Az anonimitás határa.** A tulajdonosnak nem kell felfednie a személyazonosságát. A tárcacím és az utalások ettől még összekapcsolhatók lehetnek. A korábban közzétett névjegy a gráfból visszakereshető marad, ezért a státuszváltás nem teszi utólag névtelenné a korábbi adatokat.
+
+**Javaslat a nyilvános mezőkre** · PROPOSED · A mezőlista és a másik három státusz mezőinek önkéntessége még nyitott ([WQ03](06_KERDESEK.md#wq03)).
+
+| Státusz | Javasolt mezők |
+|---|---|
+| Magánszemély | Név vagy becenév, bemutatkozás, weboldal. Mind elhagyható. |
+| Vállalkozó/vállalat | Cégnév, székhely, adószám, weboldal, céginformáció |
+| Segélyszervezet | Szervezet neve, székhely, nyilvántartási szám, tevékenység, weboldal |
+| Állam | Országnév, hivatalos intézmény, kormányzati weboldal |
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
@@ -287,7 +305,7 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai jóváhagyás, hogy a saját tárcával és tulajdonossal kapcsolatos információk és profilbeállítások egyetlen Profil menüben legyenek elérhetők.
 
 - A saját Profil menü a tulajdonos saját tárcaprofiljának beállítására és a rá vonatkozó információk áttekintésére szolgál. Az egységes tárca minden résztvevő számára ugyanazt a menüt biztosítja.
-- Nyilvános profil: választott státusz, közzétett név és adatok, forráslinkek és csatolmányok szerkesztése, adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03).
+- Nyilvános profil: választott státusz, közzétett név és adatok, forráslinkek és csatolmányok szerkesztése, adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemélyeknél az önkéntes közzététel és az adathitelesítés alóli kivétel szabályait a [W03.17](#w03-17) tartalmazza.
 - Közösségi gazdasági áttekintés: visszaosztási jogosultság és annak állapota, referenciaforgalom, megszerzett, kifizetett és még kifizetendő közösségi járandóság, utolsó tulajdonosi aktivitás, esetleges jogosultságszünet/kizárás (W04–W05). A megszerzett és ténylegesen elkölthető összeg elkülönítendő; a hálózat döntési és elszámolási szabályai irányadók.
 - ÖTLET: a Profilon belül nyilvános névjegy előnézete és külön saját gazdasági nézet; a saját nézet mezői nem válnak automatikusan a fogadói nyilvános névjegy részévé. Ez nem állítás a láncszintű adatok titkosságáról.
 - NYITOTT: a végleges mezők, láthatósági és szerkesztési szabályok, a hálózati állapotok elnevezése és API-leképezése. A megjelenítés nem vezet be új gazdasági jogosultságot vagy kifizetési időpontot.
