@@ -51,6 +51,15 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: a szavazásra jogosultak köre, a szavazatok súlya és érvényessége, minimum részvétel, esetleges minősített többség, szavazat módosítása/visszavonása, szavazási időablak vagy folyamatos értékelés, a döntetlen és a korábban még nem hitelesített profil ellenzői többségének kezelése. A bizalom megvonása és az egyes szavazatok visszavonása külön fogalom.
 - A hitelesítési állapot tájékoztatás; a W03.1–W03.2 szerinti egységes tárca és tulajdonosi rendelkezés elve változatlan.
 
+### W03.4 – Közösségi bizalmi index
+2026-12-15 · PROPOSED (alternatív tárcatervezési irány) · Forrás: projektgazdai felvetés, hogy a közösségi hitelesítési besorolás helyett elegendő lehet egy bizalmi index.
+
+- A W03.2 fogadói névjegyen a közösség véleményét egy folyamatosan változó, számszerű bizalmi index fejezhetné ki az igen/nem jellegű hitelesítési és bizalommegvonási címkék helyett. A tulajdonos választott státusza és nyilvános forrásai változatlanul megjelennek.
+- ÖTLET (egyszerű, súlyozatlan mutató): ha P az érvényes támogató és N az érvényes ellenző szavazatok száma, akkor I = 100 × P / (P + N), amennyiben P + N > 0. Az 50-es érték egyenlő támogatást és ellenzést jelez; szavazatok nélkül nincs értékelés, nem nulla a bizalmi index.
+- ÖTLET: az index mellett megjeleníthető a szavazatok összesített száma, részletezésben pedig P és N. A megjelenítés különböztesse meg a szavazatok hiányát a lekérdezhetetlen vagy elavult állapottól. A mutató a szavazók véleménye, nem önálló személyazonossági igazolás vagy fizetési garancia.
+- NYITOTT: az index végleges képlete, skálája, szavazatok súlya és időbeli kezelése, valamint hogy a W03.1–W03.3 hitelesítési jelzése teljesen megszűnjön-e vagy külön bizonyítékként megmaradjon. A W03.3 többségi elv és a W03.4 index viszonyáról még nincs végleges döntés.
+- A bizalmi index tájékoztatási célú; nem ad külön gazdasági jogosultságot és nem korlátozza a tulajdonosi rendelkezést.
+
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
 - ALAP: M01 szerint a címzett a szánt összeget kapja, a küldő viseli a jutalékot és az esetleges külön üzemeltetési díjat; az M06/M10 egységes/dinamikus díj modellirány még vizsgálandó.

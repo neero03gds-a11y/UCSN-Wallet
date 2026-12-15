@@ -51,6 +51,15 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: voter eligibility, vote weight and validity, minimum participation, possible qualified majority, vote change/withdrawal, voting window or continuous evaluation, treatment of ties and an opposing majority for a profile that has never been verified. Collective withdrawal of trust and withdrawal of individual votes are distinct concepts.
 - Verification status is informational; the common wallet and owner control principles of W03.1–W03.2 remain unchanged.
 
+### W03.4 – Community trust index
+2026-12-15 · PROPOSED (alternative wallet design direction) · Source: project owner's suggestion that a trust index alone may suffice instead of a community verification classification.
+
+- On the W03.2 recipient card, a continuously changing numeric trust index could express the community's opinion instead of binary verification and withdrawal-of-trust labels. The owner's chosen status and public sources remain visible.
+- IDEA (simple unweighted metric): let P be the number of valid supporting votes and N the number of valid opposing votes. Then I = 100 × P / (P + N), provided P + N > 0. A value of 50 indicates equal support and opposition; with no votes, the index is unrated, not zero.
+- IDEA: display the total number of votes beside the index, with P and N in the details. Distinguish the absence of votes from unavailable or stale data. The metric represents voters' opinions, not independent identity proof or a payment guarantee.
+- OPEN: final index formula, scale, vote weighting and treatment over time, and whether the W03.1–W03.3 verification marker should disappear entirely or remain as separate evidence. The relationship between the W03.3 majority principle and the W03.4 index is not yet finalized.
+- The trust index is informational; it does not confer special economic entitlements or restrict owner control.
+
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
 - BASELINE: under M01, the recipient receives the intended amount; the sender bears commission and any separate operating fee. The M06/M10 unified/dynamic fee direction remains under study.
