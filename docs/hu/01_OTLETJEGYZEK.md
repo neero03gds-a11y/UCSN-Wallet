@@ -130,6 +130,14 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ÖTLET: meglévő nyílt forrású tárcafelület és kulcskezelés adaptációja; saját UCSN-adapter és közös SDK/API.
 - ÖTLET: fejlesztői/diagnosztikai tárca külön szerepben; hálózati állapot és bizonyíték ellenőrzése.
 
+### W08.1 – Meglévő tárcából kiinduló tervezés
+2026-12-15 · ACCEPTED (tervezési irány, nem végleges technológiai választás) · Forrás: projektgazdai döntés, hogy a tárca tervezése egy meglévő tárcából induljon ki.
+
+- Nem tervezzük újra szükségtelenül az általános tárcafunkciókat és azok munkafolyamatait. Meglévő nyílt forrású tárca szolgáljon kiindulási alapul; felmérjük, mely elemek tarthatók meg vagy adaptálhatók, és melyek igényelnek UCSN-specifikus fejlesztést.
+- ÖTLET: a korábban első helyre sorolt Cake Wallet legyen az első tervezési és kompatibilitási vizsgálati referencia (lásd [technológiai jelöltek](02_TECHNOLOGIAI_JELOLTEK.md)). Ez nem végleges kiválasztás.
+- A meglévő funkciókhoz illesszük a W03 szerinti egységes tárcaprofilt, fogadói névjegyet, adathitelesítést és bizalmi indexet, valamint az UCSN gazdasági és segélyezési funkcióit.
+- A kód tényleges újrahasználatát a licenc, biztonság, karbantarthatóság és hálózati kompatibilitás vizsgálata előzi meg. A dokumentációs szakaszban továbbra sincs fork vagy implementáció; a fejlesztés megkezdése külön egyeztetendő.
+
 ## W09 – Későbbi integrációk
 - HALASZTVA: külön logikai kommunikációs csatorna, láncon kívüli titkosított üzenetek, külön kommunikációs kulcsok.
 - HALASZTVA: szolgáltatófüggetlen UCSN API/SDK, Revolut és más pénzügyi szolgáltatók, Open Banking és fiat/kripto átváltás (POST-R001). Nincs igazolt partnerkapcsolat vagy támogatás.

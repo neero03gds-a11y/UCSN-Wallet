@@ -130,6 +130,14 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - IDEA: adapt an existing open-source wallet interface and key management; native UCSN adapter and common SDK/API.
 - IDEA: separate developer/diagnostic wallet role; verification of network state and proofs.
 
+### W08.1 – Design starting from an existing wallet
+2026-12-15 · ACCEPTED (design direction, not a final technology choice) · Source: project owner's decision to start wallet design from an existing wallet.
+
+- Avoid unnecessarily redesigning common wallet functions and workflows. Use an existing open-source wallet as a starting point; assess which elements can be retained or adapted and which require UCSN-specific development.
+- IDEA: use Cake Wallet, previously ranked as the primary candidate, as the first design and compatibility assessment reference (see [technology candidates](02_TECHNOLOGY_CANDIDATES.md)). This is not a final selection.
+- Extend existing functionality with the W03 common wallet profile, recipient contact card, data verification and trust index, and UCSN economic and aid features.
+- Actual code reuse requires prior licensing, security, maintainability and network compatibility assessment. The documentation stage still excludes forking and implementation; beginning development requires a separate decision.
+
 ## W09 – Later integrations
 - DEFERRED: separate logical communications channel, off-chain encrypted messaging, separate communication keys.
 - DEFERRED: provider-independent UCSN API/SDK, Revolut and other financial providers, Open Banking and fiat/crypto conversion (POST-R001). No verified partnership or support.
