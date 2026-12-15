@@ -220,7 +220,7 @@ A „Vállalkozó/vállalat” egy közös választási lehetőség. A „Bány�
 
 A [W03.15](#w03-15) szerint az új névjegy ismételt adathitelesítést igényel, kivéve a Magánszemély státuszt ([W03.17](#w03-17)). A korábbi bizalmi szavazatok megmaradnak, de magánszemélyhez nem tartozik bizalmi index. A korábbi státusz a régi névjegyen visszakereshető.
 
-A forrásokat a [W03.18](#w03-18), a vállalkozások és segélyszervezetek azonosítóit a [W03.19](#w03-19), az állami névjegy követelményeit a [W03.20](#w03-20) rögzíti. A további mezők és szerkesztési szabályok még nyitottak ([WQ03](06_KERDESEK.md#wq03)).
+A forrásokat a [W03.18](#w03-18), a vállalkozások és segélyszervezetek azonosítóit a [W03.19](#w03-19), az állami névjegy követelményeit a [W03.20](#w03-20) rögzíti. A láthatóságot és a szerkesztést a [W05.1](#w05-1) rögzíti. A további mezők köre még nyitott ([WQ03](06_KERDESEK.md#wq03)).
 
 <a id="w03-17"></a>
 ### W03.17 – Magánszemély névjegye és anonimitása
@@ -426,8 +426,15 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 - A saját Profil menü a tulajdonos saját tárcaprofiljának beállítására és a rá vonatkozó információk áttekintésére szolgál. Az egységes tárca minden résztvevő számára ugyanazt a menüt biztosítja. A tulajdonos itt vonhatja vissza a nyilvános profilját ([W03.24](#w03-24)). A tulajdonos itt állítja be a [tevékenységét](#w03-25) is.
 - Nyilvános profil: választott státusz, közzétett név és adatok, forrás- és dokumentumhivatkozások szerkesztése ([W03.23](#w03-23)), adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemély esetén mindkét értékelés kimarad. Az önkéntes közzététel szabályait a [W03.17](#w03-17) tartalmazza. A szervezeti névjegyhez legalább egy ellenőrizhető nyilvános forrás szükséges ([W03.18](#w03-18)). A vállalkozásoknak és a segélyszervezeteknek külön mezőben kell megadniuk a meglévő adószámukat és nyilvántartási számukat ([W03.19](#w03-19)). Állam státusznál a [W03.20](#w03-20) szerinti adatokat kell megadni.
 - Közösségi gazdasági áttekintés: visszaosztási jogosultság és annak állapota, referenciaforgalom, megszerzett, kifizetett és még kifizetendő közösségi járandóság, utolsó tulajdonosi aktivitás, esetleges jogosultságszünet/kizárás (W04–W05). A megszerzett és ténylegesen elkölthető összeg elkülönítendő; a hálózat döntési és elszámolási szabályai irányadók.
-- ÖTLET: a Profilon belül nyilvános névjegy előnézete és külön saját gazdasági nézet; a saját nézet mezői nem válnak automatikusan a fogadói nyilvános névjegy részévé. Ez nem állítás a láncszintű adatok titkosságáról.
-- NYITOTT: a végleges mezők, láthatósági és szerkesztési szabályok, a hálózati állapotok elnevezése és API-leképezése. A megjelenítés nem vezet be új gazdasági jogosultságot vagy kifizetési időpontot.
+
+**A névjegy szerkesztése és közzététele** · ACCEPTED · 2026-12-15 · [WQ03](06_KERDESEK.md#wq03)
+
+1. **Nyilvános adatok.** A tulajdonos szerkeszti a saját adatait. Közzétételkor minden itt kitöltött mező megjelenik a névjegyen. Nincsenek mezőnkénti láthatósági kapcsolók. A saját névjegyén a tulajdonos a [közösségi értékeléseket](#w03-10) csak megtekintheti.
+2. **Saját gazdasági adatok.** Az egyenleg, a forgalom, a járandóságok és a jogosultságok külön nézetben maradnak. Ezeket a tárca sem a nyilvános profilüzenetbe, sem a címzett névjegyére nem teszi bele. Ez a szabály a névjegy tartalmára vonatkozik. A hálózati tranzakciók láthatóságát nem változtatja meg.
+3. **Előnézet.** A tulajdonos ugyanabban a formában látja a közzéteendő névjegyet, ahogy azt a küldő az Infó lekérés után látni fogja. Az előnézet és a piszkozat mentése nem módosítja az aktuális nyilvános névjegyet.
+4. **Közzététel.** A tárca az első közzététel és minden frissítés előtt megmutatja a [közzétevőt terhelő adatköltséget](#w03-11). Csak a tulajdonos jóváhagyása után küldi be a profilüzenetet a gráfba. Megszakításkor a korábbi állapot marad érvényben.
+
+- NYITOTT: a végleges mezőlista, a hálózati állapotok elnevezése és API-leképezése. A megjelenítés nem vezet be új gazdasági jogosultságot vagy kifizetési időpontot.
 
 <a id="w05-2"></a>
 ### W05.2 – A feltételes jogosultságok áttekintése a tárcában

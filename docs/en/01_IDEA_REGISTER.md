@@ -220,7 +220,7 @@ In the first release, [My Profile](#w05-1) will offer four public contact card o
 
 Under [W03.15](#w03-15), the new card requires fresh data verification unless its status is Individual ([W03.17](#w03-17)). Previous trust votes are retained, but Individuals have no trust index. The previous status remains visible on the historical card.
 
-[W03.18](#w03-18) covers sources, [W03.19](#w03-19) covers business and aid organization identifiers, and [W03.20](#w03-20) defines the State card requirements. Other fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
+[W03.18](#w03-18) covers sources, [W03.19](#w03-19) covers business and aid organization identifiers, and [W03.20](#w03-20) defines the State card requirements. [W05.1](#w05-1) defines visibility and editing. Additional fields remain open ([WQ03](06_QUESTIONS.md#wq03)).
 
 <a id="w03-17"></a>
 ### W03.17 – Individual contact cards and anonymity
@@ -426,8 +426,15 @@ The obligation survives outages. Completion requires available evidence, connect
 - My Profile enables the owner to configure their own wallet profile and review information concerning them. The common wallet provides the same menu to every participant. Owners can withdraw their public profile here ([W03.24](#w03-24)). Owners also [set their activity](#w03-25) here.
 - Public profile: edit selected status, published name and details, links to sources and documents ([W03.23](#w03-23)), and display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17). Organizational cards require at least one verifiable public source ([W03.18](#w03-18)). Businesses and aid organizations must enter the identifiers they hold in separate tax and registration number fields ([W03.19](#w03-19)). State cards require the fields in [W03.20](#w03-20).
 - Community economy overview: redistribution eligibility and status, reference turnover, earned, paid and outstanding community shares, last owner activity, any suspension/exclusion (W04–W05). Earned and actually spendable funds are separate; network rules govern decisions and settlement.
-- IDEA: include a public contact-card preview and a separate personal economic view within Profile; fields in the personal view do not automatically become part of the public recipient card. This is not a claim of on-chain data confidentiality.
-- OPEN: final fields, visibility and editing rules, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.
+
+**Editing and publishing the card** · ACCEPTED · 2026-12-15 · [WQ03](06_QUESTIONS.md#wq03)
+
+1. **Public information.** Owners edit their own details. Every completed field in this section appears on the published card. There are no per-field visibility switches. Owners can only view the [community ratings](#w03-10) on their own card.
+2. **Personal economic information.** Balances, turnover, entitlements and eligibility stay in a separate view. The wallet excludes these fields from both the public profile message and the recipient card. This rule governs card content and leaves network transaction visibility unchanged.
+3. **Preview.** Owners see the proposed card as senders will see it after an Info request. Previewing or saving a draft leaves the current public card unchanged.
+4. **Publication.** Before first publication and each update, the wallet shows the [data cost charged to the publisher](#w03-11). It submits the profile message to the graph only after the owner approves. Cancelling leaves the prior state unchanged.
+
+- OPEN: final field list, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.
 
 <a id="w05-2"></a>
 ### W05.2 – In-wallet overview of conditional eligibility

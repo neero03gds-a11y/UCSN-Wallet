@@ -79,6 +79,8 @@ Cím vagy QR megadása után mutassuk az összeget, a jutalékot, az esetleges U
 
 A Profil menüből szerkeszthető névjegy közzétételi költségét a közzétevő viseli. A cím megadására az Infó lekérés gomb jelenik meg. A Vélemény alatt külön kezeljük az adategyezést és a bizalmat. Az adományozás normál utalás a szervezet által közzétett címre.
 
+**Névjegy előnézete és jóváhagyása** — Első közzétételnél és frissítéskor is ellenőrizzük, hogy minden kitöltött nyilvános mező látható, mezőnkénti kapcsoló nincs, és a tulajdonos a saját közösségi értékeléseit nem szerkesztheti. A piszkozat mentése, az előnézet és a jóváhagyás megszakítása ne küldjön profilüzenetet. Jóváhagyás előtt jelenjen meg az adatköltség. A hálózati elfogadás után egy másik tárcából kérjük le a névjegyet, és vessük össze az előnézettel.
+
 **Lezárás** — Próbáljuk ki a lekérést offline címzettel, hiányzó és frissített profillal. Ellenőrizzük mindkét jogosultságot, a darabszámokat, százalékokat, a nulla szavazatot és a korábbi válasz cseréjét. A tulajdonos nem írhatja át a közösségi eredményt. A korábbi névjegy legyen azonosítható és visszakereshető. Azonos tevékenységnél a hitelesíthető névjegy frissítésekor csak az adathitelesítést kell újrakezdeni. Ellenőrizzük, hogy a Profil pontosan a négy elfogadott státuszt kínálja, és az adathitelesítéshez nem kér külön státuszt.
 
 **Magánszemély és státuszváltás** — Nyilvános profil nélkül is működjön a küldés és a beérkező utalás jóváírása. Váltsunk korábban értékelt vállalkozásról Magánszemélyre. A szerkesztőben egyszerre egy státusz legyen kijelölve. A nyilvános névjegy csak közzétételkor változzon. Ezután a névjegyen és a Saját Profilban se jelenjen meg adathitelesítés, bizalmi index vagy szavazatszám. A „Vélemény” gomb teljesült utalás és újraszinkronizálás után is maradjon rejtve. A korábbi szervezeti szavazatok maradjanak meg. Visszaváltáskor az adathitelesítés induljon újra.
@@ -116,7 +118,7 @@ A főképernyő és a saját Profil a hálózat által igazolt adatokból mutass
 
 **Kilépés és visszalépés** — Hasonlítsuk össze a Profilban megjelenő részvételi állapotot, jogosultságokat és járandóságokat a hálózat által igazolt adatokkal a váltás előtt és után. Egy helyi kapcsoló átállítása önmagában nem igazol jogosultságot. Ha az új állapot még nem ellenőrizhető, a tárca ezt jelezze.
 
-**Lezárás** — Az elérhető összeg egyezik az igazolt állapottal. A megszerzett, kifizetett és még esedékes összeg, a szünetelés oka és az utolsó frissítés elkülönül. A saját gazdasági adatok a nyilvános névjegyen nem jelennek meg automatikusan.
+**Lezárás** — Az elérhető összeg egyezik az igazolt állapottal. A megszerzett, kifizetett és még esedékes összeg, a szünetelés oka és az utolsó frissítés elkülönül. Ellenőrizzük, hogy az egyenleg, a forgalom, a járandóságok és a jogosultságok csak a saját nézetben szerepelnek. A nyilvános profilüzenetből, az előnézetből és a lekért névjegyből mindegyik hiányzik.
 
 A [jogosultsági lista](#eligibility) ellenőrzése a lezárás része.
 
@@ -163,7 +165,7 @@ A [W05.2](01_OTLETJEGYZEK.md#w05-2) szerinti összesítés a tárcában lesz el�
 | Bizalmi szavazat | Magánszemély is szavazhat vállalkozásról, segélyszervezetről vagy államról, ha a két tárca között legalább egy utalás teljesült. Magánszemélyről nem lehet szavazni. A tevékenységváltás előtti utalás is számít. | [W03.25](01_OTLETJEGYZEK.md#w03-25) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · A teljesítés hálózati igazolása |
 | Szavazat módosítása | Tárcapáronként és típusonként az utolsó elfogadott válasz számít. Az inaktivitás önmagában nem törli a korábbi szavazatot. Az adathitelesítésnél csak az aktuális névjegyverzió szavazatai számítanak. A bizalmi szavazatok csak azonos tevékenységnél vihetők tovább. | [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.25](01_OTLETJEGYZEK.md#w03-25) · [WQ25](06_KERDESEK.md#wq25) |
 | Közösségi visszaosztás | M05 szerint 30 nap folyamatos gazdasági inaktivitás után szünetel. Meg kell jeleníteni az esetleges M03 kizárást is. | Határidő és állapot az API-ból |
-| Profil közzététele és frissítése | A közzétevő viseli az adatköltséget. | Díjelőnézet és elérhető fedezet |
+| Profil közzététele és frissítése | A közzétevő előnézetben ellenőrzi a névjegyet, majd jóváhagyja az adatköltséget. | [W05.1](01_OTLETJEGYZEK.md#w05-1) · Díjelőnézet és elérhető fedezet |
 | Megosztott jutalékú kérelem | A hálózati támogatás és a fizető jóváhagyása külön feltétel. | ECO-R004 és az elérhetetlenség jelzése |
 
 **Kiadás előtti ellenőrzés.** A WS07-ben rendeljünk minden feltételhez adatforrást és közérthető magyarázatot. A WS09-ben vizsgáljuk a teljesült, hiányzó és nem ellenőrizhető feltételeket, ahol értelmezhető. A WS10-ben vessük össze a listát az összes képernyővel és az aktuális szabályokkal. A hiányokat javítsuk, majd kapcsoljuk a jegyzőkönyvet a WQ22 és WQ23 tételhez.
@@ -194,5 +196,6 @@ Változáskor frissítsük mindkét nyelven a sprint állapotát, az érintett W
 | 2026-12-15 | WS07 | [WQ26](06_KERDESEK.md#wq26) · A gazdasági jogosultságokat és a járandóságokat az UCSN-Coin gazdasági motorja határozza meg. A tárca a hálózat által igazolt eredményt jeleníti meg. | Hálózati visszaigazolás és a kijelzett adatok egyezésének ellenőrzése. |
 | 2026-12-15 | WS06 | [W03.25](01_OTLETJEGYZEK.md#w03-25) · A tevékenységváltás független az utalásoktól. A bizalmi szavazáshoz a váltás előtt teljesült utalás is beszámít. | [WQ03](06_KERDESEK.md#wq03) · A teljes tevékenységváltás megállapítása még nyitott. |
 | 2026-12-15 | WS06 | [W03.25](01_OTLETJEGYZEK.md#w03-25) · A tulajdonos maga állítja be a tevékenységét. Új tevékenységnél ismét megadja az előírt adatokat és forrásokat. A közösség külön szavaz az adatok egyezéséről és a bizalomról. | [WQ03](06_KERDESEK.md#wq03) · A tevékenységváltásról szóló döntés lezárva. |
+| 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · Közzététel előtt a tulajdonos látja a névjegy előnézetét és jóváhagyja az adatköltséget. A saját gazdasági adatok kimaradnak a névjegyből. A közösségi értékelések csak olvashatók. | A [WS06](#ws06) ellenőrzi a közzétételt, a [WS07](#ws07) a gazdasági adatok elkülönítését. |
 
 Áttekintett források · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)

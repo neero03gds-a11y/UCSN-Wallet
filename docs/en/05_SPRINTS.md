@@ -79,6 +79,8 @@ After address or QR entry show the amount, levy, any U fee, total debit and net 
 
 The publisher pays to publish the card edited under Profile. Entering an address reveals the Info request button. Opinion handles data accuracy and trust separately. Donations use ordinary transfers to addresses published by organizations.
 
+**Card preview and approval** — For initial publication and updates, check that all completed public fields appear, there are no per-field switches and owners cannot edit their community ratings. Saving a draft, previewing and cancelling approval must send no profile message. Display the data cost before approval. After network acceptance, retrieve the card from another wallet and compare it with the preview.
+
 **Completion** — Check retrieval with an offline recipient, missing profile and revised profile. Test both eligibility rules, counts, percentages, no votes and replacing a previous response. The owner cannot edit community results. Check that the previous version can be retrieved and identified. Revising an eligible card for the same activity must restart only data verification. Verify that Profile offers exactly the four approved statuses and that verifying data requires no special status.
 
 **Individual and status change check** — Sending and incoming credits must work without a public profile. Switch a previously rated business to Individual. Check single selection in the editor and changes to the public card only on publication. After publication neither the card nor My Profile should show data verification, a trust index or vote counts. The Opinion button must remain absent even after a completed transfer and resync. Keep previous organizational votes. Returning to business status must start fresh data verification.
@@ -116,7 +118,7 @@ Use verified network data on the home screen and in the owner's Profile to show 
 
 **Exit and re-entry** — Compare the participation state, eligibility and entitlements shown in Profile with verified network data before and after each change. A local toggle alone cannot establish eligibility. Indicate when the new state cannot yet be verified.
 
-**Completion** — Available funds match verified state. Distinguish earned, paid and outstanding amounts, suspension reason and last update. Personal economic information stays off the public card by default.
+**Completion** — Available funds match verified state. Distinguish earned, paid and outstanding amounts, suspension reason and last update. Verify that balances, turnover, entitlements and eligibility appear only in the personal view. Check their absence from the public profile message, preview and retrieved card.
 
 Completion includes reviewing the [eligibility inventory](#eligibility).
 
@@ -163,7 +165,7 @@ The [W05.2](01_IDEA_REGISTER.md#w05-2) overview will be available in the wallet.
 | Trust vote | Individuals may also rate businesses, aid organizations or states after at least one completed transfer between the two wallets. Individuals cannot receive ratings. Transfers completed before a change of activity count. | [W03.25](01_IDEA_REGISTER.md#w03-25) · [W03.17](01_IDEA_REGISTER.md#w03-17) · Network evidence of completion |
 | Vote revision | The latest accepted response counts per wallet pair and type. Inactivity alone leaves previous votes valid. Count data verification votes only for the current card version. Trust votes carry over only for the same activity. | [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.25](01_IDEA_REGISTER.md#w03-25) · [WQ25](06_QUESTIONS.md#wq25) |
 | Community redistribution | M05 suspends eligibility after 30 continuous days of economic inactivity. Show any M03 exclusion separately. | Timing and status from the API |
-| Profile publication and updates | The publisher bears the data cost. | Fee preview and available funds |
+| Profile publication and updates | The publisher previews the card and approves the data cost. | [W05.1](01_IDEA_REGISTER.md#w05-1) · Fee preview and available funds |
 | Shared-levy request | Network support and payer approval are separate conditions. | ECO-R004 and unavailable state |
 
 **Before release.** In WS07 assign each condition a source and plain-language explanation. In WS09 check met, unmet and unverifiable conditions where applicable. In WS10 reconcile the list against all screens and current rules. Correct omissions and link the report to WQ22 and WQ23.
@@ -194,5 +196,6 @@ For each change update sprint status, affected WQ and next step in both language
 | 2026-12-15 | WS07 | [WQ26](06_QUESTIONS.md#wq26) · The UCSN-Coin economic engine determines economic eligibility and entitlements. The wallet displays the network-confirmed result. | Check network confirmation and consistency of displayed data. |
 | 2026-12-15 | WS06 | [W03.25](01_IDEA_REGISTER.md#w03-25) · Changing activity is independent of transfers. A transfer completed before the change still counts toward trust voting eligibility. | [WQ03](06_QUESTIONS.md#wq03) · How to establish a complete change of activity remains open. |
 | 2026-12-15 | WS06 | [W03.25](01_IDEA_REGISTER.md#w03-25) · Owners set their own activity and provide the required details and sources again for each new activity. The community votes separately on data accuracy and trust. | [WQ03](06_QUESTIONS.md#wq03) · Decision on who declares a change of activity closed. |
+| 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W05.1](01_IDEA_REGISTER.md#w05-1) · Before publication the owner previews the card and approves the data cost. Personal economic information stays off the card. Community ratings are read-only for the owner. | [WS06](#ws06) checks publication and [WS07](#ws07) checks separation of economic data. |
 
 Reviewed sources · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)
