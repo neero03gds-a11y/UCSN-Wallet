@@ -225,7 +225,7 @@ A forrásokat a [W03.18](#w03-18), a vállalkozások és segélyszervezetek azon
 |---|---|---|
 | Magánszemély | Egyik sem | Név vagy becenév, bemutatkozás, weboldal. Mind elhagyható. |
 | Vállalkozó/vállalat | Adószám, nyilvántartási szám | Cégnév, székhely, weboldal, céginformáció |
-| Segélyszervezet | Adószám, nyilvántartási szám | Szervezet neve, székhely, tevékenység, weboldal |
+| Segélyszervezet | Adószám, nyilvántartási szám | Szervezet neve, székhely, tevékenység, saját weboldal (elhagyható, lásd [W03.22](#w03-22)) |
 | Állam | Intézményi azonosító, ha létezik | Kötelező az ország hivatalos neve, az eljáró állami intézmény neve, a hivatalos weboldal és az ott közzétett UCSN-tárcacím ([W03.20](#w03-20)). |
 
 <a id="w03-18"></a>
@@ -239,7 +239,7 @@ A **Vállalkozó/vállalat**, a **Segélyszervezet** és az **Állam** státusz�
 
 A [Saját Profil](#w05-1) menüben mindkét hivatkozás megadható. A küldő az [Infó lekérés](#w03-9) után külön-külön megnyithatja a forrásokat. A link megadása önmagában nem igazolja az adatok egyezését. Erről a közösség szavaz. A forráslink közzétett módosítására is a [W03.15](#w03-15) vonatkozik.
 
-Állam státusznál a [W03.20](#w03-20) szerinti hivatalos oldal szükséges. A vállalkozások és segélyszervezetek saját felületeire a [W03.21](#w03-21) ajánlása vonatkozik. Elfogadható-e a segélyszervezet hivatalos nyilvántartási adatlapja önálló ellenőrzési forrásként? ([WQ03](06_KERDESEK.md#wq03))
+Állam státusznál a [W03.20](#w03-20) szerinti hivatalos oldal szükséges. A vállalkozások és segélyszervezetek saját felületeire a [W03.21](#w03-21) ajánlása vonatkozik. Segélyszervezetnél a hivatalos nyilvántartási adatlap önálló forrásként elfogadható ([W03.22](#w03-22)).
 
 <a id="w03-19"></a>
 ### W03.19 – Adószám és nyilvántartási szám
@@ -283,6 +283,14 @@ Az állami névjegyhez a hivatalos oldal a [W03.18](#w03-18) szerinti kötelező
 - Az ajánlás akkor is érvényes, ha a szervezet a saját weboldalát adja meg ellenőrzési forrásként. A tárcacím hiánya ezen az oldalon önmagában nem akadályozza a névjegy közzétételét vagy a közösségi adathitelesítést.
 - Továbbra is kell legalább egy [ellenőrizhető nyilvános forrás](#w03-18). A tárcacím feltüntetése önmagában nem ad hitelesített jelzést.
 - [Állam státusznál](#w03-20) a névjegyhez tartozó UCSN-tárcacím közzététele a hivatalos kormányzati vagy intézményi oldalon kötelező.
+
+<a id="w03-22"></a>
+### W03.22 – Segélyszervezet hivatalos nyilvántartási adatlapja
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ03](06_KERDESEK.md#wq03)
+
+**A segélyszervezet hivatalos, nyilvánosan ellenőrizhető nyilvántartási adatlapja önmagában is elegendő forrás. Saját weboldal nem szükséges.** A [Saját Profil](#w05-1) menüben a szervezet megadhatja a saját nyilvántartási adatlapjára mutató hivatkozást egyetlen forrásként. Ezzel teljesíti a [W03.18](#w03-18) forráskövetelményét. A meglévő azonosítókat a [W03.19](#w03-19) szerint továbbra is meg kell adnia.
+
+A küldő a névjegyről megnyithatja az adatlapot, és összevetheti a nyilvántartásban szereplő adatokat a névjegyen közöltekkel. A hivatkozás megadása önmagában nem ad hitelesített jelzést. Az adatok egyezéséről a közösség szavaz. Ha a nyilvántartás nem tartalmazza a tárcacímet, az adatlapból önmagában nem állapítható meg, hogy a cím a szervezethez tartozik-e. A cím közzétételére továbbra is a [W03.21](#w03-21) ajánlása vonatkozik.
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
@@ -394,7 +402,7 @@ Az aktuális állapotot az adott időpontban hatályos szabály és az igazolt t
 ### W06.1 – Adományozás közvetlen tárcacímre, külső webes tájékoztatással
 2026-12-15 · ACCEPTED (tervezési követelmény) · Forrás: projektgazdai döntés.
 
-- A segélyszervezeteknek erősen ajánlott megadniuk UCSN-tárcacímüket az utalási információk között a weboldalukon és más saját nyilvános felületeiken ([W03.21](#w03-21)). Bárki utalhat erre a címre az egységes gazdasági feltételek szerint (M01). Az adomány célja, leírása és az esetleges beszámoló a szervezet weboldalán marad.
+- A segélyszervezeteknek erősen ajánlott megadniuk UCSN-tárcacímüket az utalási információk között a weboldalukon és más saját nyilvános felületeiken ([W03.21](#w03-21)). Bárki utalhat erre a címre az egységes gazdasági feltételek szerint (M01). A szervezet a saját felületein közölheti az adomány célját, leírását és a beszámolókat. Saját weboldal nélkül a hivatalos nyilvántartási adatlap is elegendő a névjegy forrásaként ([W03.22](#w03-22)).
 - A küldő a címzett tárcacímét beírja vagy beilleszti a saját UCSN-Wallet alkalmazásába. Az Infó lekérés gomb megnyomásakor a tárca a W03.9 szerint közvetlenül a címzettől kéri be és válasz esetén jeleníti meg a W03 névjegykártyát, beleértve a választott nyilvános státuszt és adatokat, kapcsolt forrásokat, az adatok közösségi hitelesítését és a külön bizalmi indexet, ha rendelkezésre állnak. A címzett adatai így a meglévő cím alapú funkcióval ellenőrizhetők; nincs szükség önálló segélyezési menüre vagy hálózati böngészhető katalógusra. A W03.11 alapján a gráfban közzétett profil a címzett offline állapotában is lekérdezhető.
 - A támogatás normál UCSN-utalás, nem külön tranzakciótípus; a címzettnek nem kell fogadási műveletet kezdeményeznie (W04.3). Nincs automatikus külön jutalom vagy kiváltság, új konszenzus-adatmező vagy segélyezési adatbázis. A szokásos tranzakciós előzmények megmaradnak.
 - Külső szolgáltatások önállóan tájékoztathatnak vagy listázhatnak nyilvános tárcacímeket; esetleges későbbi API-kapcsolat a W09.1 / POST-R001 szerint opcionális, az alapműködéshez nem szükséges.
