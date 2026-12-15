@@ -21,6 +21,20 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: konszenzusszinten igazolható tárcalétrehozás, tárcaazonosító és címek kapcsolata, több cím, helyreállítás, címadatvédelem, aláírási séma.
 - ÖTLET: HD kulcskezelés, titkosított helyi tárolás, biztonsági mentés, helyi biometrikus vagy PIN-védelem, QR-címzés, címjegyzék; szabványok és kompatibilitás vizsgálandó.
 
+<a id="w02-1"></a>
+### W02.1 – Tárca inaktiválása és önkéntes kilépés
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ26](06_KERDESEK.md#wq26)
+
+**Az inaktiválás önkéntes kilépés a rendszerből. A tulajdonos lemond a közösségi részvételhez kapcsolódó összes jogosultságáról, beleértve a gazdasági jogosultságokat is. A tárca kiürítése választható, pozitív egyenleggel is ki lehet lépni.**
+
+- A tulajdonos maga kezdeményezi a kilépést. A nulla egyenleg önmagában nem jelent kilépést. A bent hagyott összeg a tulajdonos rendelkezése alatt marad.
+- **A tárca alapfunkciói megmaradnak.** A tulajdonos a privát kulccsal továbbra is aláírhat utalást és felhasználhatja az egyenlegét. A tárcacím továbbra is fogadhat utalásokat. A megfelelő helyreállító adatokkal a tárca másik eszközön is visszaállítható.
+- A kilépéssel megszűnik többek között a visszaosztásra és a közösségi részvételre való jogosultság, beleértve az adathitelesítési és a bizalmi szavazást. A [jogosultsági nézet](#w05-2) a megszűnés okaként az önkéntes kilépést mutassa.
+- A [nyilvános profil visszavonása](#w03-24), a helyi zárolás és az [M05 szerinti gazdasági inaktivitás](#w03-14) külön esemény. Ezek egyike sem helyettesíti a tulajdonos kilépési döntését.
+- A [már visszavonhatatlanul elindított fizetések](#w04-6) teljesítési kötelezettsége fennmarad. A foglalt összeget és az elkölthető egyenleget külön kell megjeleníteni.
+
+**Nyitott kérdések** · Az újrabelépés feltételei, a kilépés hálózati igazolása és a kilépés előtt megszerzett, de még ki nem fizetett közösségi járandóság kezelése még tisztázandó ([WQ26](06_KERDESEK.md#wq26)).
+
 <a id="w03"></a>
 ## W03 – Tárcastátuszok
 - ALAP: azonos alapvető gazdasági jogok minden szereplőnek; a státusz nem kiváltság.
@@ -175,7 +189,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 - **Adathitelesítés.** A [W03.13](#w03-13) szerinti aktivitást az M05 alapján állapítjuk meg. Folyamatos 30 napos tulajdonosi gazdasági inaktivitás után az új adathitelesítési szavazat leadása és a korábbi módosítása szünetel. Az automatikus közösségi jóváírás önmagában nem számít tulajdonosi aktivitásnak.
 - **Korábbi szavazatok.** Az inaktivitás önmagában nem érvényteleníti a már elfogadott szavazatokat. Az összesítésekben továbbra is szerepelnek. Az adathitelesítési szavazat mindig arra a névjegyverzióra érvényes, amelynek adatait a szavazó ellenőrizte ([W03.15](#w03-15)).
-- **Újraaktiválás.** Amint a hálózat ismét tulajdonosi gazdasági aktivitást igazol, az adathitelesítési jogosultság automatikusan helyreáll. Az M03 szerinti időarányos gazdasági kizárás egyik szavazási jogosultságot sem korlátozza.
+- **Újraaktiválás.** Amint a hálózat ismét tulajdonosi gazdasági aktivitást igazol, az adathitelesítési jogosultság automatikusan helyreáll. Az M03 szerinti időarányos gazdasági kizárás egyik szavazási jogosultságot sem korlátozza. Ez az automatikus helyreállás az M05 szerinti inaktivitásra vonatkozik. Az [önkéntes kilépés](#w02-1) utáni visszatérés külön kérdés.
 - **Bizalmi szavazat.** Továbbra is legalább egy korábban teljesült utalás szükséges az értékelt és a szavazó tárca között. Az adathitelesítés 30 napos feltétele erre nem vonatkozik.
 - **Megvalósítás.** A [jogosultsági nézet](#w05-2) külön mutassa a szavazási lehetőségeket és a visszaosztási jogosultságot. Az aktivitást igazoló hálózati események, az időhatár ellenőrzése és a teljesült utalás bizonyítása [WQ15](06_KERDESEK.md#wq15) feladata. A tárca az ismeretlen állapotot külön jelzi.
 
@@ -184,7 +198,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ02](06_KERDESEK.md#wq02)
 
 - **Adathitelesítés.** Amikor a tulajdonos közzéteszi a módosított névjegyet, a korábbi hitelesítés nem terjed ki az új változatra. Az új adathitelesítés csak a hitelesíthető névjegyekre vonatkozik ([W03.17](#w03-17)). Csak az új változatra leadott szavazatok számítanak. Az első szavazatig a tárca „Nincs értékelés” jelzést mutat a [W03.7](#w03-7) szerint. A helyi piszkozat mentése nem érinti a közzétett névjegyet.
-- **Bizalmi index.** A bizalmi szavazatok az értékelt tárcához kapcsolódnak. A névjegy frissítése önmagában sem a darabszámokat, sem az arányokat nem változtatja meg.
+- **Bizalmi index.** Ha ugyanaz a tevékenység folytatódik, a névjegy frissítése nem változtatja meg a bizalmi szavazatok számát vagy arányát. Teljesen új tevékenységre a [W03.25](#w03-25) vonatkozik.
 - **Előzmények.** A korábbi nyilvános névjegy maradjon visszakereshető a gráfból. A tárca egyértelműen jelezze, ha a felhasználó egy korábbi változatot néz.
 
 A verzió és a szavazat kapcsolatának igazolása, valamint az előzmények lekérése a [WQ14](06_KERDESEK.md#wq14) része. A [WQ16](06_KERDESEK.md#wq16) tartalmazza a tervezett próbákat.
@@ -254,7 +268,7 @@ A [Saját Profil](#w05-1) menüben az **adószám** és a **nyilvántartási sz�
 | Csak nyilvántartási száma van | Nyilvántartási szám |
 | Egyikkel sem rendelkezik | Egyik sem. A [nyilvános forrás](#w03-18) továbbra is kötelező. |
 
-A címzett névjegyén mindkét közzétett azonosító saját felirattal jelenjen meg. A küldő így külön ellenőrizheti őket a [nyilvános forrásokban](#w03-18). A két szám megadása önmagában nem helyettesíti a forrást és nem jelent közösségi hitelesítést. Bármelyik érték módosításának közzétételekor a [W03.15](#w03-15) szerint új adathitelesítés szükséges, a bizalmi index megmarad.
+A címzett névjegyén mindkét közzétett azonosító saját felirattal jelenjen meg. A küldő így külön ellenőrizheti őket a [nyilvános forrásokban](#w03-18). A két szám megadása önmagában nem helyettesíti a forrást és nem jelent közösségi hitelesítést. Azonos tevékenység mellett bármelyik érték módosításának közzétételekor a [W03.15](#w03-15) szerint új adathitelesítés szükséges, a bizalmi index megmarad.
 
 Az Állam státuszra az intézményi azonosító szabálya vonatkozik ([W03.20](#w03-20)).
 
@@ -312,7 +326,22 @@ A küldő a névjegyről megnyithatja az adatlapot, és összevetheti a nyilván
 - **Előzmények.** A korábbi névjegyverziók [előzményként](#w03-15) továbbra is visszakereshetők a gráfból. A korábbi bizalmi értékelések megmaradnak. A profil visszavonása nem jelent közösségi bizalommegvonást.
 - **Pénzügyi működés.** A visszavonás a nyilvános profilra vonatkozik. A tárcacím használható marad, az egyenleg, a küldés, a beérkező utalások jóváírása és a folyamatban lévő fizetések teljesítése változatlanul működik.
 
-A visszavonás igazolása és az üzenetek sorrendjének ellenőrzése a [WQ14](06_KERDESEK.md#wq14) része. Az újraközzététel feltételei még nyitottak ([WQ03](06_KERDESEK.md#wq03)).
+A visszavonás igazolása és az üzenetek sorrendjének ellenőrzése a [WQ14](06_KERDESEK.md#wq14) része. A teljesen új tevékenységre a [W03.25](#w03-25) vonatkozik. A tárca inaktiválása külön döntés ([W02.1](#w02-1)).
+
+<a id="w03-25"></a>
+### W03.25 – Teljesen új tevékenység ugyanazon a tárcacímen
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ03](06_KERDESEK.md#wq03)
+
+**Teljesen új tevékenységnél az adathitelesítés és a bizalmi index is újraindul. A korábbi értékelések csak az előzményekben maradnak meg.** Ez akkor is érvényes, ha a tulajdonos a [visszavonás](#w03-24) után ugyanazon a címen teszi közzé az új tevékenység névjegyét.
+
+| Változás | Adathitelesítés | Bizalmi index |
+|---|---|---|
+| A korábbi tevékenység folytatódik, a névjegy frissül | Új ellenőrzés szükséges | A korábbi értékelések tovább számítanak. |
+| A profil teljesen új tevékenységet mutat be | Új ellenőrzés szükséges | Csak az új tevékenységre leadott szavazatok számítanak. |
+
+Az új tevékenység mindkét összesítése nulla szavazattal indul. Az első érvényes szavazatig az adott sorban „Nincs értékelés” jelenik meg a [W03.7](#w03-7) szerint. Az új profil nem örökli sem a régi hitelesítési jelzést, sem a korábbi pozitív vagy negatív szavazatokat. A [magánszemélyekre vonatkozó kivétel](#w03-17) változatlan. Az értékelések újraindítása nem érinti az egyenleget vagy az utalási előzményeket.
+
+**Nyitott kérdések** · Ki és milyen adatok alapján állapítja meg a teljes tevékenységváltást? Számít-e az előző tevékenység idején teljesült utalás a bizalmi szavazásra való jogosultságnál? ([WQ03](06_KERDESEK.md#wq03))
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés

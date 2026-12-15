@@ -4,7 +4,7 @@
 
 2026-12-15 · Project owner approved the WS01–WS10 plan. Detailed tasks and acceptance checks are planning proposals. Wallet is in the documentation phase. Application development and a fork require a separate decision.
 
-**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. A wallet can select one of four public statuses at a time ([W03.16](01_IDEA_REGISTER.md#w03-16)). Individual profiles are optional and have neither data verification nor a trust index ([W03.17](01_IDEA_REGISTER.md#w03-17)). The three organizational statuses require at least one verifiable public source ([W03.18](01_IDEA_REGISTER.md#w03-18)). Businesses and aid organizations must provide each of the two identifiers they hold ([W03.19](01_IDEA_REGISTER.md#w03-19)). State card fields and publication of the address on the official website are approved ([W03.20](01_IDEA_REGISTER.md#w03-20)). Businesses and aid organizations are strongly encouraged to display the address on their own channels ([W03.21](01_IDEA_REGISTER.md#w03-21)). An aid organization’s official registry entry is sufficient as its sole source ([W03.22](01_IDEA_REGISTER.md#w03-22)). The first release supports document links only ([W03.23](01_IDEA_REGISTER.md#w03-23)). Public profile withdrawal is approved ([W03.24](01_IDEA_REGISTER.md#w03-24)). [WQ03](06_QUESTIONS.md#wq03) continues with republication. [WQ25](06_QUESTIONS.md#wq25) tracks the remaining voting rules. The eligibility view can be designed without changing Coin.
+**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. A wallet can select one of four public statuses at a time ([W03.16](01_IDEA_REGISTER.md#w03-16)). Individual profiles are optional and have neither data verification nor a trust index ([W03.17](01_IDEA_REGISTER.md#w03-17)). The three organizational statuses require at least one verifiable public source ([W03.18](01_IDEA_REGISTER.md#w03-18)). Businesses and aid organizations must provide each of the two identifiers they hold ([W03.19](01_IDEA_REGISTER.md#w03-19)). State card fields and publication of the address on the official website are approved ([W03.20](01_IDEA_REGISTER.md#w03-20)). Businesses and aid organizations are strongly encouraged to display the address on their own channels ([W03.21](01_IDEA_REGISTER.md#w03-21)). An aid organization’s official registry entry is sufficient as its sole source ([W03.22](01_IDEA_REGISTER.md#w03-22)). The first release supports document links only ([W03.23](01_IDEA_REGISTER.md#w03-23)). Public profile withdrawal is approved ([W03.24](01_IDEA_REGISTER.md#w03-24)). An entirely new activity starts both ratings afresh ([W03.25](01_IDEA_REGISTER.md#w03-25)). Basic wallet functions remain available after voluntary exit ([W02.1](01_IDEA_REGISTER.md#w02-1)). Re-entry is the next decision ([WQ26](06_QUESTIONS.md#wq26)). [WQ25](06_QUESTIONS.md#wq25) tracks the remaining voting rules. The eligibility view can be designed without changing Coin.
 
 | Sprint | Scope | Status | Coin dependency |
 |---|---|---|---|
@@ -28,7 +28,7 @@
 <a id="ws01"></a>
 ## WS01 · Requirements and open questions
 
-[W01](01_IDEA_REGISTER.md#w01) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.16](01_IDEA_REGISTER.md#w03-16) · [W03.17](01_IDEA_REGISTER.md#w03-17) · [W03.18](01_IDEA_REGISTER.md#w03-18) · [W03.19](01_IDEA_REGISTER.md#w03-19) · [W03.20](01_IDEA_REGISTER.md#w03-20) · [W03.21](01_IDEA_REGISTER.md#w03-21) · [W03.22](01_IDEA_REGISTER.md#w03-22) · [W03.23](01_IDEA_REGISTER.md#w03-23) · [W03.24](01_IDEA_REGISTER.md#w03-24) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ01](06_QUESTIONS.md#wq01) · [WQ02](06_QUESTIONS.md#wq02) · [WQ03](06_QUESTIONS.md#wq03) · [WQ04](06_QUESTIONS.md#wq04) · [WQ18](06_QUESTIONS.md#wq18) · [WQ25](06_QUESTIONS.md#wq25)
+[W01](01_IDEA_REGISTER.md#w01) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.16](01_IDEA_REGISTER.md#w03-16) · [W03.17](01_IDEA_REGISTER.md#w03-17) · [W03.18](01_IDEA_REGISTER.md#w03-18) · [W03.19](01_IDEA_REGISTER.md#w03-19) · [W03.20](01_IDEA_REGISTER.md#w03-20) · [W03.21](01_IDEA_REGISTER.md#w03-21) · [W03.22](01_IDEA_REGISTER.md#w03-22) · [W03.23](01_IDEA_REGISTER.md#w03-23) · [W03.24](01_IDEA_REGISTER.md#w03-24) · [W03.25](01_IDEA_REGISTER.md#w03-25) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ01](06_QUESTIONS.md#wq01) · [WQ02](06_QUESTIONS.md#wq02) · [WQ03](06_QUESTIONS.md#wq03) · [WQ04](06_QUESTIONS.md#wq04) · [WQ18](06_QUESTIONS.md#wq18) · [WQ25](06_QUESTIONS.md#wq25) · [W02.1](01_IDEA_REGISTER.md#w02-1) · [WQ26](06_QUESTIONS.md#wq26)
 
 Separate accepted rules, proposals and prototype evidence. Define the first test release and list deferred features.
 
@@ -46,11 +46,13 @@ Start with W-R001. Record the candidate revision, licensing conditions, dependen
 <a id="ws03"></a>
 ## WS03 · Wallet and key management
 
-[W01](01_IDEA_REGISTER.md#w01) · [W02](01_IDEA_REGISTER.md#w02) · [WQ07](06_QUESTIONS.md#wq07) · [WQ08](06_QUESTIONS.md#wq08)
+[W01](01_IDEA_REGISTER.md#w01) · [W02](01_IDEA_REGISTER.md#w02) · [WQ07](06_QUESTIONS.md#wq07) · [WQ08](06_QUESTIONS.md#wq08) · [W02.1](01_IDEA_REGISTER.md#w02-1) · [WQ26](06_QUESTIONS.md#wq26)
 
 Design creation, import, backup, recovery and switching between owned wallets. Match the mapping of identity, addresses and keys to the Coin specification.
 
 **Completion** — Recovery on a new device works with test keys. Switching wallets selects the correct addresses, data and signing key. Invalid backups produce a clear error.
+
+**Voluntary exit** — Test zero and positive balances. A zero balance alone must not trigger exit, and a positive balance must not prevent it. After exit, use test keys to check access to remaining funds, an incoming credit, sending, exactly-once settlement of an in-progress payment and recovery on another device. [WS07](#ws07) checks the loss of participation rights and its stated reason.
 
 <a id="ws04"></a>
 ## WS04 · UCSN connectivity and shared API
@@ -73,11 +75,11 @@ After address or QR entry show the amount, levy, any U fee, total debit and net 
 <a id="ws06"></a>
 ## WS06 · Public profile and community voting
 
-[W03](01_IDEA_REGISTER.md#w03) · [W03.7](01_IDEA_REGISTER.md#w03-7) · [W03.8](01_IDEA_REGISTER.md#w03-8) · [W03.9](01_IDEA_REGISTER.md#w03-9) · [W03.10](01_IDEA_REGISTER.md#w03-10) · [W03.11](01_IDEA_REGISTER.md#w03-11) · [W03.12](01_IDEA_REGISTER.md#w03-12) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.16](01_IDEA_REGISTER.md#w03-16) · [W03.17](01_IDEA_REGISTER.md#w03-17) · [W03.18](01_IDEA_REGISTER.md#w03-18) · [W03.19](01_IDEA_REGISTER.md#w03-19) · [W03.20](01_IDEA_REGISTER.md#w03-20) · [W03.21](01_IDEA_REGISTER.md#w03-21) · [W03.22](01_IDEA_REGISTER.md#w03-22) · [W03.23](01_IDEA_REGISTER.md#w03-23) · [W03.24](01_IDEA_REGISTER.md#w03-24) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W06.1](01_IDEA_REGISTER.md#w06-1) · [WQ14](06_QUESTIONS.md#wq14) · [WQ15](06_QUESTIONS.md#wq15) · [WQ16](06_QUESTIONS.md#wq16) · [WQ25](06_QUESTIONS.md#wq25)
+[W03](01_IDEA_REGISTER.md#w03) · [W03.7](01_IDEA_REGISTER.md#w03-7) · [W03.8](01_IDEA_REGISTER.md#w03-8) · [W03.9](01_IDEA_REGISTER.md#w03-9) · [W03.10](01_IDEA_REGISTER.md#w03-10) · [W03.11](01_IDEA_REGISTER.md#w03-11) · [W03.12](01_IDEA_REGISTER.md#w03-12) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.16](01_IDEA_REGISTER.md#w03-16) · [W03.17](01_IDEA_REGISTER.md#w03-17) · [W03.18](01_IDEA_REGISTER.md#w03-18) · [W03.19](01_IDEA_REGISTER.md#w03-19) · [W03.20](01_IDEA_REGISTER.md#w03-20) · [W03.21](01_IDEA_REGISTER.md#w03-21) · [W03.22](01_IDEA_REGISTER.md#w03-22) · [W03.23](01_IDEA_REGISTER.md#w03-23) · [W03.24](01_IDEA_REGISTER.md#w03-24) · [W03.25](01_IDEA_REGISTER.md#w03-25) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W06.1](01_IDEA_REGISTER.md#w06-1) · [WQ14](06_QUESTIONS.md#wq14) · [WQ15](06_QUESTIONS.md#wq15) · [WQ16](06_QUESTIONS.md#wq16) · [WQ25](06_QUESTIONS.md#wq25)
 
 The publisher pays to publish the card edited under Profile. Entering an address reveals the Info request button. Opinion handles data accuracy and trust separately. Donations use ordinary transfers to addresses published by organizations.
 
-**Completion** — Check retrieval with an offline recipient, missing profile and revised profile. Test both eligibility rules, counts, percentages, no votes and replacing a previous response. The owner cannot edit community results. Check that the previous version can be retrieved and identified. Revising an eligible card must restart only data verification. Verify that Profile offers exactly the four approved statuses and that verifying data requires no special status.
+**Completion** — Check retrieval with an offline recipient, missing profile and revised profile. Test both eligibility rules, counts, percentages, no votes and replacing a previous response. The owner cannot edit community results. Check that the previous version can be retrieved and identified. Revising an eligible card for the same activity must restart only data verification. Verify that Profile offers exactly the four approved statuses and that verifying data requires no special status.
 
 **Individual and status change check** — Sending and incoming credits must work without a public profile. Switch a previously rated business to Individual. Check single selection in the editor and changes to the public card only on publication. After publication neither the card nor My Profile should show data verification, a trust index or vote counts. The Opinion button must remain absent even after a completed transfer and resync. Keep previous organizational votes. Returning to business status must start fresh data verification.
 
@@ -90,6 +92,8 @@ The publisher pays to publish the card edited under Profile. Entering an address
 **Profile withdrawal** — Publish a card and retrieve it with the sender’s wallet. Check that withdrawal submits a new owner-signed system message to the graph. After confirmed withdrawal, Info request must show “Public profile withdrawn” even when the recipient is offline, after resync or when an older response arrives late. The previous card must appear only in history. Neither a never-published profile nor a failed lookup should produce the withdrawal message.
 
 Check retention of earlier trust ratings. Test sending, receiving a credit and settling a payment started before withdrawal, all with the same wallet address.
+
+**Entirely new activity** — Compare an ordinary card revision and publication of an entirely new activity at the same address. Preserve trust in the first case. In the second, both tallies start at “No ratings”. Check that republication after withdrawal and resync never copy old votes to the new activity. Previous cards and ratings remain retrievable.
 
 **Aid organization without a website** — Supply the required identifiers and link only to the organization’s official public registry entry. The card must be publishable. The sender must be able to open the entry, and eligible participants must be able to vote on data accuracy. The link alone must not grant a verified badge. After removing the sole source, the wallet must request a source before publishing the revision.
 
@@ -104,7 +108,7 @@ Check retention of earlier trust ratings. Test sending, receiving a credit and s
 <a id="ws07"></a>
 ## WS07 · Economic information and eligibility
 
-[W04](01_IDEA_REGISTER.md#w04) · [W05](01_IDEA_REGISTER.md#w05) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [WQ17](06_QUESTIONS.md#wq17) · [WQ18](06_QUESTIONS.md#wq18)
+[W04](01_IDEA_REGISTER.md#w04) · [W05](01_IDEA_REGISTER.md#w05) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [WQ17](06_QUESTIONS.md#wq17) · [WQ18](06_QUESTIONS.md#wq18) · [W02.1](01_IDEA_REGISTER.md#w02-1) · [WQ26](06_QUESTIONS.md#wq26)
 
 Use verified network data on the home screen and in the owner's Profile to show available and reserved funds, pending entries, reference turnover, eligibility and entitlements.
 
@@ -150,9 +154,10 @@ The [W05.2](01_IDEA_REGISTER.md#w05-2) overview will be available in the wallet.
 
 | Action | What should the user see? | Still open |
 |---|---|---|
+| Voluntary exit | Participation, voting and redistribution eligibility end. Access to funds, sending, receiving and recovery remain available. | [W02.1](01_IDEA_REGISTER.md#w02-1) · [WQ26](06_QUESTIONS.md#wq26) |
 | Data verification | After 30 continuous days of economic inactivity, voting and revision pause until activity resumes. Active wallets can vote during M03 exclusion without a prior transfer between the parties. The target card must not have Individual status. | [W03.17](01_IDEA_REGISTER.md#w03-17) · [W03.14](01_IDEA_REGISTER.md#w03-14) · Network evidence ([WQ15](06_QUESTIONS.md#wq15)) |
 | Trust vote | Individuals may also rate businesses, aid organizations or states after at least one completed transfer between the two wallets. Individuals cannot receive ratings. | [W03.17](01_IDEA_REGISTER.md#w03-17) · Network evidence of completion |
-| Vote revision | The latest accepted response counts per wallet pair and type. Inactivity alone leaves previous votes valid. Count data verification votes only for the current card version. Its publication leaves the trust index unchanged. | [W03.15](01_IDEA_REGISTER.md#w03-15) · [WQ25](06_QUESTIONS.md#wq25) |
+| Vote revision | The latest accepted response counts per wallet pair and type. Inactivity alone leaves previous votes valid. Count data verification votes only for the current card version. Trust votes carry over only for the same activity. | [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.25](01_IDEA_REGISTER.md#w03-25) · [WQ25](06_QUESTIONS.md#wq25) |
 | Community redistribution | M05 suspends eligibility after 30 continuous days of economic inactivity. Show any M03 exclusion separately. | Timing and status from the API |
 | Profile publication and updates | The publisher bears the data cost. | Fee preview and available funds |
 | Shared-levy request | Network support and payer approval are separate conditions. | ECO-R004 and unavailable state |
@@ -180,5 +185,7 @@ For each change update sprint status, affected WQ and next step in both language
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.22](01_IDEA_REGISTER.md#w03-22) · An aid organization’s official, publicly verifiable registry entry is sufficient as its sole source. It does not need its own website. | [WS06](#ws06) checks publication with a single source. Document attachments are next. |
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.23](01_IDEA_REGISTER.md#w03-23) · The first release supports document links only. Files remain on external storage. | [WS06](#ws06) checks the profile message and opening links. Card withdrawal remains open. |
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.24](01_IDEA_REGISTER.md#w03-24) · Owners can withdraw their public profile at any time with a new signed system message. Previous cards and trust ratings are retained, and financial operations continue unchanged. | [WS06](#ws06) checks lookups and financial operations. Republication remains open. |
+| 2026-12-15 | WS01 | [W03.25](01_IDEA_REGISTER.md#w03-25) · An entirely new line of activity starts fresh data verification and trust ratings. Previous ratings remain in history only. | [WQ03](06_QUESTIONS.md#wq03) · How to establish an activity change remains open. |
+| 2026-12-15 | WS03 | [W02.1](01_IDEA_REGISTER.md#w02-1) · Owners voluntarily relinquish all community and economic participation rights. Balances may remain in the wallet. Owners retain control of the funds, can send and receive, and can restore the wallet with the correct recovery material. | [WQ26](06_QUESTIONS.md#wq26) · Re-entry rules remain open. |
 
 Reviewed sources · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)

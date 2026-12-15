@@ -21,6 +21,20 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: consensus-verifiable creation, wallet identity/address relationship, multiple addresses, recovery, address privacy, signature scheme.
 - IDEA: HD keys, encrypted local storage, backups, local biometric/PIN protection, QR addressing and address book; standards and compatibility to be assessed.
 
+<a id="w02-1"></a>
+### W02.1 – Wallet deactivation and voluntary exit
+2026-12-15 · ACCEPTED · Project owner decision · [WQ26](06_QUESTIONS.md#wq26)
+
+**Deactivation is a voluntary exit from the system. The owner gives up all participation rights. Emptying the wallet is optional and a positive balance does not prevent exit.**
+
+- The owner initiates exit. A zero balance alone does not trigger exit. The owner retains control of funds left in the wallet.
+- **Basic wallet functions remain available.** The private key still allows the owner to sign transfers and spend the balance. The address can receive transfers. The owner can restore the wallet on another device with the correct recovery material.
+- The owner relinquishes redistribution eligibility and all community participation rights, including data verification and trust voting. The [eligibility overview](#w05-2) should identify voluntary exit as the reason.
+- [Public profile withdrawal](#w03-24), local locking and [M05 economic inactivity](#w03-14) are separate events. None constitutes an owner’s decision to exit.
+- [Irrevocably initiated payments](#w04-6) must still settle. Show reserved funds separately from the spendable balance.
+
+**Open questions** · Re-entry, network confirmation of exit and the handling of community shares earned but unpaid before exit remain open ([WQ26](06_QUESTIONS.md#wq26)).
+
 <a id="w03"></a>
 ## W03 – Wallet statuses
 - BASELINE: equal fundamental economic rights; roles do not confer privilege.
@@ -175,7 +189,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 - **Data verification.** Apply M05 to the activity requirement in [W03.13](#w03-13). After 30 continuous days without owner-initiated economic activity, the wallet loses the ability to cast or revise data verification votes until activity resumes. An automatic community credit alone does not count as owner activity.
 - **Existing votes.** Inactivity alone leaves previously accepted votes valid and included in the tallies. Data verification votes apply only to the version reviewed ([W03.15](#w03-15)).
-- **Reactivation.** Data verification rights return automatically when the network confirms renewed economic activity by the owner. An M03 time-based economic exclusion restricts neither type of vote.
+- **Reactivation.** Data verification rights return automatically when the network confirms renewed economic activity by the owner. An M03 time-based economic exclusion restricts neither type of vote. This automatic restoration concerns M05 inactivity. Re-entry after [voluntary exit](#w02-1) is a separate question.
 - **Trust votes.** At least one completed transfer between the voting and rated wallets is still required. The 30-day condition applies only to data verification.
 - **Implementation.** The [eligibility overview](#w05-2) should distinguish voting rights from redistribution eligibility. [WQ15](06_QUESTIONS.md#wq15) tracks network evidence of owner activity, verification of the time boundary and proof of a completed transfer. The wallet shows unknown status separately.
 
@@ -184,7 +198,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 2026-12-15 · ACCEPTED · Project owner decision · [WQ02](06_QUESTIONS.md#wq02)
 
 - **Data verification.** When the owner publishes a revised card, prior verification no longer applies. Fresh verification applies only to eligible cards ([W03.17](#w03-17)). Only votes cast on the new version count. Until the first vote, the wallet shows “No ratings” as specified in [W03.7](#w03-7). Saving a local draft leaves the published card unchanged.
-- **Trust index.** Trust votes relate to the rated wallet. Updating its card alone leaves both counts and percentages unchanged.
+- **Trust index.** Updating the card for the same activity leaves trust counts and percentages unchanged. For an entirely new activity, see [W03.25](#w03-25).
 - **History.** The previous public card must remain retrievable from the graph. The wallet must clearly label a historical version when the user views it.
 
 [WQ14](06_QUESTIONS.md#wq14) tracks proof that a vote refers to a particular version and retrieval of previous versions. [WQ16](06_QUESTIONS.md#wq16) covers the planned checks.
@@ -254,7 +268,7 @@ State cards require the official page specified in [W03.20](#w03-20). For busine
 | Registration number only | Registration number |
 | Neither | Neither. A [public source](#w03-18) is still required. |
 
-Show each published identifier under its own label on the recipient card so the sender can check it against [public sources](#w03-18). Supplying the numbers does not replace the required source or establish community verification. Publishing a change to either identifier restarts data verification and preserves the trust index under [W03.15](#w03-15).
+Show each published identifier under its own label on the recipient card so the sender can check it against [public sources](#w03-18). Supplying the numbers does not replace the required source or establish community verification. For the same activity, publishing a change to either identifier restarts data verification and preserves the trust index under [W03.15](#w03-15).
 
 State cards follow the institutional identifier rule in [W03.20](#w03-20).
 
@@ -312,7 +326,22 @@ The sender can open the entry from the card and compare the registered details w
 - **History.** Previous card versions remain retrievable from the graph as [historical records](#w03-15). Existing trust ratings are retained. Profile withdrawal does not mean the community has withdrawn trust.
 - **Financial operations.** Withdrawal applies to the public profile only. The address remains usable. Balance handling, outgoing transfers, incoming credits and settlement of payments in progress continue unchanged.
 
-[WQ14](06_QUESTIONS.md#wq14) covers proof of withdrawal and message ordering. The rules for republication remain open ([WQ03](06_QUESTIONS.md#wq03)).
+[WQ14](06_QUESTIONS.md#wq14) covers proof of withdrawal and message ordering. For an entirely new activity see [W03.25](#w03-25). Deactivation is a separate decision ([W02.1](#w02-1)).
+
+<a id="w03-25"></a>
+### W03.25 – An entirely new activity at the same wallet address
+2026-12-15 · ACCEPTED · Project owner decision · [WQ03](06_QUESTIONS.md#wq03)
+
+**An entirely new line of activity starts fresh data verification and trust ratings. Previous ratings remain in history only.** This also applies when the owner publishes a card for an entirely new activity at the same address after [withdrawal](#w03-24).
+
+| Change | Data verification | Trust index |
+|---|---|---|
+| Card updated for the same activity | Fresh verification required | Existing ratings continue to count. |
+| Profile represents an entirely new activity | Fresh verification required | Only votes for the new activity count. |
+
+Both tallies for a new activity start with zero votes. Each shows “No ratings” until its first valid vote under [W03.7](#w03-7). Neither a prior verification badge nor positive or negative votes carry over. The [Individual exemption](#w03-17) still applies. Restarting ratings does not affect the balance or transfer history.
+
+**Open questions** · Who determines that the activity has changed completely, and on what evidence? Can a transfer from the previous activity qualify a voter to rate the new activity? ([WQ03](06_QUESTIONS.md#wq03))
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display
