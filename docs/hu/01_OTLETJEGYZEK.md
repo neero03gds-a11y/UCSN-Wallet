@@ -119,6 +119,15 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - NYITOTT: a kérelem nettó vagy bruttó összegének jelentése, jutalékkulcs és arány kezelése, külön üzemeltetési díj viselése, kerekítés, lejárat, visszavonás, referenciaforgalom és jogosultsági következmények, mindkét fél jóváhagyásának protokollszintű atomi elszámolása.
 - Az elfogadott M01 alapértelmezés (küldő fizeti a teljes jutalékot, a fogadó a szánt összeget kapja) nem változik. A megosztott jutalék csak az ECO-R004 külön jóváhagyását és szükséges hálózati támogatását követően válhat működő tárcafunkcióvá.
 
+### W04.2 – Címzett fizetési kérelem és jóváhagyás
+2026-12-15 · ACCEPTED (tárca munkafolyamatának tervezési iránya; az ECO-R004 protokollintegráció továbbra sem jóváhagyott) · Forrás: projektgazdai pontosítás a megosztott jutalékú fizetési kérelem elküldéséről és teljesítéséről.
+
+1. A leendő pénzfogadó a Fogadás menüben létrehozza a megosztott jutalékú fizetési kérelmet, megadja a tényleges fizető tárcacímét, a kért összeget és a jutalékmegosztás feltételeit.
+2. A fogadó jóváhagyja saját hozzájárulását és a kérelmet elküldi a fizető címére. A kérelem elküldése önmagában még nem pénzmozgás és nem rendelkezés a fizető vagyona felett.
+3. A tényleges küldő a saját tárcájában fogadja a kérelmet, áttekinti a fogadó névjegyét, az összeget, a jutalékmegosztást és a teljes terhelést (W03, W04.1), majd jóváhagyhatja vagy elutasíthatja.
+4. A fizető jóváhagyása után a saját tárcájából indul a fizetési tranzakció. A hálózat mindkét fél hozzájárulását ellenőrizve, a jóváhagyott feltételek szerint számolja el a fizetést és a jutalékot; sikeres teljesítés az igazolt hálózati állapot alapján jelezhető.
+- NYITOTT: a kérelem címre történő továbbításának módja, értesítése, azonosítója és hitelesítése, lejárata, visszavonása, egyszeri teljesíthetősége, valamint a W04.1 szerinti elszámolási és protokollfeltételek. Nem feltételezünk meglévő hálózati támogatást.
+
 ## W05 – Közösségi elszámolás
 - ALAP: egyenlő és időarányos részesedés, a közösségi hányad kifizetése díjmentes.
 - NYITOTT: G09 egyéni 30 napos kifizetési esedékessége a korábbi alapváltozat; nem tekintendő végleges technológiai előírásnak.

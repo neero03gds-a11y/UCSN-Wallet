@@ -119,6 +119,15 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - OPEN: meaning of net or gross requested amount, levy rate and split handling, separate operating fee liability, rounding, expiry, withdrawal, reference turnover and eligibility implications, protocol-level atomic settlement of both parties' authorizations.
 - The accepted M01 default (sender pays the full levy and recipient receives the intended amount) remains unchanged. Shared levy can become an operational wallet feature only after separate approval of ECO-R004 and necessary network support.
 
+### W04.2 – Addressed payment request and approval
+2026-12-15 · ACCEPTED (wallet workflow design direction; ECO-R004 protocol integration remains unapproved) · Source: project owner's clarification of delivery and fulfillment of a shared-levy payment request.
+
+1. In the Receive menu, the prospective recipient creates a shared-levy payment request, specifying the actual payer's wallet address, the requested amount and the proposed levy-sharing terms.
+2. The recipient authorizes their own contribution and sends the request to the payer's address. Sending the request itself does not move funds or grant control over the payer's assets.
+3. The actual sender receives the request in their own wallet, reviews the recipient contact card, amount, levy split and total debit (W03, W04.1), and may approve or decline it.
+4. After the payer approves, the payment transaction is initiated from their own wallet. The network verifies both parties' authorizations and settles the payment and levy under the approved terms; successful fulfillment is indicated based on verified network state.
+- OPEN: request delivery by address, notification, identifier and authentication, expiry, withdrawal, single-use fulfillment and the W04.1 settlement and protocol conditions. Existing network support is not assumed.
+
 ## W05 – Community settlement
 - BASELINE: equal and time-proportional shares; fee-free payment of the designated community share.
 - OPEN: G09 individual staggered 30-day payout dates are the prior baseline, not a final technical requirement.
