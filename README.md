@@ -8,6 +8,7 @@
 
 Az [UCSN-Coin](https://github.com/neero03gds-a11y/UCSN-Coin) decentralizált közösségi gazdaság önálló tárcaalkalmazásának tervezési tárolója. A tárca kialakítása a hálózat kutatási és fejlesztési eredményeivel párhuzamosan pontosodik. A Cake Wallet az elsődleges vizsgálati alap. A kompatibilitási és licencvizsgálat még nyitott. Alkalmazáskód és fork még nincs.
 
+- [Cake Wallet integrációs sprint](docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md) · [Közös próba a Coinnal](docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md#coin)
 - [Ötlet- és követelményjegyzék](docs/hu/01_OTLETJEGYZEK.md)
 - [Technológiai jelöltek](docs/hu/02_TECHNOLOGIAI_JELOLTEK.md)
 - [Dokumentációs és fejlesztési rend](docs/hu/03_FEJLESZTESI_REND.md)
@@ -19,6 +20,7 @@ Az [UCSN-Coin](https://github.com/neero03gds-a11y/UCSN-Coin) decentralizált kö
 
 Planning repository for a standalone wallet application for the [UCSN-Coin](https://github.com/neero03gds-a11y/UCSN-Coin) decentralized community economy. Wallet design evolves as network research and development progress. Cake Wallet is the primary candidate pending compatibility and license checks. No application code or fork exists yet.
 
+- [Cake Wallet integration sprint](docs/en/07_CAKE_INTEGRATION_SPRINT.md) · [Joint trial with Coin](docs/en/07_CAKE_INTEGRATION_SPRINT.md#coin)
 - [Ideas and requirements register](docs/en/01_IDEA_REGISTER.md)
 - [Technology candidates](docs/en/02_TECHNOLOGY_CANDIDATES.md)
 - [Documentation and development policy](docs/en/03_DEVELOPMENT_POLICY.md)

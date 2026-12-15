@@ -6,10 +6,12 @@
 
 **[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. A wallet can select one of four public statuses at a time ([W03.16](01_IDEA_REGISTER.md#w03-16)). Individual profiles are optional and have neither data verification nor a trust index ([W03.17](01_IDEA_REGISTER.md#w03-17)). The three organizational statuses require at least one verifiable public source ([W03.18](01_IDEA_REGISTER.md#w03-18)). Businesses and aid organizations must provide each of the two identifiers they hold ([W03.19](01_IDEA_REGISTER.md#w03-19)). State card fields and publication of the address on the official website are approved ([W03.20](01_IDEA_REGISTER.md#w03-20)). Businesses and aid organizations are strongly encouraged to display the address on their own channels ([W03.21](01_IDEA_REGISTER.md#w03-21)). An aid organization’s official registry entry is sufficient as its sole source ([W03.22](01_IDEA_REGISTER.md#w03-22)). The first release supports document links only ([W03.23](01_IDEA_REGISTER.md#w03-23)). Public profile withdrawal is approved ([W03.24](01_IDEA_REGISTER.md#w03-24)). Owners declare a new activity, which restarts both ratings ([W03.25](01_IDEA_REGISTER.md#w03-25)). Basic wallet functions remain available after voluntary exit ([W02.1](01_IDEA_REGISTER.md#w02-1)). [WQ26](06_QUESTIONS.md#wq26) tracks displaying the economic engine’s results. [WQ25](06_QUESTIONS.md#wq25) is closed. [W03.26](01_IDEA_REGISTER.md#w03-26) covers participation, withdrawal and ties. The eligibility view can be designed without changing Coin.
 
+**[Cake Wallet integration sprint](07_CAKE_INTEGRATION_SPRINT.md)** · The ten features and subsequent joint trial are documented. WS02 execution is planned.
+
 | Sprint | Scope | Status | Coin dependency |
 |---|---|---|---|
 | [WS01](#ws01) | Requirements and open questions | Active | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
-| [WS02](#ws02) | Cake Wallet compatibility | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
+| [WS02](#ws02) | Cake Wallet integration sprint and compatibility | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
 | [WS03](#ws03) | Wallet and key management | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
 | [WS04](#ws04) | UCSN connectivity and shared API | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
 | [WS05](#ws05) | Sending, receiving and payment requests | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s08) |
@@ -30,12 +32,14 @@
 
 [W01](01_IDEA_REGISTER.md#w01) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.16](01_IDEA_REGISTER.md#w03-16) · [W03.17](01_IDEA_REGISTER.md#w03-17) · [W03.18](01_IDEA_REGISTER.md#w03-18) · [W03.19](01_IDEA_REGISTER.md#w03-19) · [W03.20](01_IDEA_REGISTER.md#w03-20) · [W03.21](01_IDEA_REGISTER.md#w03-21) · [W03.22](01_IDEA_REGISTER.md#w03-22) · [W03.23](01_IDEA_REGISTER.md#w03-23) · [W03.24](01_IDEA_REGISTER.md#w03-24) · [W03.25](01_IDEA_REGISTER.md#w03-25) · [W03.26](01_IDEA_REGISTER.md#w03-26) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ01](06_QUESTIONS.md#wq01) · [WQ02](06_QUESTIONS.md#wq02) · [WQ03](06_QUESTIONS.md#wq03) · [WQ04](06_QUESTIONS.md#wq04) · [WQ18](06_QUESTIONS.md#wq18) · [WQ25](06_QUESTIONS.md#wq25) · [W02.1](01_IDEA_REGISTER.md#w02-1) · [WQ26](06_QUESTIONS.md#wq26)
 
-Separate accepted rules, proposals and prototype evidence. Define the first test release and list deferred features.
+Separate accepted rules, proposals and prototype evidence. [W08.3](01_IDEA_REGISTER.md#w08-3) defines the ten features for the first test release and deferred work.
 
 **Completion** — Each planned feature has a requirement, owning sprint and acceptance check. The project owner has agreed the scope of the first release. Remaining dependencies are assigned to their sprints.
 
 <a id="ws02"></a>
-## WS02 · Cake Wallet compatibility
+## WS02 · Cake Wallet integration sprint and compatibility
+
+[Cake Wallet integration sprint](07_CAKE_INTEGRATION_SPRINT.md) · [Ten features](07_CAKE_INTEGRATION_SPRINT.md#scope) · [Joint trial with Coin](07_CAKE_INTEGRATION_SPRINT.md#coin)
 
 [W08.1](01_IDEA_REGISTER.md#w08-1) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ05](06_QUESTIONS.md#wq05) · [WQ06](06_QUESTIONS.md#wq06)
 
@@ -56,6 +60,8 @@ Design creation, import, backup, recovery and switching between owned wallets. M
 
 <a id="ws04"></a>
 ## WS04 · UCSN connectivity and shared API
+
+[Joint trial with Coin](07_CAKE_INTEGRATION_SPRINT.md#coin) · Once the base version is ready, use two test wallets to check network state, signed sending, exactly-once credit and reconnection.
 
 [W02](01_IDEA_REGISTER.md#w02) · [W03.12](01_IDEA_REGISTER.md#w03-12) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.3](01_IDEA_REGISTER.md#w05-3) · [W09](01_IDEA_REGISTER.md#w09) · [WQ09](06_QUESTIONS.md#wq09) · [WQ10](06_QUESTIONS.md#wq10) · [WQ24](06_QUESTIONS.md#wq24)
 
@@ -200,5 +206,6 @@ For each change update sprint status, affected WQ and next step in both language
 | 2026-12-15 | WS06 | [W03.25](01_IDEA_REGISTER.md#w03-25) · Owners set their own activity and provide the required details and sources again for each new activity. The community votes separately on data accuracy and trust. | [WQ03](06_QUESTIONS.md#wq03) · Decision on who declares a change of activity closed. |
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W05.1](01_IDEA_REGISTER.md#w05-1) · Before publication the owner previews the card and approves the data cost. Personal economic information stays off the card. Community ratings are read-only for the owner. | [WS06](#ws06) checks publication and [WS07](#ws07) checks separation of economic data. |
 | 2026-12-15 | WS01 | [WQ25](06_QUESTIONS.md#wq25) · [W03.26](01_IDEA_REGISTER.md#w03-26) · Voting rules approved. | [WS06](#ws06) checks ties and withdrawal of the final vote. |
+| 2026-12-15 | WS01 / WS02 | [W08.3](01_IDEA_REGISTER.md#w08-3) · [Cake Wallet integration sprint](07_CAKE_INTEGRATION_SPRINT.md) · Feature scope and integration sequence accepted. | [Joint trial with Coin](07_CAKE_INTEGRATION_SPRINT.md#coin) · Once the base version is ready, before external testing. |
 
 Reviewed sources · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)

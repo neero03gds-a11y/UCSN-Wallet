@@ -6,10 +6,12 @@
 
 **Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). Magánszemélynél a nyilvános profil önkéntes, adathitelesítés és bizalmi index nincs ([W03.17](01_OTLETJEGYZEK.md#w03-17)). A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező ([W03.18](01_OTLETJEGYZEK.md#w03-18)). A vállalkozásoknál és segélyszervezeteknél az adószám és a nyilvántartási szám megadása az adott azonosító meglététől függ ([W03.19](01_OTLETJEGYZEK.md#w03-19)). Az állami névjegy adatai és a tárcacím hivatalos közzététele elfogadva ([W03.20](01_OTLETJEGYZEK.md#w03-20)). A vállalkozásoknak és segélyszervezeteknek erősen ajánlott a tárcacímet saját felületeiken feltüntetni ([W03.21](01_OTLETJEGYZEK.md#w03-21)). A segélyszervezeteknek elegendő a hivatalos nyilvántartási adatlapjukra hivatkozniuk ([W03.22](01_OTLETJEGYZEK.md#w03-22)). Az első kiadás a dokumentumokat kizárólag hivatkozással kapcsolja a névjegyhez ([W03.23](01_OTLETJEGYZEK.md#w03-23)). A nyilvános profil visszavonásáról döntés született ([W03.24](01_OTLETJEGYZEK.md#w03-24)). A tulajdonos maga jelzi a tevékenységváltást, ekkor mindkét értékelés újraindul ([W03.25](01_OTLETJEGYZEK.md#w03-25)). Az önkéntes kilépés után a tárca pénzügyi alapfunkciói megmaradnak ([W02.1](01_OTLETJEGYZEK.md#w02-1)). A gazdasági motor döntéseinek megjelenítését a [WQ26](06_KERDESEK.md#wq26) követi. A [WQ25](06_KERDESEK.md#wq25) lezárult. A részvételt, a visszavonást és a döntetlent a [W03.26](01_OTLETJEGYZEK.md#w03-26) szabályozza. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
 
+**[Cake Wallet integrációs sprint](07_CAKE_INTEGRACIOS_SPRINT.md)** · A tíz funkció és a későbbi közös próba terve elkészült. A WS02 végrehajtása tervezett.
+
 | Sprint | Feladat | Állapot | Coin-függőség |
 |---|---|---|---|
 | [WS01](#ws01) | Követelmények és nyitott kérdések | Folyamatban | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
-| [WS02](#ws02) | A Cake Wallet alkalmassága | Tervezett | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
+| [WS02](#ws02) | Cake Wallet integrációs sprint és kompatibilitás | Tervezett | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
 | [WS03](#ws03) | Tárcák és kulcsok kezelése | Tervezett | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
 | [WS04](#ws04) | UCSN-kapcsolat és közös API | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
 | [WS05](#ws05) | Küldés, fogadás és fizetési kérelmek | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
@@ -30,12 +32,14 @@
 
 [W01](01_OTLETJEGYZEK.md#w01) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W03.18](01_OTLETJEGYZEK.md#w03-18) · [W03.19](01_OTLETJEGYZEK.md#w03-19) · [W03.20](01_OTLETJEGYZEK.md#w03-20) · [W03.21](01_OTLETJEGYZEK.md#w03-21) · [W03.22](01_OTLETJEGYZEK.md#w03-22) · [W03.23](01_OTLETJEGYZEK.md#w03-23) · [W03.24](01_OTLETJEGYZEK.md#w03-24) · [W03.25](01_OTLETJEGYZEK.md#w03-25) · [W03.26](01_OTLETJEGYZEK.md#w03-26) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W08.2](01_OTLETJEGYZEK.md#w08-2) · [WQ01](06_KERDESEK.md#wq01) · [WQ02](06_KERDESEK.md#wq02) · [WQ03](06_KERDESEK.md#wq03) · [WQ04](06_KERDESEK.md#wq04) · [WQ18](06_KERDESEK.md#wq18) · [WQ25](06_KERDESEK.md#wq25) · [W02.1](01_OTLETJEGYZEK.md#w02-1) · [WQ26](06_KERDESEK.md#wq26)
 
-Különítsük el az elfogadott elveket, a javaslatokat és a prototípus eredményeit. Határozzuk meg az első tesztkiadás funkcióit és az elhalasztható elemeket.
+Különítsük el az elfogadott elveket, a javaslatokat és a prototípus eredményeit. A [W08.3](01_OTLETJEGYZEK.md#w08-3) rögzíti az első tesztkiadás tíz funkcióját és a halasztott elemeket.
 
 **Lezárás** — Minden tervezett funkcióhoz tartozik követelmény, felelős sprint és ellenőrzési feltétel. A projektgazda elfogadta az első kiadás határait. A nyitott függőségek a megfelelő sprinthez kerültek.
 
 <a id="ws02"></a>
-## WS02 · A Cake Wallet alkalmassága
+## WS02 · Cake Wallet integrációs sprint és kompatibilitás
+
+[Cake Wallet integrációs sprint](07_CAKE_INTEGRACIOS_SPRINT.md) · [A tíz funkció](07_CAKE_INTEGRACIOS_SPRINT.md#scope) · [Közös próba a Coinnal](07_CAKE_INTEGRACIOS_SPRINT.md#coin)
 
 [W08.1](01_OTLETJEGYZEK.md#w08-1) · [W08.2](01_OTLETJEGYZEK.md#w08-2) · [WQ05](06_KERDESEK.md#wq05) · [WQ06](06_KERDESEK.md#wq06)
 
@@ -56,6 +60,8 @@ Tervezzük meg a létrehozást, importálást, mentést, helyreállítást és a
 
 <a id="ws04"></a>
 ## WS04 · UCSN-kapcsolat és közös API
+
+[Közös próba a Coinnal](07_CAKE_INTEGRACIOS_SPRINT.md#coin) · Amint az alapváltozat elkészül, két teszttárcával ellenőrizzük a hálózati állapotot, az aláírt küldést, az egyszeri jóváírást és az újracsatlakozást.
 
 [W02](01_OTLETJEGYZEK.md#w02) · [W03.12](01_OTLETJEGYZEK.md#w03-12) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W05.3](01_OTLETJEGYZEK.md#w05-3) · [W09](01_OTLETJEGYZEK.md#w09) · [WQ09](06_KERDESEK.md#wq09) · [WQ10](06_KERDESEK.md#wq10) · [WQ24](06_KERDESEK.md#wq24)
 
@@ -200,5 +206,6 @@ Változáskor frissítsük mindkét nyelven a sprint állapotát, az érintett W
 | 2026-12-15 | WS06 | [W03.25](01_OTLETJEGYZEK.md#w03-25) · A tulajdonos maga állítja be a tevékenységét. Új tevékenységnél ismét megadja az előírt adatokat és forrásokat. A közösség külön szavaz az adatok egyezéséről és a bizalomról. | [WQ03](06_KERDESEK.md#wq03) · A tevékenységváltásról szóló döntés lezárva. |
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · Közzététel előtt a tulajdonos látja a névjegy előnézetét és jóváhagyja az adatköltséget. A saját gazdasági adatok kimaradnak a névjegyből. A közösségi értékelések csak olvashatók. | A [WS06](#ws06) ellenőrzi a közzétételt, a [WS07](#ws07) a gazdasági adatok elkülönítését. |
 | 2026-12-15 | WS01 | [WQ25](06_KERDESEK.md#wq25) · [W03.26](01_OTLETJEGYZEK.md#w03-26) · A szavazási szabályok elfogadva. | A [WS06](#ws06) ellenőrzi a döntetlent és az utolsó szavazat visszavonását. |
+| 2026-12-15 | WS01 / WS02 | [W08.3](01_OTLETJEGYZEK.md#w08-3) · [Cake Wallet integrációs sprint](07_CAKE_INTEGRACIOS_SPRINT.md) · A funkciók köre és az integráció sorrendje elfogadva. | [Közös próba a Coinnal](07_CAKE_INTEGRACIOS_SPRINT.md#coin) · Az alapváltozat elkészülte után, a külső tesztkiadás előtt. |
 
 Áttekintett források · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)

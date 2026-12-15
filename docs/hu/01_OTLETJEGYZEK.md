@@ -513,6 +513,15 @@ Az aktuális állapotot az adott időpontban hatályos szabály és az igazolt t
 - A projektgazda jelezte, hogy az Apple-platformokra történő kiadást maga is meg tudja valósítani. Ez későbbi munkaszervezési lehetőség, nem megtörtént kiadás, aláírás vagy jóváhagyás.
 - A dokumentációs szakasz egyelőre nem változik: nincs fork vagy alkalmazásimplementáció; a fejlesztés indítása és a tényleges platformkiadás külön egyeztetendő.
 
+<a id="w08-3"></a>
+### W08.3 – A Cake Wallet alapváltozata és az első közös próba
+
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ04](06_KERDESEK.md#wq04) · [Cake Wallet integrációs sprint](07_CAKE_INTEGRACIOS_SPRINT.md)
+
+- Az első tesztkiadás [tíz funkcióját](07_CAKE_INTEGRACIOS_SPRINT.md#scope) egy közös Cake Wallet alapba integráljuk. Az időzített és ismétlődő utalások, valamint a külső szolgáltatói API-k későbbre maradnak.
+- Először az integrációs sprintet dokumentáljuk. Amint az alapváltozat elkészül, [bekötjük az UCSN-Coin tesztkörnyezetébe](07_CAKE_INTEGRACIOS_SPRINT.md#coin). A közös próba megelőzi a külső tesztkiadást.
+- A W08.2 szerinti verzió- és kompatibilitásvizsgálat nyitott. A részletes műszaki terv javaslat. A dokumentálás nem indít forkot, fejlesztést vagy tesztfutást.
+
 <a id="w09"></a>
 ## W09 – Későbbi integrációk
 - HALASZTVA: külön logikai kommunikációs csatorna, láncon kívüli titkosított üzenetek, külön kommunikációs kulcsok.

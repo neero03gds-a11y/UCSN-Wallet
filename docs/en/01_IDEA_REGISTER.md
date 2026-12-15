@@ -513,6 +513,15 @@ Current eligibility follows from rules in effect at the relevant time and verifi
 - The project owner stated that they can handle publishing for Apple platforms. This is a future work-organization option, not a completed release, signing or approval.
 - The documentation stage remains unchanged for now: no fork or app implementation; beginning development and actual platform releases require separate coordination.
 
+<a id="w08-3"></a>
+### W08.3 – Cake Wallet base version and first joint trial
+
+2026-12-15 · ACCEPTED · Project owner decision · [WQ04](06_QUESTIONS.md#wq04) · [Cake Wallet integration sprint](07_CAKE_INTEGRATION_SPRINT.md)
+
+- Integrate the [ten features](07_CAKE_INTEGRATION_SPRINT.md#scope) of the first test release into one shared Cake Wallet base. Defer scheduled and recurring transfers and APIs for external providers.
+- Document the integration sprint first. As soon as the base version is ready, [connect it to the UCSN-Coin test environment](07_CAKE_INTEGRATION_SPRINT.md#coin). Joint testing precedes external release.
+- The W08.2 revision and compatibility assessment remains open. The detailed technical plan is proposed. Documentation alone starts no fork, implementation or test run.
+
 <a id="w09"></a>
 ## W09 – Later integrations
 - DEFERRED: separate logical communications channel, off-chain encrypted messaging, separate communication keys.
