@@ -83,6 +83,16 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Public sources and attached information can be opened from the card.
 - The example name and figures (Minta Kft., 24 verifiers, 91.4/100, 140 ratings) are illustrations, not actual data, requirements or a final index scale. The data structure, presentation details, index formula and state-handling rules remain open.
 
+### W03.7 – Simple percentage-based vote ratios
+2026-12-15 · ACCEPTED (wallet design calculation principle, not a final protocol rule) · Source: project owner's decision in favor of simple percentage-based vote totals.
+
+- Data verification and trust votes are tallied separately as two distinct assessment processes, using simple vote counts without additional vote weighting in the percentage metric.
+- Each response's share is 100 × valid votes for that response / total valid votes in that assessment. With zero votes, there is no rating rather than 0%.
+- For data verification, display the share and count of votes confirming or rejecting the data match; the W03.3 majority principle informs verification status, with exact participation and validity conditions to be determined later.
+- The trust index is the percentage of votes supporting the organization's reliability. The simple W03.4 formula is accepted in this respect. The card also shows the total number of votes; details show how many people voted for each response.
+- Example (illustrative): data verification, 24/25 = 96% confirming a match; trust assessment, 128/140 = 91.43% rating the organization reliable. The two percentages are not combined.
+- OPEN: voter eligibility, vote validity, modification, withdrawal, possible minimum participation, exact data-verification state transitions and network implementation. No complex scoring is planned for the simple percentage tally.
+
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
 - BASELINE: under M01, the recipient receives the intended amount; the sender bears commission and any separate operating fee. The M06/M10 unified/dynamic fee direction remains under study.

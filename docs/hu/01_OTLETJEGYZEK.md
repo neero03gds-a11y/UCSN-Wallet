@@ -83,6 +83,16 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A nyilvános források és csatolt információk a névjegyen megnyithatók.
 - A mintában szereplő név és számok (Minta Kft., 24 hitelesítő, 91,4/100, 140 értékelés) illusztrációk; nem valós adatok, követelmények vagy végleges indexskála. Az adatszerkezet, megjelenési részletek, indexképlet és állapotok kezelésének szabályai nyitottak.
 
+### W03.7 – Egyszerű, százalékos szavazati arányok
+2026-12-15 · ACCEPTED (tárcatervezési számítási elv, nem végleges protokollszabály) · Forrás: projektgazdai döntés az egyszerű, százalékos szavazatösszesítésről.
+
+- Az adathitelesítési és bizalmi szavazatokat két külön értékelési folyamatban, egyszerű darabszám alapján, külön-külön összesítjük; nincs külön szavazati súlyozás a százalékos mutatóban.
+- Minden válaszlehetőség aránya: 100 × az adott válaszra leadott érvényes szavazatok száma / az adott értékelés összes érvényes szavazatának száma. Nulla szavazat esetén nincs értékelés, nem 0%.
+- Az adathitelesítésnél az adatok egyezését megerősítő és elutasító szavazatok aránya és száma jelenik meg; a W03.3 többségi elv alapján állapítható meg a hitelesítési állapot, a pontos részvételi és érvényességi feltételek később meghatározandók.
+- A bizalmi index a megbízhatóságot támogató szavazatok százalékos aránya. A W03.4 egyszerű képlete e tekintetben elfogadott. A névjegy mutatja az összes szavazat számát is; részletezésben látható, hányan melyik válaszra szavaztak.
+- Példa (illusztráció): adathitelesítésnél 24/25 = 96% egyezést megerősítő; bizalmi értékelésnél 128/140 = 91,43% megbízhatónak ítélő. A két százalék nem vonható össze.
+- NYITOTT: a jogosult szavazók köre, a szavazatok érvényessége, módosítása, visszavonása, esetleges minimum részvétel, adathitelesítés pontos állapotváltása és a hálózati megvalósítás. Az egyszerű százalékos összesítéshez nem tervezünk összetett pontozást.
+
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
 - ALAP: M01 szerint a címzett a szánt összeget kapja, a küldő viseli a jutalékot és az esetleges külön üzemeltetési díjat; az M06/M10 egységes/dinamikus díj modellirány még vizsgálandó.
