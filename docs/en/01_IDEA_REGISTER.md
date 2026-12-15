@@ -35,7 +35,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 - All participants can use the same common wallet; no separate wallet types are to be built for individuals, businesses, organizations, states or other participants.
 - The owner's selected status is externally visible, together with the public data associated with the wallet.
-- Public references (e.g. official website or company registry entry) or attached public company/organization information can be associated with the status.
+- The card can include public links and attached company or organization information. See [W03.18](#w03-18) for the source requirement.
 - Community verification is indicated by a separate, externally visible marker. A selected status alone is not equivalent to community verification. Individual cards are exempt ([W03.17](#w03-17)).
 - [W03.16](#w03-16) defines the status list. General identity verification does not become mandatory (W02); status alone does not grant economic entitlements.
 - OPEN: data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
@@ -206,7 +206,7 @@ In the first release, [My Profile](#w05-1) will offer four public contact card o
 
 Under [W03.15](#w03-15), the new card requires fresh data verification unless its status is Individual ([W03.17](#w03-17)). Previous trust votes are retained, but Individuals have no trust index. The previous status remains visible on the historical card.
 
-Public fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
+[W03.18](#w03-18) specifies the required source. Other fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
 
 <a id="w03-17"></a>
 ### W03.17 – Individual contact cards and anonymity
@@ -219,7 +219,7 @@ Public fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
 - **Status changes.** Switching to Individual removes both assessments from the new card. Under [W03.15](#w03-15), existing votes about the organization are retained without becoming personal ratings. Switching to any of the other three statuses starts fresh data verification for the new card.
 - **Limits of anonymity.** Owners need not disclose their identity. Wallet addresses and transfers may still be linkable. Previous public cards remain retrievable from the graph, so changing status cannot anonymize information already published.
 
-**Suggested public fields** · PROPOSED · The field list and whether every field is optional for the other three statuses remain open ([WQ03](06_QUESTIONS.md#wq03)).
+**Suggested public fields** · PROPOSED · The source requirement in [W03.18](#w03-18) is approved. The remaining fields and which are mandatory are open ([WQ03](06_QUESTIONS.md#wq03)).
 
 | Status | Suggested fields |
 |---|---|
@@ -227,6 +227,19 @@ Public fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
 | Entrepreneur/company | Business name, registered office, tax number, website, company information |
 | Aid organization | Organization name, registered office, registration number, activities, website |
 | State | Country name, official institution, government website |
+
+<a id="w03-18"></a>
+### W03.18 – Verifiable sources for organizational cards
+2026-12-15 · ACCEPTED · Project owner decision · [WQ03](06_QUESTIONS.md#wq03)
+
+Publishing an **Entrepreneur/company**, **Aid organization** or **State** card requires at least one verifiable public source. [Individuals](#w03-17) can still use the wallet without a public profile or source.
+
+- **Official company information page.** Link to the public entry for the specific business so the sender can compare it with the card.
+- **Own website.** The organization can supply a public page where the sender can check the details on the card.
+
+Owners may supply both links in [My Profile](#w05-1). After [Info request](#w03-9), the sender can open each source separately. Providing a link alone does not establish that the data match. The community votes on that question. Publishing a change to a source link follows [W03.15](#w03-15).
+
+**Proposal** · An official registry entry could serve as a source for an aid organization, and a government or institutional page for a state. The precise list remains open. Must an organization’s own website also show its wallet address when used as a verification source? ([WQ03](06_QUESTIONS.md#wq03))
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display
@@ -307,7 +320,7 @@ The obligation survives outages. Completion requires available evidence, connect
 2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's approval of a single Profile menu for information and profile settings concerning the owner's own wallet and identity.
 
 - My Profile enables the owner to configure their own wallet profile and review information concerning them. The common wallet provides the same menu to every participant.
-- Public profile: edit selected status, published name and details, source links and attachments; display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17).
+- Public profile: edit selected status, published name and details, source links and attachments; display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17). Organizational cards require at least one verifiable public source ([W03.18](#w03-18)).
 - Community economy overview: redistribution eligibility and status, reference turnover, earned, paid and outstanding community shares, last owner activity, any suspension/exclusion (W04–W05). Earned and actually spendable funds are separate; network rules govern decisions and settlement.
 - IDEA: include a public contact-card preview and a separate personal economic view within Profile; fields in the personal view do not automatically become part of the public recipient card. This is not a claim of on-chain data confidentiality.
 - OPEN: final fields, visibility and editing rules, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.
