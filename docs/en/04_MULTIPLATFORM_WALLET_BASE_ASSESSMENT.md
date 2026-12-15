@@ -28,7 +28,7 @@ Cake's current README does not consistently list Windows, but the [Windows build
 | Creation, import, recovery, multiple wallets | WalletService, new wallet/recovery views, wallet list, backup | UCSN identity, address/key/signature standards, network wallet creation; key-format compatibility not assumed |
 | Send, QR, levy choice | Send view, QR scanner, transaction/fee preview, Money | UCSN signed transaction format, levy and total debit display; verified network settlement |
 | Receive (W04.1–W04.3) | PaymentRequest URI/invoice parser, receive view; PayJoin as a separate protocol reference | Receive initiates only addressed shared-levy requests. Native request, messaging, bilateral authorization and atomic settlement; ECO-R004 integration open |
-| Contact card, address resolution, own profile | Address book, AddressResolverService, existing views | UCSN address-to-public-profile binding, status data, sources and attachments |
+| Contact card, address resolution, own profile | Address book, AddressResolverService, existing views | UCSN address-to-public-profile binding, status data, links to sources and documents ([W03.23](01_IDEA_REGISTER.md#w03-23)) |
 | Verification, trust index, opinion | UI and integration patterns; no equivalent ready feature verified | Separate tallies and voting processes under W03.1–W03.8; network proofs |
 | Economic data, redistribution, aid | Balance, list and transaction interfaces | UCSN economic state, reference turnover, eligibility, community claim/credit and aid recipient profiles |
 | Security, PIN, biometrics, backup | auth, biometric_auth, backup, wallet service | Integrate native UCSN key management, local owner control and security validation on each platform |

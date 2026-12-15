@@ -35,10 +35,10 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 - All participants can use the same common wallet; no separate wallet types are to be built for individuals, businesses, organizations, states or other participants.
 - The owner's selected status is externally visible, together with the public data associated with the wallet.
-- The card can include public links and attached company or organization information. See [W03.18](#w03-18) for the source requirement.
+- In the first release the card links to company and organization documents ([W03.23](#w03-23)). See [W03.18](#w03-18) for the source requirement.
 - Community verification is indicated by a separate, externally visible marker. A selected status alone is not equivalent to community verification. Individual cards are exempt ([W03.17](#w03-17)).
 - [W03.16](#w03-16) defines the status list. General identity verification does not become mandatory (W02); status alone does not grant economic entitlements.
-- OPEN: data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
+- OPEN: storage format for fields and links, publication and update rules, and the community verification process, evidence and revocability.
 - IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
 <a id="w03-2"></a>
@@ -46,7 +46,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 2026-12-15 · PROPOSED → ACCEPTED (project owner approval, 2026-12-15; wallet design direction, not a final protocol rule) · Source: project owner's idea for a recipient contact card on address entry and community trust.
 
 - After entering (or pasting) a recipient address and before transaction approval, the sender may request the associated public wallet profile as a contact card using the Info request button (W03.9).
-- The card should show the recipient's selected status, published identifying information, public documents and source references, and community verification status.
+- The card should show the recipient's selected status, published identifying information, links to public documents and sources, and community verification status.
 - The sender should be able to open the linked sources and independently check the published information; displaying a source alone does not constitute verification.
 - The verification marker should be able to show how many distinct community participants have verified the profile; it should also indicate if the community has withdrawn its trust. Community trust status is not a self-declaration by the owner.
 - IDEA: distinguish active verification, not yet verified, community trust withdrawn, and unavailable/stale status on the card; withdrawal of trust alone does not restrict owner control. An address without a profile remains usable.
@@ -94,7 +94,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 - Show the published name and selected status at the top of the card when available. Only cards eligible for data verification display its marker and vote count ([W03.17](#w03-17)).
 - Separately display the community trust index as a number and a simple visual bar, together with the trust rating count.
-- Public sources and attached information can be opened from the card.
+- Public sources and documents can be opened using the links on the card.
 - The example name and figures (Minta Kft., 24 verifiers, 91.4/100, 140 ratings) are illustrations, not actual data, requirements or a final index scale. The data structure, presentation details, index formula and state-handling rules remain open.
 
 <a id="w03-7"></a>
@@ -144,7 +144,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 2026-12-15 · ACCEPTED (design requirement, not a finished protocol) · Source: project owner's decision.
 
 - An organization submits its intended public profile from its own wallet as a transaction-like data message into the certified graph state register. The publisher bears the data cost of publication and later profile-data updates. Public profiles remain voluntary, with the common wallet and ordinary transfers unchanged.
-- The graph must store the actual retrievable public contact-card content, not merely its hash; binding to the wallet address/wallet ID, owner signature and verification of the latest accepted revision are required. IDEA: store compact text fields and source links here, leaving large original documents at linked sources; exact fields and attachment treatment remain open.
+- The graph must store the retrievable public card content. A profile hash alone is insufficient. The card must be bound to the wallet address or wallet ID, signed by the owner and verifiable as the latest accepted revision. The first release uses external document links under [W03.23](#w03-23).
 - The Info request button remains manually initiated (W03.9). The current published profile must also be retrievable from nodes serving certified graph state when the recipient wallet is offline. Direct recipient replies remain possible; the ordering of graph lookup versus direct requests is open. If no public data is available, show a clear status. This refines the offline case in W03.9 and W06.1.
 - The two community tallies are independent of owner-controlled profile data (W03.10); both must be displayed with verifiable evidence of network-accepted votes. No separate browsable aid directory (W06.1).
 - Measure profile-message data costs on the testnet: actual encoded size, transmission, verification, durable storage, updates and offline lookup. OPEN: fee formula and accounting, mining-cost alignment, treatment of query costs, data storage and recovery, address/revision proof, data contents and size cap, deletion/revocation and old revisions, R2-P9/DAG2 mapping (Q39, Q62, Q66). The W03.10 hash-only alternative cannot meet the accepted offline feature on its own; hashes may still be used as evidence. Specifying publication costs does not change M01 or the 33/67 split.
@@ -292,6 +292,17 @@ For State cards, the official page is the required source under [W03.18](#w03-18
 
 The sender can open the entry from the card and compare the registered details with the published information. Supplying the link alone does not grant a verified badge. The community votes on whether the details match. If the registry does not list the wallet address, the entry alone cannot establish that the address belongs to the organization. The recommendation in [W03.21](#w03-21) still applies.
 
+<a id="w03-23"></a>
+### W03.23 – Documents on contact cards in the first release
+2026-12-15 · ACCEPTED · Project owner decision · [WQ03](06_QUESTIONS.md#wq03)
+
+**The first release supports document links only. Files remain on external storage.**
+
+- Owners enter a link to a public document in [My Profile](#w05-1). The first release offers no file upload or direct file attachment.
+- The [card stored in the graph](#w03-11) includes the document URL alongside the public profile fields. The file contents do not enter the profile message or increase its size.
+- Senders can open the link from the card. The card remains retrievable when the recipient’s wallet is offline. Opening the document depends on the external source being available.
+- Publishing a replacement link follows the profile revision rule in [W03.15](#w03-15). A historical card retains the previous link. If the external file changes at the same URL, the link alone cannot establish what the file previously contained.
+
 <a id="w04"></a>
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
@@ -371,7 +382,7 @@ The obligation survives outages. Completion requires available evidence, connect
 2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's approval of a single Profile menu for information and profile settings concerning the owner's own wallet and identity.
 
 - My Profile enables the owner to configure their own wallet profile and review information concerning them. The common wallet provides the same menu to every participant.
-- Public profile: edit selected status, published name and details, source links and attachments; display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17). Organizational cards require at least one verifiable public source ([W03.18](#w03-18)). Businesses and aid organizations must enter the identifiers they hold in separate tax and registration number fields ([W03.19](#w03-19)). State cards require the fields in [W03.20](#w03-20).
+- Public profile: edit selected status, published name and details, links to sources and documents ([W03.23](#w03-23)), and display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17). Organizational cards require at least one verifiable public source ([W03.18](#w03-18)). Businesses and aid organizations must enter the identifiers they hold in separate tax and registration number fields ([W03.19](#w03-19)). State cards require the fields in [W03.20](#w03-20).
 - Community economy overview: redistribution eligibility and status, reference turnover, earned, paid and outstanding community shares, last owner activity, any suspension/exclusion (W04–W05). Earned and actually spendable funds are separate; network rules govern decisions and settlement.
 - IDEA: include a public contact-card preview and a separate personal economic view within Profile; fields in the personal view do not automatically become part of the public recipient card. This is not a claim of on-chain data confidentiality.
 - OPEN: final fields, visibility and editing rules, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.

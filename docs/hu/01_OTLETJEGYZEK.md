@@ -35,10 +35,10 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 - Minden résztvevő ugyanazt az egységes tárcát használhatja; nem készül külön tárcatípus a magánszemélyek, vállalatok, szervezetek, államok vagy egyéb szereplők számára.
 - A tulajdonos választott státusza kívülről megtekinthető, a tárcához kapcsolt nyilvános adatokkal együtt.
-- A névjegyhez nyilvános hivatkozások és csatolt cég- vagy szervezeti információk kapcsolhatók. A kötelező forrás szabályát a [W03.18](#w03-18) rögzíti.
+- A névjegyen a cég- és szervezeti dokumentumok az első kiadásban hivatkozásként érhetők el ([W03.23](#w03-23)). A kötelező forrás szabályát a [W03.18](#w03-18) rögzíti.
 - A közösségi hitelesítés ténye külön, kívülről látható jelzéssel jelenik meg. A választott státusz önmagában nem azonos a közösségi hitelesítéssel. A Magánszemély státusz kivétel ([W03.17](#w03-17)).
 - A státuszlistát a [W03.16](#w03-16) rögzíti. Az általános személyazonosítás nem válik kötelezővé (W02); a státusz önmagában nem ad gazdasági jogosultságot.
-- NYITOTT: az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
+- NYITOTT: az adatmezők és a hivatkozások tárolási formátuma, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
 <a id="w03-2"></a>
@@ -46,7 +46,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 2026-12-15 · PROPOSED → ACCEPTED (projektgazdai jóváhagyás, 2026-12-15; tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai ötlet a cím megadásakor megjelenő fogadói névjegyről és közösségi bizalomról.
 
 - A küldő a fogadó címének beírása (vagy beillesztése) után, még a tranzakció jóváhagyása előtt az Infó lekérés gombbal kérhesse be a címhez tartozó nyilvános tárcaprofilt, névjegykártya formájában (W03.9).
-- A névjegy mutassa a fogadó választott státuszát, közzétett azonosító adatait, nyilvános dokumentumait és forráshivatkozásait, valamint a közösségi hitelesítés állapotát.
+- A névjegy mutassa a fogadó választott státuszát, közzétett azonosító adatait, nyilvános dokumentumaira és forrásaira mutató hivatkozásait, valamint a közösségi hitelesítés állapotát.
 - A küldő megnyithassa a linkelt forrásokat és a közzétett információkat saját maga ellenőrizhesse; a forrás megjelenítése nem jelent önmagában hitelesítést.
 - A hitelesítési jelzés mutathassa, hány különböző közösségi résztvevő hitelesítette a profilt; látható legyen az is, ha a közösség megvonta a bizalmát. A közösségi bizalmi állapot nem a tulajdonos saját kijelentése.
 - ÖTLET: a névjegyen különbözzön az aktív hitelesítés, a még nem hitelesített állapot, a megvont közösségi bizalom és a nem elérhető/frissíthető állapot; a bizalom megvonása önmagában nem korlátozza a tulajdonosi rendelkezést. A profil nélküli cím továbbra is használható.
@@ -94,7 +94,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 - A névjegy felül a közzétett nevet és a választott státuszt mutatja, ha rendelkezésre állnak. Az adathitelesítési jelzés és a szavazatszám csak a hitelesíthető névjegyeken jelenik meg ([W03.17](#w03-17)).
 - Ettől elkülönítve jelenik meg a közösségi bizalmi index számszerűen és egyszerű vizuális sávval, valamint a bizalmi értékelések száma.
-- A nyilvános források és csatolt információk a névjegyen megnyithatók.
+- A nyilvános források és dokumentumok a névjegy hivatkozásairól nyithatók meg.
 - A mintában szereplő név és számok (Minta Kft., 24 hitelesítő, 91,4/100, 140 értékelés) illusztrációk; nem valós adatok, követelmények vagy végleges indexskála. Az adatszerkezet, megjelenési részletek, indexképlet és állapotok kezelésének szabályai nyitottak.
 
 <a id="w03-7"></a>
@@ -144,7 +144,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 2026-12-15 · ACCEPTED (tervezési követelmény, nem kész protokoll) · Forrás: projektgazdai döntés.
 
 - A szervezet a nyilvánosságra szánt profilját a saját tárcájából, tranzakciószerű adathordozó üzenetként beküldi a gráf hitelesített állapotnyilvántartásába. A közzététel és a későbbi profiladat-frissítés adatköltségét a közzétevő viseli. A nyilvános profil önkéntes, a közös tárca és a normál utalás változatlan.
-- A gráfban tárolandó a névjegy ténylegesen visszaolvasható nyilvános tartalma, nem csupán annak hash-e; a tárcacímhez/tárcaazonosítóhoz rendelés, tulajdonosi aláírás és a legfrissebb elfogadott verzió ellenőrizhetősége szükséges. ÖTLET: a kompakt szöveges mezők és forráshivatkozások kerüljenek ide, a terjedelmes eredeti dokumentumok maradjanak a hivatkozott forrásnál; a pontos mezők és csatolmánykezelés nyitottak.
+- A gráfban a névjegy visszaolvasható nyilvános tartalmát kell tárolni. A profilhoz szükséges a tárcacímhez vagy tárcaazonosítóhoz rendelés, a tulajdonosi aláírás és a legfrissebb elfogadott változat ellenőrizhetősége. A profilhash önmagában kevés. Az első kiadásban a dokumentumokra a [W03.23](#w03-23) szerinti külső hivatkozások mutatnak.
 - Az Infó lekérés gomb továbbra is kézi indítású (W03.9). Az aktuális, közzétett profilt a hitelesített gráfállapotot kiszolgáló hálózati csomópontoktól is le lehessen kérni a címzett tárcájának offline állapotában. A közvetlen címzetti válasz lehetősége megmarad; a gráfból való lekérdezés és a közvetlen út használatának sorrendje nyitott. Ha nincs közzétett vagy elérhető adat, egyértelmű állapotjelzést kell adni. Ez pontosítja W03.9 és W06.1 offline esetét.
 - A két közösségi értékelési összesítés független a tulajdonosi profiladattól (W03.10); mindkettőt a hálózat elfogadott szavazataiból kell ellenőrizhetően megjeleníteni. Nincs külön böngészhető segélykatalógus (W06.1).
 - A profilüzenet adatköltségét a teszthálózaton kell mérni: tényleges kódolt méret, átvitel, ellenőrzés, tartós tárolás, frissítés és offline lekérdezés. NYITOTT: díjképlet és elszámolás, bányászi költséghez illesztés, a lekérdezés költségének kezelése, adattárolás és visszaállítás, cím/verzió bizonyíték, adattartalom és felső mérethatár, törlés/visszavonás és régiek kezelése, R2-P9/DAG2 leképezés (Q39, Q62, Q66). A W03.10 csak hash-t tároló alternatívája nem elegendő az elfogadott offline funkcióhoz; a hash továbbra is használható bizonyítékként. A publikálás díjának pontosítása nem módosítja az M01 vagy a 33/67 megosztás szabályait.
@@ -292,6 +292,17 @@ Az állami névjegyhez a hivatalos oldal a [W03.18](#w03-18) szerinti kötelező
 
 A küldő a névjegyről megnyithatja az adatlapot, és összevetheti a nyilvántartásban szereplő adatokat a névjegyen közöltekkel. A hivatkozás megadása önmagában nem ad hitelesített jelzést. Az adatok egyezéséről a közösség szavaz. Ha a nyilvántartás nem tartalmazza a tárcacímet, az adatlapból önmagában nem állapítható meg, hogy a cím a szervezethez tartozik-e. A cím közzétételére továbbra is a [W03.21](#w03-21) ajánlása vonatkozik.
 
+<a id="w03-23"></a>
+### W03.23 – Dokumentumok a névjegyen az első kiadásban
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ03](06_KERDESEK.md#wq03)
+
+**Az első kiadásban a névjegyhez csak hivatkozással kapcsolható dokumentum. A fájl a külső tárhelyen marad.**
+
+- A tulajdonos a [Saját Profil](#w05-1) menüben adja meg a nyilvános dokumentumra mutató hivatkozást. Az első kiadásban nincs fájlfeltöltés vagy közvetlen fájlcsatolás.
+- A [gráfban tárolt névjegy](#w03-11) a nyilvános profilmezők mellett a dokumentum URL-jét tárolja. A fájl tartalma nem kerül a profilüzenetbe, így nem növeli annak méretét.
+- A küldő a névjegyről nyithatja meg a dokumentumot. A névjegy akkor is lekérhető, ha a címzett tárcája offline van. A dokumentum megnyitása a külső forrás elérhetőségétől függ.
+- A közzétett hivatkozás cseréjére a [W03.15](#w03-15) szerinti profilfrissítési szabály vonatkozik. A korábbi névjegy a korábbi hivatkozást őrzi meg. Ha a külső fájl ugyanazon a címen változik, a gráfban tárolt hivatkozásból önmagában nem állapítható meg a fájl korábbi tartalma.
+
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
@@ -371,7 +382,7 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai jóváhagyás, hogy a saját tárcával és tulajdonossal kapcsolatos információk és profilbeállítások egyetlen Profil menüben legyenek elérhetők.
 
 - A saját Profil menü a tulajdonos saját tárcaprofiljának beállítására és a rá vonatkozó információk áttekintésére szolgál. Az egységes tárca minden résztvevő számára ugyanazt a menüt biztosítja.
-- Nyilvános profil: választott státusz, közzétett név és adatok, forráslinkek és csatolmányok szerkesztése, adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemély esetén mindkét értékelés kimarad. Az önkéntes közzététel szabályait a [W03.17](#w03-17) tartalmazza. A szervezeti névjegyhez legalább egy ellenőrizhető nyilvános forrás szükséges ([W03.18](#w03-18)). A vállalkozásoknak és a segélyszervezeteknek külön mezőben kell megadniuk a meglévő adószámukat és nyilvántartási számukat ([W03.19](#w03-19)). Állam státusznál a [W03.20](#w03-20) szerinti adatokat kell megadni.
+- Nyilvános profil: választott státusz, közzétett név és adatok, forrás- és dokumentumhivatkozások szerkesztése ([W03.23](#w03-23)), adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemély esetén mindkét értékelés kimarad. Az önkéntes közzététel szabályait a [W03.17](#w03-17) tartalmazza. A szervezeti névjegyhez legalább egy ellenőrizhető nyilvános forrás szükséges ([W03.18](#w03-18)). A vállalkozásoknak és a segélyszervezeteknek külön mezőben kell megadniuk a meglévő adószámukat és nyilvántartási számukat ([W03.19](#w03-19)). Állam státusznál a [W03.20](#w03-20) szerinti adatokat kell megadni.
 - Közösségi gazdasági áttekintés: visszaosztási jogosultság és annak állapota, referenciaforgalom, megszerzett, kifizetett és még kifizetendő közösségi járandóság, utolsó tulajdonosi aktivitás, esetleges jogosultságszünet/kizárás (W04–W05). A megszerzett és ténylegesen elkölthető összeg elkülönítendő; a hálózat döntési és elszámolási szabályai irányadók.
 - ÖTLET: a Profilon belül nyilvános névjegy előnézete és külön saját gazdasági nézet; a saját nézet mezői nem válnak automatikusan a fogadói nyilvános névjegy részévé. Ez nem állítás a láncszintű adatok titkosságáról.
 - NYITOTT: a végleges mezők, láthatósági és szerkesztési szabályok, a hálózati állapotok elnevezése és API-leképezése. A megjelenítés nem vezet be új gazdasági jogosultságot vagy kifizetési időpontot.
