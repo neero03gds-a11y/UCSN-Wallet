@@ -219,9 +219,9 @@ A kötelező forrásról a [W03.18](#w03-18), a két azonosító bekéréséről
 - **Státuszváltás.** Magánszemélyre váltáskor az új névjegyen egyik értékelés sem jelenik meg. A [W03.15](#w03-15) szerint a korábbi szervezeti szavazatok megmaradnak, de nem válnak a magánszemély értékelésévé. A másik három státusz valamelyikére váltáskor az új névjegy adathitelesítése újraindul.
 - **Az anonimitás határa.** A tulajdonosnak nem kell felfednie a személyazonosságát. A tárcacím és az utalások ettől még összekapcsolhatók lehetnek. A korábban közzétett névjegy a gráfból visszakereshető marad, ezért a státuszváltás nem teszi utólag névtelenné a korábbi adatokat.
 
-**A nyilvános névjegy mezői** · A forráskövetelményt a [W03.18](#w03-18), az azonosítók bekérését a [W03.19](#w03-19) rögzíti. A további mezők javaslatok ([WQ03](06_KERDESEK.md#wq03)).
+**A nyilvános névjegy mezői** · A forráskövetelményt a [W03.18](#w03-18), az azonosítók megadásának feltételeit a [W03.19](#w03-19) rögzíti. A további mezők javaslatok ([WQ03](06_KERDESEK.md#wq03)).
 
-| Státusz | Bekért azonosítók | További javasolt mezők |
+| Státusz | Azonosítók, ha rendelkezésre állnak | További javasolt mezők |
 |---|---|---|
 | Magánszemély | Egyik sem | Név vagy becenév, bemutatkozás, weboldal. Mind elhagyható. |
 | Vállalkozó/vállalat | Adószám, nyilvántartási szám | Cégnév, székhely, weboldal, céginformáció |
@@ -245,11 +245,18 @@ A [Saját Profil](#w05-1) menüben mindkét hivatkozás megadható. A küldő az
 ### W03.19 – Adószám és nyilvántartási szám
 2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ03](06_KERDESEK.md#wq03)
 
-A [Saját Profil](#w05-1) menüben a vállalkozásoktól és a segélyszervezetektől az **adószámot** és a **nyilvántartási számot** is kérjük. A két mező külön szerkeszthető. A magánszemélyektől egyik azonosítót sem kérjük.
+A [Saját Profil](#w05-1) menüben az **adószám** és a **nyilvántartási szám** külön szerkeszthető. A névjegy közzétételekor mindkét mezőre külön érvényes a feltétel. **Ha a vállalkozás vagy a segélyszervezet rendelkezik az adott azonosítóval, köteles megadni.** Magánszemélytől egyik számot sem kérjük.
+
+| A szervezet azonosítói | A közzétételhez megadandó azonosítók |
+|---|---|
+| Mindkettővel rendelkezik | Adószám és nyilvántartási szám |
+| Csak adószáma van | Adószám |
+| Csak nyilvántartási száma van | Nyilvántartási szám |
+| Egyikkel sem rendelkezik | Egyik sem. A [nyilvános forrás](#w03-18) továbbra is kötelező. |
 
 A címzett névjegyén mindkét közzétett azonosító saját felirattal jelenjen meg. A küldő így külön ellenőrizheti őket a [nyilvános forrásokban](#w03-18). A két szám megadása önmagában nem helyettesíti a forrást és nem jelent közösségi hitelesítést. Bármelyik érték módosításának közzétételekor a [W03.15](#w03-15) szerint új adathitelesítés szükséges, a bizalmi index megmarad.
 
-**Nyitott kérdések** · Mindkét azonosító szükséges a közzétételhez, ha a szervezet mindkettővel rendelkezik? Állam esetén a tárcát használó hivatalos intézmény azonosítóit kérjük-e?
+**Nyitott kérdés** · Állam státusznál a tárcát használó hivatalos intézmény azonosítóit kérjük-e? ([WQ03](06_KERDESEK.md#wq03))
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
@@ -330,7 +337,7 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai jóváhagyás, hogy a saját tárcával és tulajdonossal kapcsolatos információk és profilbeállítások egyetlen Profil menüben legyenek elérhetők.
 
 - A saját Profil menü a tulajdonos saját tárcaprofiljának beállítására és a rá vonatkozó információk áttekintésére szolgál. Az egységes tárca minden résztvevő számára ugyanazt a menüt biztosítja.
-- Nyilvános profil: választott státusz, közzétett név és adatok, forráslinkek és csatolmányok szerkesztése, adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemély esetén mindkét értékelés kimarad. Az önkéntes közzététel szabályait a [W03.17](#w03-17) tartalmazza. A szervezeti névjegyhez legalább egy ellenőrizhető nyilvános forrás szükséges ([W03.18](#w03-18)). A vállalkozások és a segélyszervezetek külön adhatják meg az adószámot és a nyilvántartási számot ([W03.19](#w03-19)).
+- Nyilvános profil: választott státusz, közzétett név és adatok, forráslinkek és csatolmányok szerkesztése, adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemély esetén mindkét értékelés kimarad. Az önkéntes közzététel szabályait a [W03.17](#w03-17) tartalmazza. A szervezeti névjegyhez legalább egy ellenőrizhető nyilvános forrás szükséges ([W03.18](#w03-18)). A vállalkozásoknak és a segélyszervezeteknek külön mezőben kell megadniuk a meglévő adószámukat és nyilvántartási számukat ([W03.19](#w03-19)).
 - Közösségi gazdasági áttekintés: visszaosztási jogosultság és annak állapota, referenciaforgalom, megszerzett, kifizetett és még kifizetendő közösségi járandóság, utolsó tulajdonosi aktivitás, esetleges jogosultságszünet/kizárás (W04–W05). A megszerzett és ténylegesen elkölthető összeg elkülönítendő; a hálózat döntési és elszámolási szabályai irányadók.
 - ÖTLET: a Profilon belül nyilvános névjegy előnézete és külön saját gazdasági nézet; a saját nézet mezői nem válnak automatikusan a fogadói nyilvános névjegy részévé. Ez nem állítás a láncszintű adatok titkosságáról.
 - NYITOTT: a végleges mezők, láthatósági és szerkesztési szabályok, a hálózati állapotok elnevezése és API-leképezése. A megjelenítés nem vezet be új gazdasági jogosultságot vagy kifizetési időpontot.

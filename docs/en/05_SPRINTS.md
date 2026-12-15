@@ -4,7 +4,7 @@
 
 2026-12-15 · Project owner approved the WS01–WS10 plan. Detailed tasks and acceptance checks are planning proposals. Wallet is in the documentation phase. Application development and a fork require a separate decision.
 
-**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. A wallet can select one of four public statuses at a time ([W03.16](01_IDEA_REGISTER.md#w03-16)). Individual profiles are optional and have neither data verification nor a trust index ([W03.17](01_IDEA_REGISTER.md#w03-17)). The three organizational statuses require at least one verifiable public source ([W03.18](01_IDEA_REGISTER.md#w03-18)). Businesses and aid organizations are asked for two separate identifiers ([W03.19](01_IDEA_REGISTER.md#w03-19)). [WQ03](06_QUESTIONS.md#wq03) tracks publication requirements and whether the website must display the wallet address. [WQ25](06_QUESTIONS.md#wq25) tracks the remaining voting rules. The eligibility view can be designed without changing Coin.
+**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. A wallet can select one of four public statuses at a time ([W03.16](01_IDEA_REGISTER.md#w03-16)). Individual profiles are optional and have neither data verification nor a trust index ([W03.17](01_IDEA_REGISTER.md#w03-17)). The three organizational statuses require at least one verifiable public source ([W03.18](01_IDEA_REGISTER.md#w03-18)). Businesses and aid organizations must provide each of the two identifiers they hold ([W03.19](01_IDEA_REGISTER.md#w03-19)). [WQ03](06_QUESTIONS.md#wq03) tracks public institution identifiers and whether the website must display the wallet address. [WQ25](06_QUESTIONS.md#wq25) tracks the remaining voting rules. The eligibility view can be designed without changing Coin.
 
 | Sprint | Scope | Status | Coin dependency |
 |---|---|---|---|
@@ -87,6 +87,8 @@ The publisher pays to publish the card edited under Profile. Entering an address
 
 **Organization identifiers** — Use distinct tax and registration numbers on both business and aid organization cards. Check labels and values in the editor and on the retrieved recipient card. Change each number separately and confirm the other value is unchanged. Publication must restart data verification and preserve trust. The wallet must ask Individuals for neither number.
 
+**Publication requirements** — Test [all four cases](01_IDEA_REGISTER.md#w03-19) for both businesses and aid organizations. If the organization omits an identifier it holds, the wallet should flag that field and block publication. If the organization lacks the identifier, an empty field must not block publication. A verifiable public source remains required in all four cases. Determining why a field is empty remains open ([WQ14](06_QUESTIONS.md#wq14)).
+
 <a id="ws07"></a>
 ## WS07 · Economic information and eligibility
 
@@ -160,5 +162,6 @@ For each change update sprint status, affected WQ and next step in both language
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.17](01_IDEA_REGISTER.md#w03-17) · Individuals have no trust index and cannot receive trust votes. | Individual voting rights are unchanged. Check both directions in [WS06](#ws06). |
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.18](01_IDEA_REGISTER.md#w03-18) · The three organizational statuses require at least one verifiable public source. | [WS06](#ws06) covers source checks. Displaying the wallet address on the organization’s website remains open. |
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.19](01_IDEA_REGISTER.md#w03-19) · Request the tax number and registration number in two separate fields. | Publication requirements and public institution identifiers remain open. Check in [WS06](#ws06). |
+| 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.19](01_IDEA_REGISTER.md#w03-19) · Businesses and aid organizations must provide their tax number and registration number if they hold both. If they have only one, only that number is required. | [WS06](#ws06) covers all four cases. Public institution identifiers are next. |
 
 Reviewed sources · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)

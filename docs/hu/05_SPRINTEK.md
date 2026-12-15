@@ -4,7 +4,7 @@
 
 2026-12-15 · A projektgazda által elfogadott WS01–WS10 munkaterv. A részfeladatok és lezárási próbák tervezési javaslatok. A Wallet jelenleg dokumentációs szakaszban van. Az alkalmazás fejlesztése és a fork külön döntést igényel.
 
-**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). Magánszemélynél a nyilvános profil önkéntes, adathitelesítés és bizalmi index nincs ([W03.17](01_OTLETJEGYZEK.md#w03-17)). A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező ([W03.18](01_OTLETJEGYZEK.md#w03-18)). A vállalkozások és segélyszervezetek két azonosítóját külön kérjük ([W03.19](01_OTLETJEGYZEK.md#w03-19)). A [WQ03](06_KERDESEK.md#wq03) alatt még nyitott, hogy mely azonosítók szükségesek a közzétételhez, és szerepeljen-e a tárcacím a saját weboldalon. A szavazás további szabályait a [WQ25](06_KERDESEK.md#wq25) alatt vezetjük. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
+**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). Magánszemélynél a nyilvános profil önkéntes, adathitelesítés és bizalmi index nincs ([W03.17](01_OTLETJEGYZEK.md#w03-17)). A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező ([W03.18](01_OTLETJEGYZEK.md#w03-18)). A vállalkozásoknál és segélyszervezeteknél az adószám és a nyilvántartási szám megadása az adott azonosító meglététől függ ([W03.19](01_OTLETJEGYZEK.md#w03-19)). A [WQ03](06_KERDESEK.md#wq03) alatt még nyitott az állami intézmények azonosítása és a tárcacím feltüntetése a saját weboldalon. A szavazás további szabályait a [WQ25](06_KERDESEK.md#wq25) alatt vezetjük. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
 
 | Sprint | Feladat | Állapot | Coin-függőség |
 |---|---|---|---|
@@ -87,6 +87,8 @@ A Profil menüből szerkeszthető névjegy közzétételi költségét a közzé
 
 **Szervezeti azonosítók** — Vállalkozás és segélyszervezet névjegyén is adjunk meg eltérő adószámot és nyilvántartási számot. Ellenőrizzük a feliratokat és az értékeket a szerkesztőben és a címzett lekért névjegyén. Módosítsuk külön-külön az azonosítókat. A másik mező értéke maradjon változatlan. Közzétételkor az adathitelesítés induljon újra, a bizalmi index maradjon meg. Magánszemélytől a tárca egyik számot se kérje.
 
+**Közzétételi feltételek** — Vállalkozásnál és segélyszervezetnél is próbáljuk ki a [négy esetet](01_OTLETJEGYZEK.md#w03-19). Ha a szervezet rendelkezik egy azonosítóval, de kihagyja, a tárca jelezze a hiányzó mezőt, és ne engedje közzétenni a névjegyet. Ha az adott azonosító nem létezik, az üres mező ne akadályozza a közzétételt. Ellenőrizhető nyilvános forrás mind a négy esetben szükséges. A hiány okának ellenőrzése még nyitott ([WQ14](06_KERDESEK.md#wq14)).
+
 <a id="ws07"></a>
 ## WS07 · Gazdasági adatok és jogosultságok
 
@@ -160,5 +162,6 @@ Változáskor frissítsük mindkét nyelven a sprint állapotát, az érintett W
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · Magánszemélynek nincs bizalmi indexe, és róla nem lehet bizalmi szavazatot leadni. | A magánszemély szavazási joga változatlan. Az ellenőrzés a [WS06](#ws06) része. |
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.18](01_OTLETJEGYZEK.md#w03-18) · A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező. | A forrásokat a [WS06](#ws06) ellenőrzi. Nyitott a tárcacím feltüntetése a saját weboldalon. |
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.19](01_OTLETJEGYZEK.md#w03-19) · Az adószámot és a nyilvántartási számot két külön mezőben kérjük. | A közzététel feltételei és az állami intézmények azonosítói még nyitottak. Próba a [WS06](#ws06) részeként. |
+| 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.19](01_OTLETJEGYZEK.md#w03-19) · A vállalkozásnak és a segélyszervezetnek az adószámát és a nyilvántartási számát is meg kell adnia, ha mindkettővel rendelkezik. Ha csak az egyik létezik, csak az kötelező. | A [WS06](#ws06) mind a négy esetet lefedi. Következnek az állami intézmények azonosítói. |
 
 Áttekintett források · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)
