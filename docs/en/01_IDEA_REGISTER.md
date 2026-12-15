@@ -210,6 +210,14 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - DEFERRED: separate logical communications channel, off-chain encrypted messaging, separate communication keys.
 - DEFERRED: provider-independent UCSN API/SDK, Revolut and other financial providers, Open Banking and fiat/crypto conversion (POST-R001). No verified partnership or support.
 
+### W09.1 – External provider APIs and interoperability
+2026-12-15 · ACCEPTED (architectural extensibility requirement) · Source: project owner's decision enabling API connectivity to other providers; [POST-R001, 2.3](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-14_post_working_version_integrations.md#provider-api-extensibility).
+
+- The UCSN-Wallet design must allow provider-independent API connections to external services. Integrations are optional; essential financial wallet operation must not depend on external providers.
+- IDEA: a shared versioned API/SDK and separate provider adapters; bidirectional interoperability (access external services from the wallet and separately authorized UCSN functions from external applications). Examples: payment, banking, conversion, merchant and accounting integrations; no verified provider support.
+- Access should be user-authorized, purpose-limited and revocable; private keys remain within the wallet, and providers gain no independent disposal or consensus rights. Transactions require owner approval or previously explicitly authorized, scoped owner automation.
+- OPEN: API contract, authentication, permissions, privacy, auditing, provider adapters, regulatory conditions and partner APIs. Extensibility is a design principle; specific provider integrations remain deferred until a working core version under POST-R001.
+
 ## Governing sources
 - [UCSN-Coin current source map](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/09_CURRENT_SOURCES.md)
 - [Economic consensus](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md)

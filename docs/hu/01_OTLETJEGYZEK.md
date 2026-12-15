@@ -210,6 +210,14 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - HALASZTVA: külön logikai kommunikációs csatorna, láncon kívüli titkosított üzenetek, külön kommunikációs kulcsok.
 - HALASZTVA: szolgáltatófüggetlen UCSN API/SDK, Revolut és más pénzügyi szolgáltatók, Open Banking és fiat/kripto átváltás (POST-R001). Nincs igazolt partnerkapcsolat vagy támogatás.
 
+### W09.1 – Külső szolgáltatói API-k és interoperabilitás
+2026-12-15 · ACCEPTED (architekturális bővíthetőségi követelmény) · Forrás: projektgazdai döntés a más szolgáltatók felé biztosítandó API-kapcsolatról; [POST-R001, 2.3](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-14_mukodokepes_verzio_utani_integraciok.md#provider-api-extensibility).
+
+- Az UCSN-Wallet kialakítása tegye lehetővé külső szolgáltatók API-alapú, szolgáltatófüggetlen csatlakoztatását. A beépülő integráció opcionális; a tárca alapvető pénzügyi működése nem függhet külső szolgáltatótól.
+- ÖTLET: közös, verziózott API/SDK és elkülönített szolgáltatói adapterek; kétirányú interoperabilitás (külső szolgáltatás elérése a tárcából, illetve külön jóváhagyott UCSN-funkciók elérése külső alkalmazásból). Példák: fizetési, banki, átváltási, kereskedői és könyvelési kapcsolatok; nincs igazolt partneri támogatás.
+- A hozzáférés felhasználó által engedélyezett, célhoz kötött és visszavonható legyen; privát kulcs nem kerül ki a tárcából, a külső szolgáltató nem kap önálló rendelkezési vagy konszenzusjogot. Tranzakcióhoz tulajdonosi jóváhagyás vagy korábban kifejezetten engedélyezett, korlátozott tulajdonosi automatizálás szükséges.
+- NYITOTT: API-szerződés, hitelesítés, jogosultságok, adatvédelem, naplózás, szolgáltatói adapterek, szabályozási feltételek és partneri API-k. A bővíthetőség tervezési elv; a konkrét szolgáltatói integrációk fejlesztése a POST-R001 szerint a működőképes alapverzió utánra halasztott.
+
 ## Irányadó források
 - [UCSN-Coin aktuális forrástérkép](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/09_AKTUALIS_FORRASOK.md)
 - [Gazdasági konszenzusok](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md)
