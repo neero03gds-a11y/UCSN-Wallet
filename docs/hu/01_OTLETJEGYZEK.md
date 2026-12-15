@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Kérdésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
 
-**2026. december 15.** A két külön értékelésnél a [W03.5](#w03-5) és [W03.7](#w03-7), a Fogadás menünél a [W04.3](#w04-3), a tárcaalapnál a [W08.2](#w08-2) az irányadó. A [W06.1](#w06-1) kizárja a külön hálózati segélykatalógust; a cím alapú névjegy és a normál utalás elegendő. A korábbi alternatívák előzményként olvashatók. A [W04.4](#w04-4) a díj megjelenítését és mérését határozza meg. Az [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és a [pótdíj képlete](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q39) nyitott.
+**2026. december 15.** A két külön értékelésnél a [W03.5](#w03-5) és [W03.7](#w03-7), a Fogadás menünél a [W04.3](#w04-3), a tárcaalapnál a [W08.2](#w08-2) az irányadó. A [W06.1](#w06-1) kizárja a külön hálózati segélykatalógust; a cím alapú névjegy és a normál utalás elegendő. A [W03.9](#w03-9) szerint a névjegy csak az Infó lekérés gomb megnyomásakor, közvetlen címzetti kérésre jelenik meg. A korábbi alternatívák előzményként olvashatók. A [W04.4](#w04-4) a díj megjelenítését és mérését határozza meg. Az [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és a [pótdíj képlete](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q39) nyitott.
 
 2026-12-14 · frissítve: 2026-12-15 · W-IDEAS-001 · élő tervezési jegyzék, nem protokollspecifikáció.
 
@@ -44,7 +44,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 ### W03.2 – Fogadói névjegykártya és közösségi bizalmi állapot
 2026-12-15 · PROPOSED → ACCEPTED (projektgazdai jóváhagyás, 2026-12-15; tárcatervezési irány, nem végleges protokollszabály) · Forrás: projektgazdai ötlet a cím megadásakor megjelenő fogadói névjegyről és közösségi bizalomról.
 
-- A küldő a fogadó címének beírásakor (vagy beillesztésekor) még a tranzakció jóváhagyása előtt láthassa a címhez tartozó nyilvános tárcaprofilt, névjegykártya formájában.
+- A küldő a fogadó címének beírása (vagy beillesztése) után, még a tranzakció jóváhagyása előtt az Infó lekérés gombbal kérhesse be a címhez tartozó nyilvános tárcaprofilt, névjegykártya formájában (W03.9).
 - A névjegy mutassa a fogadó választott státuszát, közzétett azonosító adatait, nyilvános dokumentumait és forráshivatkozásait, valamint a közösségi hitelesítés állapotát.
 - A küldő megnyithassa a linkelt forrásokat és a közzétett információkat saját maga ellenőrizhesse; a forrás megjelenítése nem jelent önmagában hitelesítést.
 - A hitelesítési jelzés mutathassa, hány különböző közösségi résztvevő hitelesítette a profilt; látható legyen az is, ha a közösség megvonta a bizalmát. A közösségi bizalmi állapot nem a tulajdonos saját kijelentése.
@@ -116,6 +116,16 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ÖTLET (egyszerű felületi minta): adathitelesítésnél „Az adatok egyeznek” / „Az adatok nem egyeznek”; bizalmi értékelésnél „Megbízható” / „Nem megbízható”. A feladó megnyithatja az ellenőrzéshez szükséges közzétett forrásokat. Egy értékelés önállóan is leadható; a másik nem kötelező.
 - ÖTLET: egyértelmű jóváhagyás után jelenjen meg a feladó leadott véleménye és – a hálózati elfogadást követően – a frissített összesítés. Az utalás és a véleményezés két külön művelet.
 - NYITOTT: a tényleges szavazási jogosultság, esetleges tranzakcióhoz vagy időhöz kötöttség, módosítás/visszavonás, hitelesítési bizonyíték, aláírás és a hálózati rögzítés módja. A gomb helye nem dönt a jogosultsági szabályokról.
+
+<a id="w03-9"></a>
+### W03.9 – Közvetlen, kérésre történő névjegylekérés
+2026-12-15 · ACCEPTED (tervezési irány, nem kész protokoll) · Forrás: projektgazdai döntés.
+
+- Érvényes cím beírásakor vagy beillesztésekor jelenjen meg az „Infó lekérés” gomb; a cím megadása önmagában nem indít adatlekérést. Ez pontosítja W03.2, W03.6 és W06.1 megjelenítési folyamatát.
+- A gomb megnyomásakor a küldő tárca a meglévő UCSN-üzenetküldési infrastruktúrát felhasználva közvetlenül a címzett tárcájától kérje be az önként közzétett névjegyadatokat. A közvetlen logikai címzés hálózati továbbítással is működhet; nem jelent szükségszerűen közvetlen eszköz–eszköz kapcsolatot.
+- Javasolt, hogy az elérhető címzett tárcája automatikusan válaszoljon a nyilvános profiljával. A válasz és a cím összerendelését igazolni kell; az adathitelesítési és bizalmi összesítésekhez külön, hálózatilag ellenőrizhető bizonyíték szükséges, nem elegendő a címzett állítása.
+- A lekérdezés nem fizetés és nem hoz létre önálló, böngészhető profilkatalógust. Ha nincs válasz, a felület jelezze az elérhetetlenséget; a normál M01-utalás lehetőségét ez önmagában nem korlátozza.
+- NYITOTT: a címzett offline állapota és későbbi válasza, az üzenetformátum, címhez kötött aláírás/verzió, ellenőrizhető szavazati állapot, esetleges tárolás vagy gyorsítótár, lejárat, erőforrás- és díjterhelés. A korábban felvetett nyilvános profilreplikáció nem elfogadott alapkövetelmény. Tesztelendő a tényleges üzenetforgalom és a pénzügyi folyamatokra gyakorolt hatás (Q61–62, Q66).
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
@@ -212,7 +222,7 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 2026-12-15 · ACCEPTED (tervezési követelmény) · Forrás: projektgazdai döntés.
 
 - A szervezet saját weboldalán, az utalási információk között önkéntesen közzéteszi UCSN-tárcacímét; bárki utalhat erre a címre az egységes gazdasági feltételek szerint (M01). Az adomány célja, leírása és az esetleges beszámoló a szervezet weboldalán marad.
-- A küldő a címzett tárcacímét beírja vagy beilleszti a saját UCSN-Wallet alkalmazásába. A tárca a W03 szerinti névjegykártyát jeleníti meg, beleértve a választott nyilvános státuszt és adatokat, kapcsolt forrásokat, az adatok közösségi hitelesítését és a külön bizalmi indexet, ha rendelkezésre állnak. A címzett adatai így a meglévő cím alapú funkcióval ellenőrizhetők; nincs szükség önálló segélyezési menüre vagy hálózati böngészhető katalógusra.
+- A küldő a címzett tárcacímét beírja vagy beilleszti a saját UCSN-Wallet alkalmazásába. Az Infó lekérés gomb megnyomásakor a tárca a W03.9 szerint közvetlenül a címzettől kéri be és válasz esetén jeleníti meg a W03 névjegykártyát, beleértve a választott nyilvános státuszt és adatokat, kapcsolt forrásokat, az adatok közösségi hitelesítését és a külön bizalmi indexet, ha rendelkezésre állnak. A címzett adatai így a meglévő cím alapú funkcióval ellenőrizhetők; nincs szükség önálló segélyezési menüre vagy hálózati böngészhető katalógusra.
 - A támogatás normál UCSN-utalás, nem külön tranzakciótípus; a címzettnek nem kell fogadási műveletet kezdeményeznie (W04.3). Nincs automatikus külön jutalom vagy kiváltság, új konszenzus-adatmező vagy segélyezési adatbázis. A szokásos tranzakciós előzmények megmaradnak.
 - Külső szolgáltatások önállóan tájékoztathatnak vagy listázhatnak nyilvános tárcacímeket; esetleges későbbi API-kapcsolat a W09.1 / POST-R001 szerint opcionális, az alapműködéshez nem szükséges.
 

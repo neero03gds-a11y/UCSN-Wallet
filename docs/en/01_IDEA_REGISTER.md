@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
 
-**15 December 2026.** The current design follows [W03.5](#w03-5) and [W03.7](#w03-7) for separate data verification and trust votes, [W04.3](#w04-3) for Receive and [W08.2](#w08-2) for the primary candidate. [W06.1](#w06-1) excludes a separate network-native aid directory; the address-based contact card and ordinary transfer suffice. Earlier alternatives remain for history. [W04.4](#w04-4) defines display and measurement. [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) and the [supplementary fee formula](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q39) remain open.
+**15 December 2026.** The current design follows [W03.5](#w03-5) and [W03.7](#w03-7) for separate data verification and trust votes, [W04.3](#w04-3) for Receive and [W08.2](#w08-2) for the primary candidate. [W06.1](#w06-1) excludes a separate network-native aid directory; the address-based contact card and ordinary transfer suffice. Under [W03.9](#w03-9), the contact card is displayed only after the Info request button initiates a direct request to the recipient. Earlier alternatives remain for history. [W04.4](#w04-4) defines display and measurement. [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) and the [supplementary fee formula](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q39) remain open.
 
 2026-12-14 · updated: 2026-12-15 · W-IDEAS-001 · living design register, not a protocol specification.
 
@@ -44,7 +44,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 ### W03.2 – Recipient contact card and community trust status
 2026-12-15 · PROPOSED → ACCEPTED (project owner approval, 2026-12-15; wallet design direction, not a final protocol rule) · Source: project owner's idea for a recipient contact card on address entry and community trust.
 
-- When the sender enters (or pastes) a recipient address, the public wallet profile associated with that address should be displayed as a contact card before transaction approval.
+- After entering (or pasting) a recipient address and before transaction approval, the sender may request the associated public wallet profile as a contact card using the Info request button (W03.9).
 - The card should show the recipient's selected status, published identifying information, public documents and source references, and community verification status.
 - The sender should be able to open the linked sources and independently check the published information; displaying a source alone does not constitute verification.
 - The verification marker should be able to show how many distinct community participants have verified the profile; it should also indicate if the community has withdrawn its trust. Community trust status is not a self-declaration by the owner.
@@ -116,6 +116,16 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - IDEA (simple interface example): data verification options “Data match” / “Data do not match”; trust rating options “Reliable” / “Not reliable”. The sender can open the published sources needed for checking. One assessment may be submitted independently; the other is not mandatory.
 - IDEA: following explicit confirmation, display the sender's submitted opinion and, after network acceptance, the updated tally. Sending funds and expressing an opinion are separate operations.
 - OPEN: actual voting eligibility, possible transaction or timing requirements, modification/withdrawal, verification evidence, signing and network recording. The button placement does not determine eligibility rules.
+
+<a id="w03-9"></a>
+### W03.9 – Direct on-demand contact-card request
+2026-12-15 · ACCEPTED (design direction, not a finished protocol) · Source: project owner's decision.
+
+- After a valid address is entered or pasted, display an “Info request” button; entering the address alone must not trigger a data request. This refines the W03.2, W03.6 and W06.1 display flow.
+- When pressed, the sender wallet requests the voluntarily published contact-card data directly from the recipient wallet using the existing UCSN messaging infrastructure. Direct logical addressing may use network relays and need not imply a direct device-to-device connection.
+- PROPOSED: an available recipient wallet automatically replies with its public profile. The reply-to-address binding must be verifiable; separate network-verifiable evidence is required for data-verification and trust tallies, rather than relying on the recipient's assertions.
+- A request is not a payment and creates no separate browsable profile directory. If no reply arrives, display unavailability; this alone must not restrict ordinary M01 transfers.
+- OPEN: offline recipient behavior and later replies, message format, address-bound signature/revision, verifiable voting state, possible storage or cache, expiry, resource and fee costs. Previously suggested public-profile replication is not an accepted baseline requirement. Test actual message traffic and the impact on financial progress (Q61–62, Q66).
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display
@@ -212,7 +222,7 @@ The obligation survives outages. Completion requires available evidence, connect
 2026-12-15 · ACCEPTED (design requirement) · Source: project owner's decision.
 
 - An organization voluntarily publishes its UCSN wallet address alongside transfer information on its own website; anyone can transfer to that address under common economic terms (M01). Donation purposes, descriptions and optional reports remain on the organization's website.
-- The sender enters or pastes the recipient's wallet address into their own UCSN-Wallet. The wallet displays the W03 contact card, including selected public status and details, linked sources, community data verification and the separate trust index, where available. Recipient details can therefore be checked using the existing address-based feature; no separate aid menu or browsable network directory is needed.
+- The sender enters or pastes the recipient's wallet address into their own UCSN-Wallet. When the Info request button is pressed, the wallet requests the W03 contact card directly from the recipient and displays it if a reply arrives (W03.9), including selected public status and details, linked sources, community data verification and the separate trust index, where available. Recipient details can therefore be checked using the existing address-based feature; no separate aid menu or browsable network directory is needed.
 - A donation is an ordinary UCSN transfer, not a distinct transaction type; no recipient-initiated receive operation is needed (W04.3). No automatic special rewards or privileges, new consensus data fields or aid database are introduced. Ordinary transaction history remains available.
 - External services may independently publish information or list public wallet addresses; any later API connection under W09.1 / POST-R001 is optional and not required for core operation.
 
