@@ -60,7 +60,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Community verification and withdrawal of community trust are based on a voting majority, rather than a single verifier's decision.
 - IDEA (simplest interpretation of the majority principle): compare valid supporting and opposing votes. A supporting majority points towards verification; an opposing majority points towards withdrawal of trust. With no votes there is no established majority; a tie provides no majority.
 - IDEA: the W03.2 contact card should show supporting and opposing vote counts, the resulting community status and, optionally, the share of supporting votes.
-- OPEN: voter eligibility, vote weight and validity, minimum participation, possible qualified majority, vote change/withdrawal, voting window or continuous evaluation, treatment of ties and an opposing majority for a profile that has never been verified. Collective withdrawal of trust and withdrawal of individual votes are distinct concepts.
+- OPEN: remaining validity rules after W03.7 and W03.13, minimum participation, possible qualified majority, withdrawal, voting window or continuous evaluation, treatment of ties and an opposing majority for a profile that has never been verified. Collective withdrawal of trust and withdrawal of individual votes are distinct concepts.
 - Verification status is informational; the common wallet and owner control principles of W03.1–W03.2 remain unchanged.
 
 <a id="w03-4"></a>
@@ -105,7 +105,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - For data verification, display the share and count of votes confirming or rejecting the data match; the W03.3 majority principle informs verification status, with exact participation and validity conditions to be determined later.
 - The trust index is the percentage of votes supporting the organization's reliability. The simple W03.4 formula is accepted in this respect. The card also shows the total number of votes; details show how many people voted for each response.
 - Example (illustrative): data verification, 24/25 = 96% confirming a match; trust assessment, 128/140 = 91.43% rating the organization reliable. The two percentages are not combined.
-- OPEN: voter eligibility, vote validity, modification, withdrawal, possible minimum participation, exact data-verification state transitions and network implementation. No complex scoring is planned for the simple percentage tally.
+- OPEN: proof of W03.13 eligibility, vote lifetime, withdrawal, possible minimum participation, exact data-verification state transitions and network implementation. No complex scoring is planned for the simple percentage tally.
 
 <a id="w03-8"></a>
 ### W03.8 – Opinion button on recipient contact card
@@ -115,7 +115,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Under W03.5–W03.7, data verification and trust rating are separate decisions and votes; neither automatically implies the other.
 - IDEA (simple interface example): data verification options “Data match” / “Data do not match”; trust rating options “Reliable” / “Not reliable”. The sender can open the published sources needed for checking. One assessment may be submitted independently; the other is not mandatory.
 - IDEA: following explicit confirmation, display the sender's submitted opinion and, after network acceptance, the updated tally. Sending funds and expressing an opinion are separate operations.
-- OPEN: actual voting eligibility, possible transaction or timing requirements, modification/withdrawal, verification evidence, signing and network recording. The button placement does not determine eligibility rules.
+- OPEN: verification of W03.13 eligibility, timing, withdrawal, verification evidence, signing and network recording. The button placement does not determine eligibility rules.
 
 <a id="w03-9"></a>
 ### W03.9 – Direct on-demand contact-card request
@@ -133,7 +133,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 > W03.11 accepts graph publication as a design direction; the hash-only alternative alone does not meet offline availability.
 2026-12-15 · ACCEPTED (no owner editing of the index); PROPOSED (recording profile changes in the graph) · Source: project owner's decision and suggestion.
 
-- A public-profile owner cannot overwrite their own community trust index or community data-verification tally. These are states calculated from separate network-accepted valid votes using the W03.7 counts; a value asserted in a recipient wallet reply is not evidence. Voter eligibility remains open under Q52.
+- A public-profile owner cannot overwrite their own community trust index or community data-verification tally. These are states calculated from separate network-accepted valid votes using the W03.7 counts; a value asserted in a recipient wallet reply is not evidence. See [W03.13](#w03-13) for eligibility.
 - PROPOSED: an owner-initiated profile change may enter the certified graph/state register as a separate type of signed transaction-like data message, not necessarily a payment. Changing the selected status or public data does not confer authority to change community votes.
 - Compare a minimal full profile-change payload with a smaller address/wallet-ID-bound revision + profile hash + signature. The new message may refer to the prior accepted revision, allowing the W03.9 direct contact-card request to check that the returned profile matches and is current. A profile hash alone cannot supply the profile when the recipient is offline.
 - Open: representation in both researched block architectures (R2-P9 / DAG2), data fields, state-update ordering, updates and revocation, applicability of verification votes to changed data while keeping trust separate, message size, storage/communication load and fees (Q52, Q62, Q66). This proposal does not introduce a separate browsable directory or select the final graph architecture.
@@ -156,7 +156,17 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - W03.11 profile publication/updates, community data-verification and trust votes, and other separately defined future system-message types may use it. The message includes the logical destination, type, source, subject wallet ID, ID/revision or ordering data, signed payload and applicable fee data. Eligibility and independence of community ratings remain unchanged (W03.7, W03.10).
 - The system address is not a physical network endpoint. Evaluate reusing existing destination/type-based routing, certified admission and state handling so authorized network nodes process the messages in a decentralized manner and update graph state associated with the subject wallet. Genesis itself remains unchanged. No central recipient wallet, new coordinator or fee transferred to the system address; W03.11 data costs are handled through protocol fee accounting.
 - The system address does not replace ordinary payment addresses, W03.9 targeted profile requests, W04 payment-request addressing or the financial state machine.
-- OPEN: choice of a reserved address encoded in genesis versus a distinct system address derived deterministically from the network ID/genesis hash (without a self-referential hash); address format, variant and test/mainnet separation, message types and versions, routing, accepting nodes, authentication, ordering, exactly-once processing, storage and fee rules. Test valid system messages, rejection of wrong-network, unknown-type, invalid-signature, duplicate-effect and payment-to-system-address cases, and unchanged ordinary financial progress (Q20, Q21, Q61, Q62, Q66; S05/S10). Potential reuse of existing experimental messaging/addressing modules does not mean the genesis system address is implemented.
+- OPEN: choice of a reserved address encoded in genesis versus a distinct system address derived deterministically from the network ID/genesis hash (without a self-referential hash); address format, variant and test/mainnet separation, message types and versions, routing, accepting nodes, authentication, ordering, exactly-once processing, storage and fee rules. Test valid system messages, rejection of wrong-network, unknown-type, invalid-signature, duplicate-effect and payment-to-system-address cases, and unchanged ordinary financial progress (Q20, Q21, Q61, Q62, Q66; S05/S10). The [genesis system address](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) works in all three lab variants. Production parameters remain open.
+
+<a id="w03-13"></a>
+### W03.13 – Who can vote on a contact card?
+2026-12-15 · ACCEPTED · Project owner decision on eligibility under [Q52](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q52).
+
+- **Data verification.** The owner of any active wallet may vote on whether another wallet’s public data match the sources. No prior transfer between the two wallets is required.
+- **Trust index.** At least one transfer between the voting and rated wallets must already have completed. A request, hold or pending transfer alone is insufficient.
+- **Revision.** A voting wallet may have one valid vote of each type per rated wallet. A newly accepted response replaces the previous one of the same type. Additional transfers carry no extra voting weight. The [two percentage tallies](#w03-7) remain independent.
+- **Implementation.** The [lab](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) already stores votes by type, rated wallet and voting wallet. Sequence numbers retain the latest accepted response. Checks for activity and completed transfers are pending.
+- **Open details.** How should activity and completed transfers be proven? Reuse of the M05 economic activity rule is undecided. Inactivity, profile revisions, withdrawal, minimum participation and ties still require policy decisions.
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display

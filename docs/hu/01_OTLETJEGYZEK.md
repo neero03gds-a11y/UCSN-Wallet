@@ -60,7 +60,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A közösségi hitelesítés és a közösségi bizalom megvonása szavazati többleten alapul, nem egyetlen hitelesítő döntésén.
 - ÖTLET (a többségi elv legegyszerűbb értelmezése): a támogató és az ellenző érvényes szavazatok összevetése. Támogatói többlet a hitelesítés felé, ellenzői többlet a bizalom megvonása felé mutat. Szavazatok hiányában nincs igazolt többség; egyenlő állásnál nincs szavazati többlet.
 - ÖTLET: a W03.2 névjegy mutassa a támogató és az ellenző szavazatok számát, a kialakult közösségi állapotot és opcionálisan a támogató szavazatok arányát.
-- NYITOTT: a szavazásra jogosultak köre, a szavazatok súlya és érvényessége, minimum részvétel, esetleges minősített többség, szavazat módosítása/visszavonása, szavazási időablak vagy folyamatos értékelés, a döntetlen és a korábban még nem hitelesített profil ellenzői többségének kezelése. A bizalom megvonása és az egyes szavazatok visszavonása külön fogalom.
+- NYITOTT: a W03.7 és W03.13 után fennmaradó érvényességi feltételek, minimumrészvétel, esetleges minősített többség, visszavonás, szavazási időablak vagy folyamatos értékelés, a döntetlen és a korábban még nem hitelesített profil ellenzői többségének kezelése. A bizalom megvonása és az egyes szavazatok visszavonása külön fogalom.
 - A hitelesítési állapot tájékoztatás; a W03.1–W03.2 szerinti egységes tárca és tulajdonosi rendelkezés elve változatlan.
 
 <a id="w03-4"></a>
@@ -105,7 +105,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - Az adathitelesítésnél az adatok egyezését megerősítő és elutasító szavazatok aránya és száma jelenik meg; a W03.3 többségi elv alapján állapítható meg a hitelesítési állapot, a pontos részvételi és érvényességi feltételek később meghatározandók.
 - A bizalmi index a megbízhatóságot támogató szavazatok százalékos aránya. A W03.4 egyszerű képlete e tekintetben elfogadott. A névjegy mutatja az összes szavazat számát is; részletezésben látható, hányan melyik válaszra szavaztak.
 - Példa (illusztráció): adathitelesítésnél 24/25 = 96% egyezést megerősítő; bizalmi értékelésnél 128/140 = 91,43% megbízhatónak ítélő. A két százalék nem vonható össze.
-- NYITOTT: a jogosult szavazók köre, a szavazatok érvényessége, módosítása, visszavonása, esetleges minimum részvétel, adathitelesítés pontos állapotváltása és a hálózati megvalósítás. Az egyszerű százalékos összesítéshez nem tervezünk összetett pontozást.
+- NYITOTT: a W03.13 szerinti jogosultság igazolása, az érvényesség időtartama, visszavonás, esetleges minimum részvétel, adathitelesítés pontos állapotváltása és a hálózati megvalósítás. Az egyszerű százalékos összesítéshez nem tervezünk összetett pontozást.
 
 <a id="w03-8"></a>
 ### W03.8 – Vélemény gomb a fogadói névjegyen
@@ -115,7 +115,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A W03.5–W03.7 elvek szerint az adathitelesítés és a bizalmi értékelés külön döntés és külön szavazat; egyik sem jelenti automatikusan a másikat.
 - ÖTLET (egyszerű felületi minta): adathitelesítésnél „Az adatok egyeznek” / „Az adatok nem egyeznek”; bizalmi értékelésnél „Megbízható” / „Nem megbízható”. A feladó megnyithatja az ellenőrzéshez szükséges közzétett forrásokat. Egy értékelés önállóan is leadható; a másik nem kötelező.
 - ÖTLET: egyértelmű jóváhagyás után jelenjen meg a feladó leadott véleménye és – a hálózati elfogadást követően – a frissített összesítés. Az utalás és a véleményezés két külön művelet.
-- NYITOTT: a tényleges szavazási jogosultság, esetleges tranzakcióhoz vagy időhöz kötöttség, módosítás/visszavonás, hitelesítési bizonyíték, aláírás és a hálózati rögzítés módja. A gomb helye nem dönt a jogosultsági szabályokról.
+- NYITOTT: a W03.13 szerinti feltételek ellenőrzése, időbeli érvényesség, visszavonás, hitelesítési bizonyíték, aláírás és a hálózati rögzítés módja. A gomb helye nem dönt a jogosultsági szabályokról.
 
 <a id="w03-9"></a>
 ### W03.9 – Közvetlen, kérésre történő névjegylekérés
@@ -133,7 +133,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 > A gráfbeli közzététel tervezési irányát a W03.11 döntés elfogadta; a csak hash-t tároló alternatíva önmagában nem felel meg az offline elérhetőségnek.
 2026-12-15 · ACCEPTED (index tulajdonosi szerkesztésének kizárása); PROPOSED (gráfbeli profilváltozás-rögzítés) · Forrás: projektgazdai döntés és felvetés.
 
-- A saját nyilvános profil tulajdonosa nem írhatja át a közösségi bizalmi indexét vagy a közösségi adathitelesítési összesítését. Ezek a hálózat által érvényesnek elfogadott külön szavazatokból, a W03.7 szerinti számlálással képzett állapotok; a címzett tárca válaszában közölt önálló érték nem bizonyíték. A szavazói jogosultság Q52 szerint nyitott.
+- A saját nyilvános profil tulajdonosa nem írhatja át a közösségi bizalmi indexét vagy a közösségi adathitelesítési összesítését. Ezek a hálózat által érvényesnek elfogadott külön szavazatokból, a W03.7 szerinti számlálással képzett állapotok; a címzett tárca válaszában közölt önálló érték nem bizonyíték. A jogosultságot a [W03.13](#w03-13) pontosítja.
 - PROPOSED: a tulajdonos profilváltoztatása egy külön típusú, aláírt tranzakciószerű adathordozó üzenetként kerülhet a hitelesített gráf/állapotnyilvántartás sorába; nem szükségszerűen pénzátutalás. A kiválasztott státusz és a nyilvános adatok változtatása nem jogosít fel közösségi szavazatok módosítására.
 - Vizsgálandó a teljes minimális profilváltozás-adatcsomag és a kisebb, címhez/tárcaazonosítóhoz kötött verzió + profilhash + aláírás megoldása. Az új üzenet az előző elfogadott változatra hivatkozhat, a W03.9 közvetlen névjegylekérdezésnél a visszakapott profil egyezése és aktualitása ellenőrizhető. A profilhash önmagában nem szolgáltatja a névjegyet offline címzettnél.
 - Nyitott: a két vizsgált blokkarchitektúrában való leképezés (R2-P9 / DAG2), az adatmezők, az állapotfrissítés sorrendje, frissítési és visszavonási szabályok, a megváltozott adatokhoz kötött hitelesítések érvényessége a bizalmi index külön kezelésével, üzenetméret, tárolási/kommunikációs terhelés és díj (Q52, Q62, Q66). A javaslat nem jelent külön böngészhető katalógust és nem dönt a végleges gráfarchitektúráról.
@@ -156,7 +156,17 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A W03.11 profilközzététel/frissítés, a közösségi adathitelesítési és bizalmi szavazatok, valamint később külön meghatározott rendszerüzenet-típusok használhatják. Az üzenet tartalmazza a logikai célcímet, típusát, forrását, érintett tárcaazonosítóját, azonosító/verzió vagy sorrendi adatát, aláírt tartalmát és az alkalmazandó díj adatait. A közösségi értékelések jogosultsága és függetlensége változatlan (W03.7, W03.10).
 - A rendszercím nem fizikai hálózati végpont. A meglévő címzett- és üzenettípus-alapú továbbítás, hitelesített elfogadás és állapotkezelés vizsgálandó újrahasznosításával a jogosult hálózati csomópontok decentralizáltan dolgozzák fel az üzenetet, az érintett tárcához kötött gráfállapotot frissítik. Maga a genezis nem változik. Nincs központi fogadó tárca, új koordinátor vagy a rendszercímre utalandó díj; a W03.11 adatköltség a protokoll díjelszámolásán keresztül kerül kezelésre.
 - A rendszercím nem helyettesíti a normál fizetési címeket, a W03.9 célzott névjegylekérést, a W04 fizetési kérelmek címzését és a pénzügyi állapotgépet.
-- NYITOTT: a genezisbe írt fenntartott cím vagy hálózatazonosítóból/genezishashből determinisztikusan képzett, elkülönített rendszercím választása (önhivatkozó hash nélkül); címformátum, variáns- és teszt/éles elkülönítés, üzenettípusok és verziók, hálózati útválasztás, elfogadó node-ok, hitelesítés, sorrend, egyszeri feldolgozás, tárolási és díjszabályok. Tesztelendő a helyes rendszerüzenet, rossz hálózat, ismeretlen típus, hibás aláírás, ismétlés és rendszercímre indított pénzutalás elutasítása, valamint a normál pénzügyi folyamatok változatlan működése (Q20, Q21, Q61, Q62, Q66; S05/S10). A jelenlegi kísérleti üzenet- és címzési modulok újrahasznosíthatósága nem jelent már működő genezis-rendszercímet.
+- NYITOTT: a genezisbe írt fenntartott cím vagy hálózatazonosítóból/genezishashből determinisztikusan képzett, elkülönített rendszercím választása (önhivatkozó hash nélkül); címformátum, variáns- és teszt/éles elkülönítés, üzenettípusok és verziók, hálózati útválasztás, elfogadó node-ok, hitelesítés, sorrend, egyszeri feldolgozás, tárolási és díjszabályok. Tesztelendő a helyes rendszerüzenet, rossz hálózat, ismeretlen típus, hibás aláírás, ismétlés és rendszercímre indított pénzutalás elutasítása, valamint a normál pénzügyi folyamatok változatlan működése (Q20, Q21, Q61, Q62, Q66; S05/S10). A [genezis-rendszercím](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) mindhárom laborváltozatban működik. Az éles paraméterek nyitottak.
+
+<a id="w03-13"></a>
+### W03.13 – Ki szavazhat a névjegyen?
+2026-12-15 · ACCEPTED · Projektgazdai döntés a [Q52](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q52) jogosultsági részéről.
+
+- **Adathitelesítés.** Bármely aktív tárca tulajdonosa szavazhat egy másik tárca nyilvános adatainak egyezéséről. Ehhez nem szükséges korábbi utalás a két tárca között.
+- **Bizalmi index.** A szavazó és az értékelt tárca között legalább egy utalásnak már teljesülnie kellett. A puszta fizetési kérelem, a foglalás és a függő utalás önmagában nem elegendő.
+- **Módosítás.** Minden szavazó tárcának ugyanarra az értékelt tárcára típusonként egy érvényes szavazata lehet. Az újonnan elfogadott válasz az adott típus előző válaszát váltja fel. Több utalás sem növeli a szavazati súlyt. A [két százalékos összesítés](#w03-7) független marad.
+- **Megvalósítás.** A [laborban](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) a szavazatok tárolása már típus, értékelt tárca és szavazó szerint történik. A sorrendszám alapján a legutóbbi elfogadott válasz marad érvényben. Az aktivitás és a teljesült utalás ellenőrzése még fejlesztési feladat.
+- **Nyitott részletek.** Hogyan igazoljuk az aktivitást és a teljesült utalást? Az M05 gazdasági aktivitási szabályának átvételéről nincs döntés. Tisztázandó az inaktívvá válás, a profilfrissítés, a visszavonás, a minimumrészvétel és a döntetlen kezelése.
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
