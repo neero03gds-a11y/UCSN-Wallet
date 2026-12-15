@@ -26,7 +26,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - BASELINE: equal fundamental economic rights; roles do not confer privilege.
 - [W03.16](#w03-16) defines the four public contact card statuses.
 - IDEA: display donations as an activity with no separate economic entitlement.
-- OPEN: selecting multiple statuses, enrollment, change, revocation, verification evidence and boundary between public and local data.
+- OPEN: how to set, change and withdraw a status, verification evidence and boundary between public and local data.
 - BASELINE: voluntary state participation without mandatory GDP-proportional contribution (G15).
 
 <a id="w03-1"></a>
@@ -38,7 +38,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - Public references (e.g. official website or company registry entry) or attached public company/organization information can be associated with the status.
 - Community verification is indicated by a separate, externally visible marker. A selected status alone is not equivalent to community verification.
 - [W03.16](#w03-16) defines the status list. General identity verification does not become mandatory (W02); status alone does not grant economic entitlements.
-- OPEN: concurrent statuses, data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
+- OPEN: data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
 - IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
 <a id="w03-2"></a>
@@ -202,7 +202,11 @@ In the first release, [My Profile](#w05-1) will offer four public contact card o
 
 “Entrepreneur/company” is a single option. The list excludes “Miner” and “Validator”. Community members can verify card data without a special verifier status. [W03.13](#w03-13) and [W03.14](#w03-14) continue to govern voting eligibility.
 
-**Open question** · Can a contact card display one status or several at a time? [WQ03](06_QUESTIONS.md#wq03) also covers public fields and editing rules.
+**A wallet can have only one public status at a time.** [My Profile](#w05-1) allows a single selection from the four options. Choosing a different status replaces the previous selection in the draft. The new status replaces the old one on the public card when the owner publishes the change.
+
+Under [W03.15](#w03-15), the new card requires fresh data verification. The trust index stays unchanged. The previous status remains visible on the historical card.
+
+Public fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display

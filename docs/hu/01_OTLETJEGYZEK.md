@@ -26,7 +26,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - ALAP: azonos alapvető gazdasági jogok minden szereplőnek; a státusz nem kiváltság.
 - A nyilvános névjegy négy választható státuszát a [W03.16](#w03-16) rögzíti.
 - ÖTLET: az adományozás megjeleníthető tevékenységként, külön gazdasági jogosultság nélkül.
-- NYITOTT: több státusz egyidejű választása, felvétel, váltás, visszavonás, hitelesítési bizonyíték, nyilvános és helyi adatok határa.
+- NYITOTT: a státusz beállításának, váltásának és visszavonásának részletei, hitelesítési bizonyíték, nyilvános és helyi adatok határa.
 - ALAP: önkéntes állami részvétel, kötelező GDP-arányos hozzájárulás nélkül (G15).
 
 <a id="w03-1"></a>
@@ -38,7 +38,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A státuszhoz kapcsolhatók nyilvános hivatkozások (pl. hivatalos honlap, cégnyilvántartási bejegyzés) vagy csatolt nyilvános cég-/szervezeti információk.
 - A közösségi hitelesítés ténye külön, kívülről látható jelzéssel jelenik meg. A választott státusz önmagában nem azonos a közösségi hitelesítéssel.
 - A státuszlistát a [W03.16](#w03-16) rögzíti. Az általános személyazonosítás nem válik kötelezővé (W02); a státusz önmagában nem ad gazdasági jogosultságot.
-- NYITOTT: a státuszok együttes használata, az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
+- NYITOTT: az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
 <a id="w03-2"></a>
@@ -202,7 +202,11 @@ A [Saját Profil](#w05-1) menüben az első kiadás négy lehetőséget kínál 
 
 A „Vállalkozó/vállalat” egy közös választási lehetőség. A „Bányász” és a „Hitelesítő” kimarad a státuszlistából. A névjegy adatainak ellenőrzéséhez nincs szükség külön hitelesítői státuszra. A közösségi szavazás feltételeit továbbra is a [W03.13](#w03-13) és a [W03.14](#w03-14) határozza meg.
 
-**Nyitott kérdés** · Egy névjegyen egyszerre egy vagy több státusz jelenhet meg? A nyilvános adatmezők és a szerkesztési szabályok is a [WQ03](06_KERDESEK.md#wq03) részei.
+**Egy tárcának egyszerre egy nyilvános státusza lehet.** A [Saját Profil](#w05-1) menüben a négy lehetőség közül egyszerre csak egy jelölhető ki. Másik státusz választása a piszkozatban lecseréli az előző kijelölést. A nyilvános névjegyen az új státusz a módosítás közzétételekor váltja fel a régit.
+
+A [W03.15](#w03-15) szerint az új névjegy ismételt adathitelesítést igényel. A bizalmi index megmarad. A korábbi státusz a régi névjegyen visszakereshető.
+
+A nyilvános adatmezők és a szerkesztési szabályok még nyitottak ([WQ03](06_KERDESEK.md#wq03)).
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés

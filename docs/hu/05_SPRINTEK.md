@@ -4,7 +4,7 @@
 
 2026-12-15 · A projektgazda által elfogadott WS01–WS10 munkaterv. A részfeladatok és lezárási próbák tervezési javaslatok. A Wallet jelenleg dokumentációs szakaszban van. Az alkalmazás fejlesztése és a fork külön döntést igényel.
 
-**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A státuszlista elkészült ([W03.16](01_OTLETJEGYZEK.md#w03-16)). A [WQ03](06_KERDESEK.md#wq03) következő döntése a többes választás lehetősége, ezt követik a nyilvános adatmezők. A szavazás további szabályait a [WQ25](06_KERDESEK.md#wq25) alatt vezetjük. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
+**Aktív a [WS01](#ws01).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). A [WQ03](06_KERDESEK.md#wq03) következő kérdése a státuszonként megjelenő nyilvános adatok köre. A szavazás további szabályait a [WQ25](06_KERDESEK.md#wq25) alatt vezetjük. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
 
 | Sprint | Feladat | Állapot | Coin-függőség |
 |---|---|---|---|
@@ -79,6 +79,8 @@ A Profil menüből szerkeszthető névjegy közzétételi költségét a közzé
 
 **Lezárás** — Próbáljuk ki a lekérést offline címzettel, hiányzó és frissített profillal. Ellenőrizzük mindkét jogosultságot, a darabszámokat, százalékokat, a nulla szavazatot és a korábbi válasz cseréjét. A tulajdonos nem írhatja át a közösségi eredményt. A korábbi névjegy legyen azonosítható és visszakereshető. Új változat közzétételekor csak az adathitelesítést kell újrakezdeni. Ellenőrizzük, hogy a Profil pontosan a négy elfogadott státuszt kínálja, és az adathitelesítéshez nem kér külön státuszt.
 
+**Státuszváltási próba** — Váltsunk Magánszemélyről Vállalkozó/vállalatra. A szerkesztőben csak az új választás legyen kijelölve. A címzett névjegyén közzététel előtt csak a régi, utána csak az új státusz jelenjen meg. Ellenőrizzük az adathitelesítés újraindulását és a bizalmi index változatlanságát.
+
 <a id="ws07"></a>
 ## WS07 · Gazdasági adatok és jogosultságok
 
@@ -147,5 +149,6 @@ Változáskor frissítsük mindkét nyelven a sprint állapotát, az érintett W
 | 2026-12-15 | WS01 | [WQ01](06_KERDESEK.md#wq01) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · Az aktivitási szabály elfogadva. Hálózati igazolás és próba még szükséges. | [WQ02](06_KERDESEK.md#wq02) · A névjegyfrissítés hatása a hitelesítésre. |
 | 2026-12-15 | WS01 | [WQ02](06_KERDESEK.md#wq02) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · Új névjegyverzióhoz új adathitelesítés kell. A bizalmi index és a korábbi névjegy megmarad. | [WQ03](06_KERDESEK.md#wq03) · Státuszok és mezők. További szavazási szabályok → [WQ25](06_KERDESEK.md#wq25). |
 | 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · A négy nyilvános státusz elfogadva. | Nyitott a többes választás, a mezők és a közzététel szabályozása. |
+| 2026-12-15 | WS01 | [WQ03](06_KERDESEK.md#wq03) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · Egy tárcának egyszerre egy nyilvános státusza lehet. | Következnek a státuszonkénti nyilvános adatmezők. |
 
 Áttekintett források · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)
