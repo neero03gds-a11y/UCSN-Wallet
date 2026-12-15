@@ -112,7 +112,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 ### W03.8 – Vélemény gomb a fogadói névjegyen
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai döntés a feladó névjegyről indítható hitelesítéséről és szavazásáról.
 
-- A W03.2/W03.6 fogadói névjegykártyán egy „Vélemény” gomb jelenik meg, amelyen keresztül a feladó ellenőrizheti a közzétett adatokat, adathitelesítési szavazatot adhat le és értékelheti a fogadó megbízhatóságát. Magánszemély névjegyén az adathitelesítési művelet kimarad ([W03.17](#w03-17)).
+- A Vállalkozó/vállalat, Segélyszervezet és Állam státuszú címzett névjegyén a „Vélemény” gomb alatt a feladó külön szavazhat az adatok egyezéséről és a címzett megbízhatóságáról. Magánszemély névjegyén nincs „Vélemény” gomb ([W03.17](#w03-17)).
 - A W03.5–W03.7 elvek szerint az adathitelesítés és a bizalmi értékelés külön döntés és külön szavazat; egyik sem jelenti automatikusan a másikat.
 - ÖTLET (egyszerű felületi minta): adathitelesítésnél „Az adatok egyeznek” / „Az adatok nem egyeznek”; bizalmi értékelésnél „Megbízható” / „Nem megbízható”. A feladó megnyithatja az ellenőrzéshez szükséges közzétett forrásokat. Egy értékelés önállóan is leadható; a másik nem kötelező.
 - ÖTLET: egyértelmű jóváhagyás után jelenjen meg a feladó leadott véleménye és – a hálózati elfogadást követően – a frissített összesítés. Az utalás és a véleményezés két külön művelet.
@@ -164,7 +164,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 2026-12-15 · ACCEPTED · Projektgazdai döntés a [Q52](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q52) jogosultsági részéről.
 
 - **Adathitelesítés.** Bármely aktív tárca tulajdonosa szavazhat egy másik tárca nyilvános adatainak egyezéséről. Ehhez nem szükséges korábbi utalás a két tárca között. A célprofilra a [W03.17](#w03-17) kivétele érvényes.
-- **Bizalmi index.** A szavazó és az értékelt tárca között legalább egy utalásnak már teljesülnie kellett. A puszta fizetési kérelem, a foglalás és a függő utalás önmagában nem elegendő.
+- **Bizalmi index.** A szavazó és az értékelt tárca között legalább egy utalásnak már teljesülnie kellett. A puszta fizetési kérelem, a foglalás és a függő utalás önmagában nem elegendő. Magánszemélyről teljesült utalás után sem lehet szavazni ([W03.17](#w03-17)).
 - **Módosítás.** Minden szavazó tárcának ugyanarra az értékelt tárcára típusonként egy érvényes szavazata lehet. Az újonnan elfogadott válasz az adott típus előző válaszát váltja fel. Több utalás sem növeli a szavazati súlyt. A [két százalékos összesítés](#w03-7) független marad.
 - **Megvalósítás.** A [laborban](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) a szavazatok tárolása már típus, értékelt tárca és szavazó szerint történik. A sorrendszám alapján a legutóbbi elfogadott válasz marad érvényben. Az aktivitás és a teljesült utalás ellenőrzése még fejlesztési feladat.
 - Az aktivitás szabályát a [W03.14](#w03-14) rögzíti. A névjegy frissítésére a [W03.15](#w03-15) vonatkozik. A szavazat visszavonása, a minimumrészvétel és a döntetlen kezelése nyitott ([WQ25](06_KERDESEK.md#wq25)).
@@ -204,7 +204,7 @@ A „Vállalkozó/vállalat” egy közös választási lehetőség. A „Bány�
 
 **Egy tárcának egyszerre egy nyilvános státusza lehet.** A [Saját Profil](#w05-1) menüben a négy lehetőség közül egyszerre csak egy jelölhető ki. Másik státusz választása a piszkozatban lecseréli az előző kijelölést. A nyilvános névjegyen az új státusz a módosítás közzétételekor váltja fel a régit.
 
-A [W03.15](#w03-15) szerint az új névjegy ismételt adathitelesítést igényel, kivéve a Magánszemély státuszt ([W03.17](#w03-17)). A bizalmi index megmarad. A korábbi státusz a régi névjegyen visszakereshető.
+A [W03.15](#w03-15) szerint az új névjegy ismételt adathitelesítést igényel, kivéve a Magánszemély státuszt ([W03.17](#w03-17)). A korábbi bizalmi szavazatok megmaradnak, de magánszemélyhez nem tartozik bizalmi index. A korábbi státusz a régi névjegyen visszakereshető.
 
 A nyilvános adatmezők és a szerkesztési szabályok még nyitottak ([WQ03](06_KERDESEK.md#wq03)).
 
@@ -214,7 +214,9 @@ A nyilvános adatmezők és a szerkesztési szabályok még nyitottak ([WQ03](06
 
 - **A nyilvános profil önkéntes.** Magánszemély név, becenév, bemutatkozás, weboldal és nyilvános névjegy nélkül is küldhet és fogadhat utalást. Ha nincs közzétett névjegy, a tárca a megadott címet mutatja. Helyben tárolt személyes adatot nem tesz közzé automatikusan.
 - **Nincs közösségi adathitelesítés.** A Magánszemély státuszú névjegyen akkor sincs adathitelesítési jelzés, szavazatszám vagy ilyen szavazási lehetőség, ha a tulajdonos önként megad adatokat. A tárca nem jelöli „hitelesítésre váróként” a magánszemélyt.
-- **Státuszváltás.** Magánszemélyre váltáskor az új névjegyen nincs adathitelesítés. A másik három státusz valamelyikére váltáskor az új névjegy adathitelesítése a [W03.15](#w03-15) szerint indul. A váltás önmagában nem törli a bizalmi indexet. A magánszemély továbbra is szavazhat mások hitelesíthető névjegyéről a [W03.13](#w03-13) és a [W03.14](#w03-14) feltételeivel.
+- **Nincs személyes bizalmi index.** A bizalmi index a vállalkozások, segélyszervezetek és államok megbízhatóságát mutatja. Magánszemélyről nem lehet bizalmi szavazatot leadni vagy módosítani. Sem a fogadói névjegyen, sem a Saját Profilban nincs személyes pontszám, százalék, szavazatszám vagy „Nincs értékelés” felirat. A névjegyen a „Vélemény” gomb is elmarad.
+- **Magánszemély mint szavazó.** A magánszemély szavazhat a másik három státuszú címzettről a [W03.13](#w03-13) és a [W03.14](#w03-14) feltételeivel. Például egy segélyszervezet támogatása után értékelheti annak megbízhatóságát, ha az utalás már teljesült.
+- **Státuszváltás.** Magánszemélyre váltáskor az új névjegyen egyik értékelés sem jelenik meg. A [W03.15](#w03-15) szerint a korábbi szervezeti szavazatok megmaradnak, de nem válnak a magánszemély értékelésévé. A másik három státusz valamelyikére váltáskor az új névjegy adathitelesítése újraindul.
 - **Az anonimitás határa.** A tulajdonosnak nem kell felfednie a személyazonosságát. A tárcacím és az utalások ettől még összekapcsolhatók lehetnek. A korábban közzétett névjegy a gráfból visszakereshető marad, ezért a státuszváltás nem teszi utólag névtelenné a korábbi adatokat.
 
 **Javaslat a nyilvános mezőkre** · PROPOSED · A mezőlista és a másik három státusz mezőinek önkéntessége még nyitott ([WQ03](06_KERDESEK.md#wq03)).
@@ -305,7 +307,7 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 2026-12-15 · ACCEPTED (felületi tervezési irány, nem kész alkalmazásfunkció) · Forrás: projektgazdai jóváhagyás, hogy a saját tárcával és tulajdonossal kapcsolatos információk és profilbeállítások egyetlen Profil menüben legyenek elérhetők.
 
 - A saját Profil menü a tulajdonos saját tárcaprofiljának beállítására és a rá vonatkozó információk áttekintésére szolgál. Az egységes tárca minden résztvevő számára ugyanazt a menüt biztosítja.
-- Nyilvános profil: választott státusz, közzétett név és adatok, forráslinkek és csatolmányok szerkesztése, adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemélyeknél az önkéntes közzététel és az adathitelesítés alóli kivétel szabályait a [W03.17](#w03-17) tartalmazza.
+- Nyilvános profil: választott státusz, közzétett név és adatok, forráslinkek és csatolmányok szerkesztése, adathitelesítési állapot és szavazatszám, közösségi bizalmi index és értékelési szám (W03). Magánszemély esetén mindkét értékelés kimarad. Az önkéntes közzététel szabályait a [W03.17](#w03-17) tartalmazza.
 - Közösségi gazdasági áttekintés: visszaosztási jogosultság és annak állapota, referenciaforgalom, megszerzett, kifizetett és még kifizetendő közösségi járandóság, utolsó tulajdonosi aktivitás, esetleges jogosultságszünet/kizárás (W04–W05). A megszerzett és ténylegesen elkölthető összeg elkülönítendő; a hálózat döntési és elszámolási szabályai irányadók.
 - ÖTLET: a Profilon belül nyilvános névjegy előnézete és külön saját gazdasági nézet; a saját nézet mezői nem válnak automatikusan a fogadói nyilvános névjegy részévé. Ez nem állítás a láncszintű adatok titkosságáról.
 - NYITOTT: a végleges mezők, láthatósági és szerkesztési szabályok, a hálózati állapotok elnevezése és API-leképezése. A megjelenítés nem vezet be új gazdasági jogosultságot vagy kifizetési időpontot.

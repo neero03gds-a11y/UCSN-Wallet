@@ -112,7 +112,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 ### W03.8 – Opinion button on recipient contact card
 2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's decision enabling the sender to verify and vote from the contact card.
 
-- The W03.2/W03.6 recipient contact card contains an “Opinion” button through which the sender can check the published information, cast a data-verification vote and assess recipient reliability. Omit the data verification action for Individual cards ([W03.17](#w03-17)).
+- The Opinion button on Entrepreneur/company, Aid organization and State cards lets the sender vote separately on data accuracy and the recipient’s reliability. Individual cards omit the Opinion button ([W03.17](#w03-17)).
 - Under W03.5–W03.7, data verification and trust rating are separate decisions and votes; neither automatically implies the other.
 - IDEA (simple interface example): data verification options “Data match” / “Data do not match”; trust rating options “Reliable” / “Not reliable”. The sender can open the published sources needed for checking. One assessment may be submitted independently; the other is not mandatory.
 - IDEA: following explicit confirmation, display the sender's submitted opinion and, after network acceptance, the updated tally. Sending funds and expressing an opinion are separate operations.
@@ -164,7 +164,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 2026-12-15 · ACCEPTED · Project owner decision on eligibility under [Q52](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q52).
 
 - **Data verification.** The owner of any active wallet may vote on whether another wallet’s public data match the sources. No prior transfer between the two wallets is required. The target card is subject to the exception in [W03.17](#w03-17).
-- **Trust index.** At least one transfer between the voting and rated wallets must already have completed. A request, hold or pending transfer alone is insufficient.
+- **Trust index.** At least one transfer between the voting and rated wallets must already have completed. A request, hold or pending transfer alone is insufficient. A completed transfer never enables a trust vote about an Individual ([W03.17](#w03-17)).
 - **Revision.** A voting wallet may have one valid vote of each type per rated wallet. A newly accepted response replaces the previous one of the same type. Additional transfers carry no extra voting weight. The [two percentage tallies](#w03-7) remain independent.
 - **Implementation.** The [lab](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/GENESIS_SYSTEM_ADDRESS.md) already stores votes by type, rated wallet and voting wallet. Sequence numbers retain the latest accepted response. Checks for activity and completed transfers are pending.
 - [W03.14](#w03-14) defines the activity rule. [W03.15](#w03-15) covers profile updates. Vote withdrawal, minimum participation and ties remain open ([WQ25](06_QUESTIONS.md#wq25)).
@@ -204,7 +204,7 @@ In the first release, [My Profile](#w05-1) will offer four public contact card o
 
 **A wallet can have only one public status at a time.** [My Profile](#w05-1) allows a single selection from the four options. Choosing a different status replaces the previous selection in the draft. The new status replaces the old one on the public card when the owner publishes the change.
 
-Under [W03.15](#w03-15), the new card requires fresh data verification unless its status is Individual ([W03.17](#w03-17)). The trust index stays unchanged. The previous status remains visible on the historical card.
+Under [W03.15](#w03-15), the new card requires fresh data verification unless its status is Individual ([W03.17](#w03-17)). Previous trust votes are retained, but Individuals have no trust index. The previous status remains visible on the historical card.
 
 Public fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
 
@@ -214,7 +214,9 @@ Public fields and editing rules remain open ([WQ03](06_QUESTIONS.md#wq03)).
 
 - **Public profiles are optional.** Individuals can send and receive transfers without a name, nickname, bio, website or public card. If no card is published, the wallet shows the entered address. It never publishes locally stored personal data automatically.
 - **No community data verification.** The Individual card has no data verification marker, verification count or verification vote, even when the owner shares information voluntarily. The wallet does not label the individual as awaiting verification.
-- **Status changes.** Switching to Individual removes data verification from the new card. Switching to any of the other three statuses starts data verification for the new card under [W03.15](#w03-15). Switching alone leaves the trust index unchanged. Individuals can still vote on other eligible cards under [W03.13](#w03-13) and [W03.14](#w03-14).
+- **No personal trust index.** The trust index measures the reliability of businesses, aid organizations and states. No one can cast or revise trust votes about an Individual. Neither the recipient card nor My Profile shows a personal score, percentage, vote count or “No ratings” label. The card omits the Opinion button.
+- **Individuals as voters.** Individuals can vote on recipients with any of the other three statuses under [W03.13](#w03-13) and [W03.14](#w03-14). For example, they can rate an aid organization’s reliability once their donation transfer has completed.
+- **Status changes.** Switching to Individual removes both assessments from the new card. Under [W03.15](#w03-15), existing votes about the organization are retained without becoming personal ratings. Switching to any of the other three statuses starts fresh data verification for the new card.
 - **Limits of anonymity.** Owners need not disclose their identity. Wallet addresses and transfers may still be linkable. Previous public cards remain retrievable from the graph, so changing status cannot anonymize information already published.
 
 **Suggested public fields** · PROPOSED · The field list and whether every field is optional for the other three statuses remain open ([WQ03](06_QUESTIONS.md#wq03)).
@@ -305,7 +307,7 @@ The obligation survives outages. Completion requires available evidence, connect
 2026-12-15 · ACCEPTED (interface design direction, not a finished application feature) · Source: project owner's approval of a single Profile menu for information and profile settings concerning the owner's own wallet and identity.
 
 - My Profile enables the owner to configure their own wallet profile and review information concerning them. The common wallet provides the same menu to every participant.
-- Public profile: edit selected status, published name and details, source links and attachments; display data-verification status and vote count, community trust index and rating count (W03). For voluntary publication and the Individual exemption, see [W03.17](#w03-17).
+- Public profile: edit selected status, published name and details, source links and attachments; display data-verification status and vote count, community trust index and rating count (W03). Omit both assessments for Individuals. For voluntary publication, see [W03.17](#w03-17).
 - Community economy overview: redistribution eligibility and status, reference turnover, earned, paid and outstanding community shares, last owner activity, any suspension/exclusion (W04–W05). Earned and actually spendable funds are separate; network rules govern decisions and settlement.
 - IDEA: include a public contact-card preview and a separate personal economic view within Profile; fields in the personal view do not automatically become part of the public recipient card. This is not a claim of on-chain data confidentiality.
 - OPEN: final fields, visibility and editing rules, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.

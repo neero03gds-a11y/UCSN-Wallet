@@ -4,7 +4,7 @@
 
 2026-12-15 · Project owner approved the WS01–WS10 plan. Detailed tasks and acceptance checks are planning proposals. Wallet is in the documentation phase. Application development and a fork require a separate decision.
 
-**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. A wallet can select one of four public statuses at a time ([W03.16](01_IDEA_REGISTER.md#w03-16)). Individuals need neither a public profile nor data verification ([W03.17](01_IDEA_REGISTER.md#w03-17)). [WQ03](06_QUESTIONS.md#wq03) continues with public fields for each status. [WQ25](06_QUESTIONS.md#wq25) tracks the remaining voting rules. The eligibility view can be designed without changing Coin.
+**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. A wallet can select one of four public statuses at a time ([W03.16](01_IDEA_REGISTER.md#w03-16)). Individual profiles are optional and have neither data verification nor a trust index ([W03.17](01_IDEA_REGISTER.md#w03-17)). [WQ03](06_QUESTIONS.md#wq03) continues with public fields for each status. [WQ25](06_QUESTIONS.md#wq25) tracks the remaining voting rules. The eligibility view can be designed without changing Coin.
 
 | Sprint | Scope | Status | Coin dependency |
 |---|---|---|---|
@@ -79,7 +79,9 @@ The publisher pays to publish the card edited under Profile. Entering an address
 
 **Completion** — Check retrieval with an offline recipient, missing profile and revised profile. Test both eligibility rules, counts, percentages, no votes and replacing a previous response. The owner cannot edit community results. Check that the previous version can be retrieved and identified. Revising an eligible card must restart only data verification. Verify that Profile offers exactly the four approved statuses and that verifying data requires no special status.
 
-**Individual and status change check** — Sending and incoming credits must work without a public profile. Even a voluntarily published Individual card must omit data verification markers and voting actions for data accuracy. Switch from Individual to Entrepreneur/company and back. Check single selection in the editor and changes to the public card only on publication. Only the business card should show data verification. Both changes must preserve trust.
+**Individual and status change check** — Sending and incoming credits must work without a public profile. Switch a previously rated business to Individual. Check single selection in the editor and changes to the public card only on publication. After publication neither the card nor My Profile should show data verification, a trust index or vote counts. The Opinion button must remain absent even after a completed transfer and resync. Keep previous organizational votes. Returning to business status must start fresh data verification.
+
+**Individual as voter** — After a completed donation transfer, an Individual may rate the aid organization’s reliability. The same transfer must not make the Individual eligible to receive ratings.
 
 <a id="ws07"></a>
 ## WS07 · Economic information and eligibility
@@ -131,7 +133,7 @@ The [W05.2](01_IDEA_REGISTER.md#w05-2) overview will be available in the wallet.
 | Action | What should the user see? | Still open |
 |---|---|---|
 | Data verification | After 30 continuous days of economic inactivity, voting and revision pause until activity resumes. Active wallets can vote during M03 exclusion without a prior transfer between the parties. The target card must not have Individual status. | [W03.17](01_IDEA_REGISTER.md#w03-17) · [W03.14](01_IDEA_REGISTER.md#w03-14) · Network evidence ([WQ15](06_QUESTIONS.md#wq15)) |
-| Trust vote | At least one completed transfer between the wallets is required. A pending transfer is insufficient. | Network evidence of completion |
+| Trust vote | Individuals may also rate businesses, aid organizations or states after at least one completed transfer between the two wallets. Individuals cannot receive ratings. | [W03.17](01_IDEA_REGISTER.md#w03-17) · Network evidence of completion |
 | Vote revision | The latest accepted response counts per wallet pair and type. Inactivity alone leaves previous votes valid. Count data verification votes only for the current card version. Its publication leaves the trust index unchanged. | [W03.15](01_IDEA_REGISTER.md#w03-15) · [WQ25](06_QUESTIONS.md#wq25) |
 | Community redistribution | M05 suspends eligibility after 30 continuous days of economic inactivity. Show any M03 exclusion separately. | Timing and status from the API |
 | Profile publication and updates | The publisher bears the data cost. | Fee preview and available funds |
@@ -151,5 +153,6 @@ For each change update sprint status, affected WQ and next step in both language
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.16](01_IDEA_REGISTER.md#w03-16) · Four public statuses approved. | Multiple selection, fields and publication rules remain open. |
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.16](01_IDEA_REGISTER.md#w03-16) · A wallet can have only one public status at a time. | Next up are public fields for each status. |
 | 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.17](01_IDEA_REGISTER.md#w03-17) · Individuals may remain anonymous. Community data verification does not apply to their cards. | Field list and publication conditions for other statuses remain open. |
+| 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.17](01_IDEA_REGISTER.md#w03-17) · Individuals have no trust index and cannot receive trust votes. | Individual voting rights are unchanged. Check both directions in [WS06](#ws06). |
 
 Reviewed sources · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)
