@@ -1,0 +1,148 @@
+# UCSN-Wallet · Independent sprint plan
+
+[Magyar](../hu/05_SPRINTEK.md) · [Wallet questions](06_QUESTIONS.md) · [Requirements](01_IDEA_REGISTER.md) · [Development policy](03_DEVELOPMENT_POLICY.md) · [Eligibility](#eligibility)
+
+2026-12-15 · Project owner approved the WS01–WS10 plan. Detailed tasks and acceptance checks are planning proposals. Wallet is in the documentation phase. Application development and a fork require a separate decision.
+
+**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. The next decision is [activity for data verification](06_QUESTIONS.md#wq01). The public profile fields and eligibility view can be designed in parallel without changing Coin.
+
+| Sprint | Scope | Status | Coin dependency |
+|---|---|---|---|
+| [WS01](#ws01) | Requirements and open questions | Active | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
+| [WS02](#ws02) | Cake Wallet compatibility | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
+| [WS03](#ws03) | Wallet and key management | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
+| [WS04](#ws04) | UCSN connectivity and shared API | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
+| [WS05](#ws05) | Sending, receiving and payment requests | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s08) |
+| [WS06](#ws06) | Public profile and community voting | Planned | [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
+| [WS07](#ws07) | Economic information and eligibility | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s08) |
+| [WS08](#ws08) | Automation and notifications | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
+| [WS09](#ws09) | Security and platform checks | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S06](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s06) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
+| [WS10](#ws10) | Testnet release | Planned | [S06](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s06) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
+
+## Reviewed baseline
+
+- The [candidate study](04_MULTIPLATFORM_WALLET_BASE_ASSESSMENT.md) is complete. Cake Wallet is the first candidate. WS02 and WS09 cover licensing, compatibility and platform evidence.
+- At the reviewed [Coin sprint snapshot](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/docs/prototype/SPRINTS.en.md#sprint-status), S02 is active and S01 remains open. Lab results for the [system address](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/docs/prototype/GENESIS_SYSTEM_ADDRESS.md), [read replica catch-up](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/docs/prototype/READ_REPLICA_CATCHUP.md) and [overlapping payments](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/docs/prototype/PAYMENT_OVERLAP.md) inform WS04–WS06. Application behavior needs separate verification.
+- [W03.13](01_IDEA_REGISTER.md#w03-13) defines voter eligibility. [Coin Q52](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/docs/prototype/QUESTIONS.en.md#q52) still lists eligibility as open. The [lab code](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address.py) tracks votes by wallet pair and type. [WQ15](06_QUESTIONS.md#wq15) tracks proof of activity and prior settlement.
+
+<a id="ws01"></a>
+## WS01 · Requirements and open questions
+
+[W01](01_IDEA_REGISTER.md#w01) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ01](06_QUESTIONS.md#wq01) · [WQ02](06_QUESTIONS.md#wq02) · [WQ03](06_QUESTIONS.md#wq03) · [WQ04](06_QUESTIONS.md#wq04) · [WQ18](06_QUESTIONS.md#wq18)
+
+Separate accepted rules, proposals and prototype evidence. Define the first test release and list deferred features.
+
+**Completion** — Each planned feature has a requirement, owning sprint and acceptance check. The project owner has agreed the scope of the first release. Remaining dependencies are assigned to their sprints.
+
+<a id="ws02"></a>
+## WS02 · Cake Wallet compatibility
+
+[W08.1](01_IDEA_REGISTER.md#w08-1) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ05](06_QUESTIONS.md#wq05) · [WQ06](06_QUESTIONS.md#wq06)
+
+Start with W-R001. Record the candidate revision, licensing conditions, dependencies and custom code needed. Assess addressing, signing and state queries first. If blocked, apply the same criteria to Stack Wallet, then Coin Wallet.
+
+**Completion** — The report identifies reusable components and obstacles per platform. A documented compatibility trial and a separate decision support the final choice.
+
+<a id="ws03"></a>
+## WS03 · Wallet and key management
+
+[W01](01_IDEA_REGISTER.md#w01) · [W02](01_IDEA_REGISTER.md#w02) · [WQ07](06_QUESTIONS.md#wq07) · [WQ08](06_QUESTIONS.md#wq08)
+
+Design creation, import, backup, recovery and switching between owned wallets. Match the mapping of identity, addresses and keys to the Coin specification.
+
+**Completion** — Recovery on a new device works with test keys. Switching wallets selects the correct addresses, data and signing key. Invalid backups produce a clear error.
+
+<a id="ws04"></a>
+## WS04 · UCSN connectivity and shared API
+
+[W02](01_IDEA_REGISTER.md#w02) · [W03.12](01_IDEA_REGISTER.md#w03-12) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.3](01_IDEA_REGISTER.md#w05-3) · [W09](01_IDEA_REGISTER.md#w09) · [WQ09](06_QUESTIONS.md#wq09) · [WQ10](06_QUESTIONS.md#wq10) · [WQ24](06_QUESTIONS.md#wq24)
+
+Specify network identification, system address checks, state queries, fee previews and reconnection. Label simulated responses and live node responses separately.
+
+**Completion** — The client detects a wrong network, excludes the system address from payment destinations and reconciles pending operations on reconnect. Record the API version and test evidence.
+
+<a id="ws05"></a>
+## WS05 · Sending, receiving and payment requests
+
+[W04.2](01_IDEA_REGISTER.md#w04-2) · [W04.3](01_IDEA_REGISTER.md#w04-3) · [W04.4](01_IDEA_REGISTER.md#w04-4) · [W04.5](01_IDEA_REGISTER.md#w04-5) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [WQ11](06_QUESTIONS.md#wq11) · [WQ12](06_QUESTIONS.md#wq12) · [WQ13](06_QUESTIONS.md#wq13)
+
+After address or QR entry show the amount, levy, any U fee, total debit and net credit. M01 transfers arrive without recipient action. Receive only initiates shared-levy requests when supported by the network.
+
+**Completion** — A request alone reserves no funds. After certified reservation and initiation, payment completes exactly once. On reconnect, final credit takes precedence over a delayed notice. Document whether ECO-R004 is supported.
+
+<a id="ws06"></a>
+## WS06 · Public profile and community voting
+
+[W03](01_IDEA_REGISTER.md#w03) · [W03.7](01_IDEA_REGISTER.md#w03-7) · [W03.8](01_IDEA_REGISTER.md#w03-8) · [W03.9](01_IDEA_REGISTER.md#w03-9) · [W03.10](01_IDEA_REGISTER.md#w03-10) · [W03.11](01_IDEA_REGISTER.md#w03-11) · [W03.12](01_IDEA_REGISTER.md#w03-12) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W06.1](01_IDEA_REGISTER.md#w06-1) · [WQ14](06_QUESTIONS.md#wq14) · [WQ15](06_QUESTIONS.md#wq15) · [WQ16](06_QUESTIONS.md#wq16)
+
+The publisher pays to publish the card edited under Profile. Entering an address reveals the Info request button. Opinion handles data accuracy and trust separately. Donations use ordinary transfers to addresses published by organizations.
+
+**Completion** — Check retrieval with an offline recipient, missing profile and revised profile. Test both eligibility rules, counts, percentages, no votes and replacing a previous response. The owner cannot edit community results.
+
+<a id="ws07"></a>
+## WS07 · Economic information and eligibility
+
+[W04](01_IDEA_REGISTER.md#w04) · [W05](01_IDEA_REGISTER.md#w05) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [WQ17](06_QUESTIONS.md#wq17) · [WQ18](06_QUESTIONS.md#wq18)
+
+Use verified network data on the home screen and in the owner's Profile to show available and reserved funds, pending entries, reference turnover, eligibility and entitlements.
+
+**Completion** — Available funds match verified state. Distinguish earned, paid and outstanding amounts, suspension reason and last update. Personal economic information stays off the public card by default.
+
+Completion includes reviewing the [eligibility inventory](#eligibility).
+
+<a id="ws08"></a>
+## WS08 · Automation and notifications
+
+[W01](01_IDEA_REGISTER.md#w01) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W07](01_IDEA_REGISTER.md#w07) · [W09](01_IDEA_REGISTER.md#w09) · [WQ19](06_QUESTIONS.md#wq19) · [WQ20](06_QUESTIONS.md#wq20)
+
+Define notification events, owner-authorized schedules, cancellation boundaries and offline behavior. External provider integrations remain later research under POST-R001.
+
+**Completion** — Delayed or repeated notices, offline recovery and fee changes cause no duplicate or unauthorized payment. List deferred features separately.
+
+<a id="ws09"></a>
+## WS09 · Security and platform checks
+
+[W01](01_IDEA_REGISTER.md#w01) · [W02](01_IDEA_REGISTER.md#w02) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ21](06_QUESTIONS.md#wq21) · [WQ22](06_QUESTIONS.md#wq22)
+
+Use separate records for iOS, Android, macOS, Windows and Linux. Cover builds, installation, local locking, backup, recovery, upgrades and network loss.
+
+**Completion** — Each release candidate platform passes reproducible checks from a clean installation. Record versions, results and reasons for skipped, failed and successful cases. Resolve release blockers.
+
+Completion includes reviewing the [eligibility inventory](#eligibility).
+
+<a id="ws10"></a>
+## WS10 · Testnet release
+
+[W02](01_IDEA_REGISTER.md#w02) · [W04](01_IDEA_REGISTER.md#w04) · [W05](01_IDEA_REGISTER.md#w05) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ23](06_QUESTIONS.md#wq23)
+
+Prepare installers for supported platforms, testnet configuration, release notes, known limitations, issue reporting and recovery instructions.
+
+**Completion** — An external tester independently installs, syncs, receives test funds, makes a payment, backs up and restores. Release requires an available testnet, verified packages and a separate release decision.
+
+Completion includes reviewing the [eligibility inventory](#eligibility).
+
+<a id="eligibility"></a>
+## Conditional eligibility · initial inventory
+
+The [W05.2](01_IDEA_REGISTER.md#w05-2) overview will be available in the wallet. Extend this inventory during development. Binding initial rules to genesis remains a [proposal](01_IDEA_REGISTER.md#w05-3).
+
+| Action | What should the user see? | Still open |
+|---|---|---|
+| Data verification | Requires an active wallet. No prior transfer between the parties is needed. | Activity definition and evidence |
+| Trust vote | At least one completed transfer between the wallets is required. A pending transfer is insufficient. | Network evidence of completion |
+| Vote revision | One response counts per type and wallet pair. A newly accepted response replaces the old one. | Impact of inactivity and profile changes |
+| Community redistribution | M05 suspends eligibility after 30 continuous days of economic inactivity. Show any M03 exclusion separately. | Timing and status from the API |
+| Profile publication and updates | The publisher bears the data cost. | Fee preview and available funds |
+| Shared-levy request | Network support and payer approval are separate conditions. | ECO-R004 and unavailable state |
+
+**Before release.** In WS07 assign each condition a source and plain-language explanation. In WS09 check met, unmet and unverifiable conditions where applicable. In WS10 reconcile the list against all screens and current rules. Correct omissions and link the report to WQ22 and WQ23.
+
+## Progress log
+
+For each change update sprint status, affected WQ and next step in both languages. Record date, version, result, limitations and evidence link at completion. Track Coin discrepancies locally.
+
+| Date | Sprint | Result | Next step |
+|---|---|---|---|
+| 2026-12-15 | WS01 | Independent plan, 24 questions and initial eligibility inventory created. | Resolve WQ01, WQ02 and WQ03, then define release scope under WQ04. |
+
+Reviewed sources · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)

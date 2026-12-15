@@ -1,6 +1,6 @@
 # UCSN-Wallet – ideas and requirements register
 
-[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
+[Wallet sprints](05_SPRINTS.md) · [Wallet questions](06_QUESTIONS.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Coin sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Coin questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
 
 **15 December 2026.** The current design follows [W03.5](#w03-5) and [W03.7](#w03-7) for separate data verification and trust votes, [W04.3](#w04-3) for Receive and [W08.2](#w08-2) for the primary candidate. [W06.1](#w06-1) excludes a separate network-native aid directory; the address-based contact card and ordinary transfer suffice. Under [W03.9](#w03-9), the contact card is displayed only after the Info request button initiates a direct request to the recipient. [W03.10](#w03-10) excludes owner editing of the community index and proposes researching profile changes as graph transaction messages. [W03.11](#w03-11) accepts publishing actual public profiles in graph state at the publisher's data cost, allowing lookups while recipients are offline. [W03.12](#w03-12) defines a genesis-bound reserved logical system-message address as a design principle. Earlier alternatives remain for history. [W04.4](#w04-4) defines display and measurement. [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) and the [supplementary fee formula](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q39) remain open.
 
@@ -251,6 +251,22 @@ The obligation survives outages. Completion requires available evidence, connect
 - Community economy overview: redistribution eligibility and status, reference turnover, earned, paid and outstanding community shares, last owner activity, any suspension/exclusion (W04–W05). Earned and actually spendable funds are separate; network rules govern decisions and settlement.
 - IDEA: include a public contact-card preview and a separate personal economic view within Profile; fields in the personal view do not automatically become part of the public recipient card. This is not a claim of on-chain data confidentiality.
 - OPEN: final fields, visibility and editing rules, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.
+
+<a id="w05-2"></a>
+### W05.2 – In-wallet overview of conditional eligibility
+2026-12-15 · ACCEPTED · Project owner decision
+
+- Consolidate all conditional eligibility rules at the end of development. Make the overview accessible and understandable inside the wallet. Collect conditions throughout development.
+- **Interface proposal.** Under Profile → Eligibility, list the action, its conditions, current state, unmet requirements and next available step. Distinguish an unverified state. Show dates only when supported by network data.
+- The [sprint plan](05_SPRINTS.md#eligibility) contains the initial list. WS07 covers the view, WS09 checks consistency and WS10 performs the final completeness review before release. The overview reflects applicable rules and grants no additional entitlements.
+
+<a id="w05-3"></a>
+### W05.3 – Eligibility rules and genesis
+2026-12-15 · PROPOSED · Project owner suggestion, [WQ24](06_QUESTIONS.md#wq24)
+
+Genesis could record initial network eligibility rules or a version and digest of their precise definition. In the latter case the wallet needs separate access to the definition to verify and explain it. [Lab code](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address.py) includes the initial economic configuration in the genesis digest. The [reviewed configuration](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address_scenario.json) does not yet include a complete eligibility rule set.
+
+Current eligibility follows from rules in effect at the relevant time and verified wallet data. For example, network history establishes whether a prior transfer qualifies for a trust vote. Genesis stays unchanged. Rule activation and version verification remain open. The Wallet can update and translate the W05.2 explanations locally.
 
 <a id="w06"></a>
 ## W06 – Aid and verification

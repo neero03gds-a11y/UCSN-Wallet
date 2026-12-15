@@ -1,6 +1,6 @@
 # Documentation and development policy
 
-[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
+[Wallet sprints](05_SPRINTS.md) · [Wallet questions](06_QUESTIONS.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Coin sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Coin questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](03_DEVELOPMENT_POLICY.md#sync)
 
 2026-12-14 · owner direction: separate repository, idea collection only for now.
 
@@ -13,6 +13,10 @@
 - Later sequence (proposal): compatibility assessment → common adapter and test-network prototype → user interface → verification and platform testing → release decision.
 - POST-R001 communications and financial-provider integrations are deferred until after a working baseline.
 - Proposed MIT license for project-owned materials; upstream terms and notices remain applicable to reused code.
+
+## Independent Wallet plan
+
+Maintain [Wallet sprints](05_SPRINTS.md) and [Wallet questions](06_QUESTIONS.md) in this repository. WS and WQ identify Wallet work. S and Q refer to Coin. Both Coin branches are read-only for Wallet work. Record discrepancies, dependencies and handoff items here. Update the [W05.2 inventory](05_SPRINTS.md#eligibility) when conditions change. WS01–WS10 refine the earlier proposed sequence.
 
 <a id="sync"></a>
 ## Coin integration and change tracking

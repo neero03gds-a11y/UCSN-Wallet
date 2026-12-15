@@ -1,6 +1,6 @@
 # UCSN-Wallet – ötlet- és követelményjegyzék
 
-[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Kérdésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
+[Wallet-sprintek](05_SPRINTEK.md) · [Wallet-kérdések](06_KERDESEK.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Coin-sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Coin-kérdések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
 
 **2026. december 15.** A két külön értékelésnél a [W03.5](#w03-5) és [W03.7](#w03-7), a Fogadás menünél a [W04.3](#w04-3), a tárcaalapnál a [W08.2](#w08-2) az irányadó. A [W06.1](#w06-1) kizárja a külön hálózati segélykatalógust; a cím alapú névjegy és a normál utalás elegendő. A [W03.9](#w03-9) szerint a névjegy csak az Infó lekérés gomb megnyomásakor, közvetlen címzetti kérésre jelenik meg. A [W03.10](#w03-10) kizárja a közösségi index tulajdonosi átírását, a profilváltozás gráfbeli tranzakciós üzenetét pedig vizsgálandó javaslatként rögzíti. A [W03.11](#w03-11) elfogadja a tényleges nyilvános profil gráfbeli közzétételét a közzétevő adatköltségére és az offline címzett profiljának lekérdezhetőségét. A [W03.12](#w03-12) genezishez kötött, fenntartott logikai rendszerüzenet-címet határoz meg tervezési elvként. A korábbi alternatívák előzményként olvashatók. A [W04.4](#w04-4) a díj megjelenítését és mérését határozza meg. Az [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és a [pótdíj képlete](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q39) nyitott.
 
@@ -251,6 +251,22 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 - Közösségi gazdasági áttekintés: visszaosztási jogosultság és annak állapota, referenciaforgalom, megszerzett, kifizetett és még kifizetendő közösségi járandóság, utolsó tulajdonosi aktivitás, esetleges jogosultságszünet/kizárás (W04–W05). A megszerzett és ténylegesen elkölthető összeg elkülönítendő; a hálózat döntési és elszámolási szabályai irányadók.
 - ÖTLET: a Profilon belül nyilvános névjegy előnézete és külön saját gazdasági nézet; a saját nézet mezői nem válnak automatikusan a fogadói nyilvános névjegy részévé. Ez nem állítás a láncszintű adatok titkosságáról.
 - NYITOTT: a végleges mezők, láthatósági és szerkesztési szabályok, a hálózati állapotok elnevezése és API-leképezése. A megjelenítés nem vezet be új gazdasági jogosultságot vagy kifizetési időpontot.
+
+<a id="w05-2"></a>
+### W05.2 – A feltételes jogosultságok áttekintése a tárcában
+2026-12-15 · ACCEPTED · Projektgazdai döntés
+
+- A fejlesztés végén összesíteni kell minden feltételhez kötött jogosultságot. Az összesítés a tárcán belül legyen elérhető és közérthető. A feltételeket a fejlesztés során folyamatosan gyűjtjük.
+- **Felületi javaslat.** A Profil → Jogosultságok nézetben minden tételnél jelenjen meg a művelet neve, feltétele, aktuális állapota, a hiányzó feltétel és a következő lehetséges lépés. Ha az állapot még nem ellenőrizhető, ezt külön jelöljük. Az időpont csak ismert hálózati adat alapján jelenjen meg.
+- Az első lista a [sprinttervben](05_SPRINTEK.md#eligibility) található. A WS07 feladata a nézet, a WS09 az egyezést ellenőrzi, a WS10 a kiadás előtti teljes körű összevetést végzi. Az összesítés a hatályos szabályokat mutatja, és önmagában nem keletkeztet jogosultságot.
+
+<a id="w05-3"></a>
+### W05.3 – A jogosultsági szabályok és a genezis
+2026-12-15 · PROPOSED · Projektgazdai felvetés, [WQ24](06_KERDESEK.md#wq24)
+
+A genezis rögzíthetné a hálózati jogosultságok induló szabályait vagy a pontos szabályleírás verzióját és lenyomatát. A második megoldásnál a leírást a tárcának külön el kell érnie, hogy ellenőrizni és magyarázni tudja. A [labor kódja](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address.py) a kezdeti gazdasági konfigurációt már beleszámítja a genezis lenyomatába. A [vizsgált konfiguráció](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address_scenario.json) még nem tartalmaz teljes jogosultsági szabályjegyzéket.
+
+Az aktuális állapotot az adott időpontban hatályos szabály és az igazolt tárcaadatok együtt határozzák meg. Például a bizalmi szavazáshoz szükséges korábbi utalást a hálózati előzmény igazolja. A genezis változatlan marad. A későbbi szabályváltozások érvényesítéséről és a verziók ellenőrzéséről még dönteni kell. A W05.2 nézet szövege a tárcában fordítható és frissíthető.
 
 <a id="w06"></a>
 ## W06 – Segélyezés és hitelesítés

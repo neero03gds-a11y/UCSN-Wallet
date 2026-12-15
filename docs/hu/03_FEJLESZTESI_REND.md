@@ -1,6 +1,6 @@
 # Dokumentációs és fejlesztési rend
 
-[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Kérdésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
+[Wallet-sprintek](05_SPRINTEK.md) · [Wallet-kérdések](06_KERDESEK.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Coin-sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Coin-kérdések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](03_FEJLESZTESI_REND.md#sync)
 
 2026-12-14 · projektgazdai irány: külön tároló, egyelőre csak ötletgyűjtés.
 
@@ -13,6 +13,10 @@
 - Későbbi sorrend (javaslat): kompatibilitási felmérés → közös adapter és teszthálózati prototípus → felhasználói felület → ellenőrzés és platformtesztek → kiadási döntés.
 - A POST-R001 kommunikációs és pénzügyi szolgáltatói integrációk csak működőképes alapverzió után kutatandók.
 - A projekt saját anyagainak javasolt licence MIT; átvett kódra az upstream feltételek és értesítések megmaradnak.
+
+## A Wallet önálló munkaterve
+
+A [Wallet-sprinteket](05_SPRINTEK.md) és a [saját kérdésjegyzéket](06_KERDESEK.md) ebben a tárolóban vezetjük. A WS és WQ azonosítók a tárcához, az S és Q azonosítók a Coinhoz tartoznak. A Wallet munkája során a Coin mindkét ágát csak olvassuk. Eltérést, függőséget és átadandó kérdést itt rögzítünk. A feltételes jogosultságok változásakor frissítjük a [W05.2 listáját](05_SPRINTEK.md#eligibility) is. A korábbi sorrendjavaslatot a WS01–WS10 terv pontosítja.
 
 <a id="sync"></a>
 ## Kapcsolat a Coin fejlesztésével és változáskövetés

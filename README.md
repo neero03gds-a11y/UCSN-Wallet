@@ -4,7 +4,7 @@
 
 ## Magyar
 
-[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Platformvizsgálat](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/04_TOEBBPLATFORMOS_TARCAALAP_VIZSGALAT.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Nyitott kérdések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/workflows/ucsn-peer-docs.yml)
+[Wallet-sprintek](docs/hu/05_SPRINTEK.md) · [Wallet-kérdések](docs/hu/06_KERDESEK.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Platformvizsgálat](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/04_TOEBBPLATFORMOS_TARCAALAP_VIZSGALAT.md) · [Coin-sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Coin-kérdések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/workflows/ucsn-peer-docs.yml)
 
 Az [UCSN-Coin](https://github.com/neero03gds-a11y/UCSN-Coin) decentralizált közösségi gazdaság önálló tárcaalkalmazásának tervezési tárolója. A tárca kialakítása a hálózat kutatási és fejlesztési eredményeivel párhuzamosan pontosodik. A Cake Wallet az elsődleges vizsgálati alap. A kompatibilitási és licencvizsgálat még nyitott. Alkalmazáskód és fork még nincs.
 
@@ -15,7 +15,7 @@ Az [UCSN-Coin](https://github.com/neero03gds-a11y/UCSN-Coin) decentralizált kö
 
 ## English
 
-[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Platform study](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/04_MULTIPLATFORM_WALLET_BASE_ASSESSMENT.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Open items](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/workflows/ucsn-peer-docs.yml)
+[Wallet sprints](docs/en/05_SPRINTS.md) · [Wallet questions](docs/en/06_QUESTIONS.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Platform study](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/04_MULTIPLATFORM_WALLET_BASE_ASSESSMENT.md) · [Coin sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Coin questions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [Change tracking](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/workflows/ucsn-peer-docs.yml)
 
 Planning repository for a standalone wallet application for the [UCSN-Coin](https://github.com/neero03gds-a11y/UCSN-Coin) decentralized community economy. Wallet design evolves as network research and development progress. Cake Wallet is the primary candidate pending compatibility and license checks. No application code or fork exists yet.
 
