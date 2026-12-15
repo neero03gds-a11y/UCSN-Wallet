@@ -136,6 +136,13 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - Nincs külön normál fizetési kérelem opció ebben a menüben. A W04.1 első pontjának korábbi, párhuzamos normál kérelemre vonatkozó elképzelése SUPERSEDED.
 - Az M01 normál küldési és elszámolási szabálya változatlan. A megosztott jutalék tényleges alkalmazása továbbra is az ECO-R004 integrációs jóváhagyásától és hálózati támogatásától függ.
 
+### W04.4 – Feltételes tranzakciós üzemeltetési díj
+2026-12-15 · ACCEPTED (mérési és megjelenítési követelmény, nem végleges díjalgoritmus) · Forrás: projektgazdai döntés és [UCSN-Coin M10/G12 teszthálózati költségmérés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-testnet-miner-cost).
+
+- Fizikai teszthálózaton mérendő a tranzakciók és adatcsomagok tényleges hálózati/erőforrás-költsége. Amennyiben a két keret kifutása után a 33%-os bányászati jutalékhányad elégtelen, a fedezethiányra külön, teljes egészében a bányászati fenntartásra jutó üzemeltetési díjat kell vizsgálni. A 67%-os közösségi hányad nem csökken; elegendő fedezet esetén ilyen külön díj nem szükséges.
+- A tárca az esetleges külön üzemeltetési díjat a közösségi jutaléktól elkülönítve, a teljes terhelésbe beleértve mutassa meg még a tranzakció jóváhagyása előtt. A számítás hiteles forrása a hálózat. A megosztott jutalékú fizetési kérelem esetleges külön díjviselése W04.1 szerint nyitott.
+- A mérési eredmény, díjképlet és paraméterek még nem állnak rendelkezésre; a tárca nem határoz meg önálló díjat.
+
 ## W05 – Közösségi elszámolás
 - ALAP: egyenlő és időarányos részesedés, a közösségi hányad kifizetése díjmentes.
 - NYITOTT: G09 egyéni 30 napos kifizetési esedékessége a korábbi alapváltozat; nem tekintendő végleges technológiai előírásnak.

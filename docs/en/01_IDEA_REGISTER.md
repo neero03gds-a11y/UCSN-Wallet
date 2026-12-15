@@ -136,6 +136,13 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - There is no separate ordinary payment request option in this menu. The earlier parallel ordinary-request proposal in the first bullet of W04.1 is SUPERSEDED.
 - The M01 ordinary sending and settlement rule remains unchanged. Actual shared-levy functionality remains contingent on ECO-R004 integration approval and network support.
 
+### W04.4 – Conditional transaction operating fee
+2026-12-15 · ACCEPTED (measurement and display requirement, not a final fee algorithm) · Source: project owner's decision and [UCSN-Coin M10/G12 test-network cost measurement](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-testnet-miner-cost).
+
+- Measure actual network/resource costs of transactions and data packets on a physical test network. If, following depletion of both reserves, the 33% mining levy share is inadequate, investigate a separate operating fee covering the shortfall that goes entirely to mining/network maintenance. The 67% community share is not reduced; sufficient coverage requires no such fee.
+- If a separate operating fee applies, the wallet shows it separately from the community levy, included in total debit before transaction approval. The network is authoritative for the calculation. Responsibility for any separate fee in a shared-levy request remains open under W04.1.
+- Measurement results, fee formula and parameters are not yet available; the wallet does not independently set fees.
+
 ## W05 – Community settlement
 - BASELINE: equal and time-proportional shares; fee-free payment of the designated community share.
 - OPEN: G09 individual staggered 30-day payout dates are the prior baseline, not a final technical requirement.
