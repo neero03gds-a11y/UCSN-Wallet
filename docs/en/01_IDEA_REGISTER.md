@@ -22,10 +22,11 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - IDEA: HD keys, encrypted local storage, backups, local biometric/PIN protection, QR addressing and address book; standards and compatibility to be assessed.
 
 <a id="w03"></a>
-## W03 – Wallet roles
+## W03 – Wallet statuses
 - BASELINE: equal fundamental economic rights; roles do not confer privilege.
-- IDEA: ordinary, business, organization, aid recipient, state, miner and validator roles; donor as a displayable activity, not a separate economic entitlement.
-- OPEN: multiple roles, enrollment, change, revocation, verification evidence and boundary between public and local data. The list is not an approved final taxonomy.
+- [W03.16](#w03-16) defines the four public contact card statuses.
+- IDEA: display donations as an activity with no separate economic entitlement.
+- OPEN: selecting multiple statuses, enrollment, change, revocation, verification evidence and boundary between public and local data.
 - BASELINE: voluntary state participation without mandatory GDP-proportional contribution (G15).
 
 <a id="w03-1"></a>
@@ -36,8 +37,8 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - The owner's selected status is externally visible, together with the public data associated with the wallet.
 - Public references (e.g. official website or company registry entry) or attached public company/organization information can be associated with the status.
 - Community verification is indicated by a separate, externally visible marker. A selected status alone is not equivalent to community verification.
-- The W03 role list remains illustrative, not a final status catalogue. General identity verification does not become mandatory (W02); status alone does not grant economic entitlements.
-- OPEN: exact status catalogue and concurrent statuses, data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
+- [W03.16](#w03-16) defines the status list. General identity verification does not become mandatory (W02); status alone does not grant economic entitlements.
+- OPEN: concurrent statuses, data fields and attachment storage, publication and update rules, and the community verification process, evidence and revocability.
 - IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
 <a id="w03-2"></a>
@@ -187,6 +188,21 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - **History.** The previous public card must remain retrievable from the graph. The wallet must clearly label a historical version when the user views it.
 
 [WQ14](06_QUESTIONS.md#wq14) tracks proof that a vote refers to a particular version and retrieval of previous versions. [WQ16](06_QUESTIONS.md#wq16) covers the planned checks.
+
+<a id="w03-16"></a>
+### W03.16 – Public contact card statuses
+2026-12-15 · ACCEPTED · Project owner decision · [WQ03](06_QUESTIONS.md#wq03)
+
+In the first release, [My Profile](#w05-1) will offer four public contact card options.
+
+- Individual
+- Entrepreneur/company
+- Aid organization
+- State
+
+“Entrepreneur/company” is a single option. The list excludes “Miner” and “Validator”. Community members can verify card data without a special verifier status. [W03.13](#w03-13) and [W03.14](#w03-14) continue to govern voting eligibility.
+
+**Open question** · Can a contact card display one status or several at a time? [WQ03](06_QUESTIONS.md#wq03) also covers public fields and editing rules.
 
 <a id="w04"></a>
 ## W04 – Transactions and economic display

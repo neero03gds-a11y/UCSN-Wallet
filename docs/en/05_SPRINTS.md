@@ -4,7 +4,7 @@
 
 2026-12-15 · Project owner approved the WS01–WS10 plan. Detailed tasks and acceptance checks are planning proposals. Wallet is in the documentation phase. Application development and a fork require a separate decision.
 
-**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. Next up are public statuses and fields ([WQ03](06_QUESTIONS.md#wq03)). [WQ25](06_QUESTIONS.md#wq25) tracks the remaining voting rules. The eligibility view can be designed without changing Coin.
+**[WS01](#ws01) is active.** The initial requirements and dependency mapping is complete. [WQ01](06_QUESTIONS.md#wq01) and [WQ02](06_QUESTIONS.md#wq02) are closed. The status list is approved ([W03.16](01_IDEA_REGISTER.md#w03-16)). [WQ03](06_QUESTIONS.md#wq03) continues with multiple selection, followed by public fields. [WQ25](06_QUESTIONS.md#wq25) tracks the remaining voting rules. The eligibility view can be designed without changing Coin.
 
 | Sprint | Scope | Status | Coin dependency |
 |---|---|---|---|
@@ -28,7 +28,7 @@
 <a id="ws01"></a>
 ## WS01 · Requirements and open questions
 
-[W01](01_IDEA_REGISTER.md#w01) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ01](06_QUESTIONS.md#wq01) · [WQ02](06_QUESTIONS.md#wq02) · [WQ03](06_QUESTIONS.md#wq03) · [WQ04](06_QUESTIONS.md#wq04) · [WQ18](06_QUESTIONS.md#wq18) · [WQ25](06_QUESTIONS.md#wq25)
+[W01](01_IDEA_REGISTER.md#w01) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.16](01_IDEA_REGISTER.md#w03-16) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W08.2](01_IDEA_REGISTER.md#w08-2) · [WQ01](06_QUESTIONS.md#wq01) · [WQ02](06_QUESTIONS.md#wq02) · [WQ03](06_QUESTIONS.md#wq03) · [WQ04](06_QUESTIONS.md#wq04) · [WQ18](06_QUESTIONS.md#wq18) · [WQ25](06_QUESTIONS.md#wq25)
 
 Separate accepted rules, proposals and prototype evidence. Define the first test release and list deferred features.
 
@@ -73,11 +73,11 @@ After address or QR entry show the amount, levy, any U fee, total debit and net 
 <a id="ws06"></a>
 ## WS06 · Public profile and community voting
 
-[W03](01_IDEA_REGISTER.md#w03) · [W03.7](01_IDEA_REGISTER.md#w03-7) · [W03.8](01_IDEA_REGISTER.md#w03-8) · [W03.9](01_IDEA_REGISTER.md#w03-9) · [W03.10](01_IDEA_REGISTER.md#w03-10) · [W03.11](01_IDEA_REGISTER.md#w03-11) · [W03.12](01_IDEA_REGISTER.md#w03-12) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W06.1](01_IDEA_REGISTER.md#w06-1) · [WQ14](06_QUESTIONS.md#wq14) · [WQ15](06_QUESTIONS.md#wq15) · [WQ16](06_QUESTIONS.md#wq16) · [WQ25](06_QUESTIONS.md#wq25)
+[W03](01_IDEA_REGISTER.md#w03) · [W03.7](01_IDEA_REGISTER.md#w03-7) · [W03.8](01_IDEA_REGISTER.md#w03-8) · [W03.9](01_IDEA_REGISTER.md#w03-9) · [W03.10](01_IDEA_REGISTER.md#w03-10) · [W03.11](01_IDEA_REGISTER.md#w03-11) · [W03.12](01_IDEA_REGISTER.md#w03-12) · [W03.13](01_IDEA_REGISTER.md#w03-13) · [W03.14](01_IDEA_REGISTER.md#w03-14) · [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.16](01_IDEA_REGISTER.md#w03-16) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [W06.1](01_IDEA_REGISTER.md#w06-1) · [WQ14](06_QUESTIONS.md#wq14) · [WQ15](06_QUESTIONS.md#wq15) · [WQ16](06_QUESTIONS.md#wq16) · [WQ25](06_QUESTIONS.md#wq25)
 
 The publisher pays to publish the card edited under Profile. Entering an address reveals the Info request button. Opinion handles data accuracy and trust separately. Donations use ordinary transfers to addresses published by organizations.
 
-**Completion** — Check retrieval with an offline recipient, missing profile and revised profile. Test both eligibility rules, counts, percentages, no votes and replacing a previous response. The owner cannot edit community results. Check that the previous version can be retrieved and identified. Publishing a revision must restart only data verification.
+**Completion** — Check retrieval with an offline recipient, missing profile and revised profile. Test both eligibility rules, counts, percentages, no votes and replacing a previous response. The owner cannot edit community results. Check that the previous version can be retrieved and identified. Publishing a revision must restart only data verification. Verify that Profile offers exactly the four approved statuses and that verifying data requires no special status.
 
 <a id="ws07"></a>
 ## WS07 · Economic information and eligibility
@@ -146,5 +146,6 @@ For each change update sprint status, affected WQ and next step in both language
 | 2026-12-15 | WS01 | Independent plan, 24 questions and initial eligibility inventory created. | Resolve WQ01, WQ02 and WQ03, then define release scope under WQ04. |
 | 2026-12-15 | WS01 | [WQ01](06_QUESTIONS.md#wq01) · [W03.14](01_IDEA_REGISTER.md#w03-14) · Activity rule accepted. Network proof and testing remain pending. | [WQ02](06_QUESTIONS.md#wq02) · Effect of profile changes on verification. |
 | 2026-12-15 | WS01 | [WQ02](06_QUESTIONS.md#wq02) · [W03.15](01_IDEA_REGISTER.md#w03-15) · A revised card requires fresh data verification. Retain trust and the previous card. | [WQ03](06_QUESTIONS.md#wq03) · Statuses and fields. Remaining voting rules → [WQ25](06_QUESTIONS.md#wq25). |
+| 2026-12-15 | WS01 | [WQ03](06_QUESTIONS.md#wq03) · [W03.16](01_IDEA_REGISTER.md#w03-16) · Four public statuses approved. | Multiple selection, fields and publication rules remain open. |
 
 Reviewed sources · [Wallet main 2b97ee2](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/2b97ee2e92c40999b9023e99c6c81c0efc01354d) · [Coin main c9ba66f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) · [Coin prototype 99b02eb](https://github.com/neero03gds-a11y/UCSN-Coin/tree/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7)

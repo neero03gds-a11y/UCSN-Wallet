@@ -24,8 +24,9 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 <a id="w03"></a>
 ## W03 – Tárcastátuszok
 - ALAP: azonos alapvető gazdasági jogok minden szereplőnek; a státusz nem kiváltság.
-- ÖTLET: normál, vállalati, szervezeti, segélyfogadói, állami, bányászati és hitelesítői szerepek; adományozó mint megjeleníthető tevékenység, nem külön gazdasági jogosultság.
-- NYITOTT: egy tárca több szerepe, felvétel, váltás, visszavonás, hitelesítési bizonyíték, nyilvános és helyi adatok határa. A szerepek felsorolása nem elfogadott végleges típuslista.
+- A nyilvános névjegy négy választható státuszát a [W03.16](#w03-16) rögzíti.
+- ÖTLET: az adományozás megjeleníthető tevékenységként, külön gazdasági jogosultság nélkül.
+- NYITOTT: több státusz egyidejű választása, felvétel, váltás, visszavonás, hitelesítési bizonyíték, nyilvános és helyi adatok határa.
 - ALAP: önkéntes állami részvétel, kötelező GDP-arányos hozzájárulás nélkül (G15).
 
 <a id="w03-1"></a>
@@ -36,8 +37,8 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A tulajdonos választott státusza kívülről megtekinthető, a tárcához kapcsolt nyilvános adatokkal együtt.
 - A státuszhoz kapcsolhatók nyilvános hivatkozások (pl. hivatalos honlap, cégnyilvántartási bejegyzés) vagy csatolt nyilvános cég-/szervezeti információk.
 - A közösségi hitelesítés ténye külön, kívülről látható jelzéssel jelenik meg. A választott státusz önmagában nem azonos a közösségi hitelesítéssel.
-- A W03 szereplistája továbbra is példa, nem végleges státuszkatalógus. Az általános személyazonosítás nem válik kötelezővé (W02); a státusz önmagában nem ad gazdasági jogosultságot.
-- NYITOTT: a státuszok pontos listája és többes használata, az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
+- A státuszlistát a [W03.16](#w03-16) rögzíti. Az általános személyazonosítás nem válik kötelezővé (W02); a státusz önmagában nem ad gazdasági jogosultságot.
+- NYITOTT: a státuszok együttes használata, az adatmezők és csatolmányok tárolása, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
 <a id="w03-2"></a>
@@ -187,6 +188,21 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - **Előzmények.** A korábbi nyilvános névjegy maradjon visszakereshető a gráfból. A tárca egyértelműen jelezze, ha a felhasználó egy korábbi változatot néz.
 
 A verzió és a szavazat kapcsolatának igazolása, valamint az előzmények lekérése a [WQ14](06_KERDESEK.md#wq14) része. A [WQ16](06_KERDESEK.md#wq16) tartalmazza a tervezett próbákat.
+
+<a id="w03-16"></a>
+### W03.16 – A nyilvános névjegy státuszai
+2026-12-15 · ACCEPTED · Projektgazdai döntés · [WQ03](06_KERDESEK.md#wq03)
+
+A [Saját Profil](#w05-1) menüben az első kiadás négy lehetőséget kínál a nyilvános névjegyhez.
+
+- Magánszemély
+- Vállalkozó/vállalat
+- Segélyszervezet
+- Állam
+
+A „Vállalkozó/vállalat” egy közös választási lehetőség. A „Bányász” és a „Hitelesítő” kimarad a státuszlistából. A névjegy adatainak ellenőrzéséhez nincs szükség külön hitelesítői státuszra. A közösségi szavazás feltételeit továbbra is a [W03.13](#w03-13) és a [W03.14](#w03-14) határozza meg.
+
+**Nyitott kérdés** · Egy névjegyen egyszerre egy vagy több státusz jelenhet meg? A nyilvános adatmezők és a szerkesztési szabályok is a [WQ03](06_KERDESEK.md#wq03) részei.
 
 <a id="w04"></a>
 ## W04 – Tranzakciók és gazdasági megjelenítés
