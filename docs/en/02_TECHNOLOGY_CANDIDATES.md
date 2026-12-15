@@ -5,6 +5,9 @@
 | Candidate | Potential reuse to investigate |
 |---|---|
 | [Cake Wallet](https://github.com/cake-tech/cake_wallet) | Primary research candidate; Flutter/Dart, multi-chain modular interface; possible cw_ucsn adapter |
+| [Stack Wallet](https://github.com/cypherstack/stack_wallet) | W-R001: strong five-platform Flutter fallback; GPL-3.0 |
+| [Coin Wallet](https://github.com/CoinSpace/CoinSpace) | W-R001: broad platform coverage, MIT; assess server dependency |
+| [OneKey](https://github.com/OneKeyHQ/app-monorepo) | W-R001: excluded from direct reuse under current license absent separate permission |
 | [Kaspium](https://github.com/azbuky/kaspium_wallet) | DAG wallet connectivity, Natrium-based Flutter interface |
 | [Electrum](https://github.com/spesmilo/electrum) | Python diagnostic/prototype wallet; replace Bitcoin-specific components |
 | [Edge](https://github.com/EdgeApp/edge-core-js) | Modular multi-network engine and adapters |
@@ -19,3 +22,5 @@
 - Possible architecture: interface → shared wallet functions → UCSN Wallet Core/adapter → UCSN API/SDK → UCSN-Coin network. The economic engine remains on the network.
 - Cake Wallet and Flutter are primary research candidates, not an approved final technology choice. The SDK may initially reside in the wallet repository and later be separated if needed.
 - Later review: exact versions, upstream licenses, dependencies, platforms, key compatibility, maintainability and actual code reuse. Third-party code does not automatically become MIT-licensed.
+
+2026-12-15: [W-R001 – Multi-platform wallet base assessment](04_MULTIPLATFORM_WALLET_BASE_ASSESSMENT.md) – preliminary source-based comparison, Cake remains primary candidate.

@@ -5,6 +5,9 @@
 | Jelölt | Vizsgálandó felhasználás |
 |---|---|
 | [Cake Wallet](https://github.com/cake-tech/cake_wallet) | Elsődleges vizsgálati jelölt; Flutter/Dart, több lánc, moduláris felület; esetleges cw_ucsn adapter |
+| [Stack Wallet](https://github.com/cypherstack/stack_wallet) | W-R001: erős, ötplatformos Flutter tartalék; GPL-3.0 |
+| [Coin Wallet](https://github.com/CoinSpace/CoinSpace) | W-R001: széles platformlefedettség, MIT; szerverfüggőség vizsgálandó |
+| [OneKey](https://github.com/OneKeyHQ/app-monorepo) | W-R001: közvetlen kódátvételhez kizárva jelenlegi licenc alapján, külön engedély hiányában |
 | [Kaspium](https://github.com/azbuky/kaspium_wallet) | DAG-hálózati tárcakezelés, Natrium-alapú Flutter felület |
 | [Electrum](https://github.com/spesmilo/electrum) | Python diagnosztikai/prototípus tárca, Bitcoin-specifikus részek cseréje |
 | [Edge](https://github.com/EdgeApp/edge-core-js) | Moduláris többhálózatos motor és adapterezés |
@@ -19,3 +22,5 @@
 - Lehetséges architektúra: felület → közös tárcafunkciók → UCSN Wallet Core/adapter → UCSN API/SDK → UCSN-Coin hálózat. A gazdasági motor a hálózaton marad.
 - Cake Wallet és Flutter elsődleges vizsgálati irány, nem jóváhagyott végleges technológia. Az SDK kezdetben a tárcarepó része lehet; később külön tároló mérlegelhető.
 - Később: pontos verziók, upstream licencek, függőségek, platformtámogatás, kulcskezelési kompatibilitás, karbantarthatóság és tényleges kódújrahasználat ellenőrzése. Harmadik fél kódja nem válik automatikusan MIT-licencűvé.
+
+2026-12-15: [W-R001 – Többplatformos tárcaalap vizsgálata](04_TOEBBPLATFORMOS_TARCAALAP_VIZSGALAT.md) – előzetes forráskód-alapú összehasonlítás, Cake továbbra is elsődleges jelölt.
