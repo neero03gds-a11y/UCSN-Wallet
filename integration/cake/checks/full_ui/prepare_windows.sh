@@ -7,17 +7,8 @@ tarfile="$RUNNER_TEMP/ws03-reown.tgz"
 curl -fsSL --retry 3 https://github.com/cake-tech/reown_flutter/releases/download/v0.0.4/reown_flutter-v0.0.4.tar.gz -o "$tarfile"
 echo "d6e907924124d81c6e71647255b42da5693dcfa2ccf0c2553761e648171601c0  $tarfile" | sha256sum -c
 mkdir -p scripts/reown_flutter
-tar -xzf - -C scripts/reown_flutter < "$tarfile"
-python - <<'PY'
-from pathlib import Path
-import shutil
-root = Path("scripts/reown_flutter")
-manifest, = root.rglob("packages/reown_appkit/pubspec.yaml")
-base = manifest.parents[2]
-if base != root:
-    for child in base.iterdir():
-        shutil.move(str(child), root / child.name)
-PY
+# Examples contain absolute plugin links to the publisher's Linux pub cache.
+tar --exclude='*/example' --exclude='*/.dart_tool' --exclude='*/ephemeral' -xzf - -C scripts/reown_flutter < "$tarfile"
 test -f scripts/reown_flutter/packages/reown_appkit/pubspec.yaml
 
 bundle="$RUNNER_TEMP/ws03-monero.zip"
