@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:bip39/bip39.dart' as bip39;
@@ -26,14 +25,7 @@ const valid = 'A kiválasztott tárca próbaaláírása érvényes.';
 const newVault = 'Első próbatárca létrehozása';
 const export = 'Titkosított mentés megjelenítése';
 
-final exchange = Platform.environment['WS03_EXCHANGE'];
-
-void milestone(String value) {
-  final dir = exchange;
-  if (dir != null) {
-    File('$dir/steps').writeAsStringSync('$value\n', mode: FileMode.append, flush: true);
-  }
-}
+void milestone(String value) => debugPrint('WS03_STEP $value');
 
 void require(bool ok, String reason) {
   if (!ok) throw StateError(reason);
@@ -67,21 +59,9 @@ Future<void> openDisposableHostWallet(WidgetTester tester) async {
 void main() {
   milestone('dart-entry');
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  final dir = exchange;
-  if (dir != null) {
-    // Publish only after Flutter has accounted for test and teardown failures.
-    unawaited(binding.allTestsPassed.future.then((ok) {
-      final result = ok ? binding.reportData : null;
-      final file = File('$dir/result.tmp');
-      file.writeAsStringSync(jsonEncode(result ?? {'failed': true}), flush: true);
-      file.renameSync('$dir/result.json');
-    }));
-  }
   integrationTest('WS03 complete Cake UI backup transfer', (tester) async {
     const phase = String.fromEnvironment('WS03_PHASE');
-    final incoming = dir == null
-        ? const String.fromEnvironment('WS03_INCOMING')
-        : File('$dir/input.json').readAsStringSync();
+    const incoming = String.fromEnvironment('WS03_INCOMING');
     final ios = phase == 'ios';
     final creating = phase == 'create';
     require(

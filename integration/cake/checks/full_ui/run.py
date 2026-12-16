@@ -1,14 +1,13 @@
 """Drive Cake's own navigator; only exchange encrypted disposable UI exports."""
 import argparse
 import json
+import mmap
 import os
-import plistlib
 import re
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-import time
 
 HERE = Path(__file__).resolve().parent
 CAKE = HERE.parents[1]
@@ -52,7 +51,7 @@ def simulator():
     return uid, runtime
 
 
-def run_ios(bundle, incoming, output):
+def ios_device():
     device, runtime = simulator()
     launch_env = dict(os.environ)
     # WebKit bug 293831: Swift's overlay is in the 18.5 simulator's Cryptex.
@@ -64,74 +63,56 @@ def run_ios(bundle, incoming, output):
             raise FileNotFoundError(swift / "libswiftWebKit.dylib")
         launch_env["SIMCTL_CHILD_DYLD_FALLBACK_LIBRARY_PATH"] = str(swift)
     print("WS03 iOS runtime:", runtime["version"], runtime["buildversion"], flush=True)
-    with (bundle / "Info.plist").open("rb") as stream:
-        app_id = plistlib.load(stream)["CFBundleIdentifier"]
-    run("xcrun", "simctl", "install", device, bundle, timeout=180)
-    data = run("xcrun", "simctl", "get_app_container", device, app_id, "data",
-               capture_output=True, text=True).stdout.strip()
-    # The test and simctl share only this new directory inside Cake's sandbox.
-    temp_root = Path(data) / "tmp"
-    temp_root.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=temp_root) as name:
-        exchange = Path(name)
-        (exchange / "input.json").write_text(json.dumps(incoming), encoding="utf-8")
-        launch = run("xcrun", "simctl", "launch", device, app_id,
-                     env={**launch_env, "SIMCTL_CHILD_WS03_EXCHANGE": name},
-                     capture_output=True, text=True, timeout=60)
-        pid = int(launch.stdout.strip().rsplit(":", 1)[1])
-        print("WS03 simulator launched Cake", flush=True)
-        result = exchange / "result.json"
-        seen = 0
-        deadline = time.monotonic() + 480
-        while True:
-            steps = exchange / "steps"
-            if steps.exists():
-                lines = steps.read_text(encoding="utf-8").splitlines()
-                for line in lines[seen:]:
-                    if re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", line):
-                        print(f"WS03 simulator: {line}", flush=True)
-                seen = len(lines)
-            if result.exists():
-                break
-            if time.monotonic() >= deadline:
-                raise TimeoutError("Cake UI test did not finish within eight minutes")
-            os.kill(pid, 0)
-            time.sleep(1)
-        if json.loads(result.read_text(encoding="utf-8")).get("failed"):
-            raise RuntimeError("Flutter reported a failed Cake UI test")
-        shutil.copyfile(result, output)
+    return device, launch_env
 
 
 def build_ios(source):
     run(shutil.which("flutter"), "build", "ios", "--simulator", "--debug", "--no-pub",
         "--target=integration_test/ws03_ui_test.dart", "--dart-define=UCSN_LAB=true",
         "--dart-define=CI_BUILD=true", "--dart-define=WS03_PHASE=ios", cwd=source)
+    bundle = source / "build/ios/iphonesimulator/Runner.app"
+    kernel, = bundle.rglob("kernel_blob.bin")
+    with kernel.open("rb") as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+        if data.find(b"ws03_full_cake") < 0:
+            raise RuntimeError("The simulator build lacks the WS03 test entrypoint")
+    print("WS03 integration test found in Cake's simulator kernel", flush=True)
 
 
-def run_windows(source, phase, incoming, output):
+def run_ui(source, phase, incoming, output):
+    if phase == "ios":
+        device, environment = ios_device()
+    else:
+        device, environment = "windows", dict(os.environ)
+    environment["WS03_RESULT"] = str(output)
     with tempfile.TemporaryDirectory() as tmp:
         flags = Path(tmp) / "flags.json"
         flags.write_text(json.dumps({"UCSN_LAB": "true", "CI_BUILD": "true", "WS03_PHASE": phase,
                                      "WS03_INCOMING": json.dumps(incoming) if incoming else ""}))
         target = "--target=integration_test/ws03_ui_test.dart"
         defines = f"--dart-define-from-file={flags}"
-        run(shutil.which("flutter"), "build", "windows", "--debug", "--no-pub", target, defines,
-            cwd=source)
-        bundle, = (source / "build/windows/x64/runner/Debug").glob("*.exe")
-        command = [shutil.which("flutter"), "drive", "-d", "windows", "--debug", "--no-pub",
-                   target, "--driver=test_driver/ws03.dart", f"--use-application-binary={bundle.resolve()}",
-                   f"--dart-define-from-file={flags}"]
-        # The integration framework may dump widgets on failure. Only disclose
-        # milestones, compiler diagnostics and source locations from the UI run.
-        with subprocess.Popen(command, cwd=source, stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT, text=True, errors="replace",
-                              env={**os.environ, "WS03_RESULT": str(output)}) as process:
+        command = [shutil.which("flutter"), "drive", "-d", device, "--debug", "--no-pub", target,
+                   "--driver=test_driver/ws03.dart", defines]
+        if phase != "ios":
+            run(shutil.which("flutter"), "build", "windows", "--debug", "--no-pub", target, defines,
+                cwd=source)
+            bundle, = (source / "build/windows/x64/runner/Debug").glob("*.exe")
+            command.append(f"--use-application-binary={bundle.resolve()}")
+        # Keep wallet material and Flutter's widget dumps out of the public job log.
+        with subprocess.Popen(command, cwd=source, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, errors="replace", env=environment) as process:
             for line in process.stdout:
-                if ("WS03 CAKE PASS" in line or "Timeout during " in line or
-                    (".dart:" in line and ("Error:" in line or "#" in line)) or
-                    any(x in line for x in ("CMake Error", "error C", "error MSB", "error LNK", "error: ", "Building ", "Xcode build", "Failure Details"))):
-                    if not any(x in line for x in ("WS03_INCOMING", "UCSN-WS03-v1.", "ws03-local-")):
-                        print(line.rstrip()[:420], flush=True)
+                if any(value in line for value in ("WS03_INCOMING", "UCSN-WS03-v1.", "ws03-local-")):
+                    continue
+                marker = re.search(r"WS03_STEP ([A-Za-z0-9_-]+)", line)
+                if marker:
+                    print("Cake UI:", marker.group(1), flush=True)
+                elif ("WS03 CAKE PASS" in line or "Timeout during " in line or
+                      (".dart:" in line and ("Error:" in line or "#" in line)) or
+                      any(x in line for x in ("CMake Error", "error C", "error MSB", "error LNK", "error: ",
+                                             "Building ", "Xcode build", "Failure Details", "DriverError",
+                                             "VM Service", "waiting for", "Lost connection", "Isolate found",
+                                             "test driver", "Could not", "Unable to", "No devices"))):
+                    print(line.rstrip()[:420], flush=True)
             if process.wait():
                 raise RuntimeError("Full Cake UI drive failed")
 
@@ -148,10 +129,7 @@ def drive(args):
     if output.exists():
         raise FileExistsError(output)
     output.parent.mkdir(exist_ok=True, parents=True)
-    if platform == "ios":
-        run_ios(args.source / "build/ios/iphonesimulator/Runner.app", incoming, output)
-    else:
-        run_windows(args.source, args.phase, incoming, output)
+    run_ui(args.source, args.phase, incoming, output)
     result = json.loads(output.read_text(encoding="utf-8"))
     if (result["platform"] != platform or result["phase"] != args.phase or result["selected"] != int(create)
         or len(result["addresses"]) != 2 or len(set(result["addresses"])) != 2
