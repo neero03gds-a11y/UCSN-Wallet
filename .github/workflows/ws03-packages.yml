@@ -190,7 +190,7 @@ jobs:
           compression-level: 0
   macos:
     if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(macos)')
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 180
     env:
       CARGO_INCREMENTAL: '0'

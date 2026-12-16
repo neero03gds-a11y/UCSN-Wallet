@@ -3,6 +3,32 @@
 set -eo pipefail
 test "$(uname -sm)" = "Darwin arm64"
 test -n "${RUNNER_TEMP:?}"
+# Verify Icon Composer on this host before resolving the large dependency graph.
+icon_test=$(mktemp -d "$RUNNER_TEMP/cake-icon.XXXXXX")
+mkdir -p "$icon_test/out"
+cp -R assets/images/ios_icons/cakewallet-app.icon "$icon_test/AppIcon.icon"
+if ! xcrun actool "$icon_test/AppIcon.icon" --compile "$icon_test/out" --platform macosx \
+    --minimum-deployment-target 13.0 --app-icon AppIcon \
+    --output-partial-info-plist "$icon_test/info.plist"; then
+  # The traditional asset catalog uses Cake's own raster icon.
+  python3 - <<'PY'
+import json, pathlib, subprocess
+root = pathlib.Path('macos/Runner/Assets.xcassets/AppIcon.appiconset')
+root.mkdir(exist_ok=True)
+images = []
+for size in (16, 32, 128, 256, 512):
+    for scale in (1, 2):
+        pixels = str(size * scale)
+        name = f'cake-{size}-{scale}.png'
+        subprocess.run(['sips', '-z', pixels, pixels, 'assets/images/cakewallet_icon_1024.png', '--out', str(root / name)], check=True)
+        images.append({'filename': name, 'size': f'{size}x{size}', 'scale': f'{scale}x', 'idiom': 'mac'})
+(root / 'Contents.json').write_text(json.dumps({'images':images, 'info':{'version':1, 'author':'xcode'}}))
+project = pathlib.Path('macos/Runner.xcodeproj/project.pbxproj')
+project.write_text(''.join(line for line in project.read_text().splitlines(True) if '/* AppIcon.icon' not in line))
+PY
+  xcrun actool macos/Runner/Assets.xcassets --compile "$icon_test/out" --platform macosx \
+    --minimum-deployment-target 13.0 --app-icon AppIcon --output-partial-info-plist "$icon_test/info.plist"
+fi
 flutter precache --macos
 bash scripts/patch_git_sources.sh
 bash scripts/prepare_torch.sh
