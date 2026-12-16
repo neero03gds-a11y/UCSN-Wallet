@@ -156,10 +156,27 @@ jobs:
       - name: Reserve build space and install the ARM64 simulator target
         working-directory: upstream
         run: bash ../integration/cake/checks/full_ui/prepare_ios_runner.sh
-      - name: Build against the system WebKit overlay on the 18.5 simulator
-        run: echo 'IPHONEOS_DEPLOYMENT_TARGET[sdk=iphonesimulator*] = 18.4' >> "$XCODE_XCCONFIG_FILE"
+      - name: Configure only Cake's WebKit plugin for the 18.5 simulator
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          pod = Path('upstream/ios/Podfile')
+          source = pod.read_text()
+          setting = "config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'"
+          assert source.count(setting) == 1
+          pod.write_text(source.replace(setting, setting + "\n      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET[sdk=iphonesimulator*]'] = '18.4' if target.name == 'flutter_inappwebview_ios'"))
+          PY
+          (cd upstream/ios && pod install)
       - name: Compile and package the interactive Cake application
-        run: python integration/cake/tool/build_trial.py ios-simulator-arm64 --source upstream --out packages/ios-simulator-arm64
+        run: |
+          set -eo pipefail
+          build() { python3 integration/cake/tool/build_trial.py ios-simulator-arm64 --source upstream --out packages/ios-simulator-arm64; }
+          if ! build 2>&1 | tee "$RUNNER_TEMP/ios-package.log"; then
+            if ! grep -F 'assetcatalog_dependencies' "$RUNNER_TEMP/ios-package.log" | grep -q 'empty operand'; then exit 1; fi
+            # Regenerate the offending pod's intermediate asset catalog on the same hosted machine.
+            find "$HOME/Library/Developer/Xcode/DerivedData" -type d -name 'DKPhotoGallery-DKPhotoGallery.build' -prune -exec rm -rf -- {} +
+            build
+          fi
       - name: Verify the ZIP and write its checksum to the run summary
         shell: bash
         run: |
