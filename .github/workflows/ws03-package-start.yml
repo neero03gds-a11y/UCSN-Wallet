@@ -1,44 +1,72 @@
 name: Open packaged Cake on fresh hosts
 on:
   workflow_dispatch:
+    inputs:
+      package_run:
+        description: Package workflow run ID (defaults to the latest build on the trial branch)
+        required: false
+        type: string
+  workflow_run:
+    workflows: [WS03 native Cake test packages]
+    types: [completed]
+    branches: [ws03/cake-native-trial-packages]
   push:
     branches: [ws03/cake-native-trial-packages]
-    paths:
-      - .github/workflows/ws03-package-start.yml
+    paths: [.github/workflows/ws03-package-start.yml]
 permissions:
   contents: read
   actions: read
 jobs:
-  launch:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { target: windows-x64, host: windows-2022 }
-          - { target: macos-arm64, host: macos-15 }
-          - { target: ios-simulator-arm64, host: macos-15 }
-    runs-on: ${{ matrix.host }}
-    timeout-minutes: 65
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 205
+    outputs:
+      matrix: ${{ steps.find.outputs.matrix }}
+      found: ${{ steps.find.outputs.found }}
     steps:
-      - name: Locate the package produced on this branch
-        id: source
+      - id: find
         uses: actions/github-script@v7
         with:
           script: |
-            const branch = context.ref.replace('refs/heads/', '');
-            const name = 'ucsn-ws03-${{ matrix.target }}';
-            const deadline = Date.now() + 45 * 60000;
-            while (Date.now() < deadline) {
-              const {data} = await github.rest.actions.listArtifactsForRepo({...context.repo, name, per_page: 30});
-              const item = data.artifacts.find(a => !a.expired && a.name === name && a.workflow_run?.head_branch === branch);
-              if (item) { core.setOutput('run', item.workflow_run.id); return; }
-              await new Promise(resolve => setTimeout(resolve, 45000));
+            const branch = 'ws03/cake-native-trial-packages';
+            const params = context.repo;
+            const workflow = 'ws03-packages.yml';
+            let run = context.payload.workflow_run;
+            if (!run) {
+              let id = context.payload.inputs?.package_run;
+              if (id && !/^\d+$/.test(id)) throw new Error('Expected a numeric package run ID.');
+              if (!id) {
+                const recent = await github.rest.actions.listWorkflowRuns({...params, workflow_id: workflow, branch, per_page: 1});
+                id = recent.data.workflow_runs[0]?.id;
+              }
+              if (!id) throw new Error('No package workflow run exists on the trial branch.');
+              do {
+                run = (await github.rest.actions.getWorkflowRun({...params, run_id: id})).data;
+                if (run.head_branch !== branch || !run.path.endsWith('/' + workflow)) throw new Error('Unexpected package source.');
+                if (run.status !== 'completed') await new Promise(resolve => setTimeout(resolve, 45000));
+              } while (run.status !== 'completed');
             }
-            core.setFailed('No current package found for ' + name);
+            const hosts = {'windows-x64': 'windows-2022', 'macos-arm64': 'macos-15', 'ios-simulator-arm64': 'macos-15'};
+            const artifacts = (await github.rest.actions.listWorkflowRunArtifacts({...params, run_id: run.id})).data.artifacts;
+            const include = Object.entries(hosts)
+              .filter(([target]) => artifacts.some(a => !a.expired && a.name === 'ucsn-ws03-' + target))
+              .map(([target, host]) => ({target, host, run: run.id}));
+            core.info('Testing published packages from run ' + run.id + ': ' + include.map(t => t.target).join(', '));
+            core.setOutput('matrix', JSON.stringify({include}));
+            core.setOutput('found', include.length > 0);
+  launch:
+    needs: packages
+    if: needs.packages.outputs.found == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.packages.outputs.matrix) }}
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 25
+    steps:
       - uses: actions/download-artifact@v4
         with:
           name: ucsn-ws03-${{ matrix.target }}
-          run-id: ${{ steps.source.outputs.run }}
+          run-id: ${{ matrix.run }}
           github-token: ${{ github.token }}
           path: incoming
       - name: Verify the inner archive against its manifest
