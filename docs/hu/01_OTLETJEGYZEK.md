@@ -529,6 +529,13 @@ Az aktuális állapotot az adott időpontban hatályos szabály és az igazolt t
 
 A projektgazda engedélyezte a Wallet fejlesztését a Coin hálózattal párhuzamosan. A helyi próba elkülönített tesztadatokat használ. A Coin kódját és sprintjeit a Wallet fejlesztése nem módosítja. Ez felváltja a W08.1–W08.3 korábbi, kizárólag dokumentációra vonatkozó szakaszát. A külső kiadásról külön döntünk.
 
+<a id="w08-5"></a>
+### W08.5 – Magyar és angol felület a kiadásban
+
+2026-12-17 · Elfogadott kiadási követelmény. Az UCSN saját képernyői és a Cake-ben megjelenő UCSN-menüpontok magyarul és angolul is elérhetők. A feliratok, állapotok, megerősítések és hibaüzenetek a Cake-ben kiválasztott nyelvet követik.
+
+A kiadás előtt mindkét nyelven végig kell járni a létrehozást, feloldást, tárcaváltást, zárolást, mentést és visszaállítást, beleértve a hibás jelmondat visszajelzését. Nyelvváltáskor a tárcaazonosítók és a mentés tartalma változatlan marad. A jelenlegi WS03 próbaképernyő saját feliratai magyarok.
+
 <a id="w09"></a>
 ## W09 – Későbbi integrációk
 - HALASZTVA: külön logikai kommunikációs csatorna, láncon kívüli titkosított üzenetek, külön kommunikációs kulcsok.

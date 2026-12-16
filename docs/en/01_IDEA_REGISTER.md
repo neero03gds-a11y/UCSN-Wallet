@@ -529,6 +529,13 @@ Current eligibility follows from rules in effect at the relevant time and verifi
 
 The owner authorized Wallet development in parallel with Coin. Local trials use isolated fixtures. Wallet work leaves Coin code and sprint plans unchanged. This supersedes the earlier documentation-only phase in W08.1–W08.3. External release remains a separate decision.
 
+<a id="w08-5"></a>
+### W08.5 – Hungarian and English interface for release
+
+2026-12-17 · Accepted release requirement. UCSN screens and UCSN menu entries in Cake must be available in Hungarian and English. Labels, status messages, confirmations and errors follow the language selected in Cake.
+
+Before release, exercise wallet creation, unlock, wallet switching, lock, backup and restore in each language, including the response to an incorrect passphrase. Switching languages must preserve wallet identifiers and backup contents. The current WS03 trial screen uses Hungarian labels.
+
 <a id="w09"></a>
 ## W09 – Later integrations
 - DEFERRED: separate logical communications channel, off-chain encrypted messaging, separate communication keys.
