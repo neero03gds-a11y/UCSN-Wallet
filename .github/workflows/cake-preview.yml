@@ -11,6 +11,8 @@ on:
       - integration/cake/tool/preview*
       - integration/cake/tool/coin_check.py
       - integration/cake/tool/lab_packets.dart
+      - integration/cake/tool/lab_receipts.dart
+      - integration/cake/tool/check_receipts.dart
       - integration/cake/tool/prepare.py
       - integration/cake/tool/sources.json
 permissions:
@@ -59,9 +61,10 @@ jobs:
           python3 integration/cake/tool/prepare.py upstream
           cd integration/cake
           flutter pub get --enforce-lockfile
-          flutter analyze --no-pub lib test tool/preview.dart tool/lab_packets.dart
+          flutter analyze --no-pub lib test tool/preview.dart tool/lab_packets.dart tool/lab_receipts.dart tool/check_receipts.dart
           dart tool/lab_packets.dart > "$RUNNER_TEMP/packets.ndjson"
-          python3 -B tool/coin_check.py ../../coin < "$RUNNER_TEMP/packets.ndjson"
+          python3 -B tool/coin_check.py ../../coin "$RUNNER_TEMP/receipts.json" < "$RUNNER_TEMP/packets.ndjson"
+          dart tool/check_receipts.dart "$RUNNER_TEMP/receipts.json"
           flutter test --no-pub -j 1 -r expanded
           bash tool/preview-linux.sh "$RUNNER_TEMP/preview"
       - name: Wait for the first visible frame on a virtual display

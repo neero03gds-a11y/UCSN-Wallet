@@ -13,7 +13,7 @@ List<List<String>> snapshot(PaymentLab lab) => [
     ],
 ];
 
-void main() {
+Iterable<PaymentLab> cases() sync* {
   for (final network in LabNetwork.values) {
     for (final sender in Account.values) {
       for (final (amount, bps) in [
@@ -22,20 +22,28 @@ void main() {
         ('0.000001', 50),
       ]) {
         final lab = PaymentLab(network: network)..select(sender);
-        final id = lab.approve(lab.prepare(amount, bps));
-        final held = snapshot(lab);
-        lab.replay(id, Phase.credited);
-        final proof = lab.history.single.proof;
-        print(
-          jsonEncode([
-            network.variant,
-            network.genesis,
-            proof.packet,
-            held,
-            snapshot(lab),
-          ]),
-        );
+        lab.approve(lab.prepare(amount, bps));
+        yield lab;
       }
     }
+  }
+}
+
+void main() {
+  for (final lab in cases()) {
+    final network = lab.network;
+    final id = lab.history.single.id;
+    final held = snapshot(lab);
+    lab.replay(id, Phase.credited);
+    final proof = lab.history.single.proof;
+    print(
+      jsonEncode([
+        network.variant,
+        network.genesis,
+        proof.packet,
+        held,
+        snapshot(lab),
+      ]),
+    );
   }
 }

@@ -36,6 +36,7 @@ def settle(runtime, packet, balances, held, final):
     r = packet["request"]
     ref = request_ref(r)
     previous = None
+    chain = []
     with TemporaryDirectory() as directory:
         for phase in ("hold", "debit", "credit", "replay"):
             with ExitStack() as stack:
@@ -78,7 +79,13 @@ def settle(runtime, packet, balances, held, final):
                     check(recipient["credits"] == {str(r["tx"]): r["amount"]}, "missing credit")
                     if phase == "replay":
                         check(states == previous, "replay changed balances or history")
+                if phase != "replay":
+                    wallet = r["destination" if phase == "credit" else "source"]
+                    cert = nodes[MEMBERS[0]].find_cert(wallet, r["tx"], phase)
+                    check(cert and nodes[MEMBERS[0]].v.valid_decision(cert), "invalid decision")
+                    chain.append(cert)
                 previous = states
+    return chain
 
 
 def main(root, lines):
@@ -96,6 +103,7 @@ def main(root, lines):
     networks = {v: identity(data, v) for v in VARIANTS}
     cases = set(product(VARIANTS, (0, 1), ((100000, 50), (100, 25), (100, 50))))
     total = rejected = 0
+    chains = []
     for line in lines:
         variant, genesis, raw, held, final = json.loads(line)
         packet = json.loads(raw)
@@ -113,7 +121,7 @@ def main(root, lines):
             check(runtime(packet) == expected, "Coin rejected Wallet request")
             check(request_proof(runtime.owners[sender], expected).encode() == encode(packet),
                   "non-matching canonical request or tag")
-            settle(runtime, packet, economy.balances()[:2], held, final)
+            chains.append(settle(runtime, packet, economy.balances()[:2], held, final))
             total += 1
             for field in expected:
                 changed = dict(expected)
@@ -137,6 +145,9 @@ def main(root, lines):
                 check(runtime(packet) is None, "foreign domain accepted")
                 rejected += 1
     check(not cases, "incomplete fixture set")
+    if len(sys.argv) > 2:
+        with open(sys.argv[2], "x", encoding="utf-8") as output:
+            json.dump(chains, output)
     print(f"Settled {total} cases on three local replicas with reopen and replay")
     print(f"Coin lab verified {total} Wallet requests and rejected {rejected} altered cases")
 
