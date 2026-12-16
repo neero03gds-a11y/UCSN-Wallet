@@ -33,14 +33,16 @@ for p in cw_bitcoin cw_evm cw_solana cw_core cw_nano cw_tron; do touch "$p/lib/.
 (cd scripts/macos && source ./app_env.sh cakewallet && ./app_config.sh)
 dart run tool/generate_new_secrets.dart
 (cd scripts/macos && bash -e ./build_decred.sh)
-(cd cw_mweb/go && CGO_ENABLED=1 go build -buildmode=c-shared -o ../macos/mweb.dylib .)
-(cd cw_mweb && sed 's@android/src/main/jniLibs/arm64-v8a/libmweb.h@macos/mweb.h@' ffigen_config.yaml > ffigen_trial.yaml && dart run ffigen --config ffigen_trial.yaml)
+(cd cw_mweb/go && CGO_ENABLED=1 go build -buildmode=c-shared -o ../macos/libmweb.dylib .)
+(cd cw_mweb && sed 's@android/src/main/jniLibs/arm64-v8a/libmweb.h@macos/libmweb.h@' ffigen_config.yaml > ffigen_trial.yaml && dart run ffigen --config ffigen_trial.yaml)
 test -s cw_mweb/lib/generated_bindings.g.dart
 # CocoaPods signs and embeds this native library in the app alongside its frameworks.
 sed -i '' "/^  s.source_files/a\\
-  s.vendored_libraries = 'mweb.dylib'
+  s.vendored_libraries = 'libmweb.dylib'
 " cw_mweb/macos/cw_mweb.podspec
-install_name_tool -id @rpath/mweb.dylib cw_mweb/macos/mweb.dylib
+# Resolve the same embedded install name in Cake's Dart FFI loader.
+sed -i '' "s|return 'mweb.dylib'|return '@rpath/libmweb.dylib'|" cw_mweb/lib/mweb_ffi.dart
+install_name_tool -id @rpath/libmweb.dylib cw_mweb/macos/libmweb.dylib
 flutter pub get
 bash model_generator.sh -j 3
 dart run tool/generate_localization.dart

@@ -10,6 +10,7 @@ permissions:
   contents: read
 jobs:
   windows:
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(windows)')
     runs-on: windows-2022
     timeout-minutes: 180
     env:
@@ -89,6 +90,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
   ios:
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(ios)')
     runs-on: macos-15
     timeout-minutes: 180
     env:
@@ -185,6 +187,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
   macos:
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(macos)')
     runs-on: macos-15
     timeout-minutes: 180
     env:
