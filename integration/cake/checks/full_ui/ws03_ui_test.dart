@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:bip39/bip39.dart' as bip39;
@@ -25,11 +26,21 @@ const valid = 'A kiválasztott tárca próbaaláírása érvényes.';
 const newVault = 'Első próbatárca létrehozása';
 const export = 'Titkosított mentés megjelenítése';
 
+final exchange = Platform.environment['WS03_EXCHANGE'];
+
+void milestone(String value) {
+  final dir = exchange;
+  if (dir != null) {
+    File('$dir/steps').writeAsStringSync('$value\n', mode: FileMode.append, flush: true);
+  }
+}
+
 void require(bool ok, String reason) {
   if (!ok) throw StateError(reason);
 }
 
 Future<void> openDisposableHostWallet(WidgetTester tester) async {
+  milestone('welcome');
   await CreatePinWelcomePageRobot(tester).tapSetAPinButton();
   final setup = SetupPinCodeRobot(tester);
   await setup.isDisplayed();
@@ -37,6 +48,7 @@ Future<void> openDisposableHostWallet(WidgetTester tester) async {
   await setup.enterPinCode(pin);
   await setup.enterPinCode(pin);
   await setup.tapSuccessButton();
+  milestone('pin-created');
   await WelcomePageRobot(tester).navigateToRestoreWalletPage();
   await RestoreOptionsPageRobot(tester).navigateToRestoreFromSeedsOrKeysPage();
   final types = NewWalletTypePageRobot(tester);
@@ -45,16 +57,31 @@ Future<void> openDisposableHostWallet(WidgetTester tester) async {
   await types.selectWalletType(WalletType.solana);
   final restore = RestoreFromSeedOrKeysPageRobot(tester);
   await restore.isDisplayed();
+  milestone('host-restore-form');
   await restore.selectWalletNameFromAvailableOptions();
   await restore.enterSeedPhraseForWalletRestore(bip39.generateMnemonic());
   await restore.onRestoreWalletButtonPressed();
+  milestone('host-restore-submitted');
 }
 
 void main() {
+  milestone('dart-entry');
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final dir = exchange;
+  if (dir != null) {
+    // Publish only after Flutter has accounted for test and teardown failures.
+    unawaited(binding.allTestsPassed.future.then((ok) {
+      final result = ok ? binding.reportData : null;
+      final file = File('$dir/result.tmp');
+      file.writeAsStringSync(jsonEncode(result ?? {'failed': true}), flush: true);
+      file.renameSync('$dir/result.json');
+    }));
+  }
   integrationTest('WS03 complete Cake UI backup transfer', (tester) async {
     const phase = String.fromEnvironment('WS03_PHASE');
-    const incoming = String.fromEnvironment('WS03_INCOMING');
+    final incoming = dir == null
+        ? const String.fromEnvironment('WS03_INCOMING')
+        : File('$dir/input.json').readAsStringSync();
     final ios = phase == 'ios';
     final creating = phase == 'create';
     require(
@@ -67,8 +94,10 @@ void main() {
         : jsonDecode(incoming) as Map<String, dynamic>;
     final original = FlutterError.onError;
     try {
+      milestone('launch-cake');
       await AppLauncher(tester).launchApp(testKey: 'ws03_full_cake');
       require(tester.any(find.byType(cake.App)), 'Cake root missing');
+      milestone('cake-root');
       await openDisposableHostWallet(tester);
       final home = HomePageRobot(tester);
       await home.isDisplayed();
@@ -76,6 +105,7 @@ void main() {
         getIt.get<AppStore>().wallet?.type == WalletType.solana,
         'Missing host wallet',
       );
+      milestone('dashboard');
       await home.openSettingsSheet();
       final settings = find.byType(SettingsMainPage);
       final tile = find.descendant(
@@ -158,6 +188,7 @@ void main() {
       }
 
       await open();
+      milestone('fresh-vault');
       require(tester.any(find.text(newVault)), 'Expected a fresh UCSN profile');
       if (creating) {
         await tester.enterText(find.byType(TextField).first, pass);
@@ -180,6 +211,7 @@ void main() {
         selected() == (phase == 'return' ? 0 : 1),
         'Wrong incoming selection',
       );
+      milestone('vault-open');
       final ids = <String>[];
       for (var i = 0; i < 2; i++) {
         await select(i);
@@ -188,6 +220,7 @@ void main() {
         ids.add(tester.widget<SelectableText>(id).data!);
         await tap('Próbaaláírás ellenőrzése');
         await reveal(find.text(valid));
+        milestone('signature-${i + 1}');
       }
       require(
         ids.toSet().length == 2,
@@ -236,8 +269,13 @@ void main() {
         result['backup'] = tester.widget<SelectableText>(encrypted).data!;
         require(result['backup'] != input?['backup'], 'Missing fresh export');
       }
+      milestone('verified-reopen-and-export');
       binding.reportData = result;
       debugPrint('WS03 CAKE PASS $phase');
+    } catch (error, stack) {
+      final frame = RegExp(r'ws03_ui_test\.dart:(\d+)').firstMatch(stack.toString());
+      milestone('failure-${error.runtimeType}-${frame?.group(1) ?? 'unknown'}');
+      rethrow;
     } finally {
       FlutterError.onError = original;
     }
