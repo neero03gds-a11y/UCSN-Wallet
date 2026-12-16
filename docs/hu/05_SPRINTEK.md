@@ -126,6 +126,9 @@ Ellenőrizzük a korábbi bizalmi értékelések megőrzését. Próbáljuk ki a
 
 [W04](01_OTLETJEGYZEK.md#w04) · [W05](01_OTLETJEGYZEK.md#w05) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [WQ17](06_KERDESEK.md#wq17) · [WQ18](06_KERDESEK.md#wq18) · [W02.1](01_OTLETJEGYZEK.md#w02-1) · [WQ26](06_KERDESEK.md#wq26)
 
+<a id="wallet-coin-icon"></a>
+**Az UCSN érmeikonja** · Elfogadva 2026-12-16. A Wallet felületének kialakításakor mindenhol, ahol az UCSN-Coin ikonja megjelenik, a [hivatalos réz–cián érmetervet](../images/UCSN-Coin_rez-cian.png) használjuk. Az ikonméretekhez ezt a képet arányosan kicsinyítsük, hogy a teljes kör alakú perem és a balról jobbra futó réz–cián átmenet látható maradjon.
+
 A főképernyő és a saját Profil a hálózat által igazolt adatokból mutassa az elérhető és foglalt összeget, a függő tételeket, a referenciaforgalmat, a jogosultságot és a járandóságokat.
 
 **Kilépés és visszalépés** — Hasonlítsuk össze a Profilban megjelenő részvételi állapotot, jogosultságokat és járandóságokat a hálózat által igazolt adatokkal a váltás előtt és után. Egy helyi kapcsoló átállítása önmagában nem igazol jogosultságot. Ha az új állapot még nem ellenőrizhető, a tárca ezt jelezze.

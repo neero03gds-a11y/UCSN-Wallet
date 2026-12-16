@@ -126,6 +126,9 @@ Check retention of earlier trust ratings. Test sending, receiving a credit and s
 
 [W04](01_IDEA_REGISTER.md#w04) · [W05](01_IDEA_REGISTER.md#w05) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [WQ17](06_QUESTIONS.md#wq17) · [WQ18](06_QUESTIONS.md#wq18) · [W02.1](01_IDEA_REGISTER.md#w02-1) · [WQ26](06_QUESTIONS.md#wq26)
 
+<a id="wallet-coin-icon"></a>
+**UCSN coin icon** · Approved 2026-12-16. When building the Wallet interface, use the [official copper-to-cyan coin artwork](../images/UCSN-Coin_rez-cian.png) wherever the UCSN-Coin icon appears. Scale this image proportionally for each icon size so the full circular rim and the left-to-right copper-to-cyan transition remain visible.
+
 Use verified network data on the home screen and in the owner's Profile to show available and reserved funds, pending entries, reference turnover, eligibility and entitlements.
 
 **Exit and re-entry** — Compare the participation state, eligibility and entitlements shown in Profile with verified network data before and after each change. A local toggle alone cannot establish eligibility. Indicate when the new state cannot yet be verified.
