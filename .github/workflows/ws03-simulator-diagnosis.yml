@@ -59,12 +59,33 @@ jobs:
                   except ProcessLookupError:
                       diagnose(device, pid, app_id)
                       import re
+                      # Audit every hard-linked framework inside the exact simulator bundle.
+                      import struct
+                      binaries = []
+                      magics = {b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf"}
+                      for file in bundle.rglob("*"):
+                          if not file.is_file() or file.is_symlink():
+                              continue
+                          with file.open("rb") as stream:
+                              if stream.read(4) in magics:
+                                  binaries.append(file)
+                      for binary in binaries:
+                          links = subprocess.check_output(["otool", "-arch", "arm64", "-L", str(binary)], text=True)
+                          for line in links.splitlines()[1:]:
+                              dep = line.split(" (compatibility", 1)[0].strip()
+                              if dep.startswith("@rpath/"):
+                                  rel = dep.removeprefix("@rpath/")
+                                  if not any((d / rel).exists() for d in (bundle/"Frameworks", binary.parent, bundle)):
+                                      print("Unresolved bundle dependency:", binary.name, "->", dep, flush=True)
+                              elif dep.startswith(("/Users/","/opt/","/usr/local/","/Volumes/")):
+                                  print("Host dependency:", binary.name, "->", dep, flush=True)
                       retry_env = {**os.environ, "SIMCTL_CHILD_WS03_EXCHANGE": work}
                       launch = subprocess.check_output([*sim, "launch", "--wait-for-debugger", device, app_id],
                                                        text=True, env=retry_env)
                       retry_pid = int(launch.strip().rsplit(":", 1)[1])
                       args = ["xcrun", "lldb", "--batch", "-o", "process attach --pid " + str(retry_pid),
-                              "-o", "continue", "-o", "thread backtrace", "-o", "image list -b"]
+                              "-k", "memory read -f s -c 1 $x4", "-k", "thread backtrace",
+                              "-o", "continue", "-o", "memory read -f s -c 1 $x4", "-o", "thread backtrace"]
                       try:
                           debug = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                                  text=True, timeout=90).stdout
@@ -73,7 +94,7 @@ jobs:
                           if isinstance(debug, bytes):
                               debug = debug.decode(errors="replace")
                       for line in debug.splitlines():
-                          if re.search(r"stop reason|frame #|dyld|Library not loaded|Reason:|Referenced from|symbol not found|exited with status|error:", line, re.I):
+                          if re.search(r"stop reason|frame #|dyld|0x[0-9a-f]+:|Library not loaded|Reason:|Referenced from|symbol not found|exited with status|error:", line, re.I):
                               print(line[:800], flush=True)
                       print("Dart entry under debugger:", (pathlib.Path(work) / "steps").exists())
                       break
