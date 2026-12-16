@@ -29,7 +29,7 @@ import 'robots/wallet_seed_page_robot.dart';
 import 'robots/welcome_page_robot.dart';
 import 'transfer_flow.dart';
 
-Future<void> createEmptyWallet(WidgetTester tester) async {
+Future<void> createEmptyWallet(WidgetTester tester, WalletType type) async {
   final intro = CreatePinWelcomePageRobot(tester);
   await intro.isDisplayed();
   debugPrint('WS02-E2E welcome');
@@ -39,8 +39,8 @@ Future<void> createEmptyWallet(WidgetTester tester) async {
   final types = NewWalletTypePageRobot(tester);
   await types.isDisplayed();
   debugPrint('WS02-E2E wallet-selection');
-  await types.findParticularWalletTypeInScrollableList(WalletType.solana);
-  await types.selectWalletType(WalletType.solana);
+  await types.findParticularWalletTypeInScrollableList(type);
+  await types.selectWalletType(type);
   await advanceFrames(tester);
   if (welcome.hasNewSingleSeedButton()) await welcome.tapNewSingleSeed();
 
@@ -67,10 +67,15 @@ Future<void> createEmptyWallet(WidgetTester tester) async {
   for (final name in ['only_way', 'write_down', 'never_share']) {
     final row = find.byKey(ValueKey('pre_seed_page_${name}_checkbox_key'));
     await reminder.pumpUntilFound(row);
-    await Scrollable.ensureVisible(tester.element(row), alignment: 0.5);
+    debugPrint('WS02 found-checkbox');
+    if (row.hitTestable().evaluate().isEmpty) {
+      await Scrollable.ensureVisible(tester.element(row), alignment: 0.5);
+    }
+    debugPrint('WS02 visible-checkbox');
     await advanceFrames(tester);
     expect(row.hitTestable(), findsOneWidget);
     await tester.tap(row);
+    debugPrint('WS02 tapped-checkbox');
     await advanceFrames(tester);
     expect(tester.widget<SeedCheckboxRow>(row).isChecked, isTrue);
     debugPrint('WS02-E2E checked-$name');
@@ -117,16 +122,27 @@ void main() {
       await AppLauncher(tester)
           .launchApp(testKey: 'ucsn_first_start')
           .timeout(const Duration(seconds: 90));
+      final handler = FlutterError.onError!;
+      FlutterError.onError = (details) {
+        debugPrint('WS02 flutter-error');
+        debugPrintStack(stackTrace: details.stack, maxFrames: 12);
+        handler(details);
+      };
       expect(find.byType(app.App), findsOneWidget);
       final store = getIt.get<AppStore>();
       expect(store.wallet == null, isTrue);
-      await createEmptyWallet(tester);
+      final type = switch (Platform.environment['WS02_COIN']) {
+        'nano' => WalletType.nano,
+        'solana' => WalletType.solana,
+        _ => throw StateError('Unexpected trial wallet type'),
+      };
+      await createEmptyWallet(tester, type);
       final dashboard = NewDashboardRobot(tester);
       final home = HomePageRobot(tester);
       await dashboard.isDisplayed();
       await home.isDisplayed();
       final wallet = store.wallet!;
-      expect(wallet.type, WalletType.solana);
+      expect(wallet.type, type);
       expect(wallet.name.isNotEmpty, isTrue);
       expect(wallet.balance[wallet.currency]!.total.amount, BigInt.zero);
       debugPrint('WS02-E2E empty-dashboard');

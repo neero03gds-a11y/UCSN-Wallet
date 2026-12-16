@@ -32,7 +32,7 @@ jobs:
       - name: Install Linux build tools and Flutter 3.41.9
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang lld cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libsqlite3-dev libglu1-mesa liblzma-dev libnss3-dev protobuf-compiler libprotobuf-dev libayatana-appindicator3-dev xvfb xauth libgl1-mesa-dri dbus-x11 libsqlite3-0 libsecret-1-0
+          sudo apt-get install -y --no-install-recommends clang lld cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libsqlite3-dev libglu1-mesa liblzma-dev libnss3-dev protobuf-compiler libprotobuf-dev libayatana-appindicator3-dev xvfb xauth libgl1-mesa-dri dbus-x11 libsqlite3-0 libsecret-1-0 network-manager
           cd "$RUNNER_TEMP"
           curl -fsSL --retry 3 https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.41.9-stable.tar.xz -o flutter.tar.xz
           echo 'cf2631dde02570733921a530f47a96abe896b5e334682d2743c29530ea88bb2e  flutter.tar.xz' | sha256sum -c
@@ -62,6 +62,9 @@ jobs:
       - name: Launch native Cake and repeat the payment in its navigator
         if: ${{ !cancelled() && steps.compiled.outcome == 'success' }}
         run: bash integration/cake/tool/linux-build.sh desktop
-      - name: Create an empty temporary wallet and reach UCSN from the dashboard
+      - name: Reach UCSN from a fresh Cake Solana wallet
         if: ${{ !cancelled() && steps.compiled.outcome == 'success' }}
         run: bash integration/cake/tool/linux-build.sh onboarding
+      - name: Reach UCSN from a fresh Cake Nano wallet
+        if: ${{ !cancelled() && steps.compiled.outcome == 'success' }}
+        run: bash integration/cake/tool/linux-build.sh nano

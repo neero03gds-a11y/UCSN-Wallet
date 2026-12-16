@@ -1,4 +1,7 @@
 """Publish only fixed milestones and source locations from disposable wallet tests."""
+import json
+from pathlib import Path
+from urllib.parse import urlparse
 import re
 import sys
 
@@ -18,7 +21,38 @@ LOCATION = re.compile(
 )
 
 
+# Only report stack frames mapped to source files in the local package index.
+PACKAGE = re.compile(
+    r"package:([A-Za-z0-9_]+)/([A-Za-z0-9_./-]+\.dart)(?::|['\"]:.*?line )(\d{1,5})"
+)
+
+
+def package_sources():
+    config = Path('.dart_tool/package_config.json').resolve()
+    if not config.exists():
+        return {}
+    roots = {}
+    for pkg in json.loads(config.read_text())['packages']:
+        uri = urlparse(pkg['rootUri'])
+        if uri.scheme in ('file', ''):
+            roots[pkg['name']] = config.parent / uri.path / pkg.get('packageUri', 'lib/')
+    return roots
+
+
 DIAGNOSTICS = (
+    "Failed to connect", "No such file or directory", "No route to host",
+    "Connection refused", "Connection reset", "DatabaseException", "SqliteException",
+    "Bad file descriptor", "Remote error", "HandshakeException", "FormatException",
+    "DBus", "NetworkManager", "ServiceUnknown", "org.freedesktop",
+    "Invalid argument", "Timeout", "Overflow", "Failed host lookup", "HTTP",
+    "!_expectingFrame", "is not true", "invariant", "null value", "MissingPlugin",
+    "Permission denied", "Unexpected", "unavailable", "UnimplementedError",
+    "Unhandled Exception", "HttpException", "Unsupported operation", "Platform",
+    "WebSocket", "WalletConnect", "Cannot open", "is not a subtype", "Stack Overflow",
+    "No method", "Error thrown", "Unknown error", "not registered", "LateInitialization",
+    "failed to signal backgroundSyncComplete", "Channel error", "Failed to load",
+    "Failed to establish", "Stream has already", "is not supported", "no such table",
+    "must be initialized", "Unable to establish", "Unable to connect", "exception was thrown",
     "Lost connection to device", "Connection closed before test suite completed",
     "timed out", "Target kernel_snapshot_program failed", "Failed to load",
     "No space left on device", "Segmentation fault", "unhandled exception",
@@ -39,6 +73,8 @@ DIAGNOSTICS = (
 def report(lines):
     reached = 0
     passed = False
+    roots = package_sources()
+    trace = []
     locations = set()
     signals = set()
     for raw in lines:
@@ -50,6 +86,21 @@ def report(lines):
             print('Local transfer balances verified', flush=True)
         if re.fullmatch(r'\d+:\d+ \+1: All tests passed!', line):
             passed = True
+        if line in ('WS02 found-checkbox', 'WS02 visible-checkbox', 'WS02 tapped-checkbox',
+                    'WS02 flutter-error'):
+            print(line, flush=True)
+        if line == 'WS02-E2E reminder':
+            trace.clear()
+            signals.clear()
+        if len(trace) < 60:
+            for pkg, path, number in PACKAGE.findall(line):
+                if pkg not in roots or '..' in path or path.startswith('/'):
+                    continue
+                actual = roots[pkg] / path
+                if actual.is_file():
+                    point = (pkg, path, int(number))
+                    if point not in trace:
+                        trace.append(point)
         signals.update(kind for kind in DIAGNOSTICS if kind in line)
         if len(locations) < 20:
             locations.update(LOCATION.findall(line))
@@ -57,6 +108,8 @@ def report(lines):
         print('WS02 first-run test passed')
         return 0
     print('First incomplete check:', STEPS[reached] if reached < len(STEPS) else 'test exit')
+    for pkg, path, number in trace:
+        print(f'Source: {pkg}/{path}:{number}')
     for kind in sorted(signals):
         print('Diagnostic:', kind)
     for file, line, col in sorted(locations)[:20]:
