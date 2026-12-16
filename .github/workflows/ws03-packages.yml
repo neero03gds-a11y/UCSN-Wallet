@@ -1,0 +1,280 @@
+name: WS03 native Cake test packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [ws03/cake-native-trial-packages]
+    paths:
+      - .github/workflows/ws03-packages.yml
+      - integration/cake/checks/full_ui/prepare_macos.sh
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS03 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          ref: 3107ece533c7aaec78d660b5792825e39b3aa966
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: recipe
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - id: flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+          pub-cache: false
+      - name: Restore Windows packages
+        id: packages
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.PUB_CACHE }}
+          key: ${{ steps.flutter.outputs.PUB-CACHE-KEY }}-${{ hashFiles('upstream/pubspec.lock', 'upstream/pubspec_overrides.yaml') }}
+          restore-keys: ${{ steps.flutter.outputs.PUB-CACHE-KEY }}
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - name: Prepare upstream Windows dependencies and generated sources
+        shell: bash
+        working-directory: upstream
+        run: |
+          bash scripts/patch_git_sources.sh
+          bash ../integration/cake/checks/full_ui/prepare_windows.sh
+      - name: Compile and package the interactive Cake application
+        run: python integration/cake/tool/build_trial.py windows-x64 --source upstream --out packages/windows-x64
+      - name: Verify the ZIP and write its checksum to the run summary
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path("packages/windows-x64")
+          manifest = json.loads((root / "manifest.json").read_text())
+          archive = root / manifest["file"]
+          with archive.open('rb') as f:
+              checksum = hashlib.sha256()
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  checksum.update(chunk)
+              digest = checksum.hexdigest()
+          assert digest == manifest["sha256"]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert any(n.endswith("assets/images/ucsn_coin.png") for n in z.namelist())
+          print(f"Verified {archive.name} {digest}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ucsn-ws03-windows-x64
+          path: packages/windows-x64/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS03 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          ref: 3107ece533c7aaec78d660b5792825e39b3aa966
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: recipe
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - id: flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: upstream/cw_mweb/go/go.mod
+          cache-dependency-path: upstream/cw_mweb/go/go.sum
+      - name: Install protobuf compiler
+        run: |
+          curl -fsSL --retry 3 https://github.com/protocolbuffers/protobuf/releases/download/v35.1/protoc-35.1-osx-universal_binary.zip -o "$RUNNER_TEMP/protoc.zip"
+          unzip -qo "$RUNNER_TEMP/protoc.zip" -d "$RUNNER_TEMP/ws03-protoc"
+          echo "$RUNNER_TEMP/ws03-protoc/bin" >> "$GITHUB_PATH"
+      - name: Prepare native dependencies for the iPhone simulator
+        working-directory: upstream
+        run: |
+          bash scripts/patch_git_sources.sh
+          go version
+          # Cake consumes the published Monero XCFramework inputs in this lane.
+          # The verified upstream script can skip cloning the native sources and
+          # installing another Go distribution. Compile the UI target in run.py.
+          echo '4bc6ead43f2b45d1268923019098279ce4dccae15e5170883ac87ea6e5ababed  scripts/ci/ios_sim_build.sh' | shasum -a 256 -c
+          sed -e '/^\.\/scripts\/prepare_moneroc\.sh$/d' \
+              -e 's@\./build_mwebd\.sh --install@./build_mwebd.sh@' \
+              -e '/^flutter build ios --simulator --debug/,$d' \
+              scripts/ci/ios_sim_build.sh > "$RUNNER_TEMP/prepare-cake-ios.sh"
+          bash "$RUNNER_TEMP/prepare-cake-ios.sh" "$PWD"
+      - name: Reserve build space and install the ARM64 simulator target
+        working-directory: upstream
+        run: bash ../integration/cake/checks/full_ui/prepare_ios_runner.sh
+      - name: Build against the system WebKit overlay on the 18.5 simulator
+        run: echo 'IPHONEOS_DEPLOYMENT_TARGET[sdk=iphonesimulator*] = 18.4' >> "$XCODE_XCCONFIG_FILE"
+      - name: Compile and package the interactive Cake application
+        run: python integration/cake/tool/build_trial.py ios-simulator-arm64 --source upstream --out packages/ios-simulator-arm64
+      - name: Verify the ZIP and write its checksum to the run summary
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path("packages/ios-simulator-arm64")
+          manifest = json.loads((root / "manifest.json").read_text())
+          archive = root / manifest["file"]
+          with archive.open('rb') as f:
+              checksum = hashlib.sha256()
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  checksum.update(chunk)
+              digest = checksum.hexdigest()
+          assert digest == manifest["sha256"]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert any(n.endswith("assets/images/ucsn_coin.png") for n in z.namelist())
+          print(f"Verified {archive.name} {digest}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ucsn-ws03-ios-simulator-arm64
+          path: packages/ios-simulator-arm64/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS03 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          ref: 3107ece533c7aaec78d660b5792825e39b3aa966
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: recipe
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - id: flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: upstream/cw_mweb/go/go.mod
+          cache-dependency-path: upstream/cw_mweb/go/go.sum
+      - name: Install protobuf compiler
+        run: |
+          curl -fsSL --retry 3 https://github.com/protocolbuffers/protobuf/releases/download/v35.1/protoc-35.1-osx-universal_binary.zip -o "$RUNNER_TEMP/protoc.zip"
+          unzip -qo "$RUNNER_TEMP/protoc.zip" -d "$RUNNER_TEMP/ws03-protoc"
+          echo "$RUNNER_TEMP/ws03-protoc/bin" >> "$GITHUB_PATH"
+      - name: Select a macOS SDK with Icon Composer support
+        run: |
+          xcode=$(python3 - <<'PY'
+          import pathlib, re
+          choices = []
+          for path in pathlib.Path('/Applications').glob('Xcode_*.app'):
+              m = re.fullmatch(r'Xcode_(26(?:\.[0-9]+)*)\.app', path.name)
+              if m:
+                  choices.append((tuple(map(int, m[1].split('.'))), path))
+          print(max(choices)[1])
+          PY
+          )
+          sudo xcode-select --switch "$xcode/Contents/Developer"
+          xcodebuild -version
+      - name: Prepare native macOS dependencies
+        working-directory: upstream
+        run: bash ../recipe/integration/cake/checks/full_ui/prepare_macos.sh
+      - name: Compile and package the interactive Cake application
+        run: python integration/cake/tool/build_trial.py macos-arm64 --source upstream --out packages/macos-arm64
+      - name: Verify the ZIP and write its checksum to the run summary
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path("packages/macos-arm64")
+          manifest = json.loads((root / "manifest.json").read_text())
+          archive = root / manifest["file"]
+          with archive.open('rb') as f:
+              checksum = hashlib.sha256()
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  checksum.update(chunk)
+              digest = checksum.hexdigest()
+          assert digest == manifest["sha256"]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert any(n.endswith("assets/images/ucsn_coin.png") for n in z.namelist())
+          print(f"Verified {archive.name} {digest}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ucsn-ws03-macos-arm64
+          path: packages/macos-arm64/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0

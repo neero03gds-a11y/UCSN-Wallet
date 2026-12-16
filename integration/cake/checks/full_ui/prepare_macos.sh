@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Working directory: a disposable, staged upstream checkout.
+set -eo pipefail
+test "$(uname -sm)" = "Darwin arm64"
+test -n "${RUNNER_TEMP:?}"
+flutter precache --macos
+bash scripts/patch_git_sources.sh
+bash scripts/prepare_torch.sh
+dl=$(mktemp -d "$RUNNER_TEMP/cake-mac.XXXXXX")
+trap 'rm -rf "$dl"' EXIT
+fetch() {
+  curl -fsSL --retry 3 "$1" -o "$dl/$2"
+  (cd "$dl" && echo "$3  $2" | shasum -a 256 -c)
+}
+fetch https://github.com/MrCyjaneK/torch_dart/releases/download/v1.0.18/torch_dart-v1.0.18.tar.gz torch.tgz c78a99fcbdd9ce2a65728ac2fcd0cb323fcaf488edc5e9dbb694c57ed09938a0
+tar -xzf "$dl/torch.tgz" -C scripts/torch_dart ./macos/LibTorch.xcframework
+fetch https://github.com/cake-tech/reown_flutter/releases/download/v0.0.4/reown_flutter-v0.0.4.tar.gz reown.tgz d6e907924124d81c6e71647255b42da5693dcfa2ccf0c2553761e648171601c0
+mkdir -p scripts/reown_flutter
+tar --exclude='*/example' --exclude='*/.dart_tool' --exclude='*/ephemeral' -xzf "$dl/reown.tgz" -C scripts/reown_flutter
+fetch https://github.com/MrCyjaneK/monero_c/releases/download/v0.18.4.6-RC2/release-bundle.zip monero.zip 94ae3d99f878d1e392b9c49d4c5431e4d0b7780c6177081df5369d05e68cea70
+python3 - "$dl/monero.zip" <<'PY'
+import lzma, sys, zipfile
+from pathlib import Path
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    for coin in ("monero", "wownero"):
+        filename = f"lib{coin}_wallet2_api_c.dylib"
+        suffix = "/aarch64-apple-darwin/" + filename
+        name, = [s for s in archive.namelist() if s.endswith((suffix, suffix + ".xz"))]
+        data = archive.read(name)
+        (Path("macos") / filename).write_bytes(lzma.decompress(data) if name.endswith(".xz") else data)
+PY
+for p in cw_bitcoin cw_evm cw_solana cw_core cw_nano cw_tron; do touch "$p/lib/.secrets.g.dart"; done
+(cd scripts/macos && source ./app_env.sh cakewallet && ./app_config.sh)
+dart run tool/generate_new_secrets.dart
+(cd scripts/macos && bash -e ./build_decred.sh)
+(cd cw_mweb/go && CGO_ENABLED=1 go build -buildmode=c-shared -o ../macos/mweb.dylib .)
+(cd cw_mweb && sed 's@android/src/main/jniLibs/arm64-v8a/libmweb.h@macos/mweb.h@' ffigen_config.yaml > ffigen_trial.yaml && dart run ffigen --config ffigen_trial.yaml)
+test -s cw_mweb/lib/generated_bindings.g.dart
+# CocoaPods signs and embeds this native library in the app alongside its frameworks.
+sed -i '' "/^  s.source_files/a\\
+  s.vendored_libraries = 'mweb.dylib'
+" cw_mweb/macos/cw_mweb.podspec
+install_name_tool -id @rpath/mweb.dylib cw_mweb/macos/mweb.dylib
+flutter pub get
+bash model_generator.sh -j 3
+dart run tool/generate_localization.dart
+bash compile_graphics.sh
+dart run vector_graphics_compiler --input-dir assets
+# Use local development signing for this internal Apple silicon build.
+# A publisher's team-specific shared keychain group requires its provisioning profile.
+for f in macos/Runner/{Runner,Release,DebugProfile}.entitlements; do
+  if /usr/libexec/PlistBuddy -c 'Print :keychain-access-groups' "$f" >/dev/null 2>&1; then
+    /usr/libexec/PlistBuddy -c 'Delete :keychain-access-groups' "$f"
+  fi
+done
+cat > "$RUNNER_TEMP/ws03-mac.xcconfig" <<'CONFIG'
+ARCHS = arm64
+ONLY_ACTIVE_ARCH = YES
+CODE_SIGN_IDENTITY = -
+CODE_SIGN_IDENTITY[sdk=macosx*] = -
+CODE_SIGN_STYLE = Manual
+DEVELOPMENT_TEAM =
+PROVISIONING_PROFILE_SPECIFIER =
+COMPILER_INDEX_STORE_ENABLE = NO
+CONFIG
+echo "XCODE_XCCONFIG_FILE=$RUNNER_TEMP/ws03-mac.xcconfig" >> "$GITHUB_ENV"
