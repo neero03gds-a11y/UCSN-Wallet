@@ -92,7 +92,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
   ios:
-    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(ios)')
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(ios)') || startsWith(github.event.head_commit.message, 'package(apple)')
     runs-on: macos-15
     timeout-minutes: 180
     env:
@@ -128,6 +128,8 @@ jobs:
         with:
           flutter-version: 3.41.9
           cache: true
+      - name: Install the Apple archive verifier from the build recipe
+        run: cp recipe/integration/cake/tool/build_trial.py integration/cake/tool/build_trial.py
       - name: Stage verified Cake overlays and UI driver
         run: python integration/cake/checks/full_ui/run.py stage
       - uses: actions/setup-go@v5
@@ -206,7 +208,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
   macos:
-    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(macos)')
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(macos)') || startsWith(github.event.head_commit.message, 'package(apple)')
     runs-on: macos-26
     timeout-minutes: 180
     env:
@@ -242,6 +244,8 @@ jobs:
         with:
           flutter-version: 3.41.9
           cache: true
+      - name: Install the Apple archive verifier from the build recipe
+        run: cp recipe/integration/cake/tool/build_trial.py integration/cake/tool/build_trial.py
       - name: Stage verified Cake overlays and UI driver
         run: python integration/cake/checks/full_ui/run.py stage
       - uses: actions/setup-go@v5

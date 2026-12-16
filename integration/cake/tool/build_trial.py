@@ -35,7 +35,7 @@ def archive(source, target, dest):
     if sdk not in info.get("CFBundleSupportedPlatforms", []):
         raise ValueError(f"Expected a {sdk} application")
     binary = (contents / "MacOS" if target == MAC else contents) / info["CFBundleExecutable"]
-    subprocess.run(["lipo", "-verify_arch", "arm64", binary], check=True)
+    subprocess.run(["lipo", binary, "-verify_arch", "arm64"], check=True)
     subprocess.run(["ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", bundle, dest], check=True)
     return bundle.name
 
