@@ -29,6 +29,9 @@ PY
   xcrun actool macos/Runner/Assets.xcassets --compile "$icon_test/out" --platform macosx \
     --minimum-deployment-target 13.0 --app-icon AppIcon --output-partial-info-plist "$icon_test/info.plist"
 fi
+export MACOSX_DEPLOYMENT_TARGET=13.0
+export CGO_CFLAGS="-mmacosx-version-min=13.0"
+export CGO_LDFLAGS="-mmacosx-version-min=13.0"
 flutter precache --macos
 bash scripts/patch_git_sources.sh
 bash scripts/prepare_torch.sh
@@ -81,6 +84,30 @@ for f in macos/Runner/{Runner,Release,DebugProfile}.entitlements; do
     /usr/libexec/PlistBuddy -c 'Delete :keychain-access-groups' "$f"
   fi
 done
+# Run after CocoaPods has copied/thinned nested code, before Xcode seals Runner.
+cat >> macos/Podfile <<'RUBY'
+
+post_integrate do |_installer|
+  project = Xcodeproj::Project.open(File.join(__dir__, 'Runner.xcodeproj'))
+  target = project.targets.find { |t| t.name == 'Runner' }
+  phase = target.shell_script_build_phases.find { |p| p.name == 'Sign WS03 embedded libraries' }
+  phase ||= target.new_shell_script_build_phase('Sign WS03 embedded libraries')
+  phase.shell_path = '/bin/bash'
+  phase.shell_script = <<~'SIGN'
+    set -eo pipefail
+    shopt -s nullglob
+    embedded="$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH"
+    for component in "$embedded"/*.dylib "$embedded"/*.framework; do
+      if ! /usr/bin/codesign --verify --strict "$component" 2>/dev/null; then
+        /usr/bin/codesign --force --sign - --timestamp=none "$component"
+        /usr/bin/codesign --verify --strict "$component"
+      fi
+    done
+  SIGN
+  # New phases are appended after the CocoaPods embed phase during post_integrate.
+  project.save
+end
+RUBY
 cat > "$RUNNER_TEMP/ws03-mac.xcconfig" <<'CONFIG'
 ARCHS = arm64
 ONLY_ACTIVE_ARCH = YES
