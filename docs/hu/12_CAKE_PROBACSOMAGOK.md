@@ -16,6 +16,8 @@ A macOS-, iOS- és Windows-verzió a Cake Wallet megjelenését, beállított t�
 
 A beállítássor és a fő művelet már Cake-komponenst használ. A további mezők, értesítések és a keskeny, illetve széles elrendezések vizuális ellenőrzése a csomagpróbához tartozik.
 
+A WS03 belső próbaképernyőjének feliratai jelenleg magyarok. A kiadás feltétele, hogy az UCSN a Cake-ben kiválasztott magyar vagy angol nyelven jelenítse meg a saját felületét, a hibaüzenetekkel együtt. A kiadási próba mindkét nyelven végigjárja a mentést és a visszaállítást. [W08.5 – Kétnyelvű kiadás](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w08-5)
+
 ## Belső csomagok Codi próbájához
 
 | Cél | Kimenet és használat |

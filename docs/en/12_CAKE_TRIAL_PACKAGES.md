@@ -13,6 +13,8 @@ macOS, iOS and Windows follow Cake Wallet's active theme, typography and navigat
 
 The settings row and primary form action use Cake components. Check the remaining fields, messages and layouts in light and dark themes on narrow and wide displays.
 
+The internal WS03 trial screen currently uses Hungarian labels. Release requires the UCSN interface, including error messages, to follow the Hungarian or English language selected in Cake. Release checks cover backup and restore in both languages. [W08.5 – Bilingual release](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w08-5)
+
 ## Preparing internal builds
 
 Use a disposable checkout of Cake revision `aca188cc41874c86157f5bfa88364626188861b5`, Flutter 3.41.9, and the same Wallet revision on every host. From the Wallet root, run `python integration/cake/checks/full_ui/run.py stage --source <cake>`, then prepare Cake's native dependencies and generated sources for the target. For Windows and iOS consult the [full UI workflow](../../.github/workflows/ws03-cake-ui.yml). Its `prepare_ios_runner.sh` deletes unused Xcodes on disposable GitHub runners. Use Cake's platform preparation on a personal Mac. The native macOS recipe still needs a complete trial.
