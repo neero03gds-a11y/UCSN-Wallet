@@ -10,7 +10,19 @@ A Cake 6.6.1 fejlesztői másolatában, bekapcsolt `UCSN_LAB` mellett a **Beáll
 
 **Linuxon ellenőrizve.** A négy Flutter-teszt lefedi a képernyőről történő létrehozást, zárolást, feloldást és próbaaláírást, két külön tárca kezelését, az aktív választás mentését, az elavult módosítás és a sérült mentés elutasítását. Három külön Dart-folyamat létrehozta, újranyitotta, majd másik profilban helyreállította a tárcatárat. Mindkét azonosító, az aktív tárca és a rögzített kihívásra adott aláírás egyezett. A korábbi 20 fizetési teszt is sikerült. [Tesztek](../../integration/cake/keys/test) · [Újraindítási próba](../../integration/cake/keys/tool/check_restart.dart)
 
-A helyi azonosító és a próbaaláírás WS03-fejlesztési formátum. A Coin által elfogadott cím és fizetési aláírás a [Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q21) kérdéshez tartozik. A fizetési labor továbbra is nyilvános mintakulcsokat használ. A következő platformellenőrzés a Windows és az iOS közötti mentésátvitel. A PIN, a biometria, az operációs rendszer kulcstára és az élő csomóponttal végzett próba nyitott.
+A helyi azonosító és a próbaaláírás WS03-fejlesztési formátum. A Coin által elfogadott cím és fizetési aláírás a [Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q21) kérdéshez tartozik. A fizetési labor továbbra is nyilvános mintakulcsokat használ. A PIN, a biometria, az operációs rendszer kulcstára és az élő csomóponttal végzett próba nyitott.
+
+## Windows és iOS közötti helyreállítás
+
+2026-12-16 · A WS03 tárcakódjával fordított külön Flutter-próbaalkalmazásban ugyanaz a két, erre a futásra létrehozott tárca tette meg az oda-vissza utat. A mentés és a helyi tárcatár a Cake-be illesztett kódot használta. [GitHub-futás](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49713431901) · [Próbakód](../../integration/cake/keys/tool/transfer)
+
+| Futtatási hely | Ellenőrzött eredmény |
+|---|---|
+| Windows x64 | Két külön aláírókulcs jött létre. A mentésben a második tárca volt aktív. |
+| iPhone 16 Pro szimulátor | A Windows-mentés üres profilba visszaállt. Mindkét tárca a saját próbaüzenetére az eredeti aláírást adta. Az első tárcára váltás és újranyitás után új titkosított mentés készült. |
+| Másik Windows-futtatógép | Az iOS-mentésből az első tárca nyílt meg aktívként. A két azonosító és mindkét aláírás egyezett az első Windows-futás eredményével. |
+
+A teszt nyilvános próbajelmondatot használt. A teljes Cake felületén végzett Windows- és iOS-próba, valamint a fizikai iPhone-os ellenőrzés még nyitott.
 
 ## Megismétlés
 

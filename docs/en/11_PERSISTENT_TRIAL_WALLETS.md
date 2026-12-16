@@ -10,7 +10,19 @@ In the staged Cake 6.6.1 debug build with `UCSN_LAB` enabled, open **Settings �
 
 **Verified on Linux.** Four Flutter tests cover creating, locking, unlocking and signing from the screen, distinct wallets, persistent selection, stale writers and damaged backups. Three fresh Dart processes created, reopened and restored the vault into a second profile. Both identifiers, the selection and the signature for a fixed challenge matched. All 20 existing payment tests also passed. [Tests](../../integration/cake/keys/test) · [Restart check](../../integration/cake/keys/tool/check_restart.dart)
 
-The identifier and challenge signature are WS03 development formats. The network address and payment signature remain open in [Coin Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q21). The payment lab still uses public fixture keys. The next platform check is backup transfer between Windows and iOS. PIN, biometric unlock, OS keystore integration and live node testing remain open.
+The identifier and challenge signature are WS03 development formats. The network address and payment signature remain open in [Coin Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q21). The payment lab still uses public fixture keys. PIN, biometric unlock, OS keystore integration and live node testing remain open.
+
+## Windows and iOS recovery
+
+2026-12-16 · Two fresh trial wallets made the round trip in dedicated native Flutter hosts compiled with the WS03 vault code used by the Cake integration. [GitHub run](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49713431901) · [Test source](../../integration/cake/keys/tool/transfer)
+
+| Runtime | Verified result |
+|---|---|
+| Windows x64 | Created two distinct signing keys and exported a backup with the second wallet selected. |
+| iPhone 16 Pro simulator | Restored the Windows backup into an empty profile. Both wallets reproduced their original signatures for their respective challenges. Selected the first wallet, reopened the vault and exported a new encrypted backup. |
+| Fresh Windows runner | Restored the iOS backup with the first wallet selected. Both identifiers and both signatures matched the first Windows result. |
+
+The test used a public fixture passphrase. Full Cake UI testing on Windows and iOS and physical iPhone testing remain open.
 
 ## Reproduce
 

@@ -52,6 +52,8 @@ Start with W-R001. Record the candidate revision, licensing conditions, dependen
 <a id="ws03"></a>
 ## WS03 · Wallet and key management
 
+2026-12-16 · Verified two trial wallets across Windows x64 → iPhone 16 Pro simulator → Windows x64. [Results](11_PERSISTENT_TRIAL_WALLETS.md#windows-and-ios-recovery).
+
 2026-12-16 · [Persistent local trial wallets verified](11_PERSISTENT_TRIAL_WALLETS.md) · Encrypted storage, switching, reopening, challenge signing and recovery into a second Linux profile verified.
 
 2026-12-16 · [UCSN trial wallet](10_UCSN_TRIAL_WALLET.md) · Local switching between two accounts and selection of their fixture keys verified. Final address format and cross-device recovery remain open.

@@ -52,6 +52,8 @@ A W-R001 felmérésből induljunk ki. Rögzítsük a vizsgált verziót, a licen
 <a id="ws03"></a>
 ## WS03 · Tárcák és kulcsok kezelése
 
+2026-12-16 · Két saját próbatárca mentése és helyreállítása Windows x64 → iPhone 16 Pro szimulátor → Windows x64 útvonalon sikerült. [Mérési eredmény](11_TARTOS_PROBATARCAK.md#windows-és-ios-közötti-helyreállítás).
+
 2026-12-16 · [Tartós helyi próbatárcák ellenőrizve](11_TARTOS_PROBATARCAK.md) · Titkosított tárcatár, tárcaváltás, újranyitás, helyi próbaaláírás és mentésből visszaállítás második Linux-profilba ellenőrizve.
 
 2026-12-16 · [UCSN-próbatárca](10_UCSN_PROBATARCA.md) · Két tárca helyi váltása és a hozzájuk tartozó tesztkulcsok kiválasztása ellenőrizve. A végleges címformátum és az eszközök közötti helyreállítás nincs lezárva.
