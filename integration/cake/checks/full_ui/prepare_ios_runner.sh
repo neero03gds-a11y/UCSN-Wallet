@@ -28,6 +28,24 @@ if [[ "$(rustup show active-toolchain)" != stable-* ]]; then
   rustup target add --toolchain stable aarch64-apple-ios-sim
 fi
 
+# Icon Composer packages require Xcode 26. The older SDK on this runner
+# accepts Cake's own 1024px icon as a universal iOS app icon.
+xcode_version=$(xcodebuild -version | awk '$1 == "Xcode" {print $2}')
+if (( ${xcode_version%%.*} < 26 )); then
+  icons=ios/Runner/Assets.xcassets/AppIcon.appiconset
+  mkdir -p "$icons"
+  cp assets/images/cakewallet_icon_1024.png "$icons/Cake.png"
+  cat > "$icons/Contents.json" <<'JSON'
+{"images":[{"filename":"Cake.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}
+JSON
+  # Verify the icon with the actual simulator SDK before compiling Rust/Swift.
+  mkdir -p "$RUNNER_TEMP/ws03-assets"
+  xcrun actool ios/Runner/Assets.xcassets --compile "$RUNNER_TEMP/ws03-assets" \
+    --platform iphonesimulator --target-device iphone --target-device ipad \
+    --minimum-deployment-target 16.0 --app-icon AppIcon \
+    --output-partial-info-plist "$RUNNER_TEMP/ws03-assets/icon.plist"
+fi
+
 # Flutter requests a generic simulator build. Limit its Runner and Pods to
 # the architecture actually used by this simulator.
 config="$RUNNER_TEMP/ws03-simulator.xcconfig"
