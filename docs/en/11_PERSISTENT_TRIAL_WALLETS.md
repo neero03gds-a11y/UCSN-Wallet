@@ -4,7 +4,7 @@
 
 2026-12-16 · [Magyar](../hu/11_TARTOS_PROBATARCAK.md) · [Sprint](05_SPRINTS.md#ws03) · [Addresses and keys](06_QUESTIONS.md#wq07)
 
-In the staged Cake 6.6.1 debug build with `UCSN_LAB` enabled, open **Settings → UCSN • Tartós próbatárcák**. On first use, enter and confirm a passphrase of at least 12 characters. Adding a wallet makes it active. Select a wallet in the list to sign a local challenge. Leaving the screen or backgrounding the application locks the vault.
+In the downloadable WS03 trial, complete Cake onboarding and open **Settings → UCSN • Tartós próbatárcák**. The packaged app enables this entry with `UCSN_WS03_TRIAL`. Automated development builds can also enable it using `UCSN_LAB`. On first use, enter and confirm a passphrase of at least 12 characters. Adding a wallet makes it active. Select a wallet in the list to sign a local challenge. Leaving the screen or backgrounding the application locks the vault.
 
 **Backup and recovery.** Displaying the encrypted backup captures every wallet present at that point and the selection. Copy the complete text. In a fresh application profile, choose restore, paste the backup and enter the original passphrase. Make a new backup after adding wallets. This version cannot recover a lost passphrase.
 

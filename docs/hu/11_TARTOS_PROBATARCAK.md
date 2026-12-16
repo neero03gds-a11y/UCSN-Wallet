@@ -4,7 +4,7 @@
 
 2026-12-16 · [English](../en/11_PERSISTENT_TRIAL_WALLETS.md) · [Sprint](05_SPRINTEK.md#ws03) · [Címek és kulcsok](06_KERDESEK.md#wq07)
 
-A Cake 6.6.1 fejlesztői másolatában, bekapcsolt `UCSN_LAB` mellett a **Beállítások → UCSN • Tartós próbatárcák** menüpont nyitja meg a tárcatárat. Első megnyitáskor adj meg kétszer egy legalább 12 karakteres jelmondatot. További próbatárca hozzáadásakor az új lesz az aktív. A listából kiválasztott tárca helyi próbaüzenetet írhat alá. A tárcatár bezáráskor vagy az alkalmazás háttérbe kerülésekor zárolódik.
+A letölthető WS03-tesztcsomagban a Cake első beállítása után a **Beállítások → UCSN • Tartós próbatárcák** menüpont nyitja meg a tárcatárat. A kiadott tesztcsomagban ezt az `UCSN_WS03_TRIAL` fordítási kapcsoló teszi elérhetővé. Az automatizált fejlesztői próbában az `UCSN_LAB` kapcsoló is megnyitja. Első megnyitáskor adj meg kétszer egy legalább 12 karakteres jelmondatot. További próbatárca hozzáadásakor az új lesz az aktív. A listából kiválasztott tárca helyi próbaüzenetet írhat alá. A tárcatár bezáráskor vagy az alkalmazás háttérbe kerülésekor zárolódik.
 
 **Mentés és visszaállítás.** A „Titkosított mentés megjelenítése” az összes akkor meglévő próbatárcát és az aktív választást együtt menti. Másold ki a teljes szöveget. Új, üres alkalmazásprofilban válaszd a visszaállítást, illeszd be a mentést, majd add meg az eredeti jelmondatot. A később létrehozott tárcákhoz friss mentés kell. A jelmondat elvesztése esetén ez a változat nem tudja feloldani a mentést.
 
