@@ -46,11 +46,24 @@ def simulator():
         sim("boot", uid)
     sim("bootstatus", uid, "-b")
     print("WS03 simulator:", phone["name"], flush=True)
-    return uid
+    runtime_id = next(runtime for runtime, entries in devices.items() if phone in entries)
+    runtimes = json.loads(sim("list", "runtimes", "-j"))["runtimes"]
+    runtime = next(r for r in runtimes if r["identifier"] == runtime_id)
+    return uid, runtime
 
 
 def run_ios(bundle, incoming, output):
-    device = simulator()
+    device, runtime = simulator()
+    launch_env = dict(os.environ)
+    # WebKit bug 293831: Swift's overlay is in the 18.5 simulator's Cryptex.
+    if runtime["version"] == "18.5":
+        root = (Path(runtime["runtimeRoot"]) if runtime.get("runtimeRoot") else
+                Path(runtime["bundlePath"]) / "Contents/Resources/RuntimeRoot")
+        swift = root / "System/Cryptexes/OS/usr/lib/swift"
+        if not (swift / "libswiftWebKit.dylib").is_file():
+            raise FileNotFoundError(swift / "libswiftWebKit.dylib")
+        launch_env["SIMCTL_CHILD_DYLD_FALLBACK_LIBRARY_PATH"] = str(swift)
+    print("WS03 iOS runtime:", runtime["version"], runtime["buildversion"], flush=True)
     with (bundle / "Info.plist").open("rb") as stream:
         app_id = plistlib.load(stream)["CFBundleIdentifier"]
     run("xcrun", "simctl", "install", device, bundle, timeout=180)
@@ -63,7 +76,7 @@ def run_ios(bundle, incoming, output):
         exchange = Path(name)
         (exchange / "input.json").write_text(json.dumps(incoming), encoding="utf-8")
         launch = run("xcrun", "simctl", "launch", device, app_id,
-                     env={**os.environ, "SIMCTL_CHILD_WS03_EXCHANGE": name},
+                     env={**launch_env, "SIMCTL_CHILD_WS03_EXCHANGE": name},
                      capture_output=True, text=True, timeout=60)
         pid = int(launch.stdout.strip().rsplit(":", 1)[1])
         print("WS03 simulator launched Cake", flush=True)
