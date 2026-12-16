@@ -31,4 +31,10 @@ These packages inherit Cake's app identity. Use dedicated OS users and a fresh s
 
 Create two disposable wallets on Windows, verify both signatures and export with wallet B selected. Restore on iPhone, compare both identifiers, verify signatures, select A, lock and reopen, then export again. Restore this export under a fresh Windows user and check both original identifiers, both signatures and selection A. Separately restore a backup in native macOS, quit and restart the app, and verify both identifiers, signatures and selection. SSH can transfer the encrypted fixture and collect results; launch the Windows GUI on the signed-in test desktop. Record the package revision, last visible screen and outcomes, omitting secrets and backup contents.
 
-Native builds, installation and the complete UI acceptance run for these new packages remain unverified.
+### Downloads and completed checks
+
+| Platform | Test package | Fresh-host check |
+| --- | --- | --- |
+| Windows x64 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49906859504/artifacts/17055679398) | [The extracted executable opened the Cake window.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49921499033/job/153861050290) |
+
+The GitHub download contains the platform ZIP and `manifest.json`. The Windows package is available until January 15, 2027. Verification for macOS and the iPhone simulator is in progress. The holiday backup and restore acceptance run is pending.

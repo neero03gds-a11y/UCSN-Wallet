@@ -47,4 +47,10 @@ A megfelelő sort a célhoz tartozó gépen futtasd. A csomagok a Cake alkalmaz�
 
 Codi SSH-n át másolhatja a titkosított próbamentést és gyűjtheti a naplókat. Windows alatt a látható Cake-felületet a bejelentkezett tesztfelhasználó asztalán indítsd. A jegyzőkönyvbe a csomagazonosító, az utolsó elért képernyő és az ellenőrzések eredménye kerül. Jelmondat, kulcs és mentéstartalom nem szükséges hozzá.
 
-**Állapot:** a három új csomag natív fordítása, telepítése és a fenti teljes felületi próba még igazolásra vár.
+### Letöltések és elvégzett próbák
+
+| Platform | Tesztcsomag | Külön gépen elvégzett ellenőrzés |
+| --- | --- | --- |
+| Windows x64 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49906859504/artifacts/17055679398) | [A kibontott program megnyitotta a Cake ablakát.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49921499033/job/153861050290) |
+
+A GitHubról letöltött archívumban található a platform saját ZIP-je és a `manifest.json`. A Windows-csomag 2027. január 15-ig tölthető le. Az iPhone-szimulátoros és a macOS-csomag ellenőrzése folyamatban van. A fenti ünnepi mentési és visszaállítási próba még hátravan.
