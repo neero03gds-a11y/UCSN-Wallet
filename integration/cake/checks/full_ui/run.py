@@ -63,8 +63,19 @@ def drive(args):
         flags.write_text(json.dumps({"UCSN_LAB": "true", "CI_BUILD": "true", "WS03_PHASE": args.phase,
                                      "WS03_INCOMING": json.dumps(incoming) if incoming else ""}))
         device = simulator() if platform == "ios" else "windows"
+        # Build before starting a wallet, so compiler diagnostics can be read in full.
+        target = "--target=integration_test/ws03_ui_test.dart"
+        defines = f"--dart-define-from-file={flags}"
+        if platform == "windows":
+            run(shutil.which("flutter"), "build", "windows", "--debug", "--no-pub", target, defines,
+                cwd=args.source)
+            bundle, = (args.source / "build/windows/x64/runner/Debug").glob("*.exe")
+        else:
+            run(shutil.which("flutter"), "build", "ios", "--simulator", "--debug", "--no-pub", target, defines,
+                cwd=args.source)
+            bundle = args.source / "build/ios/iphonesimulator/Runner.app"
         command = [shutil.which("flutter"), "drive", "-d", device, "--debug", "--no-pub",
-                   "--target=integration_test/ws03_ui_test.dart", "--driver=test_driver/ws03.dart",
+                   target, "--driver=test_driver/ws03.dart", f"--use-application-binary={bundle.resolve()}",
                    f"--dart-define-from-file={flags}"]
         # The integration framework may dump widgets on failure. Only disclose
         # milestones, compiler diagnostics and source locations from the UI run.

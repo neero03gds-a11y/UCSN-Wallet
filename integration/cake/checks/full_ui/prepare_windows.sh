@@ -35,6 +35,13 @@ dart run tool/generate_pubspec.dart
 flutter pub get
 dart run tool/configure.dart --monero --bitcoin --ethereum --polygon --nano --bitcoinCash --solana --tron --dogecoin --base --arbitrum --bsc --robinhood
 dart run tool/generate_new_secrets.dart
+# Cake's Bitcoin wallet imports MWEB's generated Dart FFI bindings. Generate
+# them using the header produced by the same Windows compiler as the DLL.
+(cd cw_mweb/go && CGO_ENABLED=1 CC=gcc go build -buildmode=c-shared -o ../mweb.dll .)
+(cd cw_mweb && flutter pub get && sed 's@android/src/main/jniLibs/arm64-v8a/libmweb.h@mweb.h@' ffigen_config.yaml > ffigen_windows.yaml && dart run ffigen --config ffigen_windows.yaml)
+test -s cw_mweb/lib/generated_bindings.g.dart
+# Install the library alongside the executable, matching MWebFfi.libPath.
+echo 'install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../cw_mweb/mweb.dll" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}" COMPONENT Runtime)' >> windows/CMakeLists.txt
 bash model_generator.sh -j 2
 dart run tool/generate_localization.dart
 bash compile_graphics.sh

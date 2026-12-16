@@ -12,7 +12,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'core/app_launcher.dart';
-import 'flows/onboarding_flows.dart';
+import 'robots/create_pin_welcome_page_robot.dart';
+import 'robots/new_wallet_type_page_robot.dart';
+import 'robots/restore_from_seed_or_key_robot.dart';
+import 'robots/restore_options_page_robot.dart';
+import 'robots/setup_pin_code_robot.dart';
+import 'robots/welcome_page_robot.dart';
 import 'robots/home_page_robot.dart';
 
 const pass = 'WS03 public Cake UI test passphrase';
@@ -22,6 +27,27 @@ const export = 'Titkosított mentés megjelenítése';
 
 void require(bool ok, String reason) {
   if (!ok) throw StateError(reason);
+}
+
+Future<void> openDisposableHostWallet(WidgetTester tester) async {
+  await CreatePinWelcomePageRobot(tester).tapSetAPinButton();
+  final setup = SetupPinCodeRobot(tester);
+  await setup.isDisplayed();
+  const pin = [0, 8, 0, 1];
+  await setup.enterPinCode(pin);
+  await setup.enterPinCode(pin);
+  await setup.tapSuccessButton();
+  await WelcomePageRobot(tester).navigateToRestoreWalletPage();
+  await RestoreOptionsPageRobot(tester).navigateToRestoreFromSeedsOrKeysPage();
+  final types = NewWalletTypePageRobot(tester);
+  await types.isDisplayed();
+  await types.findParticularWalletTypeInScrollableList(WalletType.solana);
+  await types.selectWalletType(WalletType.solana);
+  final restore = RestoreFromSeedOrKeysPageRobot(tester);
+  await restore.isDisplayed();
+  await restore.selectWalletNameFromAvailableOptions();
+  await restore.enterSeedPhraseForWalletRestore(bip39.generateMnemonic());
+  await restore.onRestoreWalletButtonPressed();
 }
 
 void main() {
@@ -43,10 +69,7 @@ void main() {
     try {
       await AppLauncher(tester).launchApp(testKey: 'ws03_full_cake');
       require(tester.any(find.byType(cake.App)), 'Cake root missing');
-      await OnboardingFlows(tester).restoreFirstWalletFromSeed(
-        WalletType.solana,
-        seed: bip39.generateMnemonic(),
-      );
+      await openDisposableHostWallet(tester);
       final home = HomePageRobot(tester);
       await home.isDisplayed();
       require(
