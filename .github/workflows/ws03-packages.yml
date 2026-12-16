@@ -8,6 +8,8 @@ on:
       - integration/cake/checks/full_ui/prepare_macos.sh
 permissions:
   contents: read
+env:
+  PYTHONUTF8: '1'
 jobs:
   windows:
     if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'package(') || startsWith(github.event.head_commit.message, 'package(windows)')

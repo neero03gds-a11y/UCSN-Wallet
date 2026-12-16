@@ -56,15 +56,15 @@ def main():
     base = args.cake.resolve()
     if (base / "lib").is_symlink() or (base / "lib/new-ui").is_symlink() or (base / "lib/new-ui/pages").is_symlink():
         parser.error("Use an unmodified Cake checkout without linked menu directories")
-    files = json.loads((ROOT / "tool" / "sources.json").read_text())
+    files = json.loads((ROOT / "tool" / "sources.json").read_text(encoding="utf-8"))
     for name, expected in files.items():
         path = base / name
         if path.resolve() != path or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             parser.error(f"Missing or changed Cake v6.6.1 source: {name}")
-    picker = (base / PICKER).read_text()
+    picker = (base / PICKER).read_text(encoding="utf-8")
     if picker.count(PICKER_ANCHOR) != 1:
         parser.error("Expected a single new wallet insertion point")
-    settings = (base / SETTINGS).read_text()
+    settings = (base / SETTINGS).read_text(encoding="utf-8")
     if settings.count(ANCHOR) != 1:
         parser.error("Expected a single settings menu insertion point")
 
@@ -84,7 +84,7 @@ environment:
 dependencies:
   collection: 1.19.1
   intl: 0.20.2
-""")
+""", encoding="utf-8")
     print(f"Verified {len(files)} Cake source files, prepared Money and Balance")
     if args.stage:
         dest = args.stage.resolve()
@@ -103,8 +103,8 @@ dependencies:
             if settings.count(group) != 1:
                 parser.error("Expected one Cake general wallet settings group")
             settings = settings.replace(group, KEY_ROW + group)
-            (tree / SETTINGS).write_text(KEY_IMPORT + IMPORTS + settings.replace(ANCHOR, TILE + ANCHOR))
-            (tree / PICKER).write_text(IMPORTS + picker.replace(PICKER_ANCHOR, PICKER_TILE + PICKER_ANCHOR))
+            (tree / SETTINGS).write_text(KEY_IMPORT + IMPORTS + settings.replace(ANCHOR, TILE + ANCHOR), encoding="utf-8")
+            (tree / PICKER).write_text(IMPORTS + picker.replace(PICKER_ANCHOR, PICKER_TILE + PICKER_ANCHOR), encoding="utf-8")
             tree.rename(dest)
         print(f"Staged Cake debug sources in {dest}. Original unchanged.")
 
