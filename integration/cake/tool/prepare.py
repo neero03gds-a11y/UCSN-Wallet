@@ -8,6 +8,12 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = "lib/new-ui/pages/settings_page.dart"
+PICKER = "lib/src/screens/new_wallet/new_wallet_type_page.dart"
+PICKER_ANCHOR = "            Expanded(\n              child: SingleChildScrollView("
+PICKER_TILE = """            if (kDebugMode && const bool.fromEnvironment('UCSN_LAB') &&
+                widget.isCreate && !widget.isHardwareWallet)
+              const UcsnLabTile(fromPicker: true),
+"""
 ANCHOR = "                  for (final (index, section) in _sections(context).indexed) ...["
 IMPORTS = """import "package:flutter/foundation.dart" show kDebugMode;
 import "package:cake_wallet/ucsn_lab/lab_page.dart";
@@ -28,8 +34,11 @@ def main():
     files = json.loads((ROOT / "tool" / "sources.json").read_text())
     for name, expected in files.items():
         path = base / name
-        if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        if path.resolve() != path or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             parser.error(f"Missing or changed Cake v6.6.1 source: {name}")
+    picker = (base / PICKER).read_text()
+    if picker.count(PICKER_ANCHOR) != 1:
+        parser.error("Expected a single new wallet insertion point")
     settings = (base / SETTINGS).read_text()
     if settings.count(ANCHOR) != 1:
         parser.error("Expected a single settings menu insertion point")
@@ -63,6 +72,7 @@ dependencies:
                             ignore=shutil.ignore_patterns(".git", ".dart_tool", "build"))
             shutil.copytree(ROOT / "lib/ucsn_lab", tree / "lib/ucsn_lab")
             (tree / SETTINGS).write_text(IMPORTS + settings.replace(ANCHOR, TILE + ANCHOR))
+            (tree / PICKER).write_text(IMPORTS + picker.replace(PICKER_ANCHOR, PICKER_TILE + PICKER_ANCHOR))
             tree.rename(dest)
         print(f"Staged Cake debug sources in {dest}. Original unchanged.")
 

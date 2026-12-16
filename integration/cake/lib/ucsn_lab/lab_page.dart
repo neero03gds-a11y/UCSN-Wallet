@@ -5,13 +5,18 @@ import 'payment.dart';
 
 /// Mounted by the opt-in debug build only. No access to Cake keys or nodes.
 class UcsnLabTile extends StatelessWidget {
-  const UcsnLabTile({super.key});
+  const UcsnLabTile({super.key, this.fromPicker = false});
+  final bool fromPicker;
 
   @override
   Widget build(BuildContext context) => ListTile(
     leading: const Icon(Icons.science_outlined),
-    title: const Text('UCSN • Helyi próba'),
-    subtitle: const Text('Két teszttárca, hálózat nélkül'),
+    title: Text(fromPicker ? 'UCSN • Próbatárca' : 'UCSN • Helyi próba'),
+    subtitle: Text(
+      fromPicker
+          ? 'Ideiglenes, csak tesztadatokkal'
+          : 'Két teszttárca, hálózat nélkül',
+    ),
     onTap: () => Navigator.of(
       context,
       rootNavigator: true,
@@ -83,11 +88,29 @@ class _UcsnLabPageState extends State<UcsnLabPage> {
       appBar: AppBar(
         title: const Text('UCSN • Helyi próba'),
         actions: [
+          PopupMenuButton<LabNetwork>(
+            tooltip: 'Próbahálózat',
+            icon: const Icon(Icons.hub_outlined),
+            initialValue: lab.network,
+            enabled: lab.history.isEmpty,
+            onSelected: (network) {
+              if (network == lab.network || lab.history.isNotEmpty) return;
+              setState(() {
+                lab = PaymentLab(network: network)..select(active);
+                error = null;
+              });
+            },
+            itemBuilder: (_) => [
+              for (final n in LabNetwork.values)
+                PopupMenuItem(value: n, child: Text(n.label)),
+            ],
+          ),
           IconButton(
             tooltip: 'Alaphelyzet',
             icon: const Icon(Icons.refresh),
             onPressed: () => setState(() {
-              lab = PaymentLab();
+              lab = PaymentLab(network: lab.network);
+              error = null;
               rate = 50;
               input.text = '0,001';
               error = null;
@@ -102,8 +125,8 @@ class _UcsnLabPageState extends State<UcsnLabPage> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                const Text(
-                  'Csak tesztadatok. Nincs aláírás vagy hálózati utalás. Kilépéskor a próba törlődik.',
+                Text(
+                  '${lab.network.label} • Helyi próba nyilvános tesztkulccsal. Nincs hálózati utalás. Kilépéskor az adatok törlődnek.',
                 ),
                 const SizedBox(height: 16),
                 SegmentedButton<Account>(
@@ -133,6 +156,9 @@ class _UcsnLabPageState extends State<UcsnLabPage> {
                 Text(
                   'Próbautalás • ${active.label} → ${active.other.label}',
                   style: theme.textTheme.titleMedium,
+                ),
+                Text(
+                  'Tesztazonosítók • ${active.labId} → ${active.other.labId}',
                 ),
                 const SizedBox(height: 12),
                 TextField(
@@ -197,6 +223,7 @@ class _UcsnLabPageState extends State<UcsnLabPage> {
                   Text(
                     '#${entry.id} • ${entry.quote.sender.label} → ${entry.quote.recipient.label} • ${formatUcsn(entry.quote.amount)}',
                   ),
+                  Text('Teszt-HMAC • ${entry.proof.tag.substring(0, 12)}…'),
                   if (entry.phase == Phase.held) ...[
                     Text(
                       active == entry.quote.sender

@@ -6,7 +6,7 @@ import re
 import sys
 
 STEPS = (
-    "welcome", "wallet-selection", "wallet-form", "reminder",
+    "welcome", "wallet-selection", "direct-ucsn", "wallet-form", "reminder",
     "checked-only_way", "checked-write_down", "checked-never_share", "show-backup",
     "backup-page",
     "verification-page", "verification-complete", "empty-dashboard", "settings-from-home",

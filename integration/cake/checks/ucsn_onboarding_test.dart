@@ -39,6 +39,15 @@ Future<void> createEmptyWallet(WidgetTester tester, WalletType type) async {
   final types = NewWalletTypePageRobot(tester);
   await types.isDisplayed();
   debugPrint('WS02-E2E wallet-selection');
+  // Launch UCSN before Cake creates any native coin wallet or displays a seed.
+  await advanceFrames(tester);
+  final trial = find.byType(UcsnLabTile);
+  expect(trial.hitTestable(), findsOneWidget);
+  expect(tester.widget<UcsnLabTile>(trial).fromPicker, isTrue);
+  await checkPayment(tester, trial, find.byType(UcsnLabPage));
+  await types.isDisplayed();
+  expect(getIt.get<AppStore>().wallet == null, isTrue);
+  debugPrint('WS02-E2E direct-ucsn');
   await types.findParticularWalletTypeInScrollableList(type);
   await types.selectWalletType(type);
   await advanceFrames(tester);

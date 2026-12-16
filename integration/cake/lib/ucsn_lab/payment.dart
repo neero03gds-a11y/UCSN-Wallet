@@ -1,3 +1,9 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+
+part 'lab_proof.dart';
+
 /// Exact display amounts. No floating point or signed 64-bit intermediates.
 final _scale = BigInt.from(100000000);
 final _maxAtoms = (BigInt.one << 64) - BigInt.one;
@@ -21,8 +27,11 @@ BigInt parseUcsn(String input) {
 }
 
 enum Account {
-  a,
-  b;
+  a(0),
+  b(1);
+
+  const Account(this.labId);
+  final int labId;
 
   Account get other => this == a ? b : a;
   String get label => name.toUpperCase();
@@ -63,7 +72,8 @@ class Quote {
 }
 
 class JournalEntry {
-  const JournalEntry(this.id, this.quote, this.phase);
+  const JournalEntry(this.id, this.quote, this.phase, this.proof);
+  final LabProof proof;
   final int id;
   final Quote quote;
   final Phase phase;
@@ -72,7 +82,8 @@ class JournalEntry {
 /// Two isolated accounts. Only the local simulator can create events.
 /// A hold stays in the settled balance but is unavailable for another payment.
 class PaymentLab {
-  PaymentLab({BigInt? opening}) {
+  final LabNetwork network;
+  PaymentLab({BigInt? opening, this.network = LabNetwork.r2v1}) {
     final initial = opening ?? BigInt.from(90000000);
     if (initial.isNegative || initial > _maxAtoms)
       throw ArgumentError('Invalid balance');
@@ -139,9 +150,11 @@ class PaymentLab {
         reviewed.total > spendable(active)) {
       throw StateError('Review the current quote first');
     }
+    final id = _next;
+    final proof = LabProof._approved(network, id, reviewed);
     cancel();
-    final id = _next++;
-    _entries[id] = JournalEntry(id, reviewed, Phase.held);
+    _next++;
+    _entries[id] = JournalEntry(id, reviewed, Phase.held, proof);
     return id;
   }
 
@@ -151,7 +164,12 @@ class PaymentLab {
     final previous = _entries[id];
     if (previous == null) throw StateError('Unknown local payment');
     if (previous.phase == Phase.credited || phase == Phase.held) return;
-    _entries[id] = JournalEntry(id, previous.quote, Phase.credited);
+    _entries[id] = JournalEntry(
+      id,
+      previous.quote,
+      Phase.credited,
+      previous.proof,
+    );
     cancel();
   }
 }

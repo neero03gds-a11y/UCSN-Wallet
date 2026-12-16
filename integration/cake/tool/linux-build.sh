@@ -45,6 +45,7 @@ case "$1" in
     done
     cp -R "$RUNNER_TEMP/staged/lib/ucsn_lab" lib/
     cp "$RUNNER_TEMP/staged/lib/new-ui/pages/settings_page.dart" lib/new-ui/pages/
+    cp "$RUNNER_TEMP/staged/lib/src/screens/new_wallet/new_wallet_type_page.dart" lib/src/screens/new_wallet/
     flutter build linux --debug --dart-define=UCSN_LAB=true
     test -x build/linux/x64/debug/bundle/cake_wallet
     ;;

@@ -57,11 +57,58 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('8 tizedesjeggyel'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '0,001');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Előnézet'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Előnézet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Próbafoglalás jóváhagyása'), findsOneWidget);
+    await tester.ensureVisible(find.text('B tárca'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('B tárca'));
     await tester.pumpAndSettle();
     expect(find.text('Próbafoglalás jóváhagyása'), findsNothing);
     expect(find.text('Próbautalás • B → A'), findsOneWidget);
+  });
+
+  testWidgets('standalone UCSN entry and network change discard review', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: UcsnLabTile(fromPicker: true))),
+    );
+    await tester.tap(find.text('UCSN • Próbatárca'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tesztazonosítók • 0 → 1'), findsOneWidget);
+    await tester.tap(find.text('Előnézet'));
+    await tester.pumpAndSettle();
+    final approve = find.text('Próbafoglalás jóváhagyása');
+    final scroll = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(approve, 140, scrollable: scroll);
+    await tester.pumpAndSettle();
+    expect(approve.hitTestable(), findsOneWidget);
+    await tester.tap(find.byTooltip('Próbahálózat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('DAG-2'));
+    await tester.pumpAndSettle();
+    expect(approve, findsNothing);
+    await tester.drag(find.byType(ListView), const Offset(0, 700));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('DAG-2 •'), findsOneWidget);
+    await tester.tap(find.text('Előnézet'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(approve, 140, scrollable: scroll);
+    await tester.pumpAndSettle();
+    await tester.tap(approve);
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -700));
+    await tester.pumpAndSettle();
+    expect(find.text('Teszt-HMAC • 9c572b3106a0…'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.hub_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('R2-P9 v1'), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('UCSN • Próbatárca'), findsOneWidget);
   });
 }

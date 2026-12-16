@@ -9,6 +9,8 @@ on:
       - integration/cake/test/**
       - integration/cake/pubspec.*
       - integration/cake/tool/preview*
+      - integration/cake/tool/coin_check.py
+      - integration/cake/tool/lab_packets.dart
       - integration/cake/tool/prepare.py
       - integration/cake/tool/sources.json
 permissions:
@@ -30,6 +32,18 @@ jobs:
           ref: aca188cc41874c86157f5bfa88364626188861b5
           path: upstream
           persist-credentials: false
+      - name: Read the pinned Coin verifier and bootstrap inputs
+        uses: actions/checkout@v4
+        with:
+          repository: neero03gds-a11y/UCSN-Coin
+          ref: f03b594050f62849b1df4edf84d5b5b894fa99dd
+          path: coin
+          persist-credentials: false
+          sparse-checkout: |
+            simulations/computational/system_lab
+            simulations/computational/daily_simulator
+            simulations/computational/block_geometry/I01_R2_DAG2_integrated/engine
+            simulations/computational/block_geometry/T05_integrated_scheduling
       - name: Install Linux desktop tools and Flutter 3.41.9
         run: |
           sudo apt-get update
@@ -45,7 +59,9 @@ jobs:
           python3 integration/cake/tool/prepare.py upstream
           cd integration/cake
           flutter pub get --enforce-lockfile
-          flutter analyze --no-pub lib test tool/preview.dart
+          flutter analyze --no-pub lib test tool/preview.dart tool/lab_packets.dart
+          dart tool/lab_packets.dart > "$RUNNER_TEMP/packets.ndjson"
+          python3 -B tool/coin_check.py ../../coin < "$RUNNER_TEMP/packets.ndjson"
           flutter test --no-pub -j 1 -r expanded
           bash tool/preview-linux.sh "$RUNNER_TEMP/preview"
       - name: Wait for the first visible frame on a virtual display

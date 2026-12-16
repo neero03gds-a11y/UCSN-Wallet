@@ -40,6 +40,7 @@ Future<void> checkPayment(WidgetTester tester, Finder tile, Finder page) async {
   expect(find.text('0,90000000 UCSN'), findsNWidgets(2));
   await tap('Jóváírás szimulálása');
   expect(find.text('Jóváírva • szimulált'), findsOneWidget);
+  expect(find.text('Teszt-HMAC • 751541ccb5ee…'), findsOneWidget);
   expect(find.text('Jóváírás szimulálása'), findsNothing);
   await tester.drag(list, const Offset(0, 1000));
   await advanceFrames(tester);
@@ -68,5 +69,5 @@ Future<void> checkPayment(WidgetTester tester, Finder tile, Finder page) async {
   );
   await advanceFrames(tester);
   expect(tile, findsOneWidget);
-  debugPrint('WS02 PASS: back to settings and reopen with a fresh session');
+  debugPrint('WS02 PASS: back and reopen with a fresh session');
 }

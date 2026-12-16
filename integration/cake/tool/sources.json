@@ -12,5 +12,6 @@
   "cw_core/lib/format_fixed.dart": "89efbab18e928732f63227b9a39eff6c8aac10484037626e28d0d0b226f4f401",
   "cw_core/lib/parse_fixed.dart": "cb14eac1880e269fc0e24771c788473d4d1d706d4dc9a437007e90cf689c4746",
   "lib/new-ui/pages/settings_page.dart": "1a644a9aa4aa46234c311614117e4ba29758d6d3ebae41daf4e5794bd189cb47",
+  "lib/src/screens/new_wallet/new_wallet_type_page.dart": "d81012895ab1a1b0e407adfe6db5bdccb00db331c2e3a70085bc62c7ac9a40ea",
   "pubspec.lock": "ec241fdd1bc678fe9e4ab67abc907f128da2be6d8748bca1dcf234c13c2a6df0"
 }
