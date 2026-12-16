@@ -66,12 +66,20 @@ case "$1" in
     if [[ "$1" == onboarding ]]; then
       trap 'rm -rf -- "$profile"' EXIT
       cp ../integration/cake/checks/ucsn_onboarding_test.dart integration_test/
+      # v6.6.1 hardcodes zero challenges in debug, even in CI mode. Exercise
+      # the two release challenges in this final disposable test build only.
+      flags_file=lib/utils/feature_flag.dart
+      echo "66ee1c42bb78a86e172cf18d18df57c03dd81e321a9403497b185c235c196042  $flags_file" | sha256sum -c
+      cp "$flags_file" "$profile/feature_flag.dart"
+      trap 'cp "$profile/feature_flag.dart" "$flags_file"; rm -rf -- "$profile"' EXIT
+      sed -i 's/verificationWordsCount = kDebugMode || kProfileMode ? 0 : 2;/verificationWordsCount = 2;/' "$flags_file"
+      grep -q 'verificationWordsCount = 2;' "$flags_file"
       export CAKE_WALLET_DIR="$profile/wallet"
       mkdir -m 700 "$CAKE_WALLET_DIR"
       # The upstream launcher may include finder contents in test failures.
       # Only allow known milestones through. pipefail retains the Flutter exit.
       timeout 10m xvfb-run -a dbus-run-session -- flutter test -d linux --no-pub \
-        -r expanded --dart-define=UCSN_LAB=true integration_test/ucsn_onboarding_test.dart \
+        -r expanded --dart-define=UCSN_LAB=true --dart-define=CI_BUILD=true integration_test/ucsn_onboarding_test.dart \
         2>&1 | python3 ../integration/cake/tool/onboarding_log.py
     else
       timeout 10m xvfb-run -a dbus-run-session -- flutter test -d linux --no-pub \

@@ -5,6 +5,8 @@ import 'dart:math';
 import 'package:cake_wallet/di.dart';
 import 'package:cake_wallet/main.dart' as app;
 import 'package:cake_wallet/new-ui/pages/settings_page.dart';
+import 'package:cake_wallet/new-ui/widgets/seed/seed_checkbox_row.dart';
+import 'package:cake_wallet/src/screens/seed/seed_verification/seed_verification_page.dart';
 import 'package:cake_wallet/store/app_store.dart';
 import 'package:cake_wallet/ucsn_lab/lab_page.dart';
 import 'package:cw_core/root_dir.dart';
@@ -60,7 +62,23 @@ Future<void> createEmptyWallet(WidgetTester tester) async {
   final reminder = PreSeedPageRobot(tester);
   await reminder.isDisplayed();
   debugPrint('WS02-E2E reminder');
-  await reminder.onConfirmButtonPressed();
+  // The Linux window can clip the last row. Check every tap before
+  // proceeding. The footer is mounted only after all three acknowledgments.
+  for (final name in ['only_way', 'write_down', 'never_share']) {
+    final row = find.byKey(ValueKey('pre_seed_page_${name}_checkbox_key'));
+    await reminder.pumpUntilFound(row);
+    await Scrollable.ensureVisible(tester.element(row), alignment: 0.5);
+    await advanceFrames(tester);
+    expect(row.hitTestable(), findsOneWidget);
+    await tester.tap(row);
+    await advanceFrames(tester);
+    expect(tester.widget<SeedCheckboxRow>(row).isChecked, isTrue);
+    debugPrint('WS02-E2E checked-$name');
+  }
+  final reveal = find.byKey(const ValueKey('pre_seed_page_button_key'));
+  await reminder.pumpUntilFound(reveal.hitTestable());
+  await tester.tap(reveal);
+  debugPrint('WS02-E2E show-backup');
   final backup = WalletSeedPageRobot(tester);
   await backup.isDisplayed();
   debugPrint('WS02-E2E backup-page');
@@ -70,8 +88,15 @@ Future<void> createEmptyWallet(WidgetTester tester) async {
   final verification = SeedVerificationPageRobot(tester);
   await verification.isDisplayed();
   verification.hasTitle();
+  final challenge = tester
+      .widget<SeedVerificationPage>(find.byType(SeedVerificationPage))
+      .walletSeedViewModel;
+  expect(challenge.verificationWordCount, 2);
+  expect(challenge.verificationIndices.isNotEmpty, isTrue);
   debugPrint('WS02-E2E verification-page');
   await verification.verifyWalletSeeds();
+  expect(challenge.isVerificationComplete, isTrue);
+  debugPrint('WS02-E2E verification-complete');
 }
 
 void main() {
@@ -138,6 +163,15 @@ void main() {
       expect(identical(store.wallet, wallet), isTrue);
       expect(wallet.balance[wallet.currency]!.total.amount, BigInt.zero);
       debugPrint('WS02-E2E unchanged-wallet');
+    } catch (error, stack) {
+      // Flutter can wrap an integration error before rendering the test stack.
+      // Log only a failure category and our own source line, never UI text.
+      final frame = RegExp(
+        r'ucsn_onboarding_test\.dart:\d+:\d+',
+      ).firstMatch(stack.toString());
+      if (frame != null) debugPrint(frame.group(0)!);
+      debugPrint('WS02-ERROR ${error.runtimeType}');
+      rethrow;
     } finally {
       FlutterError.onError = original;
     }
