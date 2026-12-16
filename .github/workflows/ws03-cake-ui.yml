@@ -1,0 +1,159 @@
+name: WS03 full Cake UI transfer
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/ws03-cake-ui.yml
+      - integration/cake/checks/full_ui/**
+      - integration/cake/keys/lib/**
+      - integration/cake/tool/prepare.py
+permissions:
+  contents: read
+jobs:
+  windows-create:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS03 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - name: Prepare upstream Windows dependencies and generated sources
+        shell: bash
+        working-directory: upstream
+        run: |
+          bash scripts/patch_git_sources.sh
+          bash ../integration/cake/checks/full_ui/prepare_windows.sh
+      - name: Exercise the complete Cake Wallet interface
+        run: python integration/cake/checks/full_ui/run.py create --output transfer/create.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cake-ui-create
+          path: transfer/create.json
+          if-no-files-found: error
+          retention-days: 1
+  iphone-restore:
+    needs: windows-create
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS03 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - name: Install protobuf compiler
+        run: |
+          curl -fsSL --retry 3 https://github.com/protocolbuffers/protobuf/releases/download/v35.1/protoc-35.1-osx-universal_binary.zip -o "$RUNNER_TEMP/protoc.zip"
+          unzip -qo "$RUNNER_TEMP/protoc.zip" -d "$RUNNER_TEMP/ws03-protoc"
+          echo "$RUNNER_TEMP/ws03-protoc/bin" >> "$GITHUB_PATH"
+      - name: Prepare and compile the upstream iPhone simulator app
+        working-directory: upstream
+        run: |
+          bash scripts/patch_git_sources.sh
+          bash scripts/ci/ios_sim_build.sh "$PWD"
+      - uses: actions/download-artifact@v4
+        with:
+          name: cake-ui-create
+          path: transfer
+      - name: Exercise the complete Cake Wallet interface
+        run: python integration/cake/checks/full_ui/run.py ios --output transfer/ios.json --incoming transfer/create.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cake-ui-ios
+          path: transfer/ios.json
+          if-no-files-found: error
+          retention-days: 1
+  windows-return:
+    needs: iphone-restore
+    runs-on: windows-2022
+    timeout-minutes: 120
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS03 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - name: Prepare upstream Windows dependencies and generated sources
+        shell: bash
+        working-directory: upstream
+        run: |
+          bash scripts/patch_git_sources.sh
+          bash ../integration/cake/checks/full_ui/prepare_windows.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: cake-ui-ios
+          path: transfer
+      - uses: actions/download-artifact@v4
+        with:
+          name: cake-ui-create
+          path: transfer
+      - name: Exercise the complete Cake Wallet interface
+        run: python integration/cake/checks/full_ui/run.py return --output transfer/return.json --incoming transfer/ios.json --original transfer/create.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cake-ui-return
+          path: transfer/return.json
+          if-no-files-found: error
+          retention-days: 1
