@@ -1,5 +1,9 @@
 # UCSN-Wallet
 
+<p align="center">
+  <img src="docs/images/UCSN-Coin_rez-cian.png" alt="UCSN-Coin – a Föld körül kezet fogó alakok réz domborműből ciánkék digitális rajzba váltanak" width="360">
+</p>
+
 **Status / Állapot:** local Cake Wallet development / helyi Cake Wallet-fejlesztés. 2026-12-16.
 
 ## Magyar
