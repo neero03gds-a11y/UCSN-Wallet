@@ -1,6 +1,6 @@
 # WS02 · Első helyi fizetési próba
 
-2026-12-15 · [English](../en/09_LOCAL_PAYMENT_TRIAL.md) · [Döntés](01_OTLETJEGYZEK.md#w08-4) · [Sprint](05_SPRINTEK.md#ws02) · [Forráskód](../../integration/cake)
+2026-12-16 · [English](../en/09_LOCAL_PAYMENT_TRIAL.md) · [Döntés](01_OTLETJEGYZEK.md#w08-4) · [Sprint](05_SPRINTEK.md#ws02) · [Forráskód](../../integration/cake)
 
 **A két teszttárca közötti utalás helyi eredménye egyezik a [Coin referenciaesetével](https://github.com/neero03gds-a11y/UCSN-Coin/blob/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c/simulations/computational/system_lab/test_wallet_baseline.py).** A tárca külön futott. A Coin laborja maga ír alá, a Wallet helyi próbája nem készít aláírást és nem küld adatot. A fejlesztés így folytatható a hálózattal párhuzamosan.
 
@@ -23,7 +23,7 @@ A Coin-próbából a nyitó és záró összegeket, a 100 000 atomos átutalást
 - **VERIFIED helyben** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 modellteszt](../../integration/cake/test/payment_test.dart) és [5 felületi teszt](../../integration/cake/test/lab_page_test.dart) sikeres, a [GitHub gépén](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167904) megismételve. A Flutter statikus elemzője nem jelzett hibát. A tesztek lefedik a 64 bites előjeles határt, a 180 milliárdos referenciaértéket, a díj kerekítését, a fedezethiányt, a tárcaváltást, a többszörös jóváhagyást és az eltérő sorrendű eseményeket. A [közös fizetési próba](../../integration/cake/test/transfer_flow.dart) 360 × 740, 480 × 800 és 800 × 600 méretben ellenőrzi a visszalépést és az újbóli megnyitást is.
 - **Forrásellenőrzés** · 14 forrásfájl azonosítóját összevetettük a Cake Git-fájával. A [helyi előkészítés](../../integration/cake/tool/prepare.py) SHA-256-tal ellenőrzi őket, és a teszthez 11 eredeti Dart-fájlt másol át a licenccel. A szűkített csomag az intl 0.20.2 és a collection 1.19.1 csomagtári kiadását használja. A teljes Cake Git-függőségei külön ellenőrzést igényelnek.
 - **[Teljes Linux-fordítás sikerült](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49638657002)** · Az eredeti Cake Wallet 6.6.1 kiadási változatából és az UCSN-menüs fejlesztői változatból is elkészült a `cake_wallet` futtatható fájl. A GitHub gépe a korábban helyben elakadt `zkool2` függőséget is letöltötte. A teljes futás 31 perc 26 másodpercig tartott. A CI csak a fordítást ellenőrizte, a teljes alkalmazás csomagjait nem őrizte meg.
-- **Saját kód a próbához** · Az átmeneti Cake-másolatban három új Dart-fájl összesen 408 sor, a beállítások oldalán további 4 sor. A helyi tesztek és közös segédfájljaik 278 sort, a Cake saját környezetében futó próbák további 133 sort tesznek ki. A fizikai sorszám az üres sorokat is tartalmazza. A fordítási segédprogramok és a külön előnézet nincsenek benne.
+- **Saját kód a próbához** · Az átmeneti Cake-másolatban három új Dart-fájl összesen 408 sor, a beállítások oldalán további 4 sor. A helyi tesztek és közös segédfájljaik 278 sort, a Cake saját környezetében futó próbák további 333 sort tesznek ki. A fizikai sorszám az üres sorokat is tartalmazza. A fordítási segédprogramok és a külön előnézet nincsenek benne.
 - **[Beállítások és alkalmazáson belüli próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167910)** · A kapcsoló nélküli és az engedélyezett menüt külön ellenőriztük. A natív Linux-alkalmazásban az engedélyezett menüből sikerült a próbautalás.
 
 <a id="linux"></a>
@@ -47,7 +47,22 @@ A [javított futás](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs
 
 Az [első futás](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49661210772) rövid ablakban túl korán kereste az előzményeket. A javított teszt odagörget a sorhoz. A Cake eredeti grafikai lépése két régebbi üdvözlőképet kihagyott. A [fordítószkript](../../integration/cake/tool/linux-build.sh) most mindkét kép világos és sötét változatát előállítja és ellenőrzi a fejlesztői másolatban.
 
-**Korlátok.** A teszt közvetlenül a Beállítások oldalra lépett. A valódi tárca létrehozása, a főképernyőről induló útvonal, a kulcsok, az aláírás és a Coin-kapcsolat még külön ellenőrzést igényel. A Linux-naplóban a `backgroundSyncComplete` hívásnál `MissingPluginException` jelent meg. A [flutter_daemon](https://github.com/MrCyjaneK/flutter_daemon/blob/c5c88188214f0c2773f238e612c9d8c661ec9880/lib/flutter_daemon.dart) kezeli és naplózza a hibát. A [csomagleírás](https://github.com/MrCyjaneK/flutter_daemon/blob/c5c88188214f0c2773f238e612c9d8c661ec9880/pubspec.yaml) asztali Linuxhoz nem jelöl külön megvalósítást. A háttérszinkron működése nyitott kérdés.
+**Korlátok.** A teszt közvetlenül a Beállítások oldalra lépett. Az első indítás ellenőrzését [külön próba](#onboarding) végzi. A Linux-naplóban a `backgroundSyncComplete` hívásnál `MissingPluginException` jelent meg. A [flutter_daemon](https://github.com/MrCyjaneK/flutter_daemon/blob/c5c88188214f0c2773f238e612c9d8c661ec9880/lib/flutter_daemon.dart) kezeli és naplózza a hibát. A [csomagleírás](https://github.com/MrCyjaneK/flutter_daemon/blob/c5c88188214f0c2773f238e612c9d8c661ec9880/pubspec.yaml) asztali Linuxhoz nem jelöl külön megvalósítást. A háttérszinkron működése nyitott kérdés.
+
+<a id="onboarding"></a>
+### Első indítás új Cake-tárcával
+
+2026-12-16 · WS02 · A [teszt](../../integration/cake/checks/ucsn_onboarding_test.dart) üres Linux-profilból indítja a Cake-et. Új, fedezet nélküli tárcát hoz létre, ellenőrzi a helyreállító szavakat, majd a főképernyőről a Beállításokon át próbálja megnyitni az UCSN-menüt. A sikerhez a fenti A → B próbautalás, a menü újbóli megnyitása és a visszatérés is szükséges. A végén ugyanannak a Cake-tárcának kell aktívnak lennie, változatlan nulla egyenleggel.
+
+| Próba | Megfigyelés |
+|---|---|
+| [Első](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49675885293) és [második](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49680943019) Solana-futás | Megjelent a helyreállítási tájékoztató. Az első jelölőnégyzet beállítását még nem sikerült igazolni. |
+| [Solana és Nano, telepített NetworkManagerrel](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49685394149) | Mindkét esetben sikerült bejelölni mindhárom négyzetet, megjeleníteni a szavakat és megnyitni az ellenőrző oldalt. A teszt a visszakérdezett szavak számánál állt meg. |
+| [Javított teszt](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49690835956) | A teszt két különböző szópozíciót és mindkét válasz elfogadását követeli meg. |
+
+A [Cake ellenőrző kódja](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/lib/view_model/wallet_seed_view_model.dart#L60-L90) a beállított szószám mellett a `CI_BUILD` kapcsolót is figyeli. A fejlesztői változat alapból nulla szót kér vissza. Külön Flutter-próbában a kiadási változat két kérdésével és bekapcsolt kapcsolóval a futás közbeni kiolvasás 0, a fordításkori kiolvasás 2 kérdést adott. Kikapcsolva mindkettő 0-t adott. A [javítás](https://github.com/neero03gds-a11y/UCSN-Wallet/commit/12d2a399604a975bc29b2af406e4cd5e435ee8b6) ezért fordításkor olvassa a kapcsolót.
+
+A [futtató](../../integration/cake/tool/linux-build.sh) a két módosítást kizárólag az ideiglenes Cake-példányon végzi. A forrásfájlokat előtte ellenőrzi, kilépéskor visszaállítja, a külön profilt törli. A [naplószűrő](../../integration/cake/tool/onboarding_log.py) csak előre megadott ellenőrzési pontokat, hibakategóriákat és forráshelyeket enged át. A Cake saját hálózati szolgáltatásai elindulhatnak. Az UCSN-próba helyi tesztadatokat használ. A tárca visszaállítása, az UCSN-kulcskezelés, az aláírás és a Coin-kapcsolat külön ellenőrzést igényel.
 
 ## Megismétlés tiszta munkakönyvtárból
 

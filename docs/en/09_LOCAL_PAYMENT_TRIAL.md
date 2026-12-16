@@ -1,6 +1,6 @@
 # WS02 · First local payment trial
 
-2026-12-15 · [Magyar](../hu/09_HELYI_FIZETESI_PROBA.md) · [Decision](01_IDEA_REGISTER.md#w08-4) · [Sprint](05_SPRINTS.md#ws02) · [Source code](../../integration/cake)
+2026-12-16 · [Magyar](../hu/09_HELYI_FIZETESI_PROBA.md) · [Decision](01_IDEA_REGISTER.md#w08-4) · [Sprint](05_SPRINTS.md#ws02) · [Source code](../../integration/cake)
 
 **The local two-wallet transfer matches the [Coin reference case](https://github.com/neero03gds-a11y/UCSN-Coin/blob/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c/simulations/computational/system_lab/test_wallet_baseline.py).** Wallet ran independently. The Coin lab signs its own payment. This Wallet trial neither signs nor transmits anything. Wallet development can therefore proceed alongside the network.
 
@@ -23,7 +23,7 @@ Opening and closing balances, the 100,000-atom transfer, the 500-atom commission
 - **VERIFIED locally** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 model tests](../../integration/cake/test/payment_test.dart) and [5 widget tests](../../integration/cake/test/lab_page_test.dart) passed and were repeated on a [GitHub runner](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167904). Flutter analysis found no issues. Checks cover the signed 64-bit boundary, 180 billion reference, rounding, insufficient funds, switching, duplicate approval and out-of-order events. The [shared payment check](../../integration/cake/test/transfer_flow.dart) covers back navigation and reopening at 360 × 740, 480 × 800 and 800 × 600.
 - **Source check** · Compared 14 source file IDs against the Cake Git tree. [Preparation](../../integration/cake/tool/prepare.py) checks their SHA-256 digests and copies 11 unmodified Dart files with the license for testing. The reduced package uses hosted intl 0.20.2 and collection 1.19.1. The full Cake Git dependency graph remains to be verified.
 - **[Full Linux build passed](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49638657002)** · Both original Cake Wallet 6.6.1 in release mode and the debug build with the UCSN menu produced a `cake_wallet` executable. GitHub fetched the `zkool2` dependency that previously blocked local preparation. The run took 31 minutes and 26 seconds. CI checked the builds without retaining full application bundles.
-- **Custom trial code** · Three new Dart files total 408 lines in the temporary Cake copy, plus four lines on the settings page. Local tests and their shared helper account for 278 lines, with another 133 lines for checks inside Cake. Physical line counts include blank lines and exclude build helpers and the standalone host.
+- **Custom trial code** · Three new Dart files total 408 lines in the temporary Cake copy, plus four lines on the settings page. Local tests and their shared helper account for 278 lines, with another 333 lines for checks inside Cake. Physical line counts include blank lines and exclude build helpers and the standalone host.
 - **[Settings and in-app checks](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167910)** · The default and enabled states were checked separately. The enabled menu completed the local transfer in the native Linux app.
 
 <a id="linux"></a>
@@ -47,7 +47,22 @@ The [corrected run](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/
 
 The [first run](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49661210772) looked for the history row before it was built in a short window. The check now scrolls to the row. Cake’s graphics step also omitted two older welcome images. The [build helper](../../integration/cake/tool/linux-build.sh) compiles and verifies both light and dark variants in the debug copy.
 
-**Limits.** The test entered Settings directly. Wallet creation, dashboard navigation, keys, signing and Coin connectivity still require separate checks. Linux logged a `MissingPluginException` for `backgroundSyncComplete`. [flutter_daemon](https://github.com/MrCyjaneK/flutter_daemon/blob/c5c88188214f0c2773f238e612c9d8c661ec9880/lib/flutter_daemon.dart) catches and logs the exception. Its [manifest](https://github.com/MrCyjaneK/flutter_daemon/blob/c5c88188214f0c2773f238e612c9d8c661ec9880/pubspec.yaml) lists no desktop Linux implementation. Background sync remains unverified.
+**Limits.** The test entered Settings directly. A [separate trial](#onboarding) covers first launch. Linux logged a `MissingPluginException` for `backgroundSyncComplete`. [flutter_daemon](https://github.com/MrCyjaneK/flutter_daemon/blob/c5c88188214f0c2773f238e612c9d8c661ec9880/lib/flutter_daemon.dart) catches and logs the exception. Its [manifest](https://github.com/MrCyjaneK/flutter_daemon/blob/c5c88188214f0c2773f238e612c9d8c661ec9880/pubspec.yaml) lists no desktop Linux implementation. Background sync remains unverified.
+
+<a id="onboarding"></a>
+### First launch with a new Cake wallet
+
+2026-12-16 · WS02 · The [test](../../integration/cake/checks/ucsn_onboarding_test.dart) starts Cake with an empty Linux profile. It creates an unfunded wallet, checks the recovery words and attempts to open the UCSN trial through Settings from the dashboard. Success requires the A → B transfer described above, reopening the trial and returning to the dashboard. The same Cake wallet must remain active with a zero balance.
+
+| Trial | Observation |
+|---|---|
+| [First](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49675885293) and [second](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49680943019) Solana runs | Both reached the recovery reminder. Neither confirmed the first checkbox. |
+| [Solana and Nano with NetworkManager installed](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49685394149) | Both passed all three checkboxes, showed the words and reached the verification page. The assertion on the number of challenges failed. |
+| [Revised test](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49690835956) | The test requires two distinct word positions and acceptance of both answers. |
+
+[Cake’s verification code](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/lib/view_model/wallet_seed_view_model.dart#L60-L90) checks both the configured word count and the `CI_BUILD` flag. Debug builds ask for zero words by default. In an isolated Flutter test with the two release challenges and the flag enabled, a runtime lookup produced 0 challenges and a compile-time lookup produced 2. With the flag disabled both returned 0. The [fix](https://github.com/neero03gds-a11y/UCSN-Wallet/commit/12d2a399604a975bc29b2af406e4cd5e435ee8b6) reads the flag at compile time.
+
+The [runner](../../integration/cake/tool/linux-build.sh) applies both changes only to the disposable Cake copy. It verifies the two source files before changing them, restores them on exit and removes the separate profile. The [log filter](../../integration/cake/tool/onboarding_log.py) passes only predefined milestones, diagnostic categories and source locations. Cake may start its own network services. The UCSN trial uses local fixtures. Wallet restoration, UCSN key management, signing and Coin connectivity require separate checks.
 
 ## Reproduce from a clean workspace
 
