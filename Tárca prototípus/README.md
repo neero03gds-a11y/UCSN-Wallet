@@ -1,4 +1,6 @@
-# Tárca prototípus
+# Tárca prototípus · Wallet prototype
+
+[English](#english)
 
 A teljes Cake Wallet felületét használó WS03 tesztcsomagok. Nyisd meg a gépedhez tartozó mappát.
 
@@ -19,3 +21,16 @@ A **WS03** helyi tárcatára több próbatárcát kezel. A feloldáshoz legaláb
 - [A WS03 használata, tárolása és igazolt tesztjei](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/docs/hu/11_TARTOS_PROBATARCAK.md)
 - [A teljes UCSN-tárca funkciói, beállításai és tervezési döntései](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md)
 - [A fejlesztési sorrend és az egyes sprintek elfogadási feltételei](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/docs/hu/05_SPRINTEK.md)
+
+## English
+
+These WS03 packages open the full Cake Wallet interface. Choose [Windows x64](Windows/#english), [macOS on Apple silicon](macOS/#english) or the [iPhone simulator on Apple silicon](IOS/#english). Each platform folder contains its installation instructions. Once a package passes the launch check on a fresh host, its ZIP and checksum manifest appear in that folder.
+
+After Cake onboarding, open **Settings → UCSN • Tartós próbatárcák**. The trial screen uses Hungarian labels. Use a dedicated test account or an empty simulator because these builds inherit Cake's application ID. Create or unlock the vault with a passphrase of at least 12 characters. Closing the screen or moving the app to the background locks the vault. The encrypted backup contains all trial wallets and the active selection. Restore it to an empty vault with the original passphrase. PIN, biometrics, OS keychain integration and live network addresses remain open development items.
+
+The holiday acceptance test transfers an encrypted backup from Windows to the iPhone simulator and back to Windows, and checks a separate restore on native macOS.
+
+- [WS03 wallet functions, storage and test results](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/docs/en/11_PERSISTENT_TRIAL_WALLETS.md)
+- [Wallet functions, settings and design decisions](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md)
+- [Sprint plan and acceptance criteria](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/docs/en/05_SPRINTS.md)
+- [Installation, backup and restore guide](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/docs/en/12_CAKE_TRIAL_PACKAGES.md)
