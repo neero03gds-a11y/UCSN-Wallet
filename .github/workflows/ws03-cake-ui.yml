@@ -73,6 +73,9 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 180
     env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
       FLUTTER_SUPPRESS_ANALYTICS: 'true'
       DART_SUPPRESS_ANALYTICS: 'true'
     steps:
@@ -122,6 +125,9 @@ jobs:
               -e '/^flutter build ios --simulator --debug/,$d' \
               scripts/ci/ios_sim_build.sh > "$RUNNER_TEMP/prepare-cake-ios.sh"
           bash "$RUNNER_TEMP/prepare-cake-ios.sh" "$PWD"
+      - name: Reserve build space and install the ARM64 simulator target
+        working-directory: upstream
+        run: bash ../integration/cake/checks/full_ui/prepare_ios_runner.sh
       - name: Wait for this run's Windows UI export
         timeout-minutes: 120
         uses: actions/github-script@v7
