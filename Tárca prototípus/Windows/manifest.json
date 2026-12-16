@@ -1,0 +1,9 @@
+{
+  "target": "windows-x64",
+  "entry": "CakeWallet.exe",
+  "file": "ucsn-ws03-windows-x64.zip",
+  "sha256": "e195c9fa1dc5665b605bb6b21e54836e588a194063b88a11e165b9d98db1c306",
+  "walletRevision": "3107ece533c7aaec78d660b5792825e39b3aa966",
+  "cakeRevision": "aca188cc41874c86157f5bfa88364626188861b5",
+  "flutter": "3.41.9"
+}
