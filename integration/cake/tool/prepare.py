@@ -18,11 +18,33 @@ ANCHOR = "                  for (final (index, section) in _sections(context).in
 IMPORTS = """import "package:flutter/foundation.dart" show kDebugMode;
 import "package:cake_wallet/ucsn_lab/lab_page.dart";
 """
-KEY_IMPORT = 'import "package:cake_wallet/ucsn_lab/ws03/key_page.dart";\n'
+KEY_IMPORT = '''import "package:cake_wallet/ucsn_lab/ws03/key_page.dart";
+import "package:cake_wallet/src/widgets/primary_button.dart";
+'''
 TILE = """                  if (kDebugMode && const bool.fromEnvironment('UCSN_LAB'))
                     const UcsnLabTile(),
-                  if (kDebugMode && const bool.fromEnvironment('UCSN_LAB'))
-                    const UcsnKeyTile(),
+"""
+KEY_ROW = """            if ((kDebugMode && const bool.fromEnvironment('UCSN_LAB')) ||
+                const bool.fromEnvironment('UCSN_WS03_TRIAL'))
+              "ucsn_ws03": [
+                ListItemRegularRow(
+                  keyValue: "ucsn_ws03",
+                  testId: "settings_ucsn_trial_wallets",
+                  label: "UCSN • Tartós próbatárcák",
+                  iconPath: "assets/images/ucsn_coin.png",
+                  onTap: () => Navigator.of(context, rootNavigator: true).push(
+                    MaterialPageRoute<void>(builder: (_) => UcsnKeyPage(
+                      submitButton: (context, label, action) => PrimaryButton(
+                        text: label,
+                        color: Theme.of(context).colorScheme.primary,
+                        textColor: Theme.of(context).colorScheme.onPrimary,
+                        onPressed: action,
+                        isDisabled: action == null,
+                      ),
+                    )),
+                  ),
+                ),
+              ],
 """
 
 
@@ -75,6 +97,12 @@ dependencies:
                             ignore=shutil.ignore_patterns(".git", ".dart_tool", "build"))
             shutil.copytree(ROOT / "lib/ucsn_lab", tree / "lib/ucsn_lab")
             shutil.copytree(ROOT / "keys/lib/ucsn_lab/ws03", tree / "lib/ucsn_lab/ws03")
+            asset = "assets/images/ucsn_coin.png"
+            shutil.copyfile(ROOT.parents[1] / "docs/images/UCSN-Coin_rez-cian.png", tree / asset)
+            group = '            "wallet_general": _buildRows(context, _sectionsResolver.walletGeneral(S.of(context))),'
+            if settings.count(group) != 1:
+                parser.error("Expected one Cake general wallet settings group")
+            settings = settings.replace(group, KEY_ROW + group)
             (tree / SETTINGS).write_text(KEY_IMPORT + IMPORTS + settings.replace(ANCHOR, TILE + ANCHOR))
             (tree / PICKER).write_text(IMPORTS + picker.replace(PICKER_ANCHOR, PICKER_TILE + PICKER_ANCHOR))
             tree.rename(dest)

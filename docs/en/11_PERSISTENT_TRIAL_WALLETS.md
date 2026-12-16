@@ -1,5 +1,7 @@
 # WS03 · Persistent trial wallets
 
+[Cake interface and internal packages](12_CAKE_TRIAL_PACKAGES.md)
+
 2026-12-16 · [Magyar](../hu/11_TARTOS_PROBATARCAK.md) · [Sprint](05_SPRINTS.md#ws03) · [Addresses and keys](06_QUESTIONS.md#wq07)
 
 In the staged Cake 6.6.1 debug build with `UCSN_LAB` enabled, open **Settings → UCSN • Tartós próbatárcák**. On first use, enter and confirm a passphrase of at least 12 characters. Adding a wallet makes it active. Select a wallet in the list to sign a local challenge. Leaving the screen or backgrounding the application locks the vault.

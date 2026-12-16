@@ -23,7 +23,8 @@ class UcsnKeyTile extends StatelessWidget {
 }
 
 class UcsnKeyPage extends StatefulWidget {
-  const UcsnKeyPage({super.key, this.store});
+  const UcsnKeyPage({super.key, this.store, this.submitButton});
+  final Widget Function(BuildContext, String, VoidCallback?)? submitButton;
   final VaultFile? store;
 
   @override
@@ -151,6 +152,12 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
     recovery.clear();
   });
 
+  Widget _submit(BuildContext context, String label) {
+    final onPressed = busy ? null : _unlock;
+    return widget.submitButton?.call(context, label, onPressed) ??
+        FilledButton(onPressed: onPressed, child: Text(label));
+  }
+
   Widget _secretField(TextEditingController ctl, String label) => TextField(
     controller: ctl,
     enabled: !busy,
@@ -212,16 +219,8 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
               ),
               if (!exists && !restoring)
                 _secretField(confirm, 'Jelmondat ismét'),
-              FilledButton(
-                onPressed: busy ? null : _unlock,
-                child: Text(
-                  exists
-                      ? 'Feloldás'
-                      : restoring
-                      ? 'Visszaállítás'
-                      : 'Első próbatárca létrehozása',
-                ),
-              ),
+              _submit(context, exists ? 'Feloldás' : restoring
+                  ? 'Visszaállítás' : 'Első próbatárca létrehozása'),
             ],
             if (s != null) ...[
               DropdownButton<int>(

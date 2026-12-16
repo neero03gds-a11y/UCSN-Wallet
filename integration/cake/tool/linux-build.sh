@@ -43,6 +43,7 @@ case "$1" in
       test -s "$asset"
       cp "$asset" assets/images/
     done
+    cp "$RUNNER_TEMP/staged/assets/images/ucsn_coin.png" assets/images/
     cp -R "$RUNNER_TEMP/staged/lib/ucsn_lab" lib/
     cp "$RUNNER_TEMP/staged/lib/new-ui/pages/settings_page.dart" lib/new-ui/pages/
     cp "$RUNNER_TEMP/staged/lib/src/screens/new_wallet/new_wallet_type_page.dart" lib/src/screens/new_wallet/

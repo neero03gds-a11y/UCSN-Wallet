@@ -58,7 +58,7 @@ Future<void> exerciseSettings(
   );
   final keyTile = find.descendant(
     of: settings,
-    matching: find.byType(UcsnKeyTile),
+    matching: find.text('UCSN • Tartós próbatárcák'),
   );
   expect(keyTile, enabled ? findsOneWidget : findsNothing);
   if (!enabled) {

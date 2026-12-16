@@ -1,5 +1,7 @@
 # WS03 · Tartós próbatárcák
 
+[Cake-felület és belső tesztcsomagok](12_CAKE_PROBACSOMAGOK.md)
+
 2026-12-16 · [English](../en/11_PERSISTENT_TRIAL_WALLETS.md) · [Sprint](05_SPRINTEK.md#ws03) · [Címek és kulcsok](06_KERDESEK.md#wq07)
 
 A Cake 6.6.1 fejlesztői másolatában, bekapcsolt `UCSN_LAB` mellett a **Beállítások → UCSN • Tartós próbatárcák** menüpont nyitja meg a tárcatárat. Első megnyitáskor adj meg kétszer egy legalább 12 karakteres jelmondatot. További próbatárca hozzáadásakor az új lesz az aktív. A listából kiválasztott tárca helyi próbaüzenetet írhat alá. A tárcatár bezáráskor vagy az alkalmazás háttérbe kerülésekor zárolódik.

@@ -90,7 +90,7 @@ void main() {
       final settings = find.byType(SettingsMainPage);
       final tile = find.descendant(
         of: settings,
-        matching: find.byType(UcsnKeyTile),
+        matching: find.text('UCSN • Tartós próbatárcák'),
       );
 
       Future<void> waitFor(bool Function() check, String step) async {
