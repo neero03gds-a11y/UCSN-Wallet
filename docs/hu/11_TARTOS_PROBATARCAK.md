@@ -1,0 +1,24 @@
+# WS03 · Tartós próbatárcák
+
+2026-12-16 · [English](../en/11_PERSISTENT_TRIAL_WALLETS.md) · [Sprint](05_SPRINTEK.md#ws03) · [Címek és kulcsok](06_KERDESEK.md#wq07)
+
+A Cake 6.6.1 fejlesztői másolatában, bekapcsolt `UCSN_LAB` mellett a **Beállítások → UCSN • Tartós próbatárcák** menüpont nyitja meg a tárcatárat. Első megnyitáskor adj meg kétszer egy legalább 12 karakteres jelmondatot. További próbatárca hozzáadásakor az új lesz az aktív. A listából kiválasztott tárca helyi próbaüzenetet írhat alá. A tárcatár bezáráskor vagy az alkalmazás háttérbe kerülésekor zárolódik.
+
+**Mentés és visszaállítás.** A „Titkosított mentés megjelenítése” az összes akkor meglévő próbatárcát és az aktív választást együtt menti. Másold ki a teljes szöveget. Új, üres alkalmazásprofilban válaszd a visszaállítást, illeszd be a mentést, majd add meg az eredeti jelmondatot. A később létrehozott tárcákhoz friss mentés kell. A jelmondat elvesztése esetén ez a változat nem tudja feloldani a mentést.
+
+**Megvalósítás.** Minden tárca külön, véletlen 32 bájtos Ed25519 kulcsmagot kap. A nyilvános kulcsból képzett azonosító előtagja `ws03-local-`. A helyi tárcatár és az export azonos, verziózott titkosított adatot tartalmaz. A kulcsszármaztatás Argon2id (19 MiB, 2 menet, 1 szál, 16 bájt véletlen só), a titkosítás AES-256-GCM friss nonce-szal. A tárolási hely az alkalmazástámogatási könyvtárban `ucsn-ws03/vault.v1`. Mentéskor a kód zárolás alatt ellenőrzi az előző verziót, majd a kiírt ideiglenes fájlt átnevezi. Visszaállítás csak üres célba történik.
+
+**Linuxon ellenőrizve.** A négy Flutter-teszt lefedi a képernyőről történő létrehozást, zárolást, feloldást és próbaaláírást, két külön tárca kezelését, az aktív választás mentését, az elavult módosítás és a sérült mentés elutasítását. Három külön Dart-folyamat létrehozta, újranyitotta, majd másik profilban helyreállította a tárcatárat. Mindkét azonosító, az aktív tárca és a rögzített kihívásra adott aláírás egyezett. A korábbi 20 fizetési teszt is sikerült. [Tesztek](../../integration/cake/keys/test) · [Újraindítási próba](../../integration/cake/keys/tool/check_restart.dart)
+
+A helyi azonosító és a próbaaláírás WS03-fejlesztési formátum. A Coin által elfogadott cím és fizetési aláírás a [Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q21) kérdéshez tartozik. A fizetési labor továbbra is nyilvános mintakulcsokat használ. A következő platformellenőrzés a Windows és az iOS közötti mentésátvitel. A PIN, a biometria, az operációs rendszer kulcstára és az élő csomóponttal végzett próba nyitott.
+
+## Megismétlés
+
+Az `integration/cake/keys` könyvtárban, Flutter 3.41.9 használatával:
+
+```sh
+flutter pub get --enforce-lockfile
+flutter analyze --no-pub lib test tool
+flutter test --no-pub -j 1
+dart tool/check_restart.dart
+```

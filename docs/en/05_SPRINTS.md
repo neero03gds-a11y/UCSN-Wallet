@@ -12,7 +12,7 @@
 |---|---|---|---|
 | [WS01](#ws01) | Requirements and open questions | Active | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
 | [WS02](#ws02) | Cake Wallet integration sprint and compatibility | In development, local trial passed | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
-| [WS03](#ws03) | Wallet and key management | In development with fixture IDs | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
+| [WS03](#ws03) | Wallet and key management | Persistent local trial wallets verified | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
 | [WS04](#ws04) | UCSN connectivity and shared API | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
 | [WS05](#ws05) | Sending, receiving and payment requests | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s08) |
 | [WS06](#ws06) | Public profile and community voting | Planned | [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
@@ -51,6 +51,8 @@ Start with W-R001. Record the candidate revision, licensing conditions, dependen
 
 <a id="ws03"></a>
 ## WS03 · Wallet and key management
+
+2026-12-16 · [Persistent local trial wallets verified](11_PERSISTENT_TRIAL_WALLETS.md) · Encrypted storage, switching, reopening, challenge signing and recovery into a second Linux profile verified.
 
 2026-12-16 · [UCSN trial wallet](10_UCSN_TRIAL_WALLET.md) · Local switching between two accounts and selection of their fixture keys verified. Final address format and cross-device recovery remain open.
 

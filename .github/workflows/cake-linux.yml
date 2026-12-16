@@ -1,12 +1,19 @@
 name: Cake Linux integration
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - integration/cake/keys/lib/**
+      - integration/cake/tool/prepare.py
+      - integration/cake/checks/**
   push:
     branches: [main]
     paths:
       - .github/workflows/cake-linux.yml
       - integration/cake/tool/linux-build.sh
       - integration/cake/checks/**
+      - integration/cake/keys/lib/**
+      - integration/cake/tool/prepare.py
       - integration/cake/tool/onboarding_log.py
       - integration/cake/test/transfer_flow.dart
 permissions:
