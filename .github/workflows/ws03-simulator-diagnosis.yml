@@ -58,6 +58,24 @@ jobs:
                       os.kill(pid, 0)
                   except ProcessLookupError:
                       diagnose(device, pid, app_id)
+                      import re
+                      retry_env = {**os.environ, "SIMCTL_CHILD_WS03_EXCHANGE": work}
+                      launch = subprocess.check_output([*sim, "launch", "--wait-for-debugger", device, app_id],
+                                                       text=True, env=retry_env)
+                      retry_pid = int(launch.strip().rsplit(":", 1)[1])
+                      args = ["xcrun", "lldb", "--batch", "-o", "process attach --pid " + str(retry_pid),
+                              "-o", "continue", "-o", "thread backtrace", "-o", "image list -b"]
+                      try:
+                          debug = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                                 text=True, timeout=90).stdout
+                      except subprocess.TimeoutExpired as exc:
+                          debug = exc.stdout or b""
+                          if isinstance(debug, bytes):
+                              debug = debug.decode(errors="replace")
+                      for line in debug.splitlines():
+                          if re.search(r"stop reason|frame #|dyld|Library not loaded|Reason:|Referenced from|symbol not found|exited with status|error:", line, re.I):
+                              print(line[:800], flush=True)
+                      print("Dart entry under debugger:", (pathlib.Path(work) / "steps").exists())
                       break
                   time.sleep(1)
               else:
