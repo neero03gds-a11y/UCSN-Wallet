@@ -22,7 +22,15 @@ The identifier and challenge signature are WS03 development formats. The network
 | iPhone 16 Pro simulator | Restored the Windows backup into an empty profile. Both wallets reproduced their original signatures for their respective challenges. Selected the first wallet, reopened the vault and exported a new encrypted backup. |
 | Fresh Windows runner | Restored the iOS backup with the first wallet selected. Both identifiers and both signatures matched the first Windows result. |
 
-The test used a public fixture passphrase. Full Cake UI testing on Windows and iOS and physical iPhone testing remain open.
+The test used a public fixture passphrase. Physical iPhone testing remains open.
+
+## Backup and recovery through the full Cake UI
+
+Windows completed the source export through the full Cake UI. Both trial wallets signed successfully, and the second stayed selected after reopening the vault. [Windows run](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49725103337/job/153177623663)
+
+The [UI trial](../../integration/cake/checks/full_ui/ws03_ui_test.dart) starts Cake’s main application and runs onboarding with a newly generated Solana key. From the dashboard it opens Settings and chooses the UCSN persistent trial wallets. The outgoing backup is the encrypted text displayed on screen. The receiving host enters that text in the recovery field.
+
+Three jobs pass the backup within one workflow run. The iPhone simulator selects the first wallet. The returning Windows trial checks that selection and compares both identifiers with the original Windows result. Each stage exercises both signature checks on screen, then closes and unlocks the vault again. The [workflow](../../.github/workflows/ws03-cake-ui.yml) generates fresh keys on each run.
 
 ## Reproduce
 

@@ -22,7 +22,15 @@ A helyi azonosító és a próbaaláírás WS03-fejlesztési formátum. A Coin �
 | iPhone 16 Pro szimulátor | A Windows-mentés üres profilba visszaállt. Mindkét tárca a saját próbaüzenetére az eredeti aláírást adta. Az első tárcára váltás és újranyitás után új titkosított mentés készült. |
 | Másik Windows-futtatógép | Az iOS-mentésből az első tárca nyílt meg aktívként. A két azonosító és mindkét aláírás egyezett az első Windows-futás eredményével. |
 
-A teszt nyilvános próbajelmondatot használt. A teljes Cake felületén végzett Windows- és iOS-próba, valamint a fizikai iPhone-os ellenőrzés még nyitott.
+A teszt nyilvános próbajelmondatot használt. A fizikai iPhone-os ellenőrzés még nyitott.
+
+## Mentés és visszaállítás a teljes Cake felületén
+
+A teljes Cake Windows-felületén a forrásmentés elkészült. Mindkét próbatárcával sikerült az aláírás, és az újranyitás után a második maradt kiválasztva. [Windows-próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49725103337/job/153177623663)
+
+A [felületi próba](../../integration/cake/checks/full_ui/ws03_ui_test.dart) elindítja a Cake főprogramját, majd egy erre az alkalomra létrehozott Solana-kulccsal végigmegy a Cake első beállításán. A főképernyőn megnyitja a Beállításokat, és az „UCSN • Tartós próbatárcák” menüpontot választja. A két UCSN-próbatárca mentése a képernyőn megjelenített titkosított szöveg. A fogadó gépen ez a szöveg kerül a visszaállító mezőbe.
+
+A három szakasz egy futáson belül adja át a mentést. Az iPhone-szimulátoron az első tárcára váltunk. A visszaúton a Windows-próba ellenőrzi ezt a választást és mindkét azonosítót az eredeti Windows-eredményhez képest. Mindhárom szakaszban külön lefut a képernyőn a két próbaaláírás és a tárcatár bezárás utáni feloldása. Az [ellenőrzés](../../.github/workflows/ws03-cake-ui.yml) új futásonként új kulcsokat használ.
 
 ## Megismétlés
 
