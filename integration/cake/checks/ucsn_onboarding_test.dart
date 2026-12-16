@@ -97,10 +97,12 @@ Future<void> createEmptyWallet(WidgetTester tester, WalletType type) async {
       .widget<SeedVerificationPage>(find.byType(SeedVerificationPage))
       .walletSeedViewModel;
   expect(challenge.verificationWordCount, 2);
-  expect(challenge.verificationIndices.isNotEmpty, isTrue);
+  expect(challenge.verificationIndices.toSet(), hasLength(2));
+  expect(challenge.isVerificationComplete, isFalse);
   debugPrint('WS02-E2E verification-page');
   await verification.verifyWalletSeeds();
   expect(challenge.isVerificationComplete, isTrue);
+  expect(challenge.currentStepIndex, 1);
   debugPrint('WS02-E2E verification-complete');
 }
 
@@ -111,6 +113,8 @@ void main() {
   ) async {
     final path = Platform.environment['CAKE_WALLET_DIR']!;
     final root = Directory(path);
+    expect(const bool.fromEnvironment('CI_BUILD'), isTrue);
+    expect(const bool.fromEnvironment('UCSN_LAB'), isTrue);
     expect(
       Platform.isLinux && root.isAbsolute && root.listSync().isEmpty,
       isTrue,
@@ -137,6 +141,7 @@ void main() {
         _ => throw StateError('Unexpected trial wallet type'),
       };
       await createEmptyWallet(tester, type);
+      await advanceFrames(tester);
       final dashboard = NewDashboardRobot(tester);
       final home = HomePageRobot(tester);
       await dashboard.isDisplayed();

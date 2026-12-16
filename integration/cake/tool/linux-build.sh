@@ -71,11 +71,17 @@ case "$1" in
       # v6.6.1 hardcodes zero challenges in debug, even in CI mode. Exercise
       # the two release challenges in this final disposable test build only.
       flags_file=lib/utils/feature_flag.dart
+      verification_file=lib/view_model/wallet_seed_view_model.dart
       echo "66ee1c42bb78a86e172cf18d18df57c03dd81e321a9403497b185c235c196042  $flags_file" | sha256sum -c
-      cp "$flags_file" "$profile/feature_flag.dart"
-      trap 'cp "$profile/feature_flag.dart" "$flags_file"; rm -rf -- "$profile"' EXIT
+      echo "e57829ad9284056ec12b705e5e2c289434a6d952966ad232adfaca0c8616986c  $verification_file" | sha256sum -c
+      cp "$flags_file" "$verification_file" "$profile/"
+      trap 'cp "$profile/feature_flag.dart" "$flags_file"; cp "$profile/wallet_seed_view_model.dart" "$verification_file"; rm -rf -- "$profile"' EXIT
       sed -i 's/verificationWordsCount = kDebugMode || kProfileMode ? 0 : 2;/verificationWordsCount = 2;/' "$flags_file"
       grep -q 'verificationWordsCount = 2;' "$flags_file"
+      # Flutter may return the default for a non-const environment lookup.
+      # Preserve Cake's CI_BUILD condition and evaluate it at compile time.
+      sed -i 's/bool isCI = bool.fromEnvironment(/const bool isCI = bool.fromEnvironment(/' "$verification_file"
+      grep -Fq "const bool isCI = bool.fromEnvironment('CI_BUILD', defaultValue: false);" "$verification_file"
       export CAKE_WALLET_DIR="$profile/wallet"
       mkdir -m 700 "$CAKE_WALLET_DIR"
       # The upstream launcher may include finder contents in test failures.
