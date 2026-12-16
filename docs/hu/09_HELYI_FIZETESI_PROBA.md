@@ -2,7 +2,7 @@
 
 2026-12-16 · [English](../en/09_LOCAL_PAYMENT_TRIAL.md) · [Döntés](01_OTLETJEGYZEK.md#w08-4) · [Sprint](05_SPRINTEK.md#ws02) · [Forráskód](../../integration/cake)
 
-**A két teszttárca közötti utalás helyi eredménye egyezik a [Coin referenciaesetével](https://github.com/neero03gds-a11y/UCSN-Coin/blob/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c/simulations/computational/system_lab/test_wallet_baseline.py).** A tárca külön futott. A Coin laborja maga ír alá, a Wallet helyi próbája nem készít aláírást és nem küld adatot. A fejlesztés így folytatható a hálózattal párhuzamosan.
+**A két teszttárca közötti utalás helyi eredménye egyezik a [Coin referenciaesetével](https://github.com/neero03gds-a11y/UCSN-Coin/blob/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c/simulations/computational/system_lab/test_wallet_baseline.py).** Az első próba hitelesítő kód nélkül számolta ki az utalást. A következő változat nyilvános mintakulccsal készít HMAC-kódot. [UCSN-próbatárca](10_UCSN_PROBATARCA.md).
 
 ## Mit lát a tesztelő?
 
@@ -20,10 +20,10 @@ A Coin-próbából a nyitó és záró összegeket, a 100 000 atomos átutalást
 ## Mi futott le?
 
 - **IMPLEMENTED** · A [fizetési modell](../../integration/cake/lib/ucsn_lab/payment.dart) egész atomokkal számol. A [Cake-illesztés](../../integration/cake/lib/ucsn_lab/cake_balance.dart) a [v6.6.1](https://github.com/cake-tech/cake_wallet/tree/aca188cc41874c86157f5bfa88364626188861b5) eredeti `Money` és `Balance` típusait használja. Az összeg nyolc tizedesjegyig adható meg. A tesztképernyő nem fér hozzá a felhasználó tárcájához.
-- **VERIFIED helyben** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 modellteszt](../../integration/cake/test/payment_test.dart) és [5 felületi teszt](../../integration/cake/test/lab_page_test.dart) sikeres, a [GitHub gépén](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167904) megismételve. A Flutter statikus elemzője nem jelzett hibát. A tesztek lefedik a 64 bites előjeles határt, a 180 milliárdos referenciaértéket, a díj kerekítését, a fedezethiányt, a tárcaváltást, a többszörös jóváhagyást és az eltérő sorrendű eseményeket. A [közös fizetési próba](../../integration/cake/test/transfer_flow.dart) 360 × 740, 480 × 800 és 800 × 600 méretben ellenőrzi a visszalépést és az újbóli megnyitást is.
-- **Forrásellenőrzés** · 14 forrásfájl azonosítóját összevetettük a Cake Git-fájával. A [helyi előkészítés](../../integration/cake/tool/prepare.py) SHA-256-tal ellenőrzi őket, és a teszthez 11 eredeti Dart-fájlt másol át a licenccel. A szűkített csomag az intl 0.20.2 és a collection 1.19.1 csomagtári kiadását használja. A teljes Cake Git-függőségei külön ellenőrzést igényelnek.
+- **VERIFIED az első változaton** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 modellteszt](../../integration/cake/test/payment_test.dart) és [5 felületi teszt](../../integration/cake/test/lab_page_test.dart) sikeres, a [GitHub gépén](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167904) megismételve. A Flutter statikus elemzője nem jelzett hibát. A tesztek lefedik a 64 bites előjeles határt, a 180 milliárdos referenciaértéket, a díj kerekítését, a fedezethiányt, a tárcaváltást, a többszörös jóváhagyást és az eltérő sorrendű eseményeket. A [közös fizetési próba](../../integration/cake/test/transfer_flow.dart) 360 × 740, 480 × 800 és 800 × 600 méretben ellenőrzi a visszalépést és az újbóli megnyitást is.
+- **Forrásellenőrzés** · 15 forrásfájl azonosítóját összevetettük a Cake Git-fájával. A [helyi előkészítés](../../integration/cake/tool/prepare.py) SHA-256-tal ellenőrzi őket, és a teszthez 11 eredeti Dart-fájlt másol át a licenccel. A szűkített csomag az intl 0.20.2, a crypto 3.0.7 és a collection 1.19.1 csomagtári kiadását használja. A teljes Cake Git-függőségei külön ellenőrzést igényelnek.
 - **[Teljes Linux-fordítás sikerült](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49638657002)** · Az eredeti Cake Wallet 6.6.1 kiadási változatából és az UCSN-menüs fejlesztői változatból is elkészült a `cake_wallet` futtatható fájl. A GitHub gépe a korábban helyben elakadt `zkool2` függőséget is letöltötte. A teljes futás 31 perc 26 másodpercig tartott. A CI csak a fordítást ellenőrizte, a teljes alkalmazás csomagjait nem őrizte meg.
-- **Saját kód a próbához** · Az átmeneti Cake-másolatban három új Dart-fájl összesen 408 sor, a beállítások oldalán további 4 sor. A helyi tesztek és közös segédfájljaik 278 sort, a Cake saját környezetében futó próbák további 333 sort tesznek ki. A fizikai sorszám az üres sorokat is tartalmazza. A fordítási segédprogramok és a külön előnézet nincsenek benne.
+- **Jelenlegi próbakód** · A Cake másolatában négy új Dart-fájl összesen 507 sor. A beállításokhoz 4 sor, az új tárcák listájához 5 sor került. A helyi tesztek és közös segédfájljaik 388 sort, a Cake saját környezetében futó próbák 342 sort tesznek ki. A fizikai sorszám az üres sorokat is tartalmazza. A fordítás, az önálló előnézet és az offline Coin-ellenőrzés segédprogramjai külön szerepelnek.
 - **[Beállítások és alkalmazáson belüli próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167910)** · A kapcsoló nélküli és az engedélyezett menüt külön ellenőriztük. A natív Linux-alkalmazásban az engedélyezett menüből sikerült a próbautalás.
 
 <a id="linux"></a>
@@ -31,7 +31,7 @@ A Coin-próbából a nyitó és záró összegeket, a 100 000 atomos átutalást
 
 **[Sikeres ablakpróba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49639448669)** · 2026-12-15. A GitHub Ubuntu 24.04 gépén mind a 10 teszt sikerült. A Linux x64 csomag lefordult, és az alkalmazás ablaka megjelent a virtuális kijelzőn. A külön, helyben fordított csomagon kicsomagolás után ellenőriztük a fájlokat és a dinamikus függőségeket.
 
-Az [önálló előnézet](../../.github/workflows/cake-preview.yml) a fizetési képernyőt egy ideiglenes Flutter-alkalmazásban futtatja. Ugyanazt a három Dart-fájlt használja, mint a Cake menüjébe illesztett változat. Az előnézetben nincs kulcskezelés, hálózati kapcsolat vagy tartós tárolás. A kibővített tesztcsomag 8 modelltesztet és 5 felületi tesztet tartalmaz. Az ablakpróba külön azt vizsgálja, hogy a folyamat megjelenítette-e az első képkockát, és két másodperc múlva is fut-e.
+Az [önálló előnézet](../../.github/workflows/cake-preview.yml) a fizetési képernyőt egy ideiglenes Flutter-alkalmazásban futtatja. Ugyanazt a négy Dart-fájlt használja, mint a Cake menüjébe illesztett változat. Az előnézetben nincs kulcskezelés, hálózati kapcsolat vagy tartós tárolás. A kibővített tesztcsomag 8 modelltesztet, 6 felületi tesztet és 6 kérelemtesztet tartalmaz. Az ablakpróba külön azt vizsgálja, hogy a folyamat megjelenítette-e az első képkockát, és két másodperc múlva is fut-e.
 
 A [teljes fordítás](../../.github/workflows/cake-linux.yml) külön GitHub Actions feladat. A [segédprogram](../../integration/cake/tool/linux-build.sh) a Cake v6.6.1 natív függőségeit a Cake saját csomagjából veszi át. A `linux-deps-amd64-final-c15939-f2a85d` csomagot SHA-256 azonosító rögzíti. A CI tesztértékekkel generálja a konfigurációt. Először az eredeti Cake kiadási változatát fordítja, majd siker esetén a tesztmenüvel kiegészített fejlesztői változatot. A beillesztett képernyő ellenőrzése a fordítást követi. A feladat egyik csomagot sem publikálja.
 
@@ -66,6 +66,7 @@ A [Cake ellenőrző kódja](https://github.com/cake-tech/cake_wallet/blob/aca188
 
 A [futtató](../../integration/cake/tool/linux-build.sh) a két módosítást kizárólag az ideiglenes Cake-példányon végzi. A forrásfájlokat előtte ellenőrzi, kilépéskor visszaállítja, a külön profilt törli. A [naplószűrő](../../integration/cake/tool/onboarding_log.py) csak előre megadott ellenőrzési pontokat, hibakategóriákat és forráshelyeket enged át. A Cake saját hálózati szolgáltatásai elindulhatnak. Az UCSN-próba helyi tesztadatokat használ. A tárca visszaállítása, az UCSN-kulcskezelés, az aláírás és a Coin-kapcsolat külön ellenőrzést igényel.
 
+<a id="setup"></a>
 ## Megismétlés tiszta munkakönyvtárból
 
 Python 3.10+, Git és a fenti Flutter SDK szükséges. A parancsok a Wallet tároló gyökeréből indulnak. A letöltött függőségek helyi gyorsítótárával a `flutter pub get` parancsnál az `--offline` kapcsoló is használható.
@@ -86,13 +87,13 @@ bash tool/preview-linux.sh "$PWD/.cake/preview"
 .cake/preview/build/linux/x64/release/bundle/ucsn_cake_lab
 ```
 
-A következő opcionális lépés külön forrásmásolatot készít a Cake menüjének ellenőrzéséhez. A célmappa legyen új. Az előkészítő elutasítja a forrást, ha a 14 ellenőrzött fájl bármelyike eltér.
+A következő opcionális lépés külön forrásmásolatot készít a Cake menüjének ellenőrzéséhez. A célmappa legyen új. Az előkészítő elutasítja a forrást, ha a 15 ellenőrzött fájl bármelyike eltér.
 
 ```bash
 python3 tool/prepare.py .cake/source --stage .cake/debug-cake
 ```
 
-A másolatban egyetlen meglévő fájl változik, a `lib/new-ui/pages/settings_page.dart`. Három új Dart-fájl kerül a `lib/ucsn_lab` könyvtárba. A teljes Cake előkészítése után a másolat gyökerében a `flutter run --debug --dart-define=UCSN_LAB=true` engedélyezi a Beállítások új elemét. Éles tárca, valódi kulcs és hálózati pénzmozgás nem része a próbának.
+A másolatban két meglévő fájl változik, a `lib/new-ui/pages/settings_page.dart` és a `lib/src/screens/new_wallet/new_wallet_type_page.dart`. Négy új Dart-fájl kerül a `lib/ucsn_lab` könyvtárba. A teljes Cake előkészítése után a másolat gyökerében a `flutter run --debug --dart-define=UCSN_LAB=true` engedélyezi a két belépési pontot. [UCSN-próbatárca](10_UCSN_PROBATARCA.md).
 
 ## A közös teszt feltételei
 

@@ -2,7 +2,7 @@
 
 2026-12-16 · [Magyar](../hu/09_HELYI_FIZETESI_PROBA.md) · [Decision](01_IDEA_REGISTER.md#w08-4) · [Sprint](05_SPRINTS.md#ws02) · [Source code](../../integration/cake)
 
-**The local two-wallet transfer matches the [Coin reference case](https://github.com/neero03gds-a11y/UCSN-Coin/blob/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c/simulations/computational/system_lab/test_wallet_baseline.py).** Wallet ran independently. The Coin lab signs its own payment. This Wallet trial neither signs nor transmits anything. Wallet development can therefore proceed alongside the network.
+**The local two-wallet transfer matches the [Coin reference case](https://github.com/neero03gds-a11y/UCSN-Coin/blob/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c/simulations/computational/system_lab/test_wallet_baseline.py).** The first trial calculated the payment without authentication. The next revision uses a public fixture key for HMAC. [UCSN trial wallet](10_UCSN_TRIAL_WALLET.md).
 
 ## What the tester sees
 
@@ -20,10 +20,10 @@ Opening and closing balances, the 100,000-atom transfer, the 500-atom commission
 ## Evidence
 
 - **IMPLEMENTED** · The [payment model](../../integration/cake/lib/ucsn_lab/payment.dart) uses integer atoms. The [Cake bridge](../../integration/cake/lib/ucsn_lab/cake_balance.dart) uses the original [v6.6.1](https://github.com/cake-tech/cake_wallet/tree/aca188cc41874c86157f5bfa88364626188861b5) `Money` and `Balance` types. Input supports up to eight decimal places. The test screen has no access to the user's wallet.
-- **VERIFIED locally** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 model tests](../../integration/cake/test/payment_test.dart) and [5 widget tests](../../integration/cake/test/lab_page_test.dart) passed and were repeated on a [GitHub runner](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167904). Flutter analysis found no issues. Checks cover the signed 64-bit boundary, 180 billion reference, rounding, insufficient funds, switching, duplicate approval and out-of-order events. The [shared payment check](../../integration/cake/test/transfer_flow.dart) covers back navigation and reopening at 360 × 740, 480 × 800 and 800 × 600.
-- **Source check** · Compared 14 source file IDs against the Cake Git tree. [Preparation](../../integration/cake/tool/prepare.py) checks their SHA-256 digests and copies 11 unmodified Dart files with the license for testing. The reduced package uses hosted intl 0.20.2 and collection 1.19.1. The full Cake Git dependency graph remains to be verified.
+- **VERIFIED on the first revision** · Flutter 3.41.9, Dart 3.11.5, Linux x64. [8 model tests](../../integration/cake/test/payment_test.dart) and [5 widget tests](../../integration/cake/test/lab_page_test.dart) passed and were repeated on a [GitHub runner](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167904). Flutter analysis found no issues. Checks cover the signed 64-bit boundary, 180 billion reference, rounding, insufficient funds, switching, duplicate approval and out-of-order events. The [shared payment check](../../integration/cake/test/transfer_flow.dart) covers back navigation and reopening at 360 × 740, 480 × 800 and 800 × 600.
+- **Source check** · Compared 15 source file IDs against the Cake Git tree. [Preparation](../../integration/cake/tool/prepare.py) checks their SHA-256 digests and copies 11 unmodified Dart files with the license for testing. The reduced package uses hosted intl 0.20.2, crypto 3.0.7 and collection 1.19.1. The full Cake Git dependency graph remains to be verified.
 - **[Full Linux build passed](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49638657002)** · Both original Cake Wallet 6.6.1 in release mode and the debug build with the UCSN menu produced a `cake_wallet` executable. GitHub fetched the `zkool2` dependency that previously blocked local preparation. The run took 31 minutes and 26 seconds. CI checked the builds without retaining full application bundles.
-- **Custom trial code** · Three new Dart files total 408 lines in the temporary Cake copy, plus four lines on the settings page. Local tests and their shared helper account for 278 lines, with another 333 lines for checks inside Cake. Physical line counts include blank lines and exclude build helpers and the standalone host.
+- **Current trial code** · Four new Dart files total 507 lines in the temporary Cake copy. Settings adds four lines and the wallet picker adds five. Local tests and their shared helper account for 388 lines, with another 342 for checks inside Cake. Physical line counts include blank lines and exclude build helpers, the standalone host and offline Coin tools.
 - **[Settings and in-app checks](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49666167910)** · The default and enabled states were checked separately. The enabled menu completed the local transfer in the native Linux app.
 
 <a id="linux"></a>
@@ -31,7 +31,7 @@ Opening and closing balances, the 100,000-atom transfer, the 500-atom commission
 
 **[Window check passed](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49639448669)** · 2026-12-15. All ten tests passed on GitHub’s Ubuntu 24.04 runner. The Linux x64 build produced an executable that opened a window on the virtual display. The separately compiled local bundle passed file integrity and dynamic dependency checks after extraction.
 
-The [standalone preview](../../.github/workflows/cake-preview.yml) runs the payment screen inside a temporary Flutter host. It shares all three Dart files with the staged Cake menu. The preview has no key management, network connection or persistent storage. The expanded suite includes eight model and five widget tests. A separate window check waits for the first visible frame and verifies that the process is still alive two seconds later.
+The [standalone preview](../../.github/workflows/cake-preview.yml) runs the payment screen inside a temporary Flutter host. It shares all four Dart files with the staged Cake menu. The preview has no key management, network connection or persistent storage. The expanded suite includes eight model, six widget and six request tests. A separate window check waits for the first visible frame and verifies that the process is still alive two seconds later.
 
 The [full build](../../.github/workflows/cake-linux.yml) runs separately on GitHub Actions. Its [helper](../../integration/cake/tool/linux-build.sh) extracts the native dependencies for Cake v6.6.1 from Cake’s own `linux-deps-amd64-final-c15939-f2a85d` image pinned by SHA-256 digest. The runner generates placeholder configuration, builds the original Cake release and proceeds to a debug build with the test menu on success. The embedded screen checks follow compilation. Neither build is published.
 
@@ -66,6 +66,7 @@ From the dashboard we opened Settings, checked the new wallet name and completed
 
 The [runner](../../integration/cake/tool/linux-build.sh) applies both changes only to the disposable Cake copy. It verifies the two source files before changing them, restores them on exit and removes the separate profile. The [log filter](../../integration/cake/tool/onboarding_log.py) passes only predefined milestones, diagnostic categories and source locations. Cake may start its own network services. The UCSN trial uses local fixtures. Wallet restoration, UCSN key management, signing and Coin connectivity require separate checks.
 
+<a id="setup"></a>
 ## Reproduce from a clean workspace
 
 Use Python 3.10+, Git and the Flutter SDK above. Start in the Wallet repository root. With cached dependencies, `flutter pub get` also accepts `--offline`.
@@ -86,13 +87,13 @@ bash tool/preview-linux.sh "$PWD/.cake/preview"
 .cake/preview/build/linux/x64/release/bundle/ucsn_cake_lab
 ```
 
-The optional next step makes a separate source copy for testing the Cake menu. Use a new destination. Preparation rejects changes in any of the 14 checked files.
+The optional next step makes a separate source copy for testing the Cake menu. Use a new destination. Preparation rejects changes in any of the 15 checked files.
 
 ```bash
 python3 tool/prepare.py .cake/source --stage .cake/debug-cake
 ```
 
-Only `lib/new-ui/pages/settings_page.dart` changes in the copy, with three new Dart files under `lib/ucsn_lab`. After the full Cake build preparation, use `flutter run --debug --dart-define=UCSN_LAB=true` from the copy to enable the Settings tile. Live wallets, real keys and network transfers are outside this trial.
+The staged copy changes `lib/new-ui/pages/settings_page.dart` and `lib/src/screens/new_wallet/new_wallet_type_page.dart`, adding four Dart files under `lib/ucsn_lab`. After full Cake preparation, run `flutter run --debug --dart-define=UCSN_LAB=true` in the copy to enable both entry points. [UCSN trial wallet](10_UCSN_TRIAL_WALLET.md).
 
 ## Joint trial requirements
 

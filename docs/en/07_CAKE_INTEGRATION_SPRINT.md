@@ -10,6 +10,8 @@
 
 2026-12-16 · **VERIFIED** · [First launch with a new Cake wallet](09_LOCAL_PAYMENT_TRIAL.md#onboarding) · On Linux, both newly created Solana and Nano wallets completed the local transfer from the dashboard and returned. The joint network trial is pending.
 
+2026-12-16 · **VERIFIED** · [UCSN trial wallet](10_UCSN_TRIAL_WALLET.md) · The offline harness covers Wallet request creation through verification of three Coin replicas’ results. Public fixture keys cannot establish ownership.
+
 ## What comes first?
 
 1. **[WS02](05_SPRINTS.md#ws02) · Compatibility.** Pin the Cake source, review dependencies and licenses. Identify what can stay unchanged, what needs extending and what UCSN needs to add. The revision examined in [W-R001](04_MULTIPLATFORM_WALLET_BASE_ASSESSMENT.md) is [Cake Wallet 86d9eb9](https://github.com/cake-tech/cake_wallet/tree/86d9eb9003eecd3336e45f83207d7dd30162031e). The release revision remains open.

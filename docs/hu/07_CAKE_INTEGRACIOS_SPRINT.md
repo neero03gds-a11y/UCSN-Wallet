@@ -10,6 +10,8 @@
 
 2026-12-16 · **VERIFIED** · [Első indítás új Cake-tárcával](09_HELYI_FIZETESI_PROBA.md#onboarding) · Linuxon a Solana- és a Nano-tárca létrehozása után a főképernyőről is sikerült a helyi utalás és a visszatérés. A közös hálózati próba még hátravan.
 
+2026-12-16 · **VERIFIED** · [UCSN-próbatárca](10_UCSN_PROBATARCA.md) · A tesztprogram a tárcán előállított kérelemtől a három Coin-replika igazolásainak visszaellenőrzéséig fut. A nyilvános tesztkulcsok nem igazolnak tulajdonjogot.
+
 ## Mit kell először elkészíteni?
 
 1. **[WS02](05_SPRINTEK.md#ws02) · Illeszthetőség.** Rögzítsük a Cake forrásverzióját, mérjük fel a függőségeket és a licenceket. Határozzuk meg, mely részek maradhatnak változatlanok, hol kell bővítés, és mit kell az UCSN-hez megírni. A [W-R001](04_TOEBBPLATFORMOS_TARCAALAP_VIZSGALAT.md) vizsgálati alapja a [Cake Wallet 86d9eb9](https://github.com/cake-tech/cake_wallet/tree/86d9eb9003eecd3336e45f83207d7dd30162031e). A kiadási verzió még nyitott.
