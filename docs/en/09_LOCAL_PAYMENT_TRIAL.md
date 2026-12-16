@@ -58,7 +58,9 @@ The [first run](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/4966
 |---|---|
 | [First](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49675885293) and [second](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49680943019) Solana runs | Both reached the recovery reminder. Neither confirmed the first checkbox. |
 | [Solana and Nano with NetworkManager installed](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49685394149) | Both passed all three checkboxes, showed the words and reached the verification page. The assertion on the number of challenges failed. |
-| [Revised test](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49690835956) | The test requires two distinct word positions and acceptance of both answers. |
+| [Revised test](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49690835956) | **VERIFIED** · Both Solana and Nano passed all 15 checkpoints, including verification of two distinct word positions. |
+
+From the dashboard we opened Settings, checked the new wallet name and completed the local transfer in the UCSN menu. Simulated balances were 0.89899500 UCSN for A and 0.90100000 UCSN for B, with a 0.00000500 UCSN fee. Reopening the trial reset the fixtures. In each run, the same Cake wallet remained active with zero balance on return to the dashboard. The 13 local tests and three previous Cake checks also passed.
 
 [Cake’s verification code](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/lib/view_model/wallet_seed_view_model.dart#L60-L90) checks both the configured word count and the `CI_BUILD` flag. Debug builds ask for zero words by default. In an isolated Flutter test with the two release challenges and the flag enabled, a runtime lookup produced 0 challenges and a compile-time lookup produced 2. With the flag disabled both returned 0. The [fix](https://github.com/neero03gds-a11y/UCSN-Wallet/commit/12d2a399604a975bc29b2af406e4cd5e435ee8b6) reads the flag at compile time.
 

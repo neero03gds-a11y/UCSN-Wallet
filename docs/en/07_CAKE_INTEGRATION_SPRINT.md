@@ -6,7 +6,9 @@
 
 **The goal is a single UCSN wallet built on Cake Wallet.** All ten features belong in the same application. As soon as the base version is ready, the next step is a joint trial in the UCSN-Coin test environment. External testing follows later in WS10.
 
-2026-12-15 · W08.3 · **ACCEPTED** feature scope and sequence by project owner decision. **PROPOSED** implementation and acceptance checks. [First local payment trial](09_LOCAL_PAYMENT_TRIAL.md) · Local development started. [Linux x64 checks](09_LOCAL_PAYMENT_TRIAL.md#linux) · Both full app builds passed. The embedded menu and local transfer worked with fixture data in the running Cake app. The joint network trial is pending. [First launch with a new Cake wallet](09_LOCAL_PAYMENT_TRIAL.md#onboarding) · 2026-12-16.
+2026-12-15 · W08.3 · **ACCEPTED** feature scope and sequence by project owner decision. **PROPOSED** implementation and acceptance checks. [First local payment trial](09_LOCAL_PAYMENT_TRIAL.md) · Local development started. [Linux x64 checks](09_LOCAL_PAYMENT_TRIAL.md#linux) · Both full app builds passed. The embedded menu and local transfer worked with fixture data in the running Cake app.
+
+2026-12-16 · **VERIFIED** · [First launch with a new Cake wallet](09_LOCAL_PAYMENT_TRIAL.md#onboarding) · On Linux, both newly created Solana and Nano wallets completed the local transfer from the dashboard and returned. The joint network trial is pending.
 
 ## What comes first?
 

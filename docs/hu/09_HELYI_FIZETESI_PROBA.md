@@ -58,7 +58,9 @@ Az [első futás](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49
 |---|---|
 | [Első](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49675885293) és [második](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49680943019) Solana-futás | Megjelent a helyreállítási tájékoztató. Az első jelölőnégyzet beállítását még nem sikerült igazolni. |
 | [Solana és Nano, telepített NetworkManagerrel](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49685394149) | Mindkét esetben sikerült bejelölni mindhárom négyzetet, megjeleníteni a szavakat és megnyitni az ellenőrző oldalt. A teszt a visszakérdezett szavak számánál állt meg. |
-| [Javított teszt](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49690835956) | A teszt két különböző szópozíciót és mindkét válasz elfogadását követeli meg. |
+| [Javított teszt](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49690835956) | **VERIFIED** · A Solana- és a Nano-tárca is teljesítette mind a 15 ellenőrzési pontot, köztük két külön szópozíció ellenőrzését. |
+
+A főképernyőről megnyitottuk a Beállításokat, ellenőriztük az új tárca nevét, majd az UCSN-menüben végrehajtottuk a helyi próbautalást. A szimulált A egyenlege 0,89899500 UCSN, B egyenlege 0,90100000 UCSN, a jutalék 0,00000500 UCSN volt. A próba újranyitása visszaállította a kezdőértékeket. A főképernyőre visszatérve mindkét futásban ugyanaz a Cake-tárca maradt aktív, nulla egyenleggel. A 13 helyi teszt és a három korábbi Cake-ellenőrzés is sikerült.
 
 A [Cake ellenőrző kódja](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/lib/view_model/wallet_seed_view_model.dart#L60-L90) a beállított szószám mellett a `CI_BUILD` kapcsolót is figyeli. A fejlesztői változat alapból nulla szót kér vissza. Külön Flutter-próbában a kiadási változat két kérdésével és bekapcsolt kapcsolóval a futás közbeni kiolvasás 0, a fordításkori kiolvasás 2 kérdést adott. Kikapcsolva mindkettő 0-t adott. A [javítás](https://github.com/neero03gds-a11y/UCSN-Wallet/commit/12d2a399604a975bc29b2af406e4cd5e435ee8b6) ezért fordításkor olvassa a kapcsolót.
 
