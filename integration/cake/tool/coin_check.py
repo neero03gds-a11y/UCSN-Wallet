@@ -2,9 +2,12 @@
 
 Usage from integration/cake:
   dart tool/lab_packets.dart | python3 -B tool/coin_check.py /path/to/coin
-Only deterministic public test data. No node, socket, private key or ledger write.
+Only deterministic public test data. Replica stores live in a temporary directory.
 """
+from collections import deque
+from contextlib import ExitStack
 import json
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import sys
 from itertools import product
@@ -15,7 +18,71 @@ def check(condition, message):
         raise ValueError(message)
 
 
+def snapshot(states):
+    rows = []
+    for i in (0, 1):
+        state = states[i]
+        held = sum(sum(parts) for parts in state["holds"].values())
+        rows.append([str(state["balance"] - held), str(held), str(state["balance"])])
+    return rows
+
+
+def settle(runtime, packet, balances, held, final):
+    # Feed the already ordered single request to three original Coin actors.
+    # This fixture provides the order and FIFO delivery, not a network consensus.
+    from execution import Local, MEMBERS
+    from h3_l2_canonical import request_ref
+
+    r = packet["request"]
+    ref = request_ref(r)
+    previous = None
+    with TemporaryDirectory() as directory:
+        for phase in ("hold", "debit", "credit", "replay"):
+            with ExitStack() as stack:
+                nodes = {}
+                for n in MEMBERS:
+                    node = nodes[n] = Local(n, Path(directory), runtime, balances)
+                    stack.callback(node.close)
+                    if previous is not None:
+                        check(node.states() == previous, "durable state changed after reopening")
+                    if phase in ("hold", "replay"):
+                        check(node.v.insert_request(packet) == ref, "wrong request reference")
+                    # Resume debit and credit from the stored witness without re-signing.
+                    check(node.v.request(ref) == r, "missing persisted request")
+                    node.order = [ref]
+                    plan = node.planned()
+                    if phase == "replay":
+                        check(plan is None, "duplicate request restarted a transfer")
+                    else:
+                        check(plan and plan[1]["kind"] == phase, "wrong settlement order")
+
+                queue = deque(m for actor in nodes.values() for m in actor.tick())
+                for _ in range(1000):
+                    if not queue:
+                        break
+                    message = queue.popleft()
+                    queue.extend(nodes[message["dst"]].receive(message))
+                check(not queue and all(not n.inbox for n in nodes.values()), "unsettled messages")
+                states = nodes[MEMBERS[0]].states()
+                check(all(n.states() == states for n in nodes.values()), "replica disagreement")
+                source, recipient = states[r["source"]], states[r["destination"]]
+                if phase == "hold":
+                    check(snapshot(states) == held, "Wallet and Coin hold balances differ")
+                    check(not recipient["credits"], "early credit")
+                elif phase == "debit":
+                    check(not source["holds"] and not recipient["credits"], "invalid debit")
+                    check(source["terminal"] == {str(r["tx"]): "debit"}, "missing debit")
+                else:
+                    check(snapshot(states) == final, "Wallet and Coin final balances differ")
+                    check(source["fee"] == r["fee"], "fee mismatch")
+                    check(recipient["credits"] == {str(r["tx"]): r["amount"]}, "missing credit")
+                    if phase == "replay":
+                        check(states == previous, "replay changed balances or history")
+                previous = states
+
+
 def main(root, lines):
+    check(__debug__, "Coin checks require Python assertions")
     sys.path.insert(0, str(root / "simulations/computational/system_lab"))
     from model import EconomyState, HERE
     from execution import Runtime
@@ -30,7 +97,9 @@ def main(root, lines):
     cases = set(product(VARIANTS, (0, 1), ((100000, 50), (100, 25), (100, 50))))
     total = rejected = 0
     for line in lines:
-        variant, genesis, packet = json.loads(line)
+        variant, genesis, raw, held, final = json.loads(line)
+        packet = json.loads(raw)
+        check(raw.encode() == encode(packet), "non-canonical Wallet bytes")
         domain = networks[variant]
         check(genesis == domain["genesis"], "different bootstrap")
         r = packet["request"]
@@ -44,6 +113,7 @@ def main(root, lines):
             check(runtime(packet) == expected, "Coin rejected Wallet request")
             check(request_proof(runtime.owners[sender], expected).encode() == encode(packet),
                   "non-matching canonical request or tag")
+            settle(runtime, packet, economy.balances()[:2], held, final)
             total += 1
             for field in expected:
                 changed = dict(expected)
@@ -67,6 +137,7 @@ def main(root, lines):
                 check(runtime(packet) is None, "foreign domain accepted")
                 rejected += 1
     check(not cases, "incomplete fixture set")
+    print(f"Settled {total} cases on three local replicas with reopen and replay")
     print(f"Coin lab verified {total} Wallet requests and rejected {rejected} altered cases")
 
 
