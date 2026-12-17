@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - {target: windows-x64, folder: Windows, build: '49906859504', smoke: '49921499033'}
-          - {target: macos-arm64, folder: macOS, build: '49926481465', smoke: '49927902831'}
+          - {target: macos-arm64, folder: macOS, build: '49937796840', smoke: '49937856513'}
           - {target: ios-simulator-arm64, folder: IOS, build: '49926481465', smoke: '49927902831'}
     env:
       TARGET: ${{ matrix.target }}
@@ -32,6 +32,8 @@ jobs:
             const build = ${{ matrix.build }};
             const smoke = ${{ matrix.smoke }};
             const target = process.env.TARGET;
+            const requested = context.payload.head_commit?.message?.match(/^catalog\(([^)]+)\):/);
+            if (requested && requested[1] !== target) return;
             const source = (await github.rest.actions.getWorkflowRun({...context.repo, run_id: build})).data;
             if (source.head_branch !== 'ws03/cake-native-trial-packages' || !source.path.endsWith('/ws03-packages.yml'))
               throw new Error('Unexpected package source.');
