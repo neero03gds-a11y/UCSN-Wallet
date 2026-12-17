@@ -5,10 +5,39 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ucsn_ws03_lab/ucsn_lab/ws03/key_page.dart';
+import 'package:ucsn_ws03_lab/ucsn_lab/ws03/send_panel.dart';
 import 'package:ucsn_ws03_lab/ucsn_lab/ws03/s05.dart';
 import 'package:ucsn_ws03_lab/ucsn_lab/ws03/vault.dart';
 
 void main() {
+  test('UCSN input preserves individual atoms and rejects inexact amounts', () {
+    for (final (amount, atoms) in [
+      ('0,00000001', 1),
+      ('0.01', 1000000),
+      ('1', 100000000),
+      ('92233720368.54775807', 9223372036854775807),
+    ]) {
+      expect(TransferUnit.ucsn.parse(amount), atoms);
+      for (final hu in [true, false]) {
+        expect(
+          TransferUnit.ucsn.parse(TransferUnit.ucsn.format(atoms, hu)),
+          atoms,
+        );
+      }
+    }
+    for (final input in [
+      '0',
+      '-1',
+      '1e2',
+      '1.2,3',
+      '0.000000001',
+      '92233720368.54775808',
+    ]) {
+      expect(() => TransferUnit.ucsn.parse(input), throwsFormatException);
+    }
+    expect(() => TransferUnit.atoms.parse('1.5'), throwsFormatException);
+    expect(() => TransferUnit.atoms.parse('0x10'), throwsFormatException);
+  });
   testWidgets(
     'review, sign and read a network receipt from the unlocked WS03 screen',
     (tester) async {
@@ -85,6 +114,18 @@ void main() {
       await tester.enterText(fields.at(0), jsonEncode(profile));
       await tester.enterText(fields.at(1), payee);
       await tester.enterText(fields.at(2), '1000000');
+      await press('UCSN');
+      expect(
+        tester.widget<TextField>(fields.at(2)).controller!.text,
+        '0.01000000',
+      );
+      await press('atoms');
+      expect(
+        tester.widget<TextField>(fields.at(2)).controller!.text,
+        '1000000',
+      );
+      await press('UCSN');
+      await tester.enterText(fields.at(2), '0,01000000');
       tester.testTextInput.hide();
       await tester.pumpAndSettle();
       await press('Utalás ellenőrzése');
@@ -95,6 +136,11 @@ void main() {
         ),
       );
       expect(review.data, contains(payee));
+      expect(
+        find.textContaining('Total to pay: 0.01005005 UCSN'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Debited from sender:'), findsNothing);
       for (final item in [
         'Amount: 1000000 atoms',
         'Community commission (0.5%): 5000 atoms',
@@ -141,6 +187,15 @@ void main() {
           await press('Nyugta lekérése');
       }
       await waitFor('Végleges nyugta');
+      expect(
+        find.text(
+          'Credited to recipient: 0.01000000 UCSN\n'
+          'Community commission: 0.00005000 UCSN\n'
+          'Operating fee: 0.00000005 UCSN\n'
+          'Debited from sender: 0.01005005 UCSN',
+        ),
+        findsOneWidget,
+      );
       expect(
         find.textContaining(
           (jsonDecode(lines.current) as Json)['block'] as String,

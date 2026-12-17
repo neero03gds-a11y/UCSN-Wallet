@@ -41,7 +41,9 @@ The revised implementation passed 48 distinct node, economic and integration tes
 
 The payment preview shows the recipient amount, community commission, operating fee and total sender debit. For a WS06 sender the wallet checks finalized participation evidence for the sender’s own address. The proof and payment quote must refer to the same network, next height and previous finalized checkpoint. Before signing the wallet checks again. A changed quote requires a new preview and approval. Resubmission of a previously signed order and verification of its receipt use the original terms.
 
-**Node integration.** For an exited sender `wallet-quote` must return `bps=0`, `commission=0` and `debit=amount+ops`. The node must enforce the same rule on acceptance and replay and report the settled amounts in the receipt. The S05 revision checked (`e3c411a`) quoted 50 basis points for every sender. The wallet rejects such a quote after exit. Wallet tests use real exit and re-entry certificates and a separate zero-rate quote fixture.
+Enter the transfer amount in atoms (the default) or in UCSN with up to eight decimal places. UCSN input accepts a decimal point or comma. Switching units preserves the value. The wallet rejects amounts smaller than one atom. When entering UCSN, the preview also shows the recipient amount and total debit in UCSN before signing.
+
+The final receipt displays the recipient credit, community commission, operating fee and sender debit from the node response to eight decimal places. The wallet checks all four amounts against the signed order. After Anna left community participation, she sent Béla 0.01000000 UCSN for a total debit of 0.01000005 UCSN. Béla remained active and sent back 0.00250000 UCSN with a 0.00001250 UCSN commission and a 0.00000005 UCSN operating fee. Both final receipts and balance changes matched the previews in a wallet screen test on a local S05 network. [Wallet–S05 round-trip test](https://github.com/neero03gds-a11y/UCSN-Coin/blob/820cb27be1fa7c35fee24db6ce69f5d09de79cf7/simulations/computational/system_lab/s05_exit_roundtrip_test.dart)
 
 For older development networks without participation, include the genesis-bound `binding` list in the connection profile. The wallet checks its digest against the network ID. Replace an old four-field connection profile with the expanded profile printed by the test network fixture for new transfers. Previously signed orders still support receipt lookup with the old profile.
 
@@ -55,14 +57,14 @@ On 17 December 2026 all 26 node tests and 13 Flutter tests passed with the [wall
 
 Use the same configuration on all three voters and the reader. For the priced network set `"settlement": "network-v2", "community": "ws06-v2", "profile_rates": [[1,17],[5,23]]` in the `payments` object. Each pair specifies the activation height and atoms per 1024 bytes. The values 17 and 23 are test inputs. The earlier fee-free `ws06-v1` network retains its original identity and journal. Production unit-price calibration and native package launch checks remain open.
 
-Use the [matching Coin revision](https://github.com/neero03gds-a11y/UCSN-Coin/tree/997e113bc2a27cc0dcf3218181a1a69e23470f32), Flutter 3.41.9 and the Coin lab Python dependencies. Set `UCSN_COIN_ROOT` to the absolute path of the Coin checkout. The fixture starts three voters and a reader over loopback TCP with separate data directories.
+Use the [matching Coin revision](https://github.com/neero03gds-a11y/UCSN-Coin/tree/820cb27be1fa7c35fee24db6ce69f5d09de79cf7), Flutter 3.41.9 and the Coin lab Python dependencies. Set `UCSN_COIN_ROOT` to the absolute path of the Coin checkout. The fixture starts three voters and a reader over loopback TCP with separate data directories.
 
 ```sh
 export UCSN_COIN_ROOT=/path/to/UCSN-Coin
 cd integration/cake/keys
 flutter pub get --enforce-lockfile
 dart tool/ws06_roundtrip.dart "$UCSN_COIN_ROOT"
-flutter test -j 1 tool/ws06_ui_test.dart
+flutter test -j 1 tool/s05_ui_test.dart tool/ws06_ui_test.dart
 ```
 
 The Flutter test publishes, looks up and withdraws a card from an unlocked wallet, then casts both vote types on a recipient found through the payment screen. All four Flutter platform variants run on Linux. Native full Cake package acceptance is a separate check.

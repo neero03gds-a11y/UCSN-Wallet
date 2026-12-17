@@ -11,7 +11,7 @@ void check(bool value, String message) {
 }
 
 // Vary only the payment quote. Participation certificates and balances still
-// come from the real S05 test network. Never submit the simulated zero-rate order.
+// come from the real S05 test network. Malformed or stale test quotes are never submitted.
 class QuoteFixture extends S05Peer {
   QuoteFixture(S05Peer peer, this.bps, {this.stale = false})
     : super(peer.host, peer.port, peer.network, peer.member);
@@ -174,33 +174,18 @@ Future<void> main(List<String> args) async {
       (await payment.receipt())['commission'] == 500,
       'finalized payment repriced after exit',
     );
-    final nodeQuote = await peer.call('wallet-quote', {
-      'sender': publicHex(owner),
-      'recipient': publicHex(voter),
-      'amount': 10000,
-    });
-    if (nodeQuote['bps'] == 50) {
-      await rejectsQuote(() => peer.quote(owner, voter, 10000));
-      print('Current S05 50-bps quote rejected for finalized exit.');
-    } else {
-      check(
-        (await peer.quote(owner, voter, 10000)).basisPoints == 0,
-        'unexpected native fee for exited wallet',
-      );
-    }
-    final zero = QuoteFixture(peer, 0);
-    await rejectsQuote(() => vault.signPayment(zero, activeOrder));
+    await rejectsQuote(() => vault.signPayment(peer, activeOrder));
     await rejectsQuote(() => QuoteFixture(peer, 50).quote(owner, voter, 10000));
     await rejectsQuote(
       () => QuoteFixture(peer, 0, stale: true).quote(owner, voter, 10000),
     );
-    final exitOrder = await zero.quote(owner, voter, 10000);
+    final exitOrder = await peer.quote(owner, voter, 10000);
     check(
       exitOrder.commission == 0 &&
           exitOrder.total == 10000 + exitOrder.operations,
       'incorrect exit preview',
     );
-    final signedExit = await vault.signPayment(zero, exitOrder);
+    final signedExit = await vault.signPayment(peer, exitOrder);
     final restored = SignedTransfer.restore(signedExit.stored);
     check(
       restored.order.total == exitOrder.total &&
@@ -208,15 +193,28 @@ Future<void> main(List<String> args) async {
           restored.order.basisPoints == 0,
       'signed zero-rate order not preserved',
     );
+    var result = await restored.receipt(submit: true);
+    for (var n = 0; n < 40 && result['status'] == 'pending'; n++) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      result = await restored.receipt();
+    }
+    check(
+      result['status'] == 'finalized' &&
+          result['amount'] == 10000 &&
+          result['commission'] == 0 &&
+          result['operations'] == exitOrder.operations &&
+          result['debit'] == exitOrder.total,
+      'final receipt differs from the approved exit transfer',
+    );
     await update('participation', true);
     check(
       (await peer.quote(owner, voter, 10000)).basisPoints == 50,
       'standard fee not restored on re-entry',
     );
-    await rejectsQuote(() => zero.quote(owner, voter, 10000));
+    await rejectsQuote(() => QuoteFixture(peer, 0).quote(owner, voter, 10000));
     await rejectsQuote(() => vault.signPayment(peer, exitOrder));
     print(
-      'WS06 PASS: encrypted draft, Unicode publication, finalized payment, two votes, altered proof rejected, withdrawal, historical lookup and sender-specific exit pricing (zero-rate quote fixture).',
+      'WS06 PASS: encrypted draft, Unicode publication, finalized payment, two votes, altered proof rejected, withdrawal, historical lookup and a finalized transfer with the native zero-rate quote.',
     );
   } finally {
     vault.close();

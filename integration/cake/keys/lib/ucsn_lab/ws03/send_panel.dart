@@ -6,6 +6,32 @@ import 's05.dart';
 import 'vault.dart';
 import 'community_panel.dart';
 
+// The S05 wire format uses positive native integers for transfer amounts.
+enum TransferUnit {
+  atoms,
+  ucsn;
+
+  int parse(String input) {
+    final text = input.trim();
+    final pattern = this == atoms ? r'^[0-9]+$' : r'^[0-9]+([.,][0-9]{1,8})?$';
+    if (!RegExp(pattern).hasMatch(text)) throw const FormatException();
+    final parts = text.split(RegExp('[.,]'));
+    final digits = this == atoms
+        ? text
+        : parts.first + (parts.length == 1 ? '' : parts.last).padRight(8, '0');
+    final value = int.tryParse(digits, radix: 10);
+    if (value == null || value <= 0) throw const FormatException();
+    return value;
+  }
+
+  String format(int value, bool hu) {
+    if (this == atoms) return value.toString();
+    final digits = value.toString().padLeft(9, '0');
+    final split = digits.length - 8;
+    return '${digits.substring(0, split)}${hu ? ',' : '.'}${digits.substring(split)}';
+  }
+}
+
 class S05SendPanel extends StatefulWidget {
   const S05SendPanel(this.vault, {super.key, this.openSource});
   final VaultSession vault;
@@ -19,6 +45,7 @@ class _S05SendState extends State<S05SendPanel> {
   final profile = TextEditingController();
   final destination = TextEditingController();
   final amount = TextEditingController();
+  TransferUnit unit = TransferUnit.atoms;
   S05Peer? peer;
   S05Order? order;
   SignedTransfer? signed;
@@ -60,11 +87,39 @@ class _S05SendState extends State<S05SendPanel> {
     }
   }
 
+  bool get hu => Localizations.localeOf(context).languageCode == 'hu';
+
+  String get amountError => unit == TransferUnit.atoms
+      ? (hu
+            ? 'Pozitív, egész atomszám szükséges.'
+            : 'Enter a positive whole number of atoms.')
+      : (hu
+            ? 'Pozitív UCSN-összeget adj meg, legfeljebb 8 tizedesjeggyel.'
+            : 'Enter a positive UCSN amount with up to 8 decimal places.');
+
+  void changeUnit(TransferUnit selected) {
+    if (selected == unit) return;
+    try {
+      if (amount.text.trim().isNotEmpty) {
+        amount.text = selected.format(unit.parse(amount.text), hu);
+      }
+      setState(() {
+        unit = selected;
+        error = '';
+      });
+    } on FormatException {
+      setState(() => error = amountError);
+    }
+  }
+
   Future<void> preview() async {
     final endpoint = S05Peer.fromJson(jsonDecode(profile.text) as Json);
-    final atoms = int.tryParse(amount.text.trim());
-    if (atoms == null || atoms <= 0)
-      throw const FormatException('Pozitív, egész atomszám szükséges.');
+    final int atoms;
+    try {
+      atoms = unit.parse(amount.text);
+    } on FormatException {
+      throw FormatException(amountError);
+    }
     final quote = await endpoint.quote(
       widget.vault.address,
       destination.text.trim(),
@@ -125,7 +180,7 @@ class _S05SendState extends State<S05SendPanel> {
   Widget build(BuildContext context) {
     final quote = order;
     final status = receipt?['status'];
-    final hu = Localizations.localeOf(context).languageCode == 'hu';
+    String ucsn(int atoms) => '${TransferUnit.ucsn.format(atoms, hu)} UCSN';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -167,12 +222,32 @@ class _S05SendState extends State<S05SendPanel> {
               lookupAddress: destination.text.trim(),
               openSource: widget.openSource,
             ),
+          SegmentedButton<TransferUnit>(
+            segments: [
+              ButtonSegment(
+                value: TransferUnit.atoms,
+                label: Text(hu ? 'atom' : 'atoms'),
+              ),
+              const ButtonSegment(
+                value: TransferUnit.ucsn,
+                label: Text('UCSN'),
+              ),
+            ],
+            selected: {unit},
+            onSelectionChanged: busy
+                ? null
+                : (units) => changeUnit(units.single),
+          ),
           TextField(
             controller: amount,
             enabled: !busy,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: 'Küldendő összeg (atom)',
+            keyboardType: TextInputType.numberWithOptions(
+              decimal: unit == TransferUnit.ucsn,
+            ),
+            decoration: InputDecoration(
+              labelText: unit == TransferUnit.ucsn
+                  ? (hu ? 'Küldendő összeg (UCSN)' : 'Amount to send (UCSN)')
+                  : 'Küldendő összeg (atom)',
             ),
           ),
           TextButton(
@@ -190,6 +265,12 @@ class _S05SendState extends State<S05SendPanel> {
                       'Amount: ${quote.amount} atoms\nCommunity commission (${quote.basisPoints == 0 ? '0%' : '0.5%'}): ${quote.commission} atoms\n'
                       'Operating fee: ${quote.operations} atoms\nTotal debit: ${quote.total} atoms',
           ),
+          if (signed == null && unit == TransferUnit.ucsn)
+            Text(
+              hu
+                  ? 'Küldendő összeg: ${ucsn(quote.amount)}\nTeljes terhelés: ${ucsn(quote.total)}'
+                  : 'Amount to send: ${ucsn(quote.amount)}\nTotal to pay: ${ucsn(quote.total)}',
+            ),
           if (quote.basisPoints == 0)
             Text(
               Localizations.localeOf(context).languageCode == 'hu'
@@ -213,6 +294,18 @@ class _S05SendState extends State<S05SendPanel> {
               'unknown' => 'A csomópont még nem ismeri a megbízást',
               _ => 'Az aláírt megbízás mentve',
             }),
+            if (status == 'finalized')
+              SelectableText(
+                hu
+                    ? 'Címzett jóváírása: ${ucsn(receipt!['amount'])}\n'
+                          'Közösségi jutalék: ${ucsn(receipt!['commission'])}\n'
+                          'Üzemeltetési díj: ${ucsn(receipt!['operations'])}\n'
+                          'Küldő terhelése: ${ucsn(receipt!['debit'])}'
+                    : 'Credited to recipient: ${ucsn(receipt!['amount'])}\n'
+                          'Community commission: ${ucsn(receipt!['commission'])}\n'
+                          'Operating fee: ${ucsn(receipt!['operations'])}\n'
+                          'Debited from sender: ${ucsn(receipt!['debit'])}',
+              ),
             if (receipt != null)
               SelectableText(
                 'Megbízás: ${receipt!['payment']}' +

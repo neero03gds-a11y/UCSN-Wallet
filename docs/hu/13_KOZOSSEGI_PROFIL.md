@@ -41,7 +41,9 @@ Az új változattal 48 különböző csomóponti, gazdasági és integrációs t
 
 A tárca az utalás előnézetében külön mutatja a címzettnek küldött összeget, a közösségi jutalékot, az üzemeltetési díjat és a küldő teljes terhelését. A WS06-os küldő részvételi állapotát a saját címére kért hitelesített hálózati állapotból olvassa ki. Az állapot és az ajánlat azonos hálózathoz, blokkmagassághoz és előző végleges blokkhoz tartozik. Aláírás előtt a tárca újra ellenőriz. Változás esetén új előnézetet és jóváhagyást kér. A mentett, már aláírt megbízás újraküldése és a nyugta ellenőrzése az eredeti feltételekkel történik.
 
-**A csomóponttal egyeztetendő.** Kilépett küldőnél a `wallet-quote` mezői: `bps=0`, `commission=0`, `debit=amount+ops`. A csomópontnak ugyanezt kell ellenőriznie az aláírt megbízás elfogadásakor és a blokk újrajátszásakor, és így kell kiállítania a nyugtát. Az ellenőrzött S05-verzió (`e3c411a`) minden küldőnek 50 bázispontos ajánlatot adott. Ilyen ajánlatot a tárca kilépett küldőnél elutasít. A tárcateszt valós kilépési és visszalépési igazolásokkal és külön 0%-os próbaajánlattal fut.
+Az utalás összegét atomban vagy legfeljebb nyolc tizedesjegyű UCSN-ben adhatod meg. Az alapértelmezett egység az atom. UCSN-ben a tizedesvesszőt és a tizedespontot is használhatod. Egységváltáskor a beírt összeg értéke megmarad. Egy atomnál kisebb összeget a tárca elutasít. UCSN-bevitelnél az aláírás előtt a címzett összege és a teljes terhelés UCSN-ben is látszik.
+
+A végleges nyugta a csomópont válaszából mutatja a címzett jóváírását, a közösségi jutalékot, az üzemeltetési díjat és a küldő terhelését, nyolc tizedesjeggyel. A tárca mind a négy tételt összeveti az aláírt megbízással. Anna végleges kilépése után Bélának 0,01000000 UCSN-t küldött, a teljes terhelése 0,01000005 UCSN volt. Az aktív Béla visszafelé 0,00250000 UCSN-t küldött, 0,00001250 UCSN jutalékkal és 0,00000005 UCSN üzemeltetési díjjal. A két nyugta és az egyenlegváltozások egyeztek az előnézettel. Ezt a próbát a tárca utalási képernyőjén, helyi S05-hálózattal futtattuk. [Anna és Béla közös tárca–S05 próbája](https://github.com/neero03gds-a11y/UCSN-Coin/blob/820cb27be1fa7c35fee24db6ce69f5d09de79cf7/simulations/computational/system_lab/s05_exit_roundtrip_test.dart)
 
 A részvételt nem kezelő régi teszthálózathoz a kapcsolati profil a genezishez kötött `binding` listát is tartalmazza. Ennek lenyomatát a tárca a hálózatazonosítóval egyezteti. Régi négymezős kapcsolatnál a tesztháló indításakor kiírt, kiegészített profilt kell használni az új utaláshoz. A korábban aláírt megbízások nyugtája a régi kapcsolattal is lekérhető.
 
@@ -55,14 +57,14 @@ Példa: 10 UCSN küldése 5 atom üzemeltetési díj mellett a véglegesen kilé
 
 A három szavazó és az olvasó ugyanazt a konfigurációt használja. A fizetős változatban a `payments` objektum beállítása `"settlement": "network-v2", "community": "ws06-v2", "profile_rates": [[1,17],[5,23]]`. A két számpár első eleme a hatálybalépés blokkmagassága, a második az atom/1024 bájt egységár. A 17 és a 23 tesztérték. A régebbi, díjmentes `ws06-v1` saját azonosítójával és korábbi naplójával használható. Az éles egységár kalibrálása és a natív csomagok indításpróbája még hátravan.
 
-A [Coin-csomópont](https://github.com/neero03gds-a11y/UCSN-Coin/tree/997e113bc2a27cc0dcf3218181a1a69e23470f32) és a Wallet egymáshoz illesztett forrásaival, Flutter 3.41.9 és a Coin labor Python-függőségei mellett az alábbiak futtathatók. A próba három szavazót és egy olvasót indít helyi TCP-kapcsolatokon, külön adatkönyvtárakkal.
+A [Coin-csomópont](https://github.com/neero03gds-a11y/UCSN-Coin/tree/820cb27be1fa7c35fee24db6ce69f5d09de79cf7) és a Wallet egymáshoz illesztett forrásaival, Flutter 3.41.9 és a Coin labor Python-függőségei mellett az alábbiak futtathatók. A próba három szavazót és egy olvasót indít helyi TCP-kapcsolatokon, külön adatkönyvtárakkal.
 
 ```sh
 export UCSN_COIN_ROOT=/path/to/UCSN-Coin
 cd integration/cake/keys
 flutter pub get --enforce-lockfile
 dart tool/ws06_roundtrip.dart "$UCSN_COIN_ROOT"
-flutter test -j 1 tool/ws06_ui_test.dart
+flutter test -j 1 tool/s05_ui_test.dart tool/ws06_ui_test.dart
 ```
 
 A `UCSN_COIN_ROOT` a Coin ellenőrzött forrásának abszolút útvonala. A Flutter-próba a feloldott tárcából közzétesz, visszaolvas, visszavon, majd az utalási képernyőn lekért másik profilra mindkét típusban szavaz. A négy Flutter-célfelület próbája Linuxon fut. A teljes Cake natív telepítőinek próbája külön ellenőrzés.
