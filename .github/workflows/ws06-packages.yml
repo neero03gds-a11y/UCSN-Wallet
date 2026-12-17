@@ -78,6 +78,30 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
               print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
           PY
+      - name: Open the unpacked Windows program and wait for its window
+        shell: pwsh
+        run: |
+          $manifest = Get-Content packages/windows-x64/manifest.json -Raw | ConvertFrom-Json
+          $appDir = Join-Path $env:RUNNER_TEMP trial
+          Expand-Archive -LiteralPath (Join-Path packages/windows-x64 $manifest.file) -DestinationPath $appDir
+          $process = Start-Process -FilePath (Join-Path $appDir $manifest.entry) -WorkingDirectory $appDir -PassThru
+          try {
+            for ($n = 0; $n -lt 90; $n++) {
+              $process.Refresh()
+              if ($process.HasExited) { throw "Cake exited with $($process.ExitCode)" }
+              if ($process.MainWindowHandle -ne [IntPtr]::Zero) {
+                Start-Sleep -Seconds 5
+                $process.Refresh()
+                if ($process.HasExited) { throw 'Cake exited after creating its window' }
+                Write-Output 'Packaged Cake opened a Windows desktop window.'
+                return
+              }
+              Start-Sleep -Seconds 1
+            }
+            throw 'Cake did not open a window.'
+          } finally {
+            if (!$process.HasExited) { Stop-Process -Id $process.Id }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: ucsn-ws06-windows-x64
@@ -186,6 +210,38 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
               print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
           PY
+      - name: Expand and verify the Apple bundle
+        run: |
+          mkdir -p "$RUNNER_TEMP/installed"
+          ditto -x -k packages/ios-simulator-arm64/ucsn-ws06-ios-simulator-arm64.zip "$RUNNER_TEMP/installed"
+          app=("$RUNNER_TEMP/installed/"*.app)
+          echo "TRIAL_APP=${app[0]}" >> "$GITHUB_ENV"
+          test -d "${app[0]}"
+      - name: Install and launch the bundle on an iPhone simulator
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, plistlib, subprocess, time
+          def sim(*args):
+              return subprocess.check_output(['xcrun', 'simctl', *args], text=True).strip()
+          devices = json.loads(sim('list', 'devices', 'available', '-j'))['devices']
+          runtime, phone = next((r, d) for r, group in devices.items() if '.iOS-' in r
+                                for d in group if d['name'].startswith('iPhone') and d['isAvailable'])
+          device = phone['udid']
+          if phone['state'] != 'Booted':
+              sim('boot', device)
+          sim('bootstatus', device, '-b')
+          app = pathlib.Path(os.environ['TRIAL_APP'])
+          with (app / 'Info.plist').open('rb') as f:
+              app_id = plistlib.load(f)['CFBundleIdentifier']
+          sim('install', device, str(app))
+          installed = sim('get_app_container', device, app_id, 'app')
+          pid = int(sim('launch', device, app_id).rsplit(':', 1)[1])
+          for _ in range(20):
+              time.sleep(1)
+              os.kill(pid, 0)
+          print('Installed and launched', pathlib.Path(installed).name, 'on', phone['name'], runtime)
+          PY
+
       - uses: actions/upload-artifact@v4
         with:
           name: ucsn-ws06-ios-simulator-arm64
@@ -275,82 +331,14 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
               print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ucsn-ws06-macos-arm64
-          path: packages/macos-arm64/
-          retention-days: 30
-          if-no-files-found: error
-          compression-level: 0
-
-  launch:
-    needs: [windows, ios, macos]
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {target: windows-x64, host: windows-2022}
-          - {target: macos-arm64, host: macos-15}
-          - {target: ios-simulator-arm64, host: macos-15}
-    runs-on: ${{ matrix.host }}
-    timeout-minutes: 25
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: ucsn-ws06-${{ matrix.target }}
-          path: incoming
-      - name: Verify the inner archive against its manifest
-        shell: bash
-        run: |
-          python - <<'PY'
-          import hashlib, json, os, pathlib
-          root = pathlib.Path('incoming')
-          data = json.loads((root / 'manifest.json').read_text())
-          assert data['target'] == '${{ matrix.target }}' and data['walletRevision'] == os.environ['GITHUB_SHA']
-          assert data['file'] == 'ucsn-ws06-${{ matrix.target }}.zip'
-          assert data['cakeRevision'] == 'aca188cc41874c86157f5bfa88364626188861b5'
-          digest = hashlib.sha256()
-          with (root / data['file']).open('rb') as f:
-              for chunk in iter(lambda: f.read(1024 * 1024), b''):
-                  digest.update(chunk)
-          assert digest.hexdigest() == data['sha256']
-          print('Verified', data['file'], data['sha256'])
-          PY
-      - name: Open the unpacked Windows program and wait for its window
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $manifest = Get-Content incoming/manifest.json -Raw | ConvertFrom-Json
-          $appDir = Join-Path $env:RUNNER_TEMP trial
-          Expand-Archive -LiteralPath (Join-Path incoming $manifest.file) -DestinationPath $appDir
-          $process = Start-Process -FilePath (Join-Path $appDir $manifest.entry) -WorkingDirectory $appDir -PassThru
-          try {
-            for ($n = 0; $n -lt 90; $n++) {
-              $process.Refresh()
-              if ($process.HasExited) { throw "Cake exited with $($process.ExitCode)" }
-              if ($process.MainWindowHandle -ne [IntPtr]::Zero) {
-                Start-Sleep -Seconds 5
-                $process.Refresh()
-                if ($process.HasExited) { throw 'Cake exited after creating its window' }
-                Write-Output 'Packaged Cake opened a Windows desktop window.'
-                return
-              }
-              Start-Sleep -Seconds 1
-            }
-            throw 'Cake did not open a window.'
-          } finally {
-            if (!$process.HasExited) { Stop-Process -Id $process.Id }
-          }
       - name: Expand and verify the Apple bundle
-        if: runner.os == 'macOS'
         run: |
           mkdir -p "$RUNNER_TEMP/installed"
-          ditto -x -k incoming/ucsn-ws06-*.zip "$RUNNER_TEMP/installed"
+          ditto -x -k packages/macos-arm64/ucsn-ws06-macos-arm64.zip "$RUNNER_TEMP/installed"
           app=("$RUNNER_TEMP/installed/"*.app)
           echo "TRIAL_APP=${app[0]}" >> "$GITHUB_ENV"
           test -d "${app[0]}"
       - name: Launch the macOS app and check its window
-        if: matrix.target == 'macos-arm64'
         run: |
           codesign --verify --deep --strict "$TRIAL_APP"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$TRIAL_APP/Contents/Info.plist"
@@ -377,34 +365,16 @@ jobs:
             find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 1 -iname '*cake*.ips' -exec head -c 8192 {} \; || true
             exit 1
           fi
-      - name: Install and launch the bundle on an iPhone simulator
-        if: matrix.target == 'ios-simulator-arm64'
-        run: |
-          python3 - <<'PY'
-          import json, os, pathlib, plistlib, subprocess, time
-          def sim(*args):
-              return subprocess.check_output(['xcrun', 'simctl', *args], text=True).strip()
-          devices = json.loads(sim('list', 'devices', 'available', '-j'))['devices']
-          runtime, phone = next((r, d) for r, group in devices.items() if '.iOS-' in r
-                                for d in group if d['name'].startswith('iPhone') and d['isAvailable'])
-          device = phone['udid']
-          if phone['state'] != 'Booted':
-              sim('boot', device)
-          sim('bootstatus', device, '-b')
-          app = pathlib.Path(os.environ['TRIAL_APP'])
-          with (app / 'Info.plist').open('rb') as f:
-              app_id = plistlib.load(f)['CFBundleIdentifier']
-          sim('install', device, str(app))
-          installed = sim('get_app_container', device, app_id, 'app')
-          pid = int(sim('launch', device, app_id).rsplit(':', 1)[1])
-          for _ in range(20):
-              time.sleep(1)
-              os.kill(pid, 0)
-          print('Installed and launched', pathlib.Path(installed).name, 'on', phone['name'], runtime)
-          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ucsn-ws06-macos-arm64
+          path: packages/macos-arm64/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
 
   catalog:
-    needs: launch
+    needs: [windows, ios, macos]
     runs-on: ubuntu-latest
     permissions:
       contents: write
