@@ -1,0 +1,40 @@
+# WS06 · Profiles, data verification and trust voting
+
+[Magyar](../hu/13_KOZOSSEGI_PROFIL.md) · [Agreed profile rules](01_IDEA_REGISTER.md#w03) · [Sprint acceptance criteria](05_SPRINTS.md#ws06)
+
+Unlock the development wallet and open **Profile and community ratings**. The S05 connection profile contains the trusted network ID, node public key, host and port. Trust voting uses the same finalized payment history as the S05 `prior-transfer` query. The earlier WS03 ZIPs contain a different revision.
+
+## Functions and acceptance criteria
+
+| Function | User action | Expected behaviour |
+| --- | --- | --- |
+| Own profile and local draft | Choose one role and save an encrypted draft scoped to the current wallet. | Reopening restores the draft. Saving locally leaves the previously published card active. |
+| Individual | All public fields are optional. | Publication is voluntary. An individual card has no ratings or Opinion button. An individual may rate an eligible organisation. |
+| Business or aid organisation | Provide a website or a public register link. Declare tax and registration IDs separately if they exist. | At least one public source is required. Each existing identifier needs a value. A register entry alone is sufficient for a charity. Listing the address on the organisation’s website is recommended. |
+| State | Enter the official country name, acting institution, official website and full wallet address read there. Supply the institutional identifier when it exists. | The pasted address must match the signing wallet. A person checks the official website. A match does not award community verification. |
+| Sources and documents | Publish and open HTTP(S) links from the card. | Private financial information, keys and file attachments stay outside the publication. A source outage leaves the card readable. |
+| Publish and update | Review the public fields, affected address, system address and trial fee, then sign and submit. | The message targets the genesis-bound system address. Pending and final receipts are distinct. Resubmitting the original signed message counts once. |
+| Look up a recipient | Press Look up on the payment form after entering a valid address, or use the profile screen. | The verified graph is available when the owner is offline. Never published, withdrawn and unavailable are separate states. A wallet without a profile can still receive transfers. |
+| Direct owner response and history | Owners may share their published card. Readers can supply the owner’s endpoint or request an older version. | Verify a fresh challenge and compare the signed reply with the finalized card. Fall back to the certified graph if the owner is offline or stale. Direct sharing requires a reachable endpoint and an open, unlocked screen. |
+| Data verification | Under Opinion, endorse or dispute the accuracy of another organisation’s current profile version. | Nodes require owner economic activity within 30 days. An automatic credit or a vote does not qualify. Inactivity preserves previously accepted votes. |
+| Trust | Independently vote for or against the organisation’s trustworthiness. | A finalized transfer between the two wallets in either direction is required. Pending transfers do not qualify. Further transfers add no weight. |
+| Change or withdraw a vote | Replace or withdraw your own vote in either category separately. | One effective vote per voter and category. One vote suffices. A tie yields no data majority and 50% trust. After the last withdrawal, there is no percentage. |
+| Update or change activity | Updating a card resets data votes and retains trust for the same activity. Select a new activity explicitly. | A new activity resets both aggregates. A prior finalized transfer can qualify the voter to cast a fresh trust vote. |
+| Withdraw the card | Review and approve a signed withdrawal. The current view shows the withdrawal. | Historical versions remain readable. Payment addressing remains available. Replay and restart preserve the current state. |
+| Verify the result | The wallet verifies the pinned network and responder, inclusion of the card and both aggregates, and the block signatures of at least two voters. | Nodes derive the counts from independent votes. A changed aggregate fails verification. The owner cannot set the trust index. |
+
+## Scope and reproduction
+
+Use the same configuration on all three voters. Add `"community": "ws06-v1"` to the `payments` object alongside `"settlement": "network-v2"`. This produces a distinct test network ID. Test wallet keys belong to the network’s opening account roster. The trial publication fee is zero. Production pricing and collection, automated external registry verification, binding voluntary economic opt-out to voting eligibility and fresh native package acceptance remain open.
+
+Use the [matching Coin revision](https://github.com/neero03gds-a11y/UCSN-Coin/tree/501b823a2d97ccad5b067224a0b56ad55f6820a8), Flutter 3.41.9 and the Coin lab Python dependencies. Set `UCSN_COIN_ROOT` to the absolute path of the Coin checkout. The fixture starts three voters and a reader over loopback TCP with separate data directories.
+
+```sh
+export UCSN_COIN_ROOT=/path/to/UCSN-Coin
+cd integration/cake/keys
+flutter pub get --enforce-lockfile
+dart tool/ws06_roundtrip.dart "$UCSN_COIN_ROOT"
+flutter test -j 1 tool/ws06_ui_test.dart
+```
+
+The Flutter test publishes, looks up and withdraws a card from an unlocked wallet, then casts both vote types on a recipient found through the payment screen. All four Flutter platform variants run on Linux. Native full Cake package acceptance is a separate check.

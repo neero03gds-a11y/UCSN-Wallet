@@ -1,0 +1,40 @@
+# WS06 · Profil, adathitelesítés és bizalmi szavazás
+
+[English](../en/13_COMMUNITY_PROFILE.md) · [Elfogadott profilszabályok](01_OTLETJEGYZEK.md#w03) · [Sprint elfogadási próbái](05_SPRINTEK.md#ws06)
+
+A fejlesztői tárcában oldd fel a tartós próbatárcát, majd nyisd meg a **Profil és közösségi értékelés** sort. A kapcsolati profil a tesztháló azonosítóját, a megbízható csomópont nyilvános kulcsát, gépnevét és portját tartalmazza. A bizalmi szavazás ugyanazt a végleges utalási előzményt használja, mint az S05 `prior-transfer` lekérdezése. A korábbi WS03 ZIP-ek külön verzióhoz tartoznak.
+
+## Alapfunkciók és működés
+
+| Művelet | Mit lát és mit csinál a felhasználó? | Elfogadási feltétel |
+| --- | --- | --- |
+| Saját profil és helyi piszkozat | Egy státuszt választ és a saját kulcsához tartozó titkosított piszkozatot menti. | Újranyitáskor visszatölthető. Piszkozat mentésekor a korábbi nyilvános profil marad érvényes. |
+| Magánszemély | Minden nyilvános mező elhagyható. | A névjegy közzététele önkéntes. Személyről nem jelenik meg értékelés vagy Vélemény gomb. Magánszemély szervezetet értékelhet. |
+| Vállalkozó/vállalat vagy segélyszervezet | Weboldalt vagy nyilvános nyilvántartási adatlapot ad meg. Az adószámot és a nyilvántartási számot külön jelöli, ha van ilyen. | Legalább egy forrás kell. Mindegyik létező azonosítóhoz tényleges érték kell. Segélyszervezetnél a nyilvántartási adatlap önmagában elegendő. A saját oldalon a tárcacím feltüntetése ajánlott. |
+| Állam | Az ország hivatalos nevét, a képviselő intézményt, a hivatalos oldalt és az azon olvasott tárcacímet adja meg. Ha van intézményi azonosító, azt is megadja. | A bemásolt teljes címnek egyeznie kell az aláíró tárcáéval. A hivatalos oldal tartalmát az ember ellenőrzi. Az egyezés önmagában nem keletkeztet közösségi hitelesítést. |
+| Dokumentumok és források | A forrás és a dokumentum megnyitható HTTP(S) hivatkozásként kerül a névjegyre. | A pénzügyi adatok, kulcsok és csatolmányok kívül maradnak a nyilvános névjegyen. A forrás kiesésekor a közzétett névjegy olvasható marad. |
+| Közzététel, frissítés | Az előnézetben látszik minden közzétett adat, az érintett cím, a rendszercím és a tesztdíj. A tulajdonos külön gombbal jóváhagyja és aláírja. | A genezishez kötött rendszercím fogadja az üzenetet. Függő és végleges nyugta megkülönböztethető. Az eredeti aláírás újbóli beadása egyszer számít. |
+| Infó lekérés | Érvényes címnél az utalási képernyőről, illetve a profilképernyőről külön gomb indítja a lekérést. | Alapesetben a véglegesített gráfállapotot mutatja offline címzettnél is. A soha nem publikált profil, a visszavont profil és a lekérdezési hiba külön állapot. A cím profil nélkül is használható utalásra. |
+| Közvetlen válasz és előzmények | A tulajdonos bekapcsolhatja a saját közzétett névjegye megosztását. A kérdező megadhatja a közvetlen hálózati végpontot. Korábbi névjegyverzió külön kérhető. | A kérdező friss kihívással ellenőrzi a tulajdonosi aláírást és összeveti a tartalmat a végleges verzióval. Offline vagy elavult válasznál az igazolt gráfnévjegyet mutatja. A megosztáshoz elérhető cím és nyitva tartott, feloldott felület kell. |
+| Adathitelesítés | A Vélemény alatt külön adható le egyezést megerősítő vagy elutasító voks egy másik szervezeti névjegy aktuális verziójára. | A csomópont 30 napon belüli tulajdonosi gazdasági aktivitást ellenőriz. Automatikus jóváírás vagy egy puszta szavazat nem aktivál. Az inaktivitás a korábbi voksot nem törli. |
+| Bizalmi szavazás | A megbízhatóság külön igennel vagy nemmel értékelhető. | A két tárca között legalább egy végleges utalás kell bármelyik irányban. Egy függő fizetés nem elég. Újabb utalások nem növelik a szavazat súlyát. |
+| Módosítás, szavazat visszavonása | Saját voks típusonként lecserélhető vagy visszavonható. A két döntés egymástól független. | Típusonként egy szavazó egyszer számít. Egy voks is számít. Döntetlennél nincs adathitelesítési többség, a bizalom 50%. Az utolsó voks visszavonása után nincs százalék. |
+| Profilváltozás és teljes tevékenységváltás | Frissítéskor az adathitelesítés újraindul, azonos tevékenységnél a bizalom megmarad. A tulajdonos külön jelöli a teljes tevékenységváltást. | Új tevékenységnél mindkét számláló újraindul. A tárcák közötti régi végleges utalás továbbra is megalapozhat egy új bizalmi voksot. |
+| Profil visszavonása | A tulajdonos a visszavonás előnézetét jóváhagyja. A névjegy aktuális állapota visszavontként kérhető le. | Az előzmény külön olvasható. A pénzügyi cím megmarad. A visszavonás és az ismételt beadás újraindítás után sem hoz vissza régi aktuális állapotot. |
+| Hiteles hálózati kiolvasás | A tárca ellenőrzi a kitűzött hálózatot és válaszadót, a profil és a két összesítés hash-bizonyítékát, továbbá a blokk legalább két szavazójának aláírását. | Az összesítéseket a csomópont a külön aláírt voksokból számolja. A tulajdonos nem írhat be saját bizalmi indexet. Módosított összesítés ellenőrzése hibát ad. |
+
+## Hatókör és megismétlés
+
+Az S05 fejlesztői hálózat mindhárom szavazójának azonos konfiguráció kell. A `payments` objektumban a `settlement` értéke `network-v2`, a `community` értéke `ws06-v1`. Ez új tesztháló-azonosítót eredményez. A próbatárcák nyilvános kulcsai a tesztháló induló számláihoz tartoznak. A prototípus közzétételi adatdíja nulla. Az éles adattarifa és beszedése, a külső nyilvántartások automatikus ellenőrzése, az önkéntes gazdasági kilépés igazolásának bekötése, valamint a friss natív csomagok kiadási próbája további feladat.
+
+A [Coin-csomópont](https://github.com/neero03gds-a11y/UCSN-Coin/tree/501b823a2d97ccad5b067224a0b56ad55f6820a8) és a Wallet egymáshoz illesztett forrásaival, Flutter 3.41.9 és a Coin labor Python-függőségei mellett az alábbiak futtathatók. A próba három szavazót és egy olvasót indít helyi TCP-kapcsolatokon, külön adatkönyvtárakkal.
+
+```sh
+export UCSN_COIN_ROOT=/path/to/UCSN-Coin
+cd integration/cake/keys
+flutter pub get --enforce-lockfile
+dart tool/ws06_roundtrip.dart "$UCSN_COIN_ROOT"
+flutter test -j 1 tool/ws06_ui_test.dart
+```
+
+A `UCSN_COIN_ROOT` a Coin ellenőrzött forrásának abszolút útvonala. A Flutter-próba a feloldott tárcából közzétesz, visszaolvas, visszavon, majd az utalási képernyőn lekért másik profilra mindkét típusban szavaz. A négy Flutter-célfelület próbája Linuxon fut. A teljes Cake natív telepítőinek próbája külön ellenőrzés.

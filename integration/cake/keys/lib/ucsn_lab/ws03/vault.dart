@@ -47,17 +47,20 @@ String _address(SimplePublicKey key) =>
 /// All mutations use a compare-and-swap on the entire encrypted snapshot.
 /// The UI isolate serializes local writers; the OS lock coordinates processes.
 class VaultFile {
-  VaultFile(this.file);
+  VaultFile(this.file, {this.maxBytes = _maxEnvelope});
+  final int maxBytes;
   final File file;
   static Future<void> _writers = Future.value();
 
   Future<String?> read() async {
     if (!await file.exists()) return null;
-    if (await file.length() > _maxEnvelope) throw const FormatException('Size');
+    if (await file.length() > maxBytes) throw const FormatException('Size');
     return file.readAsString();
   }
 
   Future<void> replace(String? expected, String next) {
+    if (utf8.encode(next).length > maxBytes)
+      throw const FormatException('Size');
     final result = _writers.then((_) async {
       await file.parent.create(recursive: true);
       final handle = await File(
@@ -278,6 +281,54 @@ class VaultSession {
       throw StateError('Foreign payment network');
     final proof = await _sign(order.signingBytes, order.sender);
     return SignedTransfer(peer, order, hex(proof.bytes));
+  }
+
+  Future<String> signCardReply(String owner, Json data) async {
+    if (data['target'] != publicHex(owner)) throw StateError('Foreign card');
+    return hex(
+      (await _sign(canonical(['UCSN-WS06-owner-card-v1', data]), owner)).bytes,
+    );
+  }
+
+  Future<Json> signCommunity(String owner, Json intent) async {
+    if (intent['sender'] != publicHex(owner))
+      throw StateError('Wrong WS06 signer');
+    final sig = await _sign(
+      canonical(['UCSN-S05-community-v1', intent]),
+      owner,
+    );
+    return {'intent': intent, 'sig': hex(sig.bytes)};
+  }
+
+  VaultFile get _profileDraft => VaultFile(
+    File('${store.file.path}.${publicHex(address)}.ws06-draft'),
+    maxBytes: 32768,
+  );
+  List<int> get _draftDomain => utf8.encode('UCSN-WS06-draft-v1/$address');
+
+  Future<(String?, Json?)> readProfileDraft() async {
+    final aad = _draftDomain;
+    final raw = await _profileDraft.read();
+    if (raw == null) return (null, null);
+    final box = SecretBox.fromConcatenation(
+      base64Url.decode(raw),
+      nonceLength: 12,
+      macLength: 16,
+    );
+    final bytes = await _cipher.decrypt(box, secretKey: _key, aad: aad);
+    return (raw, jsonDecode(utf8.decode(bytes)) as Json);
+  }
+
+  Future<String> saveProfileDraft(String? previous, Json draft) async {
+    final file = _profileDraft;
+    final box = await _cipher.encrypt(
+      canonical(draft),
+      secretKey: _key,
+      aad: _draftDomain,
+    );
+    final raw = base64Url.encode(box.concatenation());
+    await file.replace(previous, raw);
+    return raw;
   }
 
   Future<Signature> _sign(List<int> message, String expectedAddress) async {

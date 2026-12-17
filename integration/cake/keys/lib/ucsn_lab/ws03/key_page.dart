@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'vault.dart';
+import 'community_panel.dart';
 import 'send_panel.dart';
 
 class UcsnKeyTile extends StatelessWidget {
@@ -24,8 +25,14 @@ class UcsnKeyTile extends StatelessWidget {
 }
 
 class UcsnKeyPage extends StatefulWidget {
-  const UcsnKeyPage({super.key, this.store, this.submitButton});
+  const UcsnKeyPage({
+    super.key,
+    this.store,
+    this.submitButton,
+    this.openSource,
+  });
   final Widget Function(BuildContext, String, VoidCallback?)? submitButton;
+  final Future<bool> Function(Uri)? openSource;
   final VaultFile? store;
 
   @override
@@ -178,7 +185,9 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text('WS03 próbatárca. Az S05 teszthálózaton tesztatomokat küldhetsz.'),
+            const Text(
+              'WS03 próbatárca. Az S05 teszthálózaton tesztatomokat küldhetsz.',
+            ),
             if (busy) const LinearProgressIndicator(),
             if (store == null && !busy)
               TextButton(
@@ -243,10 +252,19 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
               ),
               SelectableText(s.address),
               ExpansionTile(
+                key: ValueKey('ws06-${s.address}'),
+                title: Text(
+                  Localizations.localeOf(context).languageCode == 'hu'
+                      ? 'Profil és közösségi értékelés'
+                      : 'Profile and community ratings',
+                ),
+                children: [CommunityPanel(s, openSource: widget.openSource)],
+              ),
+              ExpansionTile(
                 key: ValueKey(s.address),
                 maintainState: false,
                 title: const Text('Utalás az S05 teszthálózaton'),
-                children: [S05SendPanel(s)],
+                children: [S05SendPanel(s, openSource: widget.openSource)],
               ),
               TextButton(
                 onPressed: busy ? null : () => _run(s.addWallet),

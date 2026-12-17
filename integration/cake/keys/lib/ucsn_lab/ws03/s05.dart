@@ -42,7 +42,20 @@ Object? _ordered(Object? value) {
   return value;
 }
 
-List<int> canonical(Object? value) => utf8.encode(jsonEncode(_ordered(value)));
+// Match the S05 Python encoder, including UTF-16 surrogate escapes for public profile text.
+List<int> canonical(Object? value) {
+  final out = StringBuffer();
+  for (final unit in jsonEncode(_ordered(value)).codeUnits) {
+    if (unit >= 127) {
+      out.write(r'\u');
+      out.write(unit.toRadixString(16).padLeft(4, '0'));
+    } else {
+      out.writeCharCode(unit);
+    }
+  }
+  return ascii.encode(out.toString());
+}
+
 Future<String> _digest(Object? value) async =>
     hex((await Sha256().hash(canonical(value))).bytes);
 String _nonce() {
@@ -87,18 +100,23 @@ class S05Peer {
     );
     try {
       socket.add([...canonical(request), 10]);
-      final reply = await (() async {
-        await socket.flush();
-        final bytes = <int>[];
-        await for (final chunk in socket) {
-          final end = chunk.indexOf(10);
-          bytes.addAll(end < 0 ? chunk : chunk.sublist(0, end));
-          if (bytes.length > 65536)
-            throw const FormatException('Túl nagy csomóponti válasz.');
-          if (end >= 0) return jsonDecode(utf8.decode(bytes)) as Json;
-        }
-        throw const FormatException('Hiányos csomóponti válasz.');
-      })().timeout(Duration(seconds: op == 'submit' ? 120 : 8));
+      final reply =
+          await (() async {
+            await socket.flush();
+            final bytes = <int>[];
+            await for (final chunk in socket) {
+              final end = chunk.indexOf(10);
+              bytes.addAll(end < 0 ? chunk : chunk.sublist(0, end));
+              if (bytes.length > 65536)
+                throw const FormatException('Túl nagy csomóponti válasz.');
+              if (end >= 0) return jsonDecode(utf8.decode(bytes)) as Json;
+            }
+            throw const FormatException('Hiányos csomóponti válasz.');
+          })().timeout(
+            Duration(
+              seconds: (op == 'submit' || op == 'community-submit') ? 120 : 8,
+            ),
+          );
       if (reply.containsKey('error'))
         throw StateError(
           'A csomópont elutasította a kérést: ${reply['error']}',

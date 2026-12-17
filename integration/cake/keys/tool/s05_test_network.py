@@ -13,7 +13,8 @@ lab = coin / "simulations/computational/system_lab"
 sys.path.insert(0, str(lab))
 import v2_node as v2
 
-sender, recipient = sys.argv[2:]
+sender, recipient = sys.argv[2:4]
+community = sys.argv[4:] == ["--ws06"]
 assert len(bytes.fromhex(sender)) == len(bytes.fromhex(recipient)) == 32 and sender != recipient
 cli = [sys.executable, "-B", str(coin / "ucsn.py"), "node"]
 
@@ -32,7 +33,8 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     genesis["opening"][3:] = [[0, 5000000], [0, 0]]
     config = root / "network.json"
     config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=voters,
-                                     payments=dict(owners=[*voters, sender, recipient], ops=5, settlement="network-v2"))))
+                                     payments=dict(owners=[*voters, sender, recipient], ops=5, settlement="network-v2",
+                                                   **({"community": "ws06-v1"} if community else {})))))
 
     def start(name, peers=()):
         args = [*cli, "serve", "--config", str(config), "--dir", str(root / str(name)), "--listen", "127.0.0.1:0"]

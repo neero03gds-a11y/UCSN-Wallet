@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 
 import 's05.dart';
 import 'vault.dart';
+import 'community_panel.dart';
 
 class S05SendPanel extends StatefulWidget {
-  const S05SendPanel(this.vault, {super.key});
+  const S05SendPanel(this.vault, {super.key, this.openSource});
   final VaultSession vault;
+  final Future<bool> Function(Uri)? openSource;
 
   @override
   State<S05SendPanel> createState() => _S05SendState();
@@ -22,6 +24,7 @@ class _S05SendState extends State<S05SendPanel> {
   SignedTransfer? signed;
   Json? receipt;
   String? previous;
+  bool lookup = false;
   String error = '';
   bool busy = false, loaded = false;
 
@@ -101,6 +104,15 @@ class _S05SendState extends State<S05SendPanel> {
     }
   }
 
+  bool isWalletAddress(String value) {
+    try {
+      publicHex(value);
+      return true;
+    } on FormatException {
+      return false;
+    }
+  }
+
   @override
   void dispose() {
     profile.dispose();
@@ -124,6 +136,7 @@ class _S05SendState extends State<S05SendPanel> {
         if (loaded && quote == null) ...[
           TextField(
             controller: profile,
+            onChanged: (_) => setState(() => lookup = false),
             enabled: !busy,
             decoration: const InputDecoration(
               labelText: 'S05 kapcsolati profil (JSON)',
@@ -131,11 +144,28 @@ class _S05SendState extends State<S05SendPanel> {
           ),
           TextField(
             controller: destination,
+            onChanged: (_) => setState(() => lookup = false),
             enabled: !busy,
             decoration: const InputDecoration(
               labelText: 'Címzett WS03 próbacíme',
             ),
           ),
+          if (isWalletAddress(destination.text.trim()) && !lookup)
+            TextButton(
+              onPressed: busy ? null : () => setState(() => lookup = true),
+              child: Text(
+                Localizations.localeOf(context).languageCode == 'hu'
+                    ? 'Infó lekérés'
+                    : 'Look up',
+              ),
+            ),
+          if (lookup)
+            CommunityPanel(
+              widget.vault,
+              connection: profile.text,
+              lookupAddress: destination.text.trim(),
+              openSource: widget.openSource,
+            ),
           TextField(
             controller: amount,
             enabled: !busy,
