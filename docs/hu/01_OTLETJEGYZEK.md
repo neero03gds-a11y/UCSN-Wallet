@@ -37,6 +37,8 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 **2026-12-17 · Elfogadva.** A véglegesített önkéntes kilépés megállítja az új adathitelesítési és bizalmi szavazatok leadását és módosítását. A korábbi voksok továbbra is az adott névjegyverzió és tevékenység szabályai szerint számítanak. A szavazat külön visszavonható. A saját utalás a kilépést nem szünteti meg. Új szavazathoz hálózatilag visszaigazolt visszalépés és a szavazattípus rendes jogosultsága szükséges.
 
+**2026-12-17 · Elfogadva.** A véglegesített önkéntes kilépést követően az ebből a tárcából indított utalás közösségi hozzájárulási jutaléka 0%. Az üzemeltetési díjat továbbra is a küldő fizeti. A címzett a teljes neki szánt összeget kapja. A címzett részvételi állapota a küldő díját nem befolyásolja. Végleges visszalépéstől az új utalásokra ismét az aktív küldőre vonatkozó szabály érvényes. A már visszavonhatatlanul elindított fizetés az eredeti jóváhagyott feltételekkel teljesül.
+
 <a id="w03"></a>
 ## W03 – Tárcastátuszok
 - ALAP: azonos alapvető gazdasági jogok minden szereplőnek; a státusz nem kiváltság.
@@ -369,7 +371,7 @@ A döntetlenhez mindkét oldalon azonos, nullánál nagyobb szavazatszám szüks
 ## W04 – Tranzakciók és gazdasági megjelenítés
 - ÖTLET: egyenleg, rendelkezésre álló és foglalt fedezet, függő tranzakciók, előzmények, fizetési kérelem, küldés/fogadás, QR, jutalékválasztás és előzetes teljes terhelés kijelzése.
 - ALAP: M01 szerint a címzett a szánt összeget kapja, a küldő viseli a jutalékot és az esetleges külön üzemeltetési díjat; az M06/M10 egységes/dinamikus díj modellirány még vizsgálandó.
-- ALAP: G14 szerint általános díjválasztás; normál 0,50%, kedvezményes 0,25%, önkéntesen emelt mint kiinduló értékek; a végleges kulcs és fenntartási díj nyitott.
+- ALAP: G14 szerint általános díjválasztás; normál 0,50%, kedvezményes 0,25%, önkéntesen emelt mint kiinduló értékek; a végleges kulcs és fenntartási díj nyitott. Aktív küldőnél a G14 díjválasztás irányadó. Véglegesített önkéntes kilépéskor a [W02.1](#w02-1) szerinti 0%-os közösségi jutalék alkalmazandó.
 - ALAP: M02 gördülő referencia legfeljebb 365 nap; elsődlegesen beérkező gazdasági forgalom, hiányában kimenő, a közösségi jóváírások kizárva. M03 forgalomarányos, összeadódó kizárás.
 - ALAP: M05 30 napos tulajdonosi inaktivitás után jogosultságszünet; automatikus közösségi jóváírás nem tulajdonosi aktivitás. Új aktivitás esetén helyreállhat, ha nincs fennmaradó kizárás.
 - ÖTLET: a tárca jelenítse meg a referenciaforgalmat, jogosultságot, kizárási időt, megszerzett és kifizetett közösségi járandóságokat; ezek hiteles forrása a hálózat, nem a helyi alkalmazás.
