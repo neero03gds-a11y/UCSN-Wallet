@@ -122,6 +122,7 @@ jobs:
         if: matrix.target == 'macos-arm64'
         run: |
           codesign --verify --deep --strict "$TRIAL_APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$TRIAL_APP/Contents/Info.plist"
           open -n "$TRIAL_APP"
           cat > "$RUNNER_TEMP/window.swift" <<'SWIFT'
           import AppKit
@@ -141,7 +142,10 @@ jobs:
           }
           exit(1)
           SWIFT
-          swift "$RUNNER_TEMP/window.swift" "$TRIAL_APP"
+          if ! swift "$RUNNER_TEMP/window.swift" "$TRIAL_APP"; then
+            find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 1 -iname '*cake*.ips' -exec head -c 8192 {} \; || true
+            exit 1
+          fi
       - name: Install and launch the bundle on an iPhone simulator
         if: matrix.target == 'ios-simulator-arm64'
         run: |
