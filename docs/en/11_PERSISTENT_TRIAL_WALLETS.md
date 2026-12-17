@@ -14,6 +14,10 @@ In the downloadable WS03 trial, complete Cake onboarding and open **Settings →
 
 The identifier and challenge signature are WS03 development formats. The network address and payment signature remain open in [Coin Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md#q21). The payment lab still uses public fixture keys. PIN, biometric unlock, OS keystore integration and live node testing remain open.
 
+## Sharing a trial address
+
+In the development version, unlock the vault and select a wallet. Use **Copy address** next to its public address, or expand **Wallet address QR code** and scan it on the other device. Both give the same complete `ws03-local-` address. Paste that address into the recipient field on the S05 test network. Compare the recipient with the selected wallet before signing. Selecting another wallet changes the address being shared. Locking the vault hides the QR code.
+
 ## Windows and iOS recovery
 
 2026-12-16 · Two fresh trial wallets made the round trip in dedicated native Flutter hosts compiled with the WS03 vault code used by the Cake integration. [GitHub run](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49713431901) · [Test source](../../integration/cake/keys/tool/transfer)

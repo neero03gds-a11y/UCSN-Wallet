@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:cryptography/cryptography.dart'
     show SecretBoxAuthenticationError;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'vault.dart';
@@ -30,9 +31,11 @@ class UcsnKeyPage extends StatefulWidget {
     this.store,
     this.submitButton,
     this.openSource,
+    this.addressQr,
   });
   final Widget Function(BuildContext, String, VoidCallback?)? submitButton;
   final Future<bool> Function(Uri)? openSource;
+  final Widget Function(String address, String label)? addressQr;
   final VaultFile? store;
 
   @override
@@ -179,6 +182,8 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final s = session;
+    final hu = Localizations.localeOf(context).languageCode == 'hu';
+    final qrLabel = hu ? 'A tárcacím QR-kódja' : 'Wallet address QR code';
     return Scaffold(
       appBar: AppBar(title: const Text('UCSN • Tartós próbatárcák')),
       body: SafeArea(
@@ -250,7 +255,37 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                 ],
                 onChanged: busy ? null : (i) => _run(() => s.select(i!)),
               ),
-              SelectableText(s.address),
+              Row(
+                children: [
+                  Expanded(child: SelectableText(s.address)),
+                  IconButton(
+                    tooltip: hu ? 'Cím másolása' : 'Copy address',
+                    icon: const Icon(Icons.copy),
+                    onPressed: busy
+                        ? null
+                        : () => _run(() async {
+                            final address = s.address;
+                            await Clipboard.setData(
+                              ClipboardData(text: address),
+                            );
+                            if (mounted && identical(session, s)) {
+                              notice = hu
+                                  ? 'A tárcacím a vágólapra került.'
+                                  : 'Wallet address copied.';
+                            }
+                          }),
+                  ),
+                ],
+              ),
+              if (widget.addressQr case final buildQr?)
+                ExpansionTile(
+                  key: ValueKey('address-qr-${s.address}'),
+                  leading: const Icon(Icons.qr_code),
+                  title: Text(qrLabel),
+                  children: [
+                    Builder(builder: (_) => buildQr(s.address, qrLabel)),
+                  ],
+                ),
               ExpansionTile(
                 key: ValueKey('ws06-${s.address}'),
                 title: Text(

@@ -21,6 +21,7 @@ import "package:cake_wallet/ucsn_lab/lab_page.dart";
 KEY_IMPORT = '''import "package:cake_wallet/ucsn_lab/ws03/key_page.dart";
 import "package:cake_wallet/src/widgets/primary_button.dart";
 import "package:url_launcher/url_launcher.dart" as ws06links;
+import "package:qr_flutter/qr_flutter.dart" as ucsnQr;
 '''
 TILE = """                  if (kDebugMode && const bool.fromEnvironment('UCSN_LAB'))
                     const UcsnLabTile(),
@@ -35,6 +36,14 @@ KEY_ROW = """            if ((kDebugMode && const bool.fromEnvironment('UCSN_LAB
                   iconPath: "assets/images/ucsn_coin.png",
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialPageRoute<void>(builder: (_) => UcsnKeyPage(
+                      addressQr: (address, label) => ucsnQr.QrImageView(
+                        data: address,
+                        size: 232,
+                        padding: const EdgeInsets.all(28),
+                        foregroundColor: Colors.black,
+                        backgroundColor: Colors.white,
+                        semanticsLabel: label,
+                      ),
                       openSource: (uri) => ws06links.launchUrl(uri, mode: ws06links.LaunchMode.externalApplication),
                       submitButton: (context, label, action) => PrimaryButton(
                         text: label,

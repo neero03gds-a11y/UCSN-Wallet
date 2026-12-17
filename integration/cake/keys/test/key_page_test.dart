@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../lib/ucsn_lab/ws03/key_page.dart';
@@ -7,14 +8,30 @@ import '../lib/ucsn_lab/ws03/vault.dart';
 
 void main() {
   testWidgets(
-    'create, lock, unlock and sign from the key screen',
+    'share selected address, lock, unlock and sign from the key screen',
     (tester) async {
+      await tester.binding.setSurfaceSize(const Size(400, 1000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final copied = <String>[];
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData')
+          copied.add(call.arguments['text'] as String);
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
       final dir = Directory.systemTemp.createTempSync('ws03-ui-');
       addTearDown(() => dir.deleteSync(recursive: true));
       await tester.runAsync(() async {
         await tester.pumpWidget(
           MaterialApp(
-            home: UcsnKeyPage(store: VaultFile(File('${dir.path}/vault'))),
+            home: UcsnKeyPage(
+              store: VaultFile(File('${dir.path}/vault')),
+              addressQr: (address, label) =>
+                  SizedBox(key: ValueKey('encoded-$address')),
+            ),
           ),
         );
       });
@@ -49,13 +66,37 @@ void main() {
       final addr = tester
           .widget<SelectableText>(find.byType(SelectableText))
           .data!;
+      const qr = 'Wallet address QR code';
+      Future<void> checkShare(String address) async {
+        await tester.tap(find.byTooltip('Copy address'));
+        await tester.pumpAndSettle();
+        await ready('Wallet address copied.');
+        expect(copied.last, address);
+        await press(qr);
+        await tester.pumpAndSettle();
+        expect(find.byKey(ValueKey('encoded-$address')), findsOneWidget);
+      }
+
+      await checkShare(addr);
+      await press('Másik próbatárca létrehozása');
+      await ready('Zárolás');
+      final second = tester
+          .widget<SelectableText>(find.byType(SelectableText))
+          .data!;
+      expect(second, isNot(addr));
+      expect(find.byKey(ValueKey('encoded-$addr')), findsNothing);
+      await checkShare(second);
       await press('Zárolás');
       await ready('Feloldás');
-      expect(find.text(addr), findsNothing);
+      expect(find.text(second), findsNothing);
+      expect(find.byKey(ValueKey('encoded-$second')), findsNothing);
+      expect(find.byTooltip('Copy address'), findsNothing);
       await tester.enterText(find.byType(TextField), pass);
       await press('Feloldás');
       await ready('Zárolás');
-      expect(find.text(addr), findsOneWidget);
+      expect(find.text(second), findsOneWidget);
+      expect(find.byKey(ValueKey('encoded-$second')), findsNothing);
+      expect(copied, [addr, second]);
       await press('Próbaaláírás ellenőrzése');
       await ready('A kiválasztott tárca próbaaláírása érvényes.');
     },

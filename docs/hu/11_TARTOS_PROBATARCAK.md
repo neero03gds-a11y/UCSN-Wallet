@@ -14,6 +14,10 @@ A letölthető WS03-tesztcsomagban a Cake első beállítása után a **Beállí
 
 A helyi azonosító és a próbaaláírás WS03-fejlesztési formátum. A Coin által elfogadott cím és fizetési aláírás a [Q21](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md#q21) kérdéshez tartozik. A fizetési labor továbbra is nyilvános mintakulcsokat használ. A PIN, a biometria, az operációs rendszer kulcstára és az élő csomóponttal végzett próba nyitott.
 
+## Próbatárca címének megosztása
+
+A fejlesztői változatban oldd fel a tárcatárat, és válaszd ki a tárcát. A nyilvános cím melletti **Cím másolása** gombbal másolhatod a címet. Ha másik eszközre viszed át a címet, nyisd ki **A tárcacím QR-kódja** sort, és olvasd be a kódot a másik eszközzel. Mindkét mód ugyanazt a teljes, `ws03-local-` kezdetű címet adja. Az S05 teszthálózati utalásnál ezt illeszd a címzett mezőjébe. Aláírás előtt vesd össze a címzettet a kiválasztott tárca címével. Tárcaváltáskor az új tárca címét oszthatod meg. Zároláskor a QR-kód eltűnik.
+
 ## Windows és iOS közötti helyreállítás
 
 2026-12-16 · A WS03 tárcakódjával fordított külön Flutter-próbaalkalmazásban ugyanaz a két, erre a futásra létrehozott tárca tette meg az oda-vissza utat. A mentés és a helyi tárcatár a Cake-be illesztett kódot használta. [GitHub-futás](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49713431901) · [Próbakód](../../integration/cake/keys/tool/transfer)
