@@ -1,7 +1,7 @@
 # IOS · WS03
 [English](#english)
 
-A ZIP a natív indítási próba után kerül ebbe a mappába. [Csomagkészítés](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49926481465) · [Indítási próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49927902831).
+**[A ios-simulator-arm64 ZIP letöltése](./ucsn-ws03-ios-simulator-arm64.zip?raw=1)** · [Csomagadatok és SHA-256](./manifest.json) · [Natív indítási próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49927902831/job/153930635407)
 
 Apple silicon Macen, elindított, üres iPhone-szimulátorral bontsd ki a ZIP-et, majd telepítsd a benne lévő alkalmazást a `xcrun simctl install booted Runner.app` paranccsal. A Cake ikonjával indíthatod el.
 
