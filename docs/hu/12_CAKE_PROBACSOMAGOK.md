@@ -53,6 +53,7 @@ Codi SSH-n át másolhatja a titkosított próbamentést és gyűjtheti a napló
 
 | Platform | Tesztcsomag | Külön gépen elvégzett ellenőrzés |
 | --- | --- | --- |
-| Windows x64 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49906859504/artifacts/17055679398) | [A kibontott program megnyitotta a Cake ablakát.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49921499033/job/153861050290) |
+| Windows x64 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main/T%C3%A1rca%20protot%C3%ADpus/Windows) | [A kibontott program megnyitotta a Cake ablakát.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49921499033/job/153861050290) |
+| iPhone 16 Pro · iOS 18.5 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main/T%C3%A1rca%20protot%C3%ADpus/IOS) | [Üres szimulátorra telepítve elindult.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49927902831/job/153930635407) |
 
-A GitHubról letöltött archívumban található a platform saját ZIP-je és a `manifest.json`. A Windows-csomag 2027. január 15-ig tölthető le. Az iPhone-szimulátoros és a macOS-csomag ellenőrzése folyamatban van. A fenti ünnepi mentési és visszaállítási próba még hátravan.
+A platformmappákban a ZIP mellett megtalálható a hozzá tartozó ellenőrzőösszeg a `manifest.json` fájlban. A macOS-csomag készítése és a teljes Cake-felületen végzendő ünnepi Windows → iPhone-szimulátor → Windows mentési próba még hátravan.

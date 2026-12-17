@@ -37,6 +37,7 @@ Create two disposable wallets on Windows, verify both signatures and export with
 
 | Platform | Test package | Fresh-host check |
 | --- | --- | --- |
-| Windows x64 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49906859504/artifacts/17055679398) | [The extracted executable opened the Cake window.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49921499033/job/153861050290) |
+| Windows x64 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main/T%C3%A1rca%20protot%C3%ADpus/Windows) | [The extracted executable opened the Cake window.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49921499033/job/153861050290) |
+| iPhone 16 Pro · iOS 18.5 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main/T%C3%A1rca%20protot%C3%ADpus/IOS) | [Installed and launched on a fresh simulator.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49927902831/job/153930635407) |
 
-The GitHub download contains the platform ZIP and `manifest.json`. The Windows package is available until January 15, 2027. Verification for macOS and the iPhone simulator is in progress. The holiday backup and restore acceptance run is pending.
+The platform folders contain the native ZIP and its checksum manifest. The macOS package is pending. The holiday Windows → iPhone simulator → Windows backup and restore run in the full Cake UI is pending.
