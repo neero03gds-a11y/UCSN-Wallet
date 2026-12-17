@@ -30,7 +30,7 @@ Mindhárom csomag ugyanazon Wallet-commitból, a rögzített Cake 6.6.1 és Flut
 
 ### Elkészítés
 
-Külön, eldobható Cake-checkouton dolgozz. Az alap a `aca188cc41874c86157f5bfa88364626188861b5` commit. A Wallet repó gyökeréből a `python integration/cake/checks/full_ui/run.py stage --source <cake>` illeszti be a WS03-at. Készítsd elő a Cake célplatformhoz tartozó natív függőségeit és generált forrásait. Windows és iOS esetén a [teljes felületi próba](../../.github/workflows/ws03-cake-ui.yml) mutatja a bevált sorrendet. A `prepare_ios_runner.sh` kizárólag eldobható GitHub-gépre készült, más Xcode-telepítéseket töröl. Az otthoni Macen a Cake saját macOS/iOS előkészítését használd. A natív macOS-recept teljes próbája még nyitott.
+Külön, eldobható Cake-checkouton dolgozz. Az alap a `aca188cc41874c86157f5bfa88364626188861b5` commit. A Wallet repó gyökeréből a `python integration/cake/checks/full_ui/run.py stage --source <cake>` illeszti be a WS03-at. Készítsd elő a Cake célplatformhoz tartozó natív függőségeit és generált forrásait. Windows és iOS esetén a [teljes felületi próba](../../.github/workflows/ws03-cake-ui.yml) mutatja a bevált sorrendet. A `prepare_ios_runner.sh` kizárólag eldobható GitHub-gépre készült, más Xcode-telepítéseket töröl. Az otthoni Macen a Cake saját macOS/iOS előkészítését használd.
 
 ```text
 python integration/cake/tool/build_trial.py windows-x64 --source <cake> --out <uj-kimenet>
@@ -55,5 +55,6 @@ Codi SSH-n át másolhatja a titkosított próbamentést és gyűjtheti a napló
 | --- | --- | --- |
 | Windows x64 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main/T%C3%A1rca%20protot%C3%ADpus/Windows) | [A kibontott program megnyitotta a Cake ablakát.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49921499033/job/153861050290) |
 | iPhone 16 Pro · iOS 18.5 | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main/T%C3%A1rca%20protot%C3%ADpus/IOS) | [Üres szimulátorra telepítve elindult.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49927902831/job/153930635407) |
+| macOS 15 · Apple silicon | [ZIP](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main/T%C3%A1rca%20protot%C3%ADpus/macOS) | [A kibontott Cake Wallet.app aláírása érvényes volt, és az alkalmazás ablaka megnyílt egy külön Macen.](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49937856513/job/153975829058) |
 
-A platformmappákban a ZIP mellett megtalálható a hozzá tartozó ellenőrzőösszeg a `manifest.json` fájlban. A macOS-csomag készítése és a teljes Cake-felületen végzendő ünnepi Windows → iPhone-szimulátor → Windows mentési próba még hátravan.
+A platformmappákban a ZIP mellett megtalálható a hozzá tartozó ellenőrzőösszeg a `manifest.json` fájlban. A teljes Cake-felületen végzendő ünnepi Windows → iPhone-szimulátor → Windows mentési próba még hátravan.
