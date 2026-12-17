@@ -108,6 +108,12 @@ void main() {
       await tester.enterText(find.byType(TextField).first, pass);
       await press('Feloldás');
       await waitFor('Utalás az S05 teszthálózaton');
+      await press('Balance and history');
+      await tester.enterText(find.byType(TextField).first, jsonEncode(profile));
+      await press('Refresh');
+      await waitFor('Available: 0.05000000 UCSN');
+      await waitFor('No finalized transfers in this direction.');
+      await press('Balance and history');
       await press('Utalás az S05 teszthálózaton');
       await waitFor('Utalás ellenőrzése');
       final fields = find.byType(TextField);

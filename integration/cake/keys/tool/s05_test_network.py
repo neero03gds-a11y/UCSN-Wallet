@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
             ports.append(start(2, ports[:1])["port"])
             ports.append(start("reader", ports[1:2])["port"])
             emit("joined")
-        elif cmd.strip() == "verify":
+        elif cmd.strip() in {"verify", "verify-raised"}:
             states = []
             for port in ports:
                 end = time.monotonic() + 8
@@ -68,7 +68,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
                     time.sleep(.04)
                 states.append(state)
             assert len(states) == 4 and all(s == states[0] for s in states)
-            assert not any(state["reserved"]) and state["balances"][3:] == [3994995, 1000000]
+            assert not any(state["reserved"]) and state["balances"][3:] == [3987495 if cmd.strip() == "verify-raised" else 3994995, 1000000]
             emit(state)
         else:
             raise ValueError("unexpected test command")

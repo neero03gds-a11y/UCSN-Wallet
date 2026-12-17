@@ -20,6 +20,7 @@ import "package:cake_wallet/ucsn_lab/lab_page.dart";
 """
 KEY_IMPORT = '''import "package:cake_wallet/ucsn_lab/ws03/key_page.dart";
 import "package:cake_wallet/src/widgets/primary_button.dart";
+import "package:cake_wallet/src/screens/auth/auth_page.dart" show AuthPageState;
 import "package:url_launcher/url_launcher.dart" as ws06links;
 import "package:qr_flutter/qr_flutter.dart" as ucsnQr;
 '''
@@ -36,6 +37,21 @@ KEY_ROW = """            if ((kDebugMode && const bool.fromEnvironment('UCSN_LAB
                   iconPath: "assets/images/ucsn_coin.png",
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialPageRoute<void>(builder: (_) => UcsnKeyPage(
+                      deviceUnlock: authService.settingsStore.useTOTP2FA ? null : CakeDeviceUnlock(
+                        authenticate: (pageContext) async {
+                          if (authService.settingsStore.useTOTP2FA || !await authService.canAuthenticate() || !pageContext.mounted) return false;
+                          var accepted = false;
+                          await Navigator.of(pageContext, rootNavigator: true).pushNamed<void>(
+                            Routes.auth, arguments: (bool ok, AuthPageState page) {
+                              if (ok && !accepted) { accepted = true; page.close(); }
+                            },
+                          );
+                          return accepted && !authService.settingsStore.useTOTP2FA;
+                        },
+                        read: (id) => authService.secureStorage.read(key: id),
+                        write: (id, value) => authService.secureStorage.write(key: id, value: value),
+                        remove: (id) => authService.secureStorage.delete(key: id),
+                      ),
                       addressQr: (address, label) => ucsnQr.QrImageView(
                         data: address,
                         size: 232,

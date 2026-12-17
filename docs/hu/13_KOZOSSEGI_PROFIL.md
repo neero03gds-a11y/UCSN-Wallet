@@ -79,3 +79,13 @@ A kulcsmentéshez és a próbaaláíráshoz elég a helyi Cake alkalmazás. A k�
 4. Kilépett küldőnél egy új utalás előnézetében a közösségi jutalék 0%. Ellenőrizd a végleges nyugtát, válts az első tárcára, majd készíts új mentést. Az ellenkező irányú visszaállítás után az első cím legyen aktív.
 
 A Dart–S05 próba két friss tárcatárba állít vissza, és valódi helyi csomópontokról ellenőrzi a végleges állapotot. A Windows, iPhone-szimulátor és macOS közötti kézi próbához a három megfelelő WS06 ZIP szükséges.
+
+## Egyenleg, előzmények és eszközfeloldás a fejlesztői változatban
+
+Az **Egyenleg és előzmények** képernyőn illeszd be a saját S05 kapcsolati profilodat, majd nyomj a **Frissítés** gombra. Itt látod a végleges és az elkölthető egyenleget, a foglalásokat és a függő beérkezéseket. Válassz irányt az utalásokhoz. Minden végleges tétel megmutatja a másik címet, az összeget, a jutalékot, az üzemeltetési díjat és a megbízás azonosítóját. Ha lapozás közben új blokk érkezik, frissítsd a listát.
+
+A **Saját gazdasági adatok** alatt külön lekérheted a közösségi részvételt a WS06-v2 hálózatról. A referenciaforgalomhoz, a visszaosztási jogosultsághoz és a járandóságokhoz még hiányzik a tulajdonosnak elérhető hálózati válasz. Ezek az adatok a nyilvános névjegyből is kimaradnak.
+
+Küldésnél üresen hagyhatod a **Választott jutalék** mezőt. Aktív tárcánál az S05 alapértéke 0,50%. Önkéntesen emelheted a jutalékot két tizedesjegy pontossággal, legfeljebb 100%-ig. A jóváhagyás előtt ellenőrizd a teljes terhelést. Kilépett tárcánál a hálózati alapérték 0%, az üzemeltetési díj megmarad. A 0,25%-os utalás és a megosztott jutalékú fizetési kérelem hálózati elszámolása még hiányzik.
+
+Az **Eszközfeloldás** bekapcsolásához nyisd meg a tárat jelmondattal, válaszd az **Engedélyezés ezen az eszközön** gombot és hitelesíts a Cake-ben. A helyi biztonságos tárolóba az adott tár feloldókulcsa kerül. Zárolás után a Cake PIN-nel vagy az ott engedélyezett biometriával is feloldhatod. Az eszközfeloldást ugyanitt kapcsolhatod ki. Másik eszközön a titkosított mentéshez továbbra is kell a jelmondat. Bekapcsolt Cake TOTP esetén a tárcatár a jelmondatos feloldást kínálja.

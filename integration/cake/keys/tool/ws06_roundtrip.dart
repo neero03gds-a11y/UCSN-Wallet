@@ -219,6 +219,9 @@ Future<void> main(List<String> args) async {
       'wrong restored voter or unexpected local order',
     );
     await vault.select(1);
+    await rejectsQuote(
+      () => peer.quote(owner, voter, 10000, requestedBps: 125),
+    );
     final exitOrder = await peer.quote(owner, voter, 10000);
     check(
       exitOrder.commission == 0 &&

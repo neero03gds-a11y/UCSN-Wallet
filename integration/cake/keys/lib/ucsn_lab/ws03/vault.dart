@@ -160,13 +160,47 @@ class VaultSession {
     if (text == null) throw StateError('Missing vault');
     final envelope = _Envelope.parse(text);
     final key = await _derive(password, envelope.salt);
+    return _openSnapshot(store, text, envelope, key, restore: backup != null);
+  }
+
+  String get deviceKeyId => 'ucsn.ws03.device.v1.${base64Url.encode(_salt)}';
+
+  Future<void> enrollDevice(Future<void> Function(String, String) write) async {
+    await backup();
+    await write(deviceKeyId, base64Url.encode(await _key.extractBytes()));
+  }
+
+  static Future<VaultSession?> openOnDevice(
+    VaultFile store,
+    Future<String?> Function(String) read,
+  ) async {
+    final text = await store.read();
+    if (text == null) throw StateError('Missing vault');
+    final envelope = _Envelope.parse(text);
+    final encoded = await read(
+      'ucsn.ws03.device.v1.${base64Url.encode(envelope.salt)}',
+    );
+    if (encoded == null) return null;
+    final bytes = base64Url.decode(encoded);
+    if (bytes.length != 32) throw const FormatException('Device key');
+    final key = SecretKeyData(bytes, overwriteWhenDestroyed: true);
+    return _openSnapshot(store, text, envelope, key);
+  }
+
+  static Future<VaultSession> _openSnapshot(
+    VaultFile store,
+    String text,
+    _Envelope envelope,
+    SecretKey key, {
+    bool restore = false,
+  }) async {
     final s = VaultSession._(store, key, envelope.salt, text, const [], 0);
     try {
       await s._withSeeds(text, (seeds, index) async {
         s._addressesList = await _addresses(seeds);
         s._selected = index;
       });
-      if (backup != null) await store.replace(null, text);
+      if (restore) await store.replace(null, text);
       return s;
     } catch (_) {
       s.close();
@@ -280,7 +314,12 @@ class VaultSession {
     if (peer.network != order.intent['network'])
       throw StateError('Foreign payment network');
     if (order.sender != address) throw StateError('Wrong signing account');
-    final fresh = await peer.quote(order.sender, order.recipient, order.amount);
+    final fresh = await peer.quote(
+      order.sender,
+      order.recipient,
+      order.amount,
+      requestedBps: order.basisPoints,
+    );
     if (S05Order.fields.any(
       (k) => k != 'nonce' && fresh.intent[k] != order.intent[k],
     )) {

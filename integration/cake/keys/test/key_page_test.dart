@@ -10,8 +10,11 @@ void main() {
   testWidgets(
     'share selected address, lock, unlock and sign from the key screen',
     (tester) async {
-      await tester.binding.setSurfaceSize(const Size(400, 1000));
+      await tester.binding.setSurfaceSize(const Size(400, 1550));
       addTearDown(() => tester.binding.setSurfaceSize(null));
+      final deviceKeys = <String, String>{};
+      var authorize = false;
+      var reads = 0;
       final copied = <String>[];
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
@@ -29,6 +32,19 @@ void main() {
           MaterialApp(
             home: UcsnKeyPage(
               store: VaultFile(File('${dir.path}/vault')),
+              deviceUnlock: CakeDeviceUnlock(
+                authenticate: (_) async => authorize,
+                read: (id) async {
+                  reads++;
+                  return deviceKeys[id];
+                },
+                write: (id, value) async {
+                  deviceKeys[id] = value;
+                },
+                remove: (id) async {
+                  deviceKeys.remove(id);
+                },
+              ),
               addressQr: (address, label) =>
                   SizedBox(key: ValueKey('encoded-$address')),
             ),
@@ -99,6 +115,31 @@ void main() {
       expect(copied, [addr, second]);
       await press('Próbaaláírás ellenőrzése');
       await ready('A kiválasztott tárca próbaaláírása érvényes.');
+      await press('Device unlock');
+      await tester.pumpAndSettle();
+      await press('Enable on this device');
+      expect(deviceKeys, isEmpty);
+      authorize = true;
+      await press('Enable on this device');
+      await ready('Device unlock enabled.');
+      expect(deviceKeys.length, 1);
+      expect(deviceKeys.values.single, isNot(pass));
+      await press('Zárolás');
+      await ready('Feloldás');
+      authorize = false;
+      final initialReads = reads;
+      await press('Unlock with Cake PIN or biometrics');
+      expect(reads, initialReads);
+      expect(find.text(second), findsNothing);
+      authorize = true;
+      await press('Unlock with Cake PIN or biometrics');
+      await ready('Zárolás');
+      expect(find.text(second), findsOneWidget);
+      await press('Device unlock');
+      await tester.pumpAndSettle();
+      await press('Disable device unlock');
+      await ready('Device unlock disabled.');
+      expect(deviceKeys, isEmpty);
     },
     variant: TargetPlatformVariant({
       TargetPlatform.windows,

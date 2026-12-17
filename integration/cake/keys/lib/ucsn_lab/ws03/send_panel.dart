@@ -44,6 +44,7 @@ class S05SendPanel extends StatefulWidget {
 class _S05SendState extends State<S05SendPanel> {
   final profile = TextEditingController();
   final destination = TextEditingController();
+  final commission = TextEditingController();
   final amount = TextEditingController();
   TransferUnit unit = TransferUnit.atoms;
   S05Peer? peer;
@@ -120,10 +121,28 @@ class _S05SendState extends State<S05SendPanel> {
     } on FormatException {
       throw FormatException(amountError);
     }
+    int? bps;
+    final rate = commission.text.trim();
+    if (rate.isNotEmpty) {
+      final match = RegExp(
+        r'^([0-9]{1,3})(?:[.,]([0-9]{1,2}))?$',
+      ).firstMatch(rate);
+      if (match != null) {
+        bps =
+            int.parse(match[1]!) * 100 +
+            int.parse((match[2] ?? '').padRight(2, '0'));
+      }
+      if (bps == null || bps < 50 || bps > 10000) {
+        throw FormatException(
+          hu ? '0,50–100,00% adható meg.' : 'Enter 0.50–100.00%.',
+        );
+      }
+    }
     final quote = await endpoint.quote(
       widget.vault.address,
       destination.text.trim(),
       atoms,
+      requestedBps: bps,
     );
     if (mounted) {
       peer = endpoint;
@@ -173,6 +192,7 @@ class _S05SendState extends State<S05SendPanel> {
     profile.dispose();
     destination.dispose();
     amount.dispose();
+    commission.dispose();
     super.dispose();
   }
 
@@ -180,6 +200,12 @@ class _S05SendState extends State<S05SendPanel> {
   Widget build(BuildContext context) {
     final quote = order;
     final status = receipt?['status'];
+    final rate = quote == null
+        ? ''
+        : (quote.basisPoints / 100)
+              .toStringAsFixed(2)
+              .replaceFirst(RegExp(r'0$'), '')
+              .replaceFirst(RegExp(r'\.0$'), '');
     String ucsn(int atoms) => '${TransferUnit.ucsn.format(atoms, hu)} UCSN';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,6 +276,19 @@ class _S05SendState extends State<S05SendPanel> {
                   : 'Küldendő összeg (atom)',
             ),
           ),
+          TextField(
+            controller: commission,
+            enabled: !busy,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: hu
+                  ? 'Választott jutalék (%)'
+                  : 'Custom commission (%)',
+              helperText: hu
+                  ? 'Üresen a hálózati díjszabás érvényes.'
+                  : 'Leave blank for the network rate.',
+            ),
+          ),
           TextButton(
             onPressed: busy ? null : () => run(preview),
             child: const Text('Utalás ellenőrzése'),
@@ -259,10 +298,10 @@ class _S05SendState extends State<S05SendPanel> {
           SelectableText(
             hu
                 ? 'Címzett: ${quote.recipient}\nHálózat: ${quote.intent['network']}\n'
-                      'Összeg: ${quote.amount} atom\nJutalék (${quote.basisPoints == 0 ? '0%' : '0,5%'}): ${quote.commission} atom\n'
+                      'Összeg: ${quote.amount} atom\nJutalék (${rate.replaceFirst('.', ',')}%): ${quote.commission} atom\n'
                       'Üzemeltetési díj: ${quote.operations} atom\nTeljes terhelés: ${quote.total} atom'
                 : 'Recipient: ${quote.recipient}\nNetwork: ${quote.intent['network']}\n'
-                      'Amount: ${quote.amount} atoms\nCommunity commission (${quote.basisPoints == 0 ? '0%' : '0.5%'}): ${quote.commission} atoms\n'
+                      'Amount: ${quote.amount} atoms\nCommunity commission ($rate%): ${quote.commission} atoms\n'
                       'Operating fee: ${quote.operations} atoms\nTotal debit: ${quote.total} atoms',
           ),
           if (signed == null && unit == TransferUnit.ucsn)

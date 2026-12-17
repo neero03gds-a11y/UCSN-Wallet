@@ -5,6 +5,7 @@ on:
     branches: [ws03/cake-native-trial-packages]
     paths:
       - .github/workflows/ws06-packages.yml
+      - integration/cake/tool/build_trial.py
 permissions:
   contents: read
 env:

@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:cryptography/cryptography.dart';
 
+import 'account.dart';
 import 'community.dart' show communityInfo;
 
 typedef Json = Map<String, dynamic>;
@@ -151,7 +152,12 @@ class S05Peer {
     }
   }
 
-  Future<S05Order> quote(String sender, String recipient, int amount) async {
+  Future<S05Order> quote(
+    String sender,
+    String recipient,
+    int amount, {
+    int? requestedBps,
+  }) async {
     final keys = {
       'sender': publicHex(sender),
       'recipient': publicHex(recipient),
@@ -223,7 +229,25 @@ class S05Peer {
     if (q['commission'] != order.commission || q['debit'] != order.total) {
       throw const FormatException('Eltérő díjösszeg.');
     }
-    return order;
+    if (requestedBps == null || requestedBps == order.basisPoints) return order;
+    if (!participates || requestedBps < 50 || requestedBps > 10000) {
+      throw const FormatException(
+        'Ez a jutalék nem választható. / Commission unavailable.',
+      );
+    }
+    final raised = S05Order(sender, recipient, {
+      ...intent,
+      'bps': requestedBps,
+    });
+    final funds = await balance(sender);
+    if (funds['checkpoint'] != intent['prev'] ||
+        funds['height'] + 1 != intent['height'] ||
+        raised.total > funds['available']) {
+      throw StateError(
+        'A fedezet vagy a blokk megváltozott. / Check available funds and refresh.',
+      );
+    }
+    return raised;
   }
 }
 
@@ -252,7 +276,7 @@ class S05Order {
         intent['height'] == 0 ||
         intent['producer'] > 2 ||
         amount == 0 ||
-        !(basisPoints == 0 || basisPoints == 50) ||
+        !(basisPoints == 0 || (basisPoints >= 50 && basisPoints <= 10000)) ||
         !_total.isValidInt)
       throw const FormatException('Érvénytelen utalási feltételek.');
     unhex(intent['network'] as String, 32);

@@ -79,3 +79,13 @@ The local Cake application can back up keys and sign a test message offline. To 
 4. For an exited sender, check the 0% community commission on a new payment preview. Verify the final receipt, select the first wallet and make a new backup. After restoring in the other direction, the first address should be active.
 
 The Dart–S05 test restores to two fresh vaults and reads the finalized state from actual local nodes. The manual Windows, iPhone simulator and macOS trial requires the WS06 ZIP for each target.
+
+## Balance, history and device unlock in the development build
+
+Open **Balance and history**, paste your S05 connection profile and select **Refresh** to see confirmed and available funds, reservations and pending incoming funds. Choose a direction to browse finalized transfers. Each entry shows the counterparty, amount, commission, operating fee and payment ID. Refresh the list if a new block arrives while paging.
+
+Under **My economic activity**, request your community participation state from a WS06-v2 network. S05 does not yet expose reference turnover, redistribution eligibility or community entitlements to wallet owners. These fields are excluded from the public card.
+
+Leave **Custom commission** blank to use the network rate. Active wallets default to 0.50%. Choose a higher rate in increments of 0.01 percentage points up to 100%. Review the total debit before signing. An opted-out wallet defaults to zero commission and pays the operating fee. S05 does not yet settle the 0.25% rate or shared-commission payment requests.
+
+To enable **Device unlock**, open the vault with its passphrase, select **Enable on this device** and authenticate with Cake. The device's secure storage holds this vault’s unlock key. Once locked, use the Cake PIN or biometrics enabled in Cake. To revoke access select **Disable device unlock**. Keep the passphrase for restoring the encrypted backup on another device. If Cake TOTP is enabled, use the vault passphrase.

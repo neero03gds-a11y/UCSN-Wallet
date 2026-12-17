@@ -1,6 +1,10 @@
 name: WS03 full Cake UI transfer
 on:
   workflow_dispatch:
+  push:
+    branches: [ws03/cake-native-trial-packages]
+    paths:
+      - .github/workflows/ws03-cake-ui.yml
   pull_request:
     paths:
       - .github/workflows/ws03-cake-ui.yml
@@ -128,6 +132,17 @@ jobs:
       - name: Reserve build space and install the ARM64 simulator target
         working-directory: upstream
         run: bash ../integration/cake/checks/full_ui/prepare_ios_runner.sh
+      - name: Configure only Cake's WebKit plugin for the 18.5 simulator
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          pod = Path('upstream/ios/Podfile')
+          source = pod.read_text()
+          setting = "config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'"
+          assert source.count(setting) == 1
+          pod.write_text(source.replace(setting, setting + "\n      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET[sdk=iphonesimulator*]'] = '18.4' if target.name == 'flutter_inappwebview_ios'"))
+          PY
+          (cd upstream/ios && pod install)
       - name: Build the complete Cake app for the simulator
         run: python integration/cake/checks/full_ui/run.py build-ios
       - name: Wait for this run's Windows UI export

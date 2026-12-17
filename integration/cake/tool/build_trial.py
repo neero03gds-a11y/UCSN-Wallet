@@ -64,9 +64,9 @@ def main():
     if args.series == "ws06":
         staged = source / "lib/ucsn_lab/ws03"
         overlay = Path(__file__).resolve().parents[1] / "keys/lib/ucsn_lab/ws03"
-        for name in ("send_panel.dart", "community_panel.dart", "s05.dart", "vault.dart", "key_page.dart"):
-            if (staged / name).read_bytes() != (overlay / name).read_bytes():
-                parser.error(f"Staged WS06 source differs from the wallet checkout: {name}")
+        for source_file in overlay.glob("*.dart"):
+            if (staged / source_file.name).read_bytes() != source_file.read_bytes():
+                parser.error(f"Staged WS06 source differs from the wallet checkout: {source_file.name}")
     wallet_rev = subprocess.check_output(["git", "-C", Path(__file__).resolve().parent,
                                           "rev-parse", "HEAD"], text=True).strip()
     build = {WINDOWS: ["windows", "--release"], MAC: ["macos", "--release"],

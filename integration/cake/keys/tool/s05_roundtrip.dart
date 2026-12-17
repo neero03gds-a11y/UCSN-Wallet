@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:ucsn_ws03_lab/ucsn_lab/ws03/s05.dart';
+import 'package:ucsn_ws03_lab/ucsn_lab/ws03/account.dart';
 import 'package:ucsn_ws03_lab/ucsn_lab/ws03/vault.dart';
 
 void check(bool value, String message) {
@@ -65,7 +66,27 @@ Future<void> main(List<String> args) async {
       /* The approved source is bound to the signing key. */
     }
     await vault.select(0);
-    final signed = await vault.signPayment(peer, q);
+    final before = await peer.balance(sender);
+    check(
+      before['available'] == 5000000 && before['reserved'] == 0,
+      'Initial funds differ',
+    );
+    for (final (amount, rate) in [(1000000, 25), (4000000, 10000)]) {
+      try {
+        await peer.quote(sender, payee, amount, requestedBps: rate);
+        throw Exception('Invalid or unfunded custom rate accepted');
+      } on FormatException {
+        /* unsupported rate */
+      } on StateError {
+        /* unavailable funds */
+      }
+    }
+    final raised = await peer.quote(sender, payee, 1000000, requestedBps: 125);
+    check(
+      raised.commission == 12500 && raised.total == 1012505,
+      'Custom rate differs',
+    );
+    final signed = await vault.signPayment(peer, raised);
     await vault.saveTransfer(null, signed);
     check(
       (await signed.receipt(submit: true))['status'] == 'pending',
@@ -86,7 +107,7 @@ Future<void> main(List<String> args) async {
     );
     server.stdin.writeln('quorum');
     check(await read() == 'joined', 'Peers did not join');
-    server.stdin.writeln('verify');
+    server.stdin.writeln('verify-raised');
     final state = await read() as Json;
     final finalReceipt = await restored.receipt();
     check(
@@ -100,10 +121,34 @@ Future<void> main(List<String> args) async {
           jsonEncode(finalReceipt),
       'Retry differs',
     );
-    server.stdin.writeln('verify');
+    server.stdin.writeln('verify-raised');
     check(
       jsonEncode(await read()) == jsonEncode(state),
       'Retry changed ledger',
+    );
+    final outgoing = await peer.history(sender, outgoing: true, limit: 1);
+    final incoming = await peer.history(payee, outgoing: false);
+    check(
+      outgoing['receipts'].single['payment'] == finalReceipt['payment'] &&
+          incoming['receipts'].single['payment'] == finalReceipt['payment'] &&
+          incoming['receipts'].single['sender'] == publicHex(sender) &&
+          outgoing['receipts'].single['recipient'] == publicHex(payee) &&
+          outgoing['receipts'].single['commission'] == 12500,
+      'History mismatch',
+    );
+    final next = await peer.history(
+      sender,
+      outgoing: true,
+      cursor: outgoing['cursor'] as Json,
+    );
+    check(
+      next['receipts'].isEmpty && next['more'] == false,
+      'History cursor repeated receipt',
+    );
+    check(
+      (await peer.balance(sender))['available'] == 3987495 &&
+          (await peer.balance(payee))['confirmed'] == 1000000,
+      'Final funds differ',
     );
     stdout.writeln(
       'WS03 -> S05: pending, vault reopened, finalized, exact receipt on retry; three voters and reader agree.',

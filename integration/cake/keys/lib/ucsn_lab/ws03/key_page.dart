@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'vault.dart';
+import 'account_panel.dart';
 import 'community_panel.dart';
 import 'send_panel.dart';
 
@@ -25,6 +26,19 @@ class UcsnKeyTile extends StatelessWidget {
   );
 }
 
+class CakeDeviceUnlock {
+  const CakeDeviceUnlock({
+    required this.authenticate,
+    required this.read,
+    required this.write,
+    required this.remove,
+  });
+  final Future<bool> Function(BuildContext) authenticate;
+  final Future<String?> Function(String) read;
+  final Future<void> Function(String, String) write;
+  final Future<void> Function(String) remove;
+}
+
 class UcsnKeyPage extends StatefulWidget {
   const UcsnKeyPage({
     super.key,
@@ -32,10 +46,12 @@ class UcsnKeyPage extends StatefulWidget {
     this.submitButton,
     this.openSource,
     this.addressQr,
+    this.deviceUnlock,
   });
   final Widget Function(BuildContext, String, VoidCallback?)? submitButton;
   final Future<bool> Function(Uri)? openSource;
   final Widget Function(String address, String label)? addressQr;
+  final CakeDeviceUnlock? deviceUnlock;
   final VaultFile? store;
 
   @override
@@ -163,6 +179,44 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
     recovery.clear();
   });
 
+  Future<void> _device({required bool enroll}) => _run(() async {
+    final access = widget.deviceUnlock!;
+    final start = epoch;
+    final hu = Localizations.localeOf(context).languageCode == 'hu';
+    final current = session;
+    if (!await access.authenticate(context) || !mounted || start != epoch)
+      return;
+    if (enroll) {
+      await current!.enrollDevice((id, value) async {
+        if (!mounted || start != epoch) throw StateError('Locked');
+        await access.write(id, value);
+        if (!mounted || start != epoch || await access.read(id) != value) {
+          await access.remove(id);
+          throw StateError('Device storage unavailable');
+        }
+      });
+      if (mounted && start == epoch)
+        notice = hu ? 'Eszközfeloldás bekapcsolva.' : 'Device unlock enabled.';
+    } else {
+      final opened = await VaultSession.openOnDevice(store!, (id) async {
+        if (!mounted || start != epoch) return null;
+        return access.read(id);
+      });
+      if (!mounted || start != epoch) {
+        opened?.close();
+        return;
+      }
+      if (opened == null) {
+        notice = hu
+            ? 'Először jelmondattal nyisd meg a tárat és kapcsold be az eszközfeloldást.'
+            : 'Unlock with the passphrase first and enable device unlock.';
+        return;
+      }
+      password.clear();
+      session = opened;
+    }
+  });
+
   Widget _submit(BuildContext context, String label) {
     final onPressed = busy ? null : _unlock;
     return widget.submitButton?.call(context, label, onPressed) ??
@@ -234,6 +288,15 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
               ),
               if (!exists && !restoring)
                 _secretField(confirm, 'Jelmondat ismét'),
+              if (exists && widget.deviceUnlock != null)
+                TextButton(
+                  onPressed: busy ? null : () => _device(enroll: false),
+                  child: Text(
+                    hu
+                        ? 'Feloldás Cake PIN-nel vagy biometriával'
+                        : 'Unlock with Cake PIN or biometrics',
+                  ),
+                ),
               _submit(
                 context,
                 exists
@@ -286,6 +349,13 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                     Builder(builder: (_) => buildQr(s.address, qrLabel)),
                   ],
                 ),
+              ExpansionTile(
+                key: ValueKey('account-${s.address}'),
+                title: Text(
+                  hu ? 'Egyenleg és előzmények' : 'Balance and history',
+                ),
+                children: [AccountPanel(s.address)],
+              ),
               ExpansionTile(
                 key: ValueKey('ws06-${s.address}'),
                 title: Text(
@@ -342,6 +412,36 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                 ),
                 SelectableText(exported),
               ],
+              if (widget.deviceUnlock case final access?)
+                ExpansionTile(
+                  title: Text(hu ? 'Eszközfeloldás' : 'Device unlock'),
+                  children: [
+                    TextButton(
+                      onPressed: busy ? null : () => _device(enroll: true),
+                      child: Text(
+                        hu
+                            ? 'Engedélyezés ezen az eszközön'
+                            : 'Enable on this device',
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: busy
+                          ? null
+                          : () => _run(() async {
+                              await access.remove(s.deviceKeyId);
+                              if (mounted && identical(session, s))
+                                notice = hu
+                                    ? 'Eszközfeloldás kikapcsolva.'
+                                    : 'Device unlock disabled.';
+                            }),
+                      child: Text(
+                        hu
+                            ? 'Eszközfeloldás kikapcsolása'
+                            : 'Disable device unlock',
+                      ),
+                    ),
+                  ],
+                ),
               OutlinedButton(
                 onPressed: busy ? null : () => setState(_lock),
                 child: const Text('Zárolás'),
