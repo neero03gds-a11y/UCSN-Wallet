@@ -12,7 +12,7 @@
 |---|---|---|---|
 | [WS01](#ws01) | Követelmények és nyitott kérdések | Folyamatban | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
 | [WS02](#ws02) | Cake Wallet integrációs sprint és kompatibilitás | Fejlesztés folyamatban, helyi próba sikeres | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
-| [WS03](#ws03) | Tárcák és kulcsok kezelése | Fejlesztés alatt, tesztazonosítókkal | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
+| [WS03](#ws03) | Tárcák és kulcsok kezelése | Tartós helyi próbatárcák ellenőrizve | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
 | [WS04](#ws04) | UCSN-kapcsolat és közös API | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
 | [WS05](#ws05) | Küldés, fogadás és fizetési kérelmek | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
 | [WS06](#ws06) | Nyilvános profil és közösségi értékelés | Tervezett | [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
@@ -51,6 +51,10 @@ A W-R001 felmérésből induljunk ki. Rögzítsük a vizsgált verziót, a licen
 
 <a id="ws03"></a>
 ## WS03 · Tárcák és kulcsok kezelése
+
+2026-12-16 · Két saját próbatárca mentése és helyreállítása Windows x64 → iPhone 16 Pro szimulátor → Windows x64 útvonalon sikerült. [Mérési eredmény](11_TARTOS_PROBATARCAK.md#windows-és-ios-közötti-helyreállítás).
+
+2026-12-16 · [Tartós helyi próbatárcák ellenőrizve](11_TARTOS_PROBATARCAK.md) · Titkosított tárcatár, tárcaváltás, újranyitás, helyi próbaaláírás és mentésből visszaállítás második Linux-profilba ellenőrizve.
 
 2026-12-16 · [UCSN-próbatárca](10_UCSN_PROBATARCA.md) · Két tárca helyi váltása és a hozzájuk tartozó tesztkulcsok kiválasztása ellenőrizve. A végleges címformátum és az eszközök közötti helyreállítás nincs lezárva.
 

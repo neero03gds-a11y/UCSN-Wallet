@@ -18,8 +18,11 @@ ANCHOR = "                  for (final (index, section) in _sections(context).in
 IMPORTS = """import "package:flutter/foundation.dart" show kDebugMode;
 import "package:cake_wallet/ucsn_lab/lab_page.dart";
 """
+KEY_IMPORT = 'import "package:cake_wallet/ucsn_lab/ws03/key_page.dart";\n'
 TILE = """                  if (kDebugMode && const bool.fromEnvironment('UCSN_LAB'))
                     const UcsnLabTile(),
+                  if (kDebugMode && const bool.fromEnvironment('UCSN_LAB'))
+                    const UcsnKeyTile(),
 """
 
 
@@ -71,7 +74,8 @@ dependencies:
             shutil.copytree(base, tree, symlinks=True,
                             ignore=shutil.ignore_patterns(".git", ".dart_tool", "build"))
             shutil.copytree(ROOT / "lib/ucsn_lab", tree / "lib/ucsn_lab")
-            (tree / SETTINGS).write_text(IMPORTS + settings.replace(ANCHOR, TILE + ANCHOR))
+            shutil.copytree(ROOT / "keys/lib/ucsn_lab/ws03", tree / "lib/ucsn_lab/ws03")
+            (tree / SETTINGS).write_text(KEY_IMPORT + IMPORTS + settings.replace(ANCHOR, TILE + ANCHOR))
             (tree / PICKER).write_text(IMPORTS + picker.replace(PICKER_ANCHOR, PICKER_TILE + PICKER_ANCHOR))
             tree.rename(dest)
         print(f"Staged Cake debug sources in {dest}. Original unchanged.")

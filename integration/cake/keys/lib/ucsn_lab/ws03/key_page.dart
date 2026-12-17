@@ -1,0 +1,291 @@
+import 'dart:io';
+import 'dart:math';
+
+import 'package:cryptography/cryptography.dart'
+    show SecretBoxAuthenticationError;
+import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+
+import 'vault.dart';
+
+class UcsnKeyTile extends StatelessWidget {
+  const UcsnKeyTile({super.key});
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: const Icon(Icons.key),
+    title: const Text('UCSN • Tartós próbatárcák'),
+    onTap: () => Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(MaterialPageRoute<void>(builder: (_) => const UcsnKeyPage())),
+  );
+}
+
+class UcsnKeyPage extends StatefulWidget {
+  const UcsnKeyPage({super.key, this.store});
+  final VaultFile? store;
+
+  @override
+  State<UcsnKeyPage> createState() => _UcsnKeyPageState();
+}
+
+class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
+  final password = TextEditingController();
+  final confirm = TextEditingController();
+  final recovery = TextEditingController();
+  VaultFile? store;
+  VaultSession? session;
+  bool exists = false, restoring = false, busy = false;
+  int epoch = 0;
+  String notice = '', exported = '';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _load();
+  }
+
+  Future<void> _load() async {
+    await _run(() async {
+      final file =
+          widget.store ??
+          VaultFile(
+            File(
+              '${(await getApplicationSupportDirectory()).path}/ucsn-ws03/vault.v1',
+            ),
+          );
+      final found = await file.file.exists();
+      if (mounted) {
+        store = file;
+        exists = found;
+      }
+    });
+  }
+
+  Future<void> _run(Future<void> Function() task) async {
+    if (busy) return;
+    final start = epoch;
+    setState(() {
+      busy = true;
+      notice = '';
+      exported = '';
+    });
+    try {
+      await task();
+    } catch (error) {
+      if (mounted && start == epoch) {
+        notice = switch (error) {
+          SecretBoxAuthenticationError() =>
+            'Hibás jelmondat vagy sérült titkosított mentés.',
+          FormatException() => 'A mentés formátuma hibás vagy ismeretlen.',
+          FileSystemException() =>
+            'A tárolót nem sikerült olvasni vagy írni. Ellenőrizd az elérhetőségét.',
+          StateError(message: 'Vault full') =>
+            'A próbatárban legfeljebb 64 tárca lehet.',
+          StateError() =>
+            'A tárcatár állapota megváltozott. Zárd be és nyisd meg újra.',
+          _ => 'A műveletet nem sikerült befejezni.',
+        };
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  void _lock() {
+    epoch++;
+    session?.close();
+    session = null;
+    password.clear();
+    confirm.clear();
+    recovery.clear();
+    notice = exported = '';
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      setState(_lock);
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _lock();
+    password.dispose();
+    confirm.dispose();
+    recovery.dispose();
+    super.dispose();
+  }
+
+  Future<void> _unlock() => _run(() async {
+    final start = epoch;
+    final pass = password.text;
+    final backup = !exists && restoring ? recovery.text.trim() : null;
+    if (!exists &&
+        !restoring &&
+        (pass.runes.length < 12 || pass != confirm.text)) {
+      notice = 'Legalább 12 karakteres, egyező jelmondat szükséges.';
+      return;
+    }
+    final opened = exists || restoring
+        ? await VaultSession.open(store!, pass, backup: backup)
+        : await VaultSession.create(store!, pass);
+    if (!mounted || epoch != start) {
+      opened.close();
+      if (mounted) {
+        exists = true;
+        restoring = false;
+      }
+      return;
+    }
+    session = opened;
+    exists = true;
+    restoring = false;
+    password.clear();
+    confirm.clear();
+    recovery.clear();
+  });
+
+  Widget _secretField(TextEditingController ctl, String label) => TextField(
+    controller: ctl,
+    enabled: !busy,
+    obscureText: true,
+    autocorrect: false,
+    enableSuggestions: false,
+    enableIMEPersonalizedLearning: false,
+    decoration: InputDecoration(labelText: label),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final s = session;
+    return Scaffold(
+      appBar: AppBar(title: const Text('UCSN • Tartós próbatárcák')),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const Text('Helyi WS03-próba. A próbaazonosítóra ne küldj pénzt.'),
+            if (busy) const LinearProgressIndicator(),
+            if (store == null && !busy)
+              TextButton(
+                onPressed: _load,
+                child: const Text('Tároló újbóli megnyitása'),
+              ),
+            if (store != null && s == null) ...[
+              if (!exists)
+                CheckboxListTile(
+                  title: const Text(
+                    'Meglévő titkosított mentés visszaállítása',
+                  ),
+                  value: restoring,
+                  onChanged: busy
+                      ? null
+                      : (v) => setState(() {
+                          restoring = v!;
+                          recovery.clear();
+                          confirm.clear();
+                        }),
+                ),
+              if (restoring)
+                TextField(
+                  controller: recovery,
+                  enabled: !busy,
+                  maxLines: 3,
+                  maxLength: 8192,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: const InputDecoration(
+                    labelText: 'Titkosított mentés',
+                  ),
+                ),
+              _secretField(
+                password,
+                exists || restoring
+                    ? 'Jelmondat'
+                    : 'Új jelmondat (legalább 12 karakter)',
+              ),
+              if (!exists && !restoring)
+                _secretField(confirm, 'Jelmondat ismét'),
+              FilledButton(
+                onPressed: busy ? null : _unlock,
+                child: Text(
+                  exists
+                      ? 'Feloldás'
+                      : restoring
+                      ? 'Visszaállítás'
+                      : 'Első próbatárca létrehozása',
+                ),
+              ),
+            ],
+            if (s != null) ...[
+              DropdownButton<int>(
+                value: s.selected,
+                items: [
+                  for (var i = 0; i < s.addresses.length; i++)
+                    DropdownMenuItem(
+                      value: i,
+                      child: Text('Próbatárca ${i + 1}'),
+                    ),
+                ],
+                onChanged: busy ? null : (i) => _run(() => s.select(i!)),
+              ),
+              SelectableText(s.address),
+              TextButton(
+                onPressed: busy ? null : () => _run(s.addWallet),
+                child: const Text('Másik próbatárca létrehozása'),
+              ),
+              TextButton(
+                onPressed: busy
+                    ? null
+                    : () => _run(() async {
+                        final random = Random.secure();
+                        final nonce = List.generate(
+                          32,
+                          (_) => random.nextInt(256),
+                        );
+                        final id = s.address;
+                        final valid = await VaultSession.verify(
+                          id,
+                          nonce,
+                          await s.signChallenge(nonce),
+                        );
+                        if (mounted && identical(session, s))
+                          notice = valid
+                              ? 'A kiválasztott tárca próbaaláírása érvényes.'
+                              : 'Érvénytelen próbaaláírás.';
+                      }),
+                child: const Text('Próbaaláírás ellenőrzése'),
+              ),
+              TextButton(
+                onPressed: busy
+                    ? null
+                    : () => _run(() async {
+                        final backup = await s.backup();
+                        if (mounted && identical(session, s)) exported = backup;
+                      }),
+                child: const Text('Titkosított mentés megjelenítése'),
+              ),
+              if (exported.isNotEmpty) ...[
+                const Text(
+                  'Másold ki a teljes mentést. Az összes jelenlegi próbatárcát tartalmazza. A visszaállításhoz a jelmondat is szükséges.',
+                ),
+                SelectableText(exported),
+              ],
+              OutlinedButton(
+                onPressed: busy ? null : () => setState(_lock),
+                child: const Text('Zárolás'),
+              ),
+            ],
+            if (notice.isNotEmpty) Text(notice),
+          ],
+        ),
+      ),
+    );
+  }
+}
