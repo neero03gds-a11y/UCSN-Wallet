@@ -149,6 +149,11 @@ void main() {
         findsOneWidget,
       );
     },
+    variant: TargetPlatformVariant({
+      TargetPlatform.windows,
+      TargetPlatform.macOS,
+      TargetPlatform.iOS,
+    }),
     timeout: const Timeout(Duration(minutes: 3)),
   );
 }

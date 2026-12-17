@@ -59,6 +59,11 @@ void main() {
       await press('Próbaaláírás ellenőrzése');
       await ready('A kiválasztott tárca próbaaláírása érvényes.');
     },
+    variant: TargetPlatformVariant({
+      TargetPlatform.windows,
+      TargetPlatform.macOS,
+      TargetPlatform.iOS,
+    }),
     timeout: const Timeout(Duration(minutes: 4)),
   );
 }
