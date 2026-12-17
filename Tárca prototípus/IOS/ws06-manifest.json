@@ -1,0 +1,9 @@
+{
+  "target": "ios-simulator-arm64",
+  "entry": "Runner.app",
+  "file": "ucsn-ws06-ios-simulator-arm64.zip",
+  "sha256": "2248e874511282a9d1961011b189d425a28be1c7907a2a887859bcf57f261e2a",
+  "walletRevision": "44d42469cd4e1f35018cd17382ade9be737fc7e5",
+  "cakeRevision": "aca188cc41874c86157f5bfa88364626188861b5",
+  "flutter": "3.41.9"
+}

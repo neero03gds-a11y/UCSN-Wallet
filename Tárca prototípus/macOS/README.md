@@ -1,4 +1,6 @@
 # macOS · WS03
+
+**[WS06 tesztcsomag / WS06 test package](./ucsn-ws06-macos-arm64.zip?raw=1)** · [SHA-256](./ws06-manifest.json)
 [English](#english)
 
 **[A macos-arm64 ZIP letöltése](./ucsn-ws03-macos-arm64.zip?raw=1)** · [Csomagadatok és SHA-256](./manifest.json) · [Natív indítási próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49937856513/job/153975829058)
