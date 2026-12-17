@@ -21,6 +21,19 @@
 | [WS09](#ws09) | Security and platform checks | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S06](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s06) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
 | [WS10](#ws10) | Testnet release | Planned | [S06](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s06) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
 
+<a id="wallet-tasks"></a>
+## Open wallet implementation tasks
+
+UCSN-Wallet development branch status on 17 December 2026, reviewed at `9f236d6`.
+
+| Sprint | Feature | Current behaviour and remaining Cake work |
+| --- | --- | --- |
+| [WS05](#ws05) | Scan a recipient address | The wallet can display its own address as a QR code. Connect the scanner to the send screen, validate the address and fill the recipient field. |
+| [WS08](#ws08) | Notifications and scheduling | Implement UCSN event notifications, owner-authorized scheduling and cancellation. An approved operation must execute at most once after reconnecting or receiving a duplicate notification. |
+| [WS05](#ws05) | 0.25% transfer | Network commission integration is in progress. The current send form and fee validation reject 0.25%. Connect rate selection, the total debit preview and the pre-signing check to the network quote. |
+| [WS05](#ws05) | Shared-commission payment request | The prospective recipient needs a way to create and send a request. The payer needs to review the terms and accept or decline. Settlement depends on ECO-R004 network support. |
+| [WS07](#ws07) | Personal economic statement | Balance and community participation can be queried. Connect the personal economic view to network-reported reference turnover, redistribution eligibility and earned, paid and outstanding amounts. |
+
 ## Reviewed baseline
 
 - The [candidate study](04_MULTIPLATFORM_WALLET_BASE_ASSESSMENT.md) is complete. Cake Wallet is the first candidate. WS02 and WS09 cover licensing, compatibility and platform evidence.
