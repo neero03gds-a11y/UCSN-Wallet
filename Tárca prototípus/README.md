@@ -14,7 +14,7 @@ A Cake Beállítások menüjében az **UCSN • Tartós próbatárcák** sor nyi
 
 [Magyar telepítési és mentési próbaútmutató](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/docs/hu/12_CAKE_PROBACSOMAGOK.md)
 
-**WS06 fejlesztői változat.** A profil közzétételét és a kétféle szavazást a fejlesztői forrásból lehet kipróbálni. A fenti letöltések a WS03-hoz tartoznak. [WS06 funkciók és tesztelés](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/c053c6bab6e255d5eb8dfdbbc9171c7b051547e3/docs/hu/13_KOZOSSEGI_PROFIL.md)
+**WS06 fejlesztői változat.** A profil közzétételét és a kétféle szavazást a fejlesztői forrásból lehet kipróbálni. A fenti letöltések a WS03-hoz tartoznak. [WS06 funkciók és tesztelés](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/42fc3371bded6620e2a66080152b1d1ff5389926/docs/hu/13_KOZOSSEGI_PROFIL.md)
 
 ## Funkciók és beállítások
 
@@ -30,7 +30,7 @@ These WS03 packages open the full Cake Wallet interface. Choose [Windows x64](Wi
 
 After Cake onboarding, open **Settings → UCSN • Tartós próbatárcák**. The trial screen uses Hungarian labels. Use a dedicated test account or an empty simulator because these builds inherit Cake's application ID. Create or unlock the vault with a passphrase of at least 12 characters. Closing the screen or moving the app to the background locks the vault. The encrypted backup contains all trial wallets and the active selection. Restore it to an empty vault with the original passphrase. PIN, biometrics, OS keychain integration and live network addresses remain open development items.
 
-**WS06 development build.** Profile publication and the two independent votes can be tested from source. The downloads above are WS03 builds. [WS06 features and tests](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/c053c6bab6e255d5eb8dfdbbc9171c7b051547e3/docs/en/13_COMMUNITY_PROFILE.md)
+**WS06 development build.** Profile publication and the two independent votes can be tested from source. The downloads above are WS03 builds. [WS06 features and tests](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/42fc3371bded6620e2a66080152b1d1ff5389926/docs/en/13_COMMUNITY_PROFILE.md)
 
 The holiday acceptance test transfers an encrypted backup from Windows to the iPhone simulator and back to Windows, and checks a separate restore on native macOS.
 
