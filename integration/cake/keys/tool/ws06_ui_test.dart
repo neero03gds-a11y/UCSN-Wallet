@@ -98,6 +98,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await press('Save draft locally');
       await waitFor('Local draft saved.');
+      final publicationNotice = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.textContaining(
+          'public and permanently recorded on the UCSN blockchain',
+        ),
+      );
+      expect(publicationNotice, findsNothing);
       await press('Preview publication');
       await waitFor('Review system message');
       expect(
@@ -106,6 +113,7 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(publicationNotice, findsOneWidget);
       await press('Cancel');
       await press('Look up');
       await waitFor('No public profile');
@@ -115,8 +123,16 @@ void main() {
       await waitFor('Finalized by the network.');
       expect(find.text('Name or nickname: Tesztnév'), findsOneWidget);
       expect(find.text('Opinion'), findsNothing);
+      for (final newActivity in [false, true]) {
+        if (newActivity) await press('Entirely new activity');
+        await press('Preview publication');
+        await waitFor('Review system message');
+        expect(publicationNotice, findsOneWidget);
+        await press('Cancel');
+      }
       await press('Withdraw public profile');
       await waitFor('Review system message');
+      expect(publicationNotice, findsNothing);
       await press('Sign and send');
       await waitFor('Public profile withdrawn');
       await press('Leave community participation');

@@ -25,6 +25,10 @@ A fejlesztői tárcában oldd fel a tartós próbatárcát, majd nyisd meg a **P
 
 A 30 napos szabályt a következő blokk protokollidejében ellenőrzi a hálózat. A határ előtt egy másodperccel még leadható az adatszavazat. Pontosan a határon új szavazat vagy módosítás már nem fogadható el. A korábbi voks beleszámít és visszavonható. Az első új, végleges saját utalás helyreállítja a jogosultságot. A bizalmi szavazásnak külön feltétele van.
 
+Az első közzététel, a módosítás és a teljesen új tevékenység előnézete aláírás előtt megjeleníti ezt a figyelmeztetést.
+
+> A névjegy adatai nyilvánosan és tartósan felkerülnek az UCSN blokkláncára. A névjegyet később visszavonhatod, de a korábban közzétett változatok továbbra is visszakereshetők.
+
 ## Elfogadott díjszabás és önkéntes kilépés
 
 A fizetős tesztháló egységára atom/1024 bájt. A díj az aláírt rendszerüzenet kanonikus mérete szorozva az ajánlott blokkmagasságon érvényes egységárral, osztva 1024-gyel, egész atomra felfelé kerekítve. Az aláírás és a jóváhagyott díjmező is beleszámít. A tulajdonos az előnézetben látja a díjat. Elavult ajánlat vagy elégtelen fedezet esetén új közzététel és terhelés nem történik. Az ismételten beadott, már végleges üzenethez az eredeti eredmény kérhető le. A szavazás, a visszavonás és az olvasás díja nulla.

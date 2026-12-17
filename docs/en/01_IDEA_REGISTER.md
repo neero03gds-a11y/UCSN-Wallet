@@ -453,7 +453,7 @@ The obligation survives outages. Completion requires available evidence, connect
 
 1. **Public information.** Owners edit their own details. Every completed field in this section appears on the published card. There are no per-field visibility switches. Owners can only view the [community ratings](#w03-10) on their own card.
 2. **Personal economic information.** Balances, turnover, entitlements and eligibility stay in a separate view. The wallet excludes these fields from both the public profile message and the recipient card. This rule governs card content and leaves network transaction visibility unchanged.
-3. **Preview.** Owners see the proposed card as senders will see it after an Info request. Previewing or saving a draft leaves the current public card unchanged.
+3. **Preview.** Owners see the proposed card as senders will see it after an Info request. Previewing or saving a draft leaves the current public card unchanged. Before signing a first publication, an update or a profile for an entirely new activity, the preview displays this warning. “Your profile details will be public and permanently recorded on the UCSN blockchain. You can withdraw your profile later, but previously published versions will remain accessible.”
 4. **Publication.** Before first publication and each update, the wallet shows the [data cost charged to the publisher](#w03-11). It submits the profile message to the graph only after the owner approves. Cancelling leaves the prior state unchanged.
 
 - OPEN: final field list, naming of network states and API mapping. Presentation introduces no new economic entitlement or payout date.

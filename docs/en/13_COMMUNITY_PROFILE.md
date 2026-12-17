@@ -25,6 +25,10 @@ Unlock the development wallet and open **Profile and community ratings**. The S0
 
 The network evaluates the 30-day rule at the protocol time of the quoted next block. One second before expiry a data vote can still be cast. At exactly 30 days a new or revised vote is rejected. An existing vote still counts and can be withdrawn. The first new finalized outgoing transfer restores eligibility. Trust voting has its own eligibility rule.
 
+Before signing a first publication, an update or a profile for an entirely new activity, the preview displays this warning.
+
+> Your profile details will be public and permanently recorded on the UCSN blockchain. You can withdraw your profile later, but previously published versions will remain accessible.
+
 ## Approved data pricing and voluntary exit
 
 The priced test network quotes atoms per 1024 bytes. Multiply the canonical signed message length by the rate effective at the quoted block height, divide by 1024 and round up to a whole atom. Both the signature and the approved fee field count. The owner sees the fee in the preview. A stale quote or insufficient funds cannot produce a new publication or charge. Resubmitting a finalized message returns the existing result. Voting, withdrawals and lookups are free.

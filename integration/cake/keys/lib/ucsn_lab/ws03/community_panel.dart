@@ -268,6 +268,19 @@ class _CommunityState extends State<CommunityPanel> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(actionName(kind, value)),
+              if (kind == 'publish' || kind == 'new-activity')
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    tr(
+                      'A névjegy adatai nyilvánosan és tartósan felkerülnek az UCSN blokkláncára. A névjegyet később visszavonhatod, de a korábban közzétett változatok továbbra is visszakereshetők.',
+                      'Your profile details will be public and permanently recorded on the UCSN blockchain. You can withdraw your profile later, but previously published versions will remain accessible.',
+                    ),
+                    style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               SelectableText(who),
               Text(
                 tr(
