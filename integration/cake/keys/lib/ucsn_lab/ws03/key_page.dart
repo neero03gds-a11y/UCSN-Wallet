@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'vault.dart';
+import 'send_panel.dart';
 
 class UcsnKeyTile extends StatelessWidget {
   const UcsnKeyTile({super.key});
@@ -177,7 +178,7 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text('Helyi WS03-próba. A próbaazonosítóra ne küldj pénzt.'),
+            const Text('WS03 próbatárca. Az S05 teszthálózaton tesztatomokat küldhetsz.'),
             if (busy) const LinearProgressIndicator(),
             if (store == null && !busy)
               TextButton(
@@ -219,8 +220,14 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
               ),
               if (!exists && !restoring)
                 _secretField(confirm, 'Jelmondat ismét'),
-              _submit(context, exists ? 'Feloldás' : restoring
-                  ? 'Visszaállítás' : 'Első próbatárca létrehozása'),
+              _submit(
+                context,
+                exists
+                    ? 'Feloldás'
+                    : restoring
+                    ? 'Visszaállítás'
+                    : 'Első próbatárca létrehozása',
+              ),
             ],
             if (s != null) ...[
               DropdownButton<int>(
@@ -235,6 +242,12 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                 onChanged: busy ? null : (i) => _run(() => s.select(i!)),
               ),
               SelectableText(s.address),
+              ExpansionTile(
+                key: ValueKey(s.address),
+                maintainState: false,
+                title: const Text('Utalás az S05 teszthálózaton'),
+                children: [S05SendPanel(s)],
+              ),
               TextButton(
                 onPressed: busy ? null : () => _run(s.addWallet),
                 child: const Text('Másik próbatárca létrehozása'),

@@ -1,0 +1,270 @@
+import 'dart:collection';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:cryptography/cryptography.dart';
+
+typedef Json = Map<String, dynamic>;
+const paymentDomain = 'UCSN-S05-external-payment-v1';
+const _version = 'ucsn-s05-r2_v2-1';
+String hex(List<int> bytes) =>
+    bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+
+List<int> unhex(String value, int bytes) {
+  if (value.length != bytes * 2 || !RegExp(r'^[0-9a-f]+$').hasMatch(value)) {
+    throw const FormatException('Érvénytelen hexadecimális azonosító.');
+  }
+  return [
+    for (var i = 0; i < value.length; i += 2)
+      int.parse(value.substring(i, i + 2), radix: 16),
+  ];
+}
+
+String publicHex(String label) {
+  const prefix = 'ws03-local-';
+  if (!label.startsWith(prefix))
+    throw const FormatException('WS03 próbacím szükséges.');
+  final bytes = base64Url.decode(label.substring(prefix.length));
+  if (bytes.length != 32 || label != '$prefix${base64Url.encode(bytes)}') {
+    throw const FormatException('Érvénytelen WS03 próbacím.');
+  }
+  return hex(bytes);
+}
+
+Object? _ordered(Object? value) {
+  if (value is List) return value.map(_ordered).toList();
+  if (value is Json) {
+    return SplayTreeMap<String, dynamic>.from(
+      value.map((k, v) => MapEntry(k, _ordered(v))),
+    );
+  }
+  return value;
+}
+
+List<int> canonical(Object? value) => utf8.encode(jsonEncode(_ordered(value)));
+Future<String> _digest(Object? value) async =>
+    hex((await Sha256().hash(canonical(value))).bytes);
+String _nonce() {
+  final random = Random.secure();
+  return hex(List.generate(16, (_) => random.nextInt(256)));
+}
+
+class S05Peer {
+  S05Peer(this.host, this.port, this.network, this.member) {
+    if (host.isEmpty || port < 1 || port > 65535)
+      throw const FormatException('Érvénytelen társcím.');
+    unhex(network, 32);
+    unhex(member, 32);
+  }
+
+  factory S05Peer.fromJson(Json data) => S05Peer(
+    data['host'] as String,
+    data['port'] as int,
+    data['network'] as String,
+    data['member'] as String,
+  );
+  final String host, network, member;
+  final int port;
+  Json get profile => {
+    'host': host,
+    'port': port,
+    'network': network,
+    'member': member,
+  };
+
+  Future<Json> call(String op, Json fields) async {
+    final request = {
+      'network': network,
+      'op': op,
+      'nonce': _nonce(),
+      ...fields,
+    };
+    final socket = await Socket.connect(
+      host,
+      port,
+      timeout: const Duration(seconds: 5),
+    );
+    try {
+      socket.add([...canonical(request), 10]);
+      final reply = await (() async {
+        await socket.flush();
+        final bytes = <int>[];
+        await for (final chunk in socket) {
+          final end = chunk.indexOf(10);
+          bytes.addAll(end < 0 ? chunk : chunk.sublist(0, end));
+          if (bytes.length > 65536)
+            throw const FormatException('Túl nagy csomóponti válasz.');
+          if (end >= 0) return jsonDecode(utf8.decode(bytes)) as Json;
+        }
+        throw const FormatException('Hiányos csomóponti válasz.');
+      })().timeout(Duration(seconds: op == 'submit' ? 120 : 8));
+      if (reply.containsKey('error'))
+        throw StateError(
+          'A csomópont elutasította a kérést: ${reply['error']}',
+        );
+      final data = reply['data'] as Json;
+      final valid =
+          reply['member'] == member &&
+          await Ed25519().verify(
+            canonical([
+              _version,
+              'reply',
+              await _digest(request),
+              await _digest(data),
+            ]),
+            signature: Signature(
+              unhex(reply['signature'] as String, 64),
+              publicKey: SimplePublicKey(
+                unhex(member, 32),
+                type: KeyPairType.ed25519,
+              ),
+            ),
+          );
+      if (!valid) throw const FormatException('Hibás csomóponti aláírás.');
+      return data;
+    } finally {
+      socket.destroy();
+    }
+  }
+
+  Future<S05Order> quote(String sender, String recipient, int amount) async {
+    final keys = {
+      'sender': publicHex(sender),
+      'recipient': publicHex(recipient),
+      'amount': amount,
+    };
+    final q = await call('wallet-quote', keys);
+    if (q['network'] != network ||
+        keys.entries.any((e) => q[e.key] != e.value)) {
+      throw const FormatException('Eltérő hálózat, összeg vagy címzett.');
+    }
+    final intent = {
+      for (final k in S05Order.fields.where(
+        (k) => k != 'nonce' && !k.endsWith('_key'),
+      ))
+        k: q[k],
+      'source_key': keys['sender'],
+      'destination_key': keys['recipient'],
+      'nonce': _nonce(),
+    };
+    final order = S05Order(sender, recipient, intent);
+    if (q['commission'] != order.commission || q['debit'] != order.total) {
+      throw const FormatException('Eltérő díjösszeg.');
+    }
+    return order;
+  }
+}
+
+class S05Order {
+  S05Order(this.sender, this.recipient, Json values)
+    : intent = Map.unmodifiable(values) {
+    if (intent.length != fields.length ||
+        !fields.every(intent.containsKey) ||
+        intent['source_key'] != publicHex(sender) ||
+        intent['destination_key'] != publicHex(recipient) ||
+        publicHex(sender) == publicHex(recipient))
+      throw const FormatException('Érvénytelen utalás.');
+    for (final k in [
+      'source',
+      'destination',
+      'height',
+      'producer',
+      'amount',
+      'bps',
+      'ops',
+    ]) {
+      if (intent[k] is! int || intent[k] < 0)
+        throw const FormatException('Érvénytelen utalási mező.');
+    }
+    if (intent['source'] == intent['destination'] ||
+        intent['height'] == 0 ||
+        intent['producer'] > 2 ||
+        amount == 0 ||
+        intent['bps'] != 50 ||
+        !_total.isValidInt)
+      throw const FormatException('Érvénytelen utalási feltételek.');
+    unhex(intent['network'] as String, 32);
+    unhex(intent['prev'] as String, 32);
+    unhex(intent['nonce'] as String, 16);
+  }
+  static const fields = [
+    'amount',
+    'bps',
+    'destination',
+    'destination_key',
+    'height',
+    'network',
+    'nonce',
+    'ops',
+    'prev',
+    'producer',
+    'source',
+    'source_key',
+  ];
+  final String sender, recipient;
+  final Json intent;
+  int get amount => intent['amount'] as int;
+  int get operations => intent['ops'] as int;
+  int get commission =>
+      (BigInt.from(amount) * BigInt.from(50) ~/ BigInt.from(10000)).toInt();
+  BigInt get _total =>
+      BigInt.from(amount) + BigInt.from(commission) + BigInt.from(operations);
+  int get total => _total.toInt();
+  List<int> get signingBytes => canonical([paymentDomain, intent]);
+}
+
+class SignedTransfer {
+  SignedTransfer(this.peer, this.order, this.signature);
+  final S05Peer peer;
+  final S05Order order;
+  final String signature;
+  Json get payment => {'intent': order.intent, 'sig': signature};
+  Json get stored => {
+    'peer': peer.profile,
+    'sender': order.sender,
+    'recipient': order.recipient,
+    'payment': payment,
+  };
+  factory SignedTransfer.restore(Json data) {
+    final peer = S05Peer.fromJson(data['peer'] as Json);
+    final payment = data['payment'] as Json;
+    final order = S05Order(
+      data['sender'] as String,
+      data['recipient'] as String,
+      payment['intent'] as Json,
+    );
+    if (peer.network != order.intent['network'])
+      throw const FormatException('Eltérő mentett hálózat.');
+    return SignedTransfer(peer, order, payment['sig'] as String);
+  }
+  Future<Json> receipt({bool submit = false}) async {
+    final data = await peer.call(submit ? 'submit' : 'payment-receipt', {
+      'payment': payment,
+    });
+    final id = await _digest([paymentDomain, order.intent]);
+    if (data['payment'] != id || data['height'] != order.intent['height']) {
+      throw const FormatException('Másik megbízáshoz tartozó nyugta.');
+    }
+    switch (data['status']) {
+      case 'unknown':
+        break;
+      case 'not-included':
+        unhex(data['checkpoint'] as String, 32);
+        break;
+      case 'pending':
+      case 'finalized':
+        unhex(data['checkpoint'] as String, 32);
+        unhex(data['block'] as String, 32);
+        if (data['amount'] != order.amount ||
+            data['commission'] != order.commission ||
+            data['operations'] != order.operations ||
+            data['debit'] != order.total) {
+          throw const FormatException('Eltérő nyugtaösszeg.');
+        }
+      default:
+        throw const FormatException('Ismeretlen nyugtaállapot.');
+    }
+    return data;
+  }
+}

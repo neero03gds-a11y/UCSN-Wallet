@@ -6,6 +6,8 @@ import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
 
+import 's05.dart';
+
 const _format = 'UCSN-WS03-v1';
 const _maxWallets = 64;
 const _maxEnvelope = 8192;
@@ -268,16 +270,78 @@ class VaultSession {
   }
 
   Future<Signature> signChallenge(List<int> nonce) async {
-    final message = _challenge(nonce);
+    return _sign(_challenge(nonce), address);
+  }
+
+  Future<SignedTransfer> signPayment(S05Peer peer, S05Order order) async {
+    if (peer.network != order.intent['network'])
+      throw StateError('Foreign payment network');
+    final proof = await _sign(order.signingBytes, order.sender);
+    return SignedTransfer(peer, order, hex(proof.bytes));
+  }
+
+  Future<Signature> _sign(List<int> message, String expectedAddress) async {
     final snapshot = await backup();
     return _withSeeds(snapshot, (seeds, index) async {
       final pair = await _signer.newKeyPairFromSeed(seeds[index]);
       try {
-        return await _signer.sign(message, keyPair: pair);
+        if (_key.isDestroyed ||
+            _address(await pair.extractPublicKey()) != expectedAddress) {
+          throw StateError('Signing identity changed');
+        }
+        final proof = await _signer.sign(message, keyPair: pair);
+        if (_key.isDestroyed) throw StateError('Vault locked');
+        return proof;
       } finally {
         pair.destroy();
       }
     });
+  }
+
+  VaultFile get _outbox =>
+      VaultFile(File('${store.file.path}.${publicHex(address)}.s05'));
+  List<int> get _outboxDomain =>
+      utf8.encode('UCSN-WS03-S05-outbox-v1/$address');
+
+  Future<(String?, SignedTransfer?)> readTransfer() async {
+    final raw = await _outbox.read();
+    if (raw == null || raw.isEmpty) return (raw, null);
+    final box = SecretBox.fromConcatenation(
+      base64Url.decode(raw),
+      nonceLength: 12,
+      macLength: 16,
+    );
+    final plain = await _cipher.decrypt(
+      box,
+      secretKey: _key,
+      aad: _outboxDomain,
+    );
+    final transfer = SignedTransfer.restore(
+      jsonDecode(utf8.decode(plain)) as Json,
+    );
+    if (transfer.order.sender != address)
+      throw const FormatException('Foreign outbox');
+    return (raw, transfer);
+  }
+
+  Future<String> saveTransfer(
+    String? previous,
+    SignedTransfer? transfer,
+  ) async {
+    final file = _outbox;
+    var next = '';
+    if (transfer != null) {
+      if (transfer.order.sender != address)
+        throw StateError('Signing identity changed');
+      final box = await _cipher.encrypt(
+        canonical(transfer.stored),
+        secretKey: _key,
+        aad: _outboxDomain,
+      );
+      next = base64Url.encode(box.concatenation());
+    }
+    await file.replace(previous, next);
+    return next;
   }
 
   static Future<bool> verify(

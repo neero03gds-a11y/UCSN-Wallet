@@ -1,0 +1,213 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+
+import 's05.dart';
+import 'vault.dart';
+
+class S05SendPanel extends StatefulWidget {
+  const S05SendPanel(this.vault, {super.key});
+  final VaultSession vault;
+
+  @override
+  State<S05SendPanel> createState() => _S05SendState();
+}
+
+class _S05SendState extends State<S05SendPanel> {
+  final profile = TextEditingController();
+  final destination = TextEditingController();
+  final amount = TextEditingController();
+  S05Peer? peer;
+  S05Order? order;
+  SignedTransfer? signed;
+  Json? receipt;
+  String? previous;
+  String error = '';
+  bool busy = false, loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    run(load);
+  }
+
+  Future<void> load() async {
+    final (raw, transfer) = await widget.vault.readTransfer();
+    if (!mounted) return;
+    previous = raw;
+    signed = transfer;
+    peer = transfer?.peer;
+    order = transfer?.order;
+    loaded = true;
+    if (transfer != null) await checkReceipt();
+  }
+
+  Future<void> run(Future<void> Function() task) async {
+    if (busy) return;
+    setState(() {
+      busy = true;
+      error = '';
+    });
+    try {
+      await task();
+    } catch (e) {
+      if (mounted) error = 'S05: $e';
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> preview() async {
+    final endpoint = S05Peer.fromJson(jsonDecode(profile.text) as Json);
+    final atoms = int.tryParse(amount.text.trim());
+    if (atoms == null || atoms <= 0)
+      throw const FormatException('Pozitív, egész atomszám szükséges.');
+    final quote = await endpoint.quote(
+      widget.vault.address,
+      destination.text.trim(),
+      atoms,
+    );
+    if (mounted) {
+      peer = endpoint;
+      order = quote;
+    }
+  }
+
+  Future<void> approve() async {
+    final vault = widget.vault;
+    final transfer = await vault.signPayment(peer!, order!);
+    if (!mounted) return;
+    final raw = await vault.saveTransfer(previous, transfer);
+    if (!mounted) return;
+    signed = transfer;
+    previous = raw;
+    setState(() {});
+    await deliver();
+  }
+
+  Future<void> deliver() async {
+    receipt = await signed!.receipt(submit: true);
+    if (mounted) await checkReceipt();
+  }
+
+  Future<void> checkReceipt() async {
+    final transfer = signed!;
+    for (var i = 0; i < 12 && mounted; i++) {
+      final reply = await transfer.receipt();
+      if (!mounted) return;
+      setState(() => receipt = reply);
+      if (reply['status'] != 'pending' || i == 11) return;
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+    }
+  }
+
+  @override
+  void dispose() {
+    profile.dispose();
+    destination.dispose();
+    amount.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final quote = order;
+    final status = receipt?['status'];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (!loaded && !busy)
+          TextButton(
+            onPressed: () => run(load),
+            child: const Text('Mentett megbízás betöltése'),
+          ),
+        if (loaded && quote == null) ...[
+          TextField(
+            controller: profile,
+            enabled: !busy,
+            decoration: const InputDecoration(
+              labelText: 'S05 kapcsolati profil (JSON)',
+            ),
+          ),
+          TextField(
+            controller: destination,
+            enabled: !busy,
+            decoration: const InputDecoration(
+              labelText: 'Címzett WS03 próbacíme',
+            ),
+          ),
+          TextField(
+            controller: amount,
+            enabled: !busy,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: 'Küldendő összeg (atom)',
+            ),
+          ),
+          TextButton(
+            onPressed: busy ? null : () => run(preview),
+            child: const Text('Utalás ellenőrzése'),
+          ),
+        ],
+        if (quote != null) ...[
+          SelectableText(
+            'Címzett: ${quote.recipient}\nHálózat: ${quote.intent['network']}\n'
+            'Összeg: ${quote.amount} atom\nJutalék (0,5%): ${quote.commission} atom\n'
+            'Üzemeltetési díj: ${quote.operations} atom\nTeljes terhelés: ${quote.total} atom',
+          ),
+          if (signed == null) ...[
+            FilledButton(
+              onPressed: busy ? null : () => run(approve),
+              child: const Text('Jóváhagyás, aláírás és küldés'),
+            ),
+            TextButton(
+              onPressed: busy ? null : () => setState(() => order = null),
+              child: const Text('Vissza a szerkesztéshez'),
+            ),
+          ] else ...[
+            Text(switch (status) {
+              'finalized' => 'Végleges nyugta',
+              'pending' => 'Függőben – véglegesítésre vár',
+              'not-included' => 'Másik megbízás került a blokkba',
+              'unknown' => 'A csomópont még nem ismeri a megbízást',
+              _ => 'Az aláírt megbízás mentve',
+            }),
+            if (receipt != null)
+              SelectableText(
+                'Megbízás: ${receipt!['payment']}' +
+                    (receipt!['block'] == null
+                        ? ''
+                        : '\nBlokk: ${receipt!['block']}'),
+              ),
+            TextButton(
+              onPressed: busy ? null : () => run(checkReceipt),
+              child: const Text('Nyugta lekérése'),
+            ),
+            if (status == 'unknown' || status == null)
+              TextButton(
+                onPressed: busy ? null : () => run(deliver),
+                child: const Text('Az eredeti megbízás újraküldése'),
+              ),
+            if (status == 'finalized' || status == 'not-included')
+              TextButton(
+                onPressed: busy
+                    ? null
+                    : () => run(() async {
+                        previous = await widget.vault.saveTransfer(
+                          previous,
+                          null,
+                        );
+                        signed = null;
+                        order = null;
+                        receipt = null;
+                      }),
+                child: const Text('Új utalás'),
+              ),
+          ],
+        ],
+        if (busy) const LinearProgressIndicator(),
+        if (error.isNotEmpty) Text(error),
+      ],
+    );
+  }
+}

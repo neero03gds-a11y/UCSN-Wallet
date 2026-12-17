@@ -1,0 +1,154 @@
+/// Run with UCSN_COIN_ROOT set to the matching Coin checkout.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ucsn_ws03_lab/ucsn_lab/ws03/key_page.dart';
+import 'package:ucsn_ws03_lab/ucsn_lab/ws03/s05.dart';
+import 'package:ucsn_ws03_lab/ucsn_lab/ws03/vault.dart';
+
+void main() {
+  testWidgets(
+    'review, sign and read a network receipt from the unlocked WS03 screen',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1280, 1800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final dir = Directory.systemTemp.createTempSync('ws03-s05-screen-');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final store = VaultFile(File('${dir.path}/test.vault'));
+      const pass = 'Disposable screen test passphrase';
+      late String payee;
+      late Json profile;
+      late Process server;
+      late StreamIterator<String> lines;
+      await tester.runAsync(() async {
+        final vault = await VaultSession.create(store, pass);
+        final sender = vault.address;
+        await vault.addWallet();
+        payee = vault.address;
+        await vault.select(0);
+        vault.close();
+        server = await Process.start('python3', [
+          '-B',
+          'tool/s05_test_network.py',
+          Platform.environment['UCSN_COIN_ROOT']!,
+          publicHex(sender),
+          publicHex(payee),
+        ]);
+        server.stderr.listen(stderr.add);
+        lines = StreamIterator(
+          server.stdout.transform(utf8.decoder).transform(const LineSplitter()),
+        );
+        expect(
+          await lines.moveNext().timeout(const Duration(seconds: 30)),
+          isTrue,
+        );
+        profile = jsonDecode(lines.current) as Json;
+      });
+      addTearDown(() async {
+        await lines.cancel();
+        await server.stdin.close();
+        await server.exitCode.timeout(const Duration(seconds: 10));
+      });
+      Future<void> waitFor(String label) async {
+        final end = DateTime.now().add(const Duration(seconds: 35));
+        while (find.textContaining(label).evaluate().isEmpty) {
+          if (DateTime.now().isAfter(end)) fail('Timed out waiting for $label');
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 35)),
+          );
+          await tester.pump(const Duration(milliseconds: 80));
+        }
+      }
+
+      Future<void> press(String label) async {
+        final target = find.text(label);
+        await tester.ensureVisible(target);
+        await tester.runAsync(() async {
+          await tester.tap(target);
+        });
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+
+      await tester.runAsync(
+        () => tester.pumpWidget(MaterialApp(home: UcsnKeyPage(store: store))),
+      );
+      await waitFor('Feloldás');
+      await tester.enterText(find.byType(TextField).first, pass);
+      await press('Feloldás');
+      await waitFor('Utalás az S05 teszthálózaton');
+      await press('Utalás az S05 teszthálózaton');
+      await waitFor('Utalás ellenőrzése');
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), jsonEncode(profile));
+      await tester.enterText(fields.at(1), payee);
+      await tester.enterText(fields.at(2), '1000000');
+      tester.testTextInput.hide();
+      await tester.pumpAndSettle();
+      await press('Utalás ellenőrzése');
+      await waitFor('Jóváhagyás, aláírás és küldés');
+      final review = tester.widget<SelectableText>(
+        find.byWidgetPredicate(
+          (w) =>
+              w is SelectableText && (w.data ?? '').contains('Teljes terhelés'),
+        ),
+      );
+      expect(review.data, contains(payee));
+      for (final item in [
+        'Összeg: 1000000 atom',
+        'Jutalék (0,5%): 5000 atom',
+        'Üzemeltetési díj: 5 atom',
+        'Teljes terhelés: 1005005 atom',
+      ]) {
+        expect(review.data, contains(item));
+      }
+      await tester.runAsync(() async {
+        final status = await S05Peer.fromJson(profile).call('status', {});
+        expect(status['height'], 0);
+        expect((status['balances'] as List).sublist(3), [5000000, 0]);
+      });
+      await press('Jóváhagyás, aláírás és küldés');
+      await waitFor('Függőben');
+      await tester.runAsync(() async {
+        server.stdin.writeln('quorum');
+        expect(
+          await lines.moveNext().timeout(const Duration(seconds: 30)),
+          isTrue,
+        );
+        server.stdin.writeln('verify');
+        expect(
+          await lines.moveNext().timeout(const Duration(seconds: 30)),
+          isTrue,
+        );
+        final state = jsonDecode(lines.current) as Json;
+        expect((state['balances'] as List).sublist(3), [3994995, 1000000]);
+      });
+      // The automatic lookup is bounded. An explicit read also works after a slow peer restart.
+      await tester.pump();
+      if (find.text('Végleges nyugta').evaluate().isEmpty) {
+        for (
+          var i = 0;
+          i < 70 && find.byType(LinearProgressIndicator).evaluate().isNotEmpty;
+          i++
+        ) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await tester.pump();
+        }
+        if (find.text('Végleges nyugta').evaluate().isEmpty)
+          await press('Nyugta lekérése');
+      }
+      await waitFor('Végleges nyugta');
+      expect(
+        find.textContaining(
+          (jsonDecode(lines.current) as Json)['block'] as String,
+        ),
+        findsOneWidget,
+      );
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
+}
