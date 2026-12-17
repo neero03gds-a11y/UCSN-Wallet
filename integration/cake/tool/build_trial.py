@@ -1,4 +1,4 @@
-"""Build a manually usable full Cake WS03 trial on its native host."""
+"""Build a manually usable full Cake trial on its native host."""
 import argparse
 import hashlib
 import json
@@ -45,6 +45,7 @@ def main():
     parser.add_argument("target", choices=(WINDOWS, MAC, IOS))
     parser.add_argument("--source", type=Path, required=True, help="Prepared, disposable Cake checkout")
     parser.add_argument("--out", type=Path, required=True, help="New directory for this package")
+    parser.add_argument("--series", choices=("ws03", "ws06"), default="ws03", help="Package series")
     args = parser.parse_args()
     target, source, out = args.target, args.source.resolve(), args.out.resolve()
     system, arch = platform.system(), platform.machine().lower()
@@ -60,6 +61,12 @@ def main():
     if ("UCSN_WS03_TRIAL" not in settings.read_text(encoding="utf-8") or
             not (source / "assets/images/ucsn_coin.png").is_file()):
         parser.error("Stage the WS03 overlay and its coin icon first")
+    if args.series == "ws06":
+        staged = source / "lib/ucsn_lab/ws03"
+        overlay = Path(__file__).resolve().parents[1] / "keys/lib/ucsn_lab/ws03"
+        for name in ("send_panel.dart", "community_panel.dart", "s05.dart", "vault.dart", "key_page.dart"):
+            if (staged / name).read_bytes() != (overlay / name).read_bytes():
+                parser.error(f"Staged WS06 source differs from the wallet checkout: {name}")
     wallet_rev = subprocess.check_output(["git", "-C", Path(__file__).resolve().parent,
                                           "rev-parse", "HEAD"], text=True).strip()
     build = {WINDOWS: ["windows", "--release"], MAC: ["macos", "--release"],
@@ -76,7 +83,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         package_dir = Path(tmp) / "ready"
         package_dir.mkdir()
-        package = package_dir / f"ucsn-ws03-{target}.zip"
+        package = package_dir / f"ucsn-{args.series}-{target}.zip"
         entry = archive(source, target, package)
         digest = hashlib.sha256()
         with package.open("rb") as stream:
