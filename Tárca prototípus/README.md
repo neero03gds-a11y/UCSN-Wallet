@@ -14,7 +14,7 @@ A Cake Beállítások menüjében az **UCSN • Tartós próbatárcák** sor nyi
 
 [Magyar telepítési és mentési próbaútmutató](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/docs/hu/12_CAKE_PROBACSOMAGOK.md)
 
-**WS06 fejlesztői változat.** A fejlesztői tárcában kipróbálható a profil közzététele, a kétféle szavazás és az utalási díj ellenőrzése a küldő részvétele alapján. A fenti letöltések a WS03-hoz tartoznak. [WS06 funkciók és tesztelés](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/f76b1317e994f195f660c22f77e7926140fdc091/docs/hu/13_KOZOSSEGI_PROFIL.md)
+**WS06 fejlesztői változat.** A fejlesztői tárcában kipróbálható a profil közzététele, a kétféle szavazás és az utalási díj ellenőrzése a küldő részvétele alapján. Az utalás összege atomban és UCSN-ben is megadható. A végleges nyugta mindkét fél összegét és a díjakat is mutatja. A fenti letöltések a WS03-hoz tartoznak. [WS06 funkciók és tesztelés](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/b0ff165ba316860f107a2e09f9036f6898e181bd/docs/hu/13_KOZOSSEGI_PROFIL.md)
 
 ## Funkciók és beállítások
 
@@ -30,7 +30,7 @@ These WS03 packages open the full Cake Wallet interface. Choose [Windows x64](Wi
 
 After Cake onboarding, open **Settings → UCSN • Tartós próbatárcák**. The trial screen uses Hungarian labels. Use a dedicated test account or an empty simulator because these builds inherit Cake's application ID. Create or unlock the vault with a passphrase of at least 12 characters. Closing the screen or moving the app to the background locks the vault. The encrypted backup contains all trial wallets and the active selection. Restore it to an empty vault with the original passphrase. PIN, biometrics, OS keychain integration and live network addresses remain open development items.
 
-**WS06 development build.** The development wallet supports profile publication, two independent votes and transfer fee checks based on sender participation. The downloads above are WS03 builds. [WS06 features and tests](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/f76b1317e994f195f660c22f77e7926140fdc091/docs/en/13_COMMUNITY_PROFILE.md)
+**WS06 development build.** The development wallet supports profile publication, two independent votes and transfer fee checks based on sender participation. Transfers accept atoms or UCSN. The final receipt shows the recipient credit, sender debit and both fees. The downloads above are WS03 builds. [WS06 features and tests](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/b0ff165ba316860f107a2e09f9036f6898e181bd/docs/en/13_COMMUNITY_PROFILE.md)
 
 The holiday acceptance test transfers an encrypted backup from Windows to the iPhone simulator and back to Windows, and checks a separate restore on native macOS.
 
