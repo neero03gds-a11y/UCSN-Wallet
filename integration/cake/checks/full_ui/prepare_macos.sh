@@ -90,6 +90,7 @@ cat >> macos/Podfile <<'RUBY'
 post_integrate do |_installer|
   project = Xcodeproj::Project.open(File.join(__dir__, 'Runner.xcodeproj'))
   target = project.targets.find { |t| t.name == 'Runner' }
+  target.build_configurations.each { |cfg| cfg.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.fotolockr.cakewallet' }
   phase = target.shell_script_build_phases.find { |p| p.name == 'Sign WS03 embedded libraries' }
   phase ||= target.new_shell_script_build_phase('Sign WS03 embedded libraries')
   phase.shell_path = '/bin/bash'
@@ -97,6 +98,32 @@ post_integrate do |_installer|
     set -eo pipefail
     shopt -s nullglob
     embedded="$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH"
+    # Rebuild the versioned binary/resource links flattened by the pod embed step.
+    torch="$embedded/LibTorch.framework"
+    if ! /usr/bin/codesign --verify --strict "$torch" 2>/dev/null; then
+      tmp=$(mktemp -d "$TARGET_TEMP_DIR/ws03-torch.XXXXXX")
+      rebuilt="$tmp/LibTorch.framework"
+      version="$rebuilt/Versions/A"
+      mkdir -p "$version/Resources"
+      vendor=("$SRCROOT"/../scripts/torch_dart/macos/LibTorch.xcframework/*/LibTorch.framework)
+      test "${#vendor[@]}" -eq 1
+      resources="${vendor[0]}/Versions/A/Resources"
+      if [[ -f "$resources/Info.plist" ]]; then
+        ditto "$resources" "$version/Resources"
+      else
+        plist=$(find "${vendor[0]}" -type f -name Info.plist -print -quit)
+        cp "$plist" "$version/Resources/Info.plist"
+      fi
+      test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundlePackageType' "$version/Resources/Info.plist")" = FMWK
+      cp -L "$torch/LibTorch" "$version/LibTorch"
+      ln -s A "$rebuilt/Versions/Current"
+      ln -s Versions/Current/Resources "$rebuilt/Resources"
+      ln -s Versions/Current/LibTorch "$rebuilt/LibTorch"
+      /usr/bin/codesign --force --sign - --timestamp=none "$rebuilt"
+      /usr/bin/codesign --verify --strict "$rebuilt"
+      mv "$torch" "$tmp/original.framework"
+      mv "$rebuilt" "$torch"
+    fi
     for component in "$embedded"/*.dylib "$embedded"/*.framework; do
       if ! /usr/bin/codesign --verify --strict "$component" 2>/dev/null; then
         /usr/bin/codesign --force --sign - --timestamp=none "$component"
