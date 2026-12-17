@@ -1,4 +1,6 @@
 # IOS · WS03
+
+**[WS06 tesztcsomag / WS06 test package](./ucsn-ws06-ios-simulator-arm64.zip?raw=1)** · [SHA-256](./ws06-manifest.json)
 [English](#english)
 
 **[A ios-simulator-arm64 ZIP letöltése](./ucsn-ws03-ios-simulator-arm64.zip?raw=1)** · [Csomagadatok és SHA-256](./manifest.json) · [Natív indítási próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49927902831/job/153930635407)

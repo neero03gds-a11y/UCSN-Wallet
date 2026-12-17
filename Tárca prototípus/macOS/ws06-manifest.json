@@ -1,0 +1,9 @@
+{
+  "target": "macos-arm64",
+  "entry": "Cake Wallet.app",
+  "file": "ucsn-ws06-macos-arm64.zip",
+  "sha256": "294abc5b397c54c087176b28ccc38e7d080639c0c35612af8b62a89f8db934a2",
+  "walletRevision": "c56ec47ab2bcd30807e7bb83ce989dba0db82e98",
+  "cakeRevision": "aca188cc41874c86157f5bfa88364626188861b5",
+  "flutter": "3.41.9"
+}
