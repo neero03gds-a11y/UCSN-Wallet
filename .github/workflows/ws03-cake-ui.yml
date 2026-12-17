@@ -14,6 +14,9 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: ws03-full-cake-ui-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   windows-create:
     runs-on: windows-2022
@@ -59,12 +62,6 @@ jobs:
         run: |
           bash scripts/patch_git_sources.sh
           bash ../integration/cake/checks/full_ui/prepare_windows.sh
-      - name: Save resolved Windows packages before the GUI run
-        if: steps.packages.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ env.PUB_CACHE }}
-          key: ${{ steps.packages.outputs.cache-primary-key }}
       - name: Exercise the complete Cake Wallet interface
         run: python integration/cake/checks/full_ui/run.py create --output transfer/create.json
       - uses: actions/upload-artifact@v4
@@ -74,6 +71,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   iphone-restore:
+    needs: windows-create
     runs-on: macos-15
     timeout-minutes: 180
     env:
@@ -145,24 +143,6 @@ jobs:
           (cd upstream/ios && pod install)
       - name: Build the complete Cake app for the simulator
         run: python integration/cake/checks/full_ui/run.py build-ios
-      - name: Wait for this run's Windows UI export
-        timeout-minutes: 120
-        uses: actions/github-script@v7
-        with:
-          retries: 3
-          script: |
-            const run = { ...context.repo, run_id: context.runId };
-            for (;;) {
-              const { data } = await github.rest.actions.listWorkflowRunArtifacts(run);
-              if (data.artifacts.some(a => a.name === 'cake-ui-create' && !a.expired)) break;
-              const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun(run);
-              const source = jobs.jobs.find(j => j.name === 'windows-create');
-              if (source?.status === 'completed' && source.conclusion !== 'success') {
-                core.setFailed('Windows export is unavailable. Source job: ' + source.conclusion);
-                return;
-              }
-              await new Promise(resolve => setTimeout(resolve, 30000));
-            }
       - uses: actions/download-artifact@v4
         with:
           name: cake-ui-create
@@ -221,12 +201,6 @@ jobs:
         run: |
           bash scripts/patch_git_sources.sh
           bash ../integration/cake/checks/full_ui/prepare_windows.sh
-      - name: Save resolved Windows packages before the GUI run
-        if: steps.packages.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ env.PUB_CACHE }}
-          key: ${{ steps.packages.outputs.cache-primary-key }}
       - uses: actions/download-artifact@v4
         with:
           name: cake-ui-ios
