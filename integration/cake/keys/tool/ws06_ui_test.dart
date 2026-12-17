@@ -100,6 +100,12 @@ void main() {
       await waitFor('Local draft saved.');
       await press('Preview publication');
       await waitFor('Review system message');
+      expect(
+        find.textContaining(
+          RegExp(r'^Data fee to approve: [1-9][0-9]* atoms\.$'),
+        ),
+        findsOneWidget,
+      );
       await press('Cancel');
       await press('Look up');
       await waitFor('No public profile');
@@ -113,6 +119,15 @@ void main() {
       await waitFor('Review system message');
       await press('Sign and send');
       await waitFor('Public profile withdrawn');
+      await press('Leave community participation');
+      await waitFor('Review system message');
+      expect(find.text('Data fee to approve: 0 atoms.'), findsOneWidget);
+      await press('Sign and send');
+      await waitFor('You have left community participation.');
+      await press('Rejoin community participation');
+      await waitFor('Review system message');
+      await press('Sign and send');
+      await waitFor('Your community participation is active.');
       await press('Previous version');
       await waitFor('Historical profile');
       expect(find.text('Name or nickname: Tesztnév'), findsOneWidget);

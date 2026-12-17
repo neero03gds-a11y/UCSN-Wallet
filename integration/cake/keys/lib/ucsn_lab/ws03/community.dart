@@ -55,7 +55,7 @@ Future<void> verifyCommunityInfo(S05Peer peer, Json fields, Json q) async {
         fields['target'] == q['target'] &&
         binding.length == 5 &&
         binding[1]['system_address'] == q['system'] &&
-        binding[4]['community'] == 'ws06-v1' &&
+        ['ws06-v1', 'ws06-v2'].contains(binding[4]['community']) &&
         binding[4]['owners'].contains(q['target']),
   );
   final roster = binding[2] as List;
@@ -69,7 +69,8 @@ Future<void> verifyCommunityInfo(S05Peer peer, Json fields, Json q) async {
           view['latest'] == 0 &&
           view['version'] == 0 &&
           view['card'] == null &&
-          view['ratings'] == null,
+          view['ratings'] == null &&
+          (binding[4]['community'] != 'ws06-v2' || q['participating'] == true),
     );
     return;
   }
@@ -106,6 +107,11 @@ Future<void> verifyCommunityInfo(S05Peer peer, Json fields, Json q) async {
         root == body['community_root'] &&
         body['height'] + 1 == q['height'],
   );
+  if (binding[4]['community'] == 'ws06-v2') {
+    final viewer = (binding[4]['owners'] as List).indexOf(q['viewer']);
+    final exited = body['exited'] as List;
+    _check(viewer >= 0 && q['participating'] == !exited.contains(viewer));
+  }
   final checkpoint = hex((await Sha256().hash(bodyBytes)).bytes);
   _check(checkpoint == q['prev']);
   final signers = <String>{};
@@ -165,7 +171,7 @@ Json communityIntent(
         quote['binding'][2][quote['producer']] == peer.member &&
         quote['profile']['version'] == quote['profile']['latest'],
   );
-  return {
+  final intent = <String, dynamic>{
     for (final key in [
       'network',
       'system',
@@ -180,6 +186,23 @@ Json communityIntent(
     'version': quote['profile']['version'],
     'value': value,
   };
+  final policy = quote['binding'][4];
+  if (policy['community'] == 'ws06-v2') {
+    intent['fee_atoms'] = 0;
+    if (kind == 'publish' || kind == 'new-activity') {
+      final rates = policy['profile_rates'] as List;
+      final rate =
+          rates.lastWhere((row) => row[0] <= intent['height'])[1] as int;
+      _check(rate > 0 && rate <= 1000000000);
+      while (true) {
+        final bytes = canonical({'intent': intent, 'sig': '0' * 128}).length;
+        final cost = (bytes * rate + 1023) ~/ 1024;
+        if (intent['fee_atoms'] == cost) break;
+        intent['fee_atoms'] = cost;
+      }
+    }
+  }
+  return intent;
 }
 
 Future<Json> sendCommunity(

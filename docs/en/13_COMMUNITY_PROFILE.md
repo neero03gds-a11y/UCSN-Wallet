@@ -25,15 +25,23 @@ Unlock the development wallet and open **Profile and community ratings**. The S0
 
 The network evaluates the 30-day rule at the protocol time of the quoted next block. One second before expiry a data vote can still be cast. At exactly 30 days a new or revised vote is rejected. An existing vote still counts and can be withdrawn. The first new finalized outgoing transfer restores eligibility. Trust voting has its own eligibility rule.
 
-## Verified test baseline
+## Approved data pricing and voluntary exit
 
-On 17 December 2026 all 26 node tests and 13 Flutter tests passed with the [wallet source](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/dc5d490c544e42e4e1dc0be208a1b931d4cdb33f) and the Coin revision linked below. A separate Dart–S05 network test verified the direct owner response, finalized payment, both vote types, rejection of a modified tally and history after withdrawal. The publication fee on this test baseline is fixed at 0 atoms.
+The priced test network quotes atoms per 1024 bytes. Multiply the canonical signed message length by the rate effective at the quoted block height, divide by 1024 and round up to a whole atom. Both the signature and the approved fee field count. The owner sees the fee in the preview. A stale quote or insufficient funds cannot produce a new publication or charge. Resubmitting a finalized message returns the existing result. Voting, withdrawals and lookups are free.
+
+Look up your own address to see participation status and the leave or rejoin button. Each action requires confirmation. Earlier votes and financial functions remain available after exit. Exited accounts cannot cast or revise votes or acquire new community allocations. Rejoining restores ordinary eligibility checks.
+
+The revised implementation passed 48 distinct node, economic and integration tests, 13 Flutter tests and the separate Dart–S05 network round trip. Three voters and a reader starting with an empty journal reached the same state. A transfer settled after exit while voting stayed suspended and the earlier votes still counted. Re-entry restored trust voting on the basis of the earlier finalized transfer.
+
+## Verified test baseline (ws06-v1)
+
+On 17 December 2026 all 26 node tests and 13 Flutter tests passed with the [wallet source](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/dc5d490c544e42e4e1dc0be208a1b931d4cdb33f) and the [earlier Coin revision](https://github.com/neero03gds-a11y/UCSN-Coin/tree/1fccecf9fb14225e32cde1f8277930b979f0bd48). A separate Dart–S05 network test verified the direct owner response, finalized payment, both vote types, rejection of a modified tally and history after withdrawal. The publication fee on this test baseline is fixed at 0 atoms.
 
 ## Scope and reproduction
 
-Use the same configuration on all three voters. Add `"community": "ws06-v1"` to the `payments` object alongside `"settlement": "network-v2"`. This produces a distinct test network ID. Test wallet keys belong to the network’s opening account roster. The trial publication fee is zero. Production pricing and collection, automated external registry verification, binding voluntary economic opt-out to voting eligibility and fresh native package acceptance remain open.
+Use the same configuration on all three voters and the reader. For the priced network set `"settlement": "network-v2", "community": "ws06-v2", "profile_rates": [[1,17],[5,23]]` in the `payments` object. Each pair specifies the activation height and atoms per 1024 bytes. The values 17 and 23 are test inputs. The earlier fee-free `ws06-v1` network retains its original identity and journal. Production unit-price calibration and native package launch checks remain open.
 
-Use the [matching Coin revision](https://github.com/neero03gds-a11y/UCSN-Coin/tree/1fccecf9fb14225e32cde1f8277930b979f0bd48), Flutter 3.41.9 and the Coin lab Python dependencies. Set `UCSN_COIN_ROOT` to the absolute path of the Coin checkout. The fixture starts three voters and a reader over loopback TCP with separate data directories.
+Use the [matching Coin revision](https://github.com/neero03gds-a11y/UCSN-Coin/tree/997e113bc2a27cc0dcf3218181a1a69e23470f32), Flutter 3.41.9 and the Coin lab Python dependencies. Set `UCSN_COIN_ROOT` to the absolute path of the Coin checkout. The fixture starts three voters and a reader over loopback TCP with separate data directories.
 
 ```sh
 export UCSN_COIN_ROOT=/path/to/UCSN-Coin

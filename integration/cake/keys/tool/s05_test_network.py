@@ -30,11 +30,11 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     genesis = json.loads((lab / "scenario.json").read_text())
     genesis.pop("blocks")
     genesis.update(work_profile="q15-active48-v2-lab-v1")
-    genesis["opening"][3:] = [[0, 5000000], [0, 0]]
+    genesis["opening"][3:] = [[0, 5000000], [0, 100000 if community else 0]]
     config = root / "network.json"
     config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=voters,
                                      payments=dict(owners=[*voters, sender, recipient], ops=5, settlement="network-v2",
-                                                   **({"community": "ws06-v1"} if community else {})))))
+                                                   **({"community": "ws06-v2", "profile_rates": [[1, 17], [5, 23]]} if community else {})))))
 
     def start(name, peers=()):
         args = [*cli, "serve", "--config", str(config), "--dir", str(root / str(name)), "--listen", "127.0.0.1:0"]

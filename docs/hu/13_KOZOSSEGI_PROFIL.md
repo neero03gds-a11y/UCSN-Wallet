@@ -25,15 +25,23 @@ A fejlesztői tárcában oldd fel a tartós próbatárcát, majd nyisd meg a **P
 
 A 30 napos szabályt a következő blokk protokollidejében ellenőrzi a hálózat. A határ előtt egy másodperccel még leadható az adatszavazat. Pontosan a határon új szavazat vagy módosítás már nem fogadható el. A korábbi voks beleszámít és visszavonható. Az első új, végleges saját utalás helyreállítja a jogosultságot. A bizalmi szavazásnak külön feltétele van.
 
-## Ellenőrzött tesztváltozat
+## Elfogadott díjszabás és önkéntes kilépés
 
-2026. december 17-én a [tárca forrásával](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/dc5d490c544e42e4e1dc0be208a1b931d4cdb33f) és az alább hivatkozott Coin-verzióval mind a 26 csomóponti és 13 Flutter-próba átment. A külön Dart–S05 hálózati próba ellenőrizte a közvetlen tulajdonosi választ, a végleges utalást, a szavazásokat, a módosított összesítés elutasítását és a visszavont profil előzményét. A tesztváltozat rögzített közzétételi díja 0 atom.
+A fizetős tesztháló egységára atom/1024 bájt. A díj az aláírt rendszerüzenet kanonikus mérete szorozva az ajánlott blokkmagasságon érvényes egységárral, osztva 1024-gyel, egész atomra felfelé kerekítve. Az aláírás és a jóváhagyott díjmező is beleszámít. A tulajdonos az előnézetben látja a díjat. Elavult ajánlat vagy elégtelen fedezet esetén új közzététel és terhelés nem történik. Az ismételten beadott, már végleges üzenethez az eredeti eredmény kérhető le. A szavazás, a visszavonás és az olvasás díja nulla.
+
+A saját cím **Infó lekérése** után a részvételi állapot mellett lehet kilépni vagy visszalépni. Mindkét művelet külön jóváhagyást igényel. Kilépéskor a korábbi voksok és a pénzügyi funkciók megmaradnak. Új szavazat, módosítás és új közösségi részesedés a kilépés alatt nincs. Visszalépéskor újra az adott jogosultság rendes feltételei érvényesek.
+
+Az új változattal 48 különböző csomóponti, gazdasági és integrációs teszt, 13 Flutter-próba és a külön Dart–S05 hálózati próba ment át. A díjas próbában három szavazó és az üres naplóból felzárkózó olvasó ugyanazt az állapotot kapta. Kilépés után az új utalás teljesült, a szavazási tilalom megmaradt, és a régi voksok számítottak. A visszalépés után a korábbi teljesült utalás alapján ismét lehetett szavazni.
+
+## Ellenőrzött tesztváltozat (ws06-v1)
+
+2026. december 17-én a [tárca forrásával](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/dc5d490c544e42e4e1dc0be208a1b931d4cdb33f) és a [korábbi Coin-verzióval](https://github.com/neero03gds-a11y/UCSN-Coin/tree/1fccecf9fb14225e32cde1f8277930b979f0bd48) mind a 26 csomóponti és 13 Flutter-próba átment. A külön Dart–S05 hálózati próba ellenőrizte a közvetlen tulajdonosi választ, a végleges utalást, a szavazásokat, a módosított összesítés elutasítását és a visszavont profil előzményét. A tesztváltozat rögzített közzétételi díja 0 atom.
 
 ## Hatókör és megismétlés
 
-Az S05 fejlesztői hálózat mindhárom szavazójának azonos konfiguráció kell. A `payments` objektumban a `settlement` értéke `network-v2`, a `community` értéke `ws06-v1`. Ez új tesztháló-azonosítót eredményez. A próbatárcák nyilvános kulcsai a tesztháló induló számláihoz tartoznak. A prototípus közzétételi adatdíja nulla. Az éles adattarifa és beszedése, a külső nyilvántartások automatikus ellenőrzése, az önkéntes gazdasági kilépés igazolásának bekötése, valamint a friss natív csomagok kiadási próbája további feladat.
+A három szavazó és az olvasó ugyanazt a konfigurációt használja. A fizetős változatban a `payments` objektum beállítása `"settlement": "network-v2", "community": "ws06-v2", "profile_rates": [[1,17],[5,23]]`. A két számpár első eleme a hatálybalépés blokkmagassága, a második az atom/1024 bájt egységár. A 17 és a 23 tesztérték. A régebbi, díjmentes `ws06-v1` saját azonosítójával és korábbi naplójával használható. Az éles egységár kalibrálása és a natív csomagok indításpróbája még hátravan.
 
-A [Coin-csomópont](https://github.com/neero03gds-a11y/UCSN-Coin/tree/1fccecf9fb14225e32cde1f8277930b979f0bd48) és a Wallet egymáshoz illesztett forrásaival, Flutter 3.41.9 és a Coin labor Python-függőségei mellett az alábbiak futtathatók. A próba három szavazót és egy olvasót indít helyi TCP-kapcsolatokon, külön adatkönyvtárakkal.
+A [Coin-csomópont](https://github.com/neero03gds-a11y/UCSN-Coin/tree/997e113bc2a27cc0dcf3218181a1a69e23470f32) és a Wallet egymáshoz illesztett forrásaival, Flutter 3.41.9 és a Coin labor Python-függőségei mellett az alábbiak futtathatók. A próba három szavazót és egy olvasót indít helyi TCP-kapcsolatokon, külön adatkönyvtárakkal.
 
 ```sh
 export UCSN_COIN_ROOT=/path/to/UCSN-Coin

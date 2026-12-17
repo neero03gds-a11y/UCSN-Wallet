@@ -35,6 +35,8 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 **Community participation.** The UCSN-Coin economic engine determines economic eligibility and entitlements. The wallet displays the network-confirmed result. The wallet communicates the owner’s participation choice. The engine’s rules also apply on re-entry, including the treatment of previously earned but unpaid entitlements. The wallet sets no waiting period of its own and does not recalculate eligibility. [WQ26](06_QUESTIONS.md#wq26) tracks network confirmation of participation changes.
 
+**2026-12-17 · Accepted.** Finalized voluntary exit suspends casting or changing data and trust votes. Previously cast votes continue to count under the card version and activity rules that applied to them. Votes can still be explicitly withdrawn. An outgoing payment does not cancel an exit. To vote again, the owner needs a network-confirmed re-entry and the applicable voting eligibility.
+
 <a id="w03"></a>
 ## W03 – Wallet statuses
 - BASELINE: equal fundamental economic rights; roles do not confer privilege.
@@ -161,7 +163,9 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - The graph must store the retrievable public card content. A profile hash alone is insufficient. The card must be bound to the wallet address or wallet ID, signed by the owner and verifiable as the latest accepted revision. The first release uses external document links under [W03.23](#w03-23).
 - The Info request button remains manually initiated (W03.9). The current published profile must also be retrievable from nodes serving certified graph state when the recipient wallet is offline. Direct recipient replies remain possible; the ordering of graph lookup versus direct requests is open. If no public data is available, show a clear status. This refines the offline case in W03.9 and W06.1.
 - The two community tallies are independent of owner-controlled profile data (W03.10); both must be displayed with verifiable evidence of network-accepted votes. No separate browsable aid directory (W06.1).
-- Measure profile-message data costs on the testnet: actual encoded size, transmission, verification, durable storage, updates and offline lookup. OPEN: fee formula and accounting, mining-cost alignment, treatment of query costs, data storage and recovery, address/revision proof, data contents and size cap, proof of [withdrawal](#w03-24) and retrieval of old revisions, R2-P9/DAG2 mapping (Q39, Q62, Q66). The W03.10 hash-only alternative cannot meet the accepted offline feature on its own; hashes may still be used as evidence. Specifying publication costs does not change M01 or the 33/67 split.
+- Measure profile-message data costs on the testnet: actual encoded size, transmission, verification, durable storage, updates and offline lookup. Open as of 2026-12-15: fee formula and accounting, mining-cost alignment, treatment of query costs, data storage and recovery, address/revision proof, data contents and size cap, proof of [withdrawal](#w03-24) and retrieval of old revisions, R2-P9/DAG2 mapping (Q39, Q62, Q66). The W03.10 hash-only alternative cannot meet the accepted offline feature on its own; hashes may still be used as evidence. Specifying publication costs does not change M01 or the 33/67 split.
+
+**2026-12-17 · Accepted.** On publication and each profile update the owner pays for the encoded size of the signed message at the current network data rate. The owner sees and approves the exact charge before signing. A changed quote requires fresh approval. Voting, withdrawing a vote or card, and looking up current or historical cards are free. The charge enters the protocol operating fee settlement. Calibrating a production unit price requires measurements.
 
 <a id="w03-12"></a>
 ### W03.12 – Genesis-bound reserved system message address

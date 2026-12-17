@@ -277,10 +277,17 @@ class _CommunityState extends State<CommunityPanel> {
               ),
               SelectableText(q['system']),
               if (value is Map) ...cardLines(value),
+              if (kind == 'participation' && value == false)
+                Text(
+                  tr(
+                    'Kilépés után sem szavazhatsz, sem új közösségi részesedést nem szerezhetsz. Korábbi szavazataid megmaradnak. Továbbra is utalhatsz és fogadhatsz.',
+                    'Leaving ends voting and new community allocations. Earlier votes still count. You can continue sending and receiving funds.',
+                  ),
+                ),
               Text(
                 tr(
-                  'A próbában a közzététel adatdíja 0 atom.',
-                  'Publication fee on this trial network is 0 atoms.',
+                  "Jóváhagyandó adatdíj: ${intent['fee_atoms'] ?? 0} atom.",
+                  "Data fee to approve: ${intent['fee_atoms'] ?? 0} atoms.",
                 ),
               ),
             ],
@@ -338,6 +345,16 @@ class _CommunityState extends State<CommunityPanel> {
       'Nyilvános profil visszavonása',
       'Withdraw public profile',
     ),
+    'participation' =>
+      v == true
+          ? tr(
+              'Visszalépés a közösségi részvételbe',
+              'Rejoin community participation',
+            )
+          : tr(
+              'Kilépés a közösségi részvételből',
+              'Leave community participation',
+            ),
     'data_vote' =>
       v == null
           ? tr('Adatszavazat visszavonása', 'Withdraw data vote')
@@ -435,6 +452,24 @@ class _CommunityState extends State<CommunityPanel> {
     final card = v['card'] as Json?;
     final historical = v['version'] != v['latest'];
     return [
+      if (!historical && q['participating'] is bool) ...[
+        Text(
+          q['participating'] == true
+              ? tr(
+                  'Közösségi részvételed aktív.',
+                  'Your community participation is active.',
+                )
+              : tr(
+                  'Önként kiléptél a közösségi részvételből.',
+                  'You have left community participation.',
+                ),
+        ),
+        if (q['target'] == publicHex(owner) && widget.lookupAddress == null)
+          button(
+            actionName('participation', q['participating'] != true),
+            () => act('participation', q['participating'] != true, mine: true),
+          ),
+      ],
       if (historical) Text(tr('Korábbi névjegy', 'Historical profile')),
       if (card == null)
         Text(
@@ -469,7 +504,12 @@ class _CommunityState extends State<CommunityPanel> {
             for (final k in ['data_vote', 'trust_vote']) ...[
               if (q['permissions'][k] != true)
                 Text(
-                  k == 'data_vote'
+                  q['participating'] == false
+                      ? tr(
+                          'A szavazáshoz vissza kell lépned.',
+                          'Rejoin participation to cast a vote.',
+                        )
+                      : k == 'data_vote'
                       ? tr(
                           'Adatszavazáshoz 30 napon belüli tulajdonosi aktivitás kell.',
                           'Data voting requires owner activity within 30 days.',
