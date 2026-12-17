@@ -118,6 +118,7 @@ Future<void> main(List<String> args) async {
     await vault.select(0);
     final quote = await peer.quote(voter, owner, 100000);
     final payment = await vault.signPayment(peer, quote);
+    await vault.saveTransfer(null, payment);
     await payment.receipt(submit: true);
     for (
       var n = 0;
@@ -179,6 +180,45 @@ Future<void> main(List<String> args) async {
     await rejectsQuote(
       () => QuoteFixture(peer, 0, stale: true).quote(owner, voter, 10000),
     );
+    // Transfer only the exported vault, just as on a fresh installation.
+    final backup = await vault.backup();
+    vault.close();
+    vault = await VaultSession.open(
+      VaultFile(File('${dir.path}/second-device/test.vault')),
+      password,
+      backup: backup,
+    );
+    check(
+      vault.selected == 1 && vault.address == owner,
+      'restored selection differs',
+    );
+    check(
+      (await vault.readProfileDraft()).$2 == null,
+      'local draft travelled in backup',
+    );
+    final afterRestore = await communityInfo(peer, vault.address, owner);
+    check(
+      afterRestore['participating'] == false &&
+          afterRestore['profile']['version'] > 0 &&
+          afterRestore['profile']['card'] == null,
+      'withdrawal or exit lost after restore',
+    );
+    final historical = await communityInfo(
+      peer,
+      vault.address,
+      owner,
+      version: 1,
+    );
+    check(
+      historical['profile']['card']['name'] == card['name'],
+      'profile history lost after restore',
+    );
+    await vault.select(0);
+    check(
+      vault.address == voter && (await vault.readTransfer()).$2 == null,
+      'wrong restored voter or unexpected local order',
+    );
+    await vault.select(1);
     final exitOrder = await peer.quote(owner, voter, 10000);
     check(
       exitOrder.commission == 0 &&
@@ -213,8 +253,28 @@ Future<void> main(List<String> args) async {
     );
     await rejectsQuote(() => QuoteFixture(peer, 0).quote(owner, voter, 10000));
     await rejectsQuote(() => vault.signPayment(peer, exitOrder));
+    await vault.select(0);
+    final returnBackup = await vault.backup();
+    vault.close();
+    vault = await VaultSession.open(
+      VaultFile(File('${dir.path}/third-device/test.vault')),
+      password,
+      backup: returnBackup,
+    );
+    check(
+      vault.address == voter &&
+          vault.selected == 0 &&
+          vault.addresses.length == 2 &&
+          vault.addresses[1] == owner,
+      'return backup lost identities or active selection',
+    );
+    final returnState = await communityInfo(peer, vault.address, owner);
+    check(
+      returnState['participating'] == true,
+      'restored wallet could not read re-entry',
+    );
     print(
-      'WS06 PASS: encrypted draft, Unicode publication, finalized payment, two votes, altered proof rejected, withdrawal, historical lookup and a finalized transfer with the native zero-rate quote.',
+      'WS06 PASS: two fresh vault restores, preserved identities and selection, network history and participation after restore, encrypted draft, Unicode publication, finalized payment, two votes, altered proof rejected, withdrawal, historical lookup and a finalized transfer with the native zero-rate quote.',
     );
   } finally {
     vault.close();

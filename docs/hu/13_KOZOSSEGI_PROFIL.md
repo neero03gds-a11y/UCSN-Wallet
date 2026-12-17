@@ -68,3 +68,14 @@ flutter test -j 1 tool/s05_ui_test.dart tool/ws06_ui_test.dart
 ```
 
 A `UCSN_COIN_ROOT` a Coin ellenőrzött forrásának abszolút útvonala. A Flutter-próba a feloldott tárcából közzétesz, visszaolvas, visszavon, majd az utalási képernyőn lekért másik profilra mindkét típusban szavaz. A négy Flutter-célfelület próbája Linuxon fut. A teljes Cake natív telepítőinek próbája külön ellenőrzés.
+
+## WS06 tárca visszaállítása másik gépen
+
+A kulcsmentéshez és a próbaaláíráshoz elég a helyi Cake alkalmazás. A közzétett profil, a részvételi állapot és az utalási díj ellenőrzéséhez ugyanannak az S05-teszthálózatnak egy elérhető csomópontjára és a hozzá tartozó kapcsolati profilra van szükség.
+
+1. Az első gépen jegyezd fel a két próbacímet és válaszd ki a második tárcát. Ha S05-utalást indítottál, ellenőrizd a nyugtáját a küldő gépen, mielőtt másik eszközről új utalást indítasz.
+2. Válaszd a **Titkosított mentés megjelenítése** gombot. A teljes mentést a [platformközi próba](12_CAKE_PROBACSOMAGOK.md) szerint állítsd vissza egy üres tárcatárba az eredeti jelmondattal. A mentés tartalmazza mindkét aláírókulcsot és az aktív kiválasztást. A helyi névjegypiszkozat és a helyben tárolt aláírt S05-megbízás az eredeti telepítésben marad.
+3. Ellenőrizd a címeket, majd a visszaállított tárcában add meg az erről az eszközről elérhető S05-kapcsolatot. Az **Infó lekérés** megmutatja a már véglegesített részvételi állapotot és a profil állapotát. Visszavont névjegynél az **Előző változat** gombbal olvasható a korábbi közzététel.
+4. Kilépett küldőnél egy új utalás előnézetében a közösségi jutalék 0%. Ellenőrizd a végleges nyugtát, válts az első tárcára, majd készíts új mentést. Az ellenkező irányú visszaállítás után az első cím legyen aktív.
+
+A Dart–S05 próba két friss tárcatárba állít vissza, és valódi helyi csomópontokról ellenőrzi a végleges állapotot. A Windows, iPhone-szimulátor és macOS közötti kézi próbához a három megfelelő WS06 ZIP szükséges.

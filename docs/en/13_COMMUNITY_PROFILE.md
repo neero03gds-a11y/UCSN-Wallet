@@ -68,3 +68,14 @@ flutter test -j 1 tool/s05_ui_test.dart tool/ws06_ui_test.dart
 ```
 
 The Flutter test publishes, looks up and withdraws a card from an unlocked wallet, then casts both vote types on a recipient found through the payment screen. All four Flutter platform variants run on Linux. Native full Cake package acceptance is a separate check.
+
+## Restoring a WS06 wallet on another device
+
+The local Cake application can back up keys and sign a test message offline. To check a published profile, participation status or a payment quote, connect to a reachable node on the same S05 test network using its connection profile.
+
+1. On the first device, record both trial addresses and select the second wallet. If you have submitted an S05 transfer, check its receipt on the sending device before initiating another transfer elsewhere.
+2. Select **Titkosított mentés megjelenítése** (show encrypted backup). Follow the [cross-platform trial](12_CAKE_TRIAL_PACKAGES.md) to restore the complete backup to an empty vault using the original passphrase. The backup carries both signing keys and the active selection. The local profile draft and the locally saved signed S05 order stay on the original installation.
+3. Verify both addresses and enter the connection profile for an S05 node reachable from the new device. Use **Look up** to read the finalized participation and profile state. For a withdrawn profile, use **Previous version** to read the earlier publication.
+4. For an exited sender, check the 0% community commission on a new payment preview. Verify the final receipt, select the first wallet and make a new backup. After restoring in the other direction, the first address should be active.
+
+The Dart–S05 test restores to two fresh vaults and reads the finalized state from actual local nodes. The manual Windows, iPhone simulator and macOS trial requires the WS06 ZIP for each target.
