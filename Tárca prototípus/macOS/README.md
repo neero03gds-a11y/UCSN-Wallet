@@ -1,7 +1,7 @@
 # macOS · WS03
 [English](#english)
 
-A ZIP a natív indítási próba után kerül ebbe a mappába. [Csomagkészítés](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49926481465) · [Indítási próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49927902831).
+**[A macos-arm64 ZIP letöltése](./ucsn-ws03-macos-arm64.zip?raw=1)** · [Csomagadatok és SHA-256](./manifest.json) · [Natív indítási próba](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/runs/49937856513/job/153975829058)
 
 Apple silicon Macen bontsd ki a ZIP-et, majd külön tesztfelhasználó alatt nyisd meg a benne lévő `.app` alkalmazást.
 
