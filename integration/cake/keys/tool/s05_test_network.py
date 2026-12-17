@@ -46,7 +46,9 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
 
     a = start(0)
     ports = [a["port"]]
-    emit(dict(host="127.0.0.1", port=a["port"], network=a["network"], member=a["node"]))
+    scenario, roster, policy = v2.load_config(config)
+    binding = [v2.VERSION, v2.identity(scenario, "r2_v2"), roster, v2.payment.DOMAIN, policy]
+    emit(dict(host="127.0.0.1", port=a["port"], network=a["network"], member=a["node"], binding=binding))
     for cmd in sys.stdin:
         if cmd.strip() == "quorum":
             ports.append(start(1, ports[:1])["port"])

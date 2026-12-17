@@ -5,6 +5,8 @@ import 'dart:math';
 
 import 'package:cryptography/cryptography.dart';
 
+import 'community.dart' show communityInfo;
+
 typedef Json = Map<String, dynamic>;
 const paymentDomain = 'UCSN-S05-external-payment-v1';
 const _version = 'ucsn-s05-r2_v2-1';
@@ -64,7 +66,7 @@ String _nonce() {
 }
 
 class S05Peer {
-  S05Peer(this.host, this.port, this.network, this.member) {
+  S05Peer(this.host, this.port, this.network, this.member, {this.binding}) {
     if (host.isEmpty || port < 1 || port > 65535)
       throw const FormatException('Érvénytelen társcím.');
     unhex(network, 32);
@@ -76,14 +78,17 @@ class S05Peer {
     data['port'] as int,
     data['network'] as String,
     data['member'] as String,
+    binding: data['binding'] as List?,
   );
   final String host, network, member;
   final int port;
+  final List? binding;
   Json get profile => {
     'host': host,
     'port': port,
     'network': network,
     'member': member,
+    if (binding != null) 'binding': binding,
   };
 
   Future<Json> call(String op, Json fields) async {
@@ -157,6 +162,54 @@ class S05Peer {
         keys.entries.any((e) => q[e.key] != e.value)) {
       throw const FormatException('Eltérő hálózat, összeg vagy címzett.');
     }
+    // A non-community development network has no participation endpoint.
+    // Its exported genesis binding proves which rules apply, even when offline.
+    var rules = binding;
+    if (rules != null &&
+        (rules.length != 5 || await _digest(rules) != network)) {
+      throw const FormatException('Invalid payment network binding.');
+    }
+    var participates = true;
+    if (rules == null || rules[4]['community'] != null) {
+      final Json state;
+      try {
+        state = await communityInfo(this, sender, sender);
+      } on StateError catch (error) {
+        if (rules == null &&
+            error.message.toString().endsWith('WS06 disabled')) {
+          throw const FormatException(
+            'Régi S05-hálózat: importáld a binding mezőt tartalmazó kapcsolati profilt. / Import the connection profile with its network binding.',
+          );
+        }
+        rethrow;
+      }
+      if (state['prev'] != q['prev'] || state['height'] != q['height']) {
+        throw const FormatException(
+          'A díjajánlat elavult. Kérj új előnézetet. / Refresh the fee preview.',
+        );
+      }
+      rules = state['binding'] as List;
+      if (rules[4]['community'] == 'ws06-v2') {
+        participates = state['participating'] as bool;
+      }
+    }
+    final policy = rules[4] as Json;
+    final owners = policy['owners'] as List;
+    if (rules[0] != _version ||
+        rules[3] != paymentDomain ||
+        (rules[2] as List).indexOf(member) != q['producer'] ||
+        owners.indexOf(keys['sender']) != q['source'] ||
+        owners.indexOf(keys['recipient']) != q['destination'] ||
+        policy['ops'] != q['ops']) {
+      throw const FormatException(
+        'Eltérő hálózati díjajánlat. / Payment quote does not match the network.',
+      );
+    }
+    if (q['bps'] != (participates ? 50 : 0)) {
+      throw const FormatException(
+        'A jutalék nem felel meg a küldő igazolt részvételének. / Commission does not match the sender’s confirmed participation.',
+      );
+    }
     final intent = {
       for (final k in S05Order.fields.where(
         (k) => k != 'nonce' && !k.endsWith('_key'),
@@ -199,7 +252,7 @@ class S05Order {
         intent['height'] == 0 ||
         intent['producer'] > 2 ||
         amount == 0 ||
-        intent['bps'] != 50 ||
+        !(basisPoints == 0 || basisPoints == 50) ||
         !_total.isValidInt)
       throw const FormatException('Érvénytelen utalási feltételek.');
     unhex(intent['network'] as String, 32);
@@ -224,8 +277,10 @@ class S05Order {
   final Json intent;
   int get amount => intent['amount'] as int;
   int get operations => intent['ops'] as int;
+  int get basisPoints => intent['bps'] as int;
   int get commission =>
-      (BigInt.from(amount) * BigInt.from(50) ~/ BigInt.from(10000)).toInt();
+      (BigInt.from(amount) * BigInt.from(basisPoints) ~/ BigInt.from(10000))
+          .toInt();
   BigInt get _total =>
       BigInt.from(amount) + BigInt.from(commission) + BigInt.from(operations);
   int get total => _total.toInt();

@@ -33,6 +33,16 @@ Look up your own address to see participation status and the leave or rejoin but
 
 The revised implementation passed 48 distinct node, economic and integration tests, 13 Flutter tests and the separate Dart–S05 network round trip. Three voters and a reader starting with an empty journal reached the same state. A transfer settled after exit while voting stayed suspended and the earlier votes still counted. Re-entry restored trust voting on the basis of the earlier finalized transfer.
 
+## Sending after finalized exit
+
+The payment preview shows the recipient amount, community commission, operating fee and total sender debit. For a WS06 sender the wallet checks finalized participation evidence for the sender’s own address. The proof and payment quote must refer to the same network, next height and previous finalized checkpoint. Before signing the wallet checks again. A changed quote requires a new preview and approval. Resubmission of a previously signed order and verification of its receipt use the original terms.
+
+**Node integration.** For an exited sender `wallet-quote` must return `bps=0`, `commission=0` and `debit=amount+ops`. The node must enforce the same rule on acceptance and replay and report the settled amounts in the receipt. The S05 revision checked (`e3c411a`) quoted 50 basis points for every sender. The wallet rejects such a quote after exit. Wallet tests use real exit and re-entry certificates and a separate zero-rate quote fixture.
+
+For older development networks without participation, include the genesis-bound `binding` list in the connection profile. The wallet checks its digest against the network ID. Replace an old four-field connection profile with the expanded profile printed by the test network fixture for new transfers. Previously signed orders still support receipt lookup with the old profile.
+
+For example, sending 10 UCSN with an operating fee of 5 atoms debits an exited sender 10.00000005 UCSN and credits the recipient 10 UCSN.
+
 ## Verified test baseline (ws06-v1)
 
 On 17 December 2026 all 26 node tests and 13 Flutter tests passed with the [wallet source](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/dc5d490c544e42e4e1dc0be208a1b931d4cdb33f) and the [earlier Coin revision](https://github.com/neero03gds-a11y/UCSN-Coin/tree/1fccecf9fb14225e32cde1f8277930b979f0bd48). A separate Dart–S05 network test verified the direct owner response, finalized payment, both vote types, rejection of a modified tally and history after withdrawal. The publication fee on this test baseline is fixed at 0 atoms.

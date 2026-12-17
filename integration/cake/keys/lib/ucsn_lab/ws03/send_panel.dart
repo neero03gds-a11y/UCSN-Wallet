@@ -125,6 +125,7 @@ class _S05SendState extends State<S05SendPanel> {
   Widget build(BuildContext context) {
     final quote = order;
     final status = receipt?['status'];
+    final hu = Localizations.localeOf(context).languageCode == 'hu';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -181,10 +182,20 @@ class _S05SendState extends State<S05SendPanel> {
         ],
         if (quote != null) ...[
           SelectableText(
-            'Címzett: ${quote.recipient}\nHálózat: ${quote.intent['network']}\n'
-            'Összeg: ${quote.amount} atom\nJutalék (0,5%): ${quote.commission} atom\n'
-            'Üzemeltetési díj: ${quote.operations} atom\nTeljes terhelés: ${quote.total} atom',
+            hu
+                ? 'Címzett: ${quote.recipient}\nHálózat: ${quote.intent['network']}\n'
+                      'Összeg: ${quote.amount} atom\nJutalék (${quote.basisPoints == 0 ? '0%' : '0,5%'}): ${quote.commission} atom\n'
+                      'Üzemeltetési díj: ${quote.operations} atom\nTeljes terhelés: ${quote.total} atom'
+                : 'Recipient: ${quote.recipient}\nNetwork: ${quote.intent['network']}\n'
+                      'Amount: ${quote.amount} atoms\nCommunity commission (${quote.basisPoints == 0 ? '0%' : '0.5%'}): ${quote.commission} atoms\n'
+                      'Operating fee: ${quote.operations} atoms\nTotal debit: ${quote.total} atoms',
           ),
+          if (quote.basisPoints == 0)
+            Text(
+              Localizations.localeOf(context).languageCode == 'hu'
+                  ? 'A küldő kilépett. Csak az üzemeltetési díjat fizeti.'
+                  : 'The sender has left community participation. Only the operating fee applies.',
+            ),
           if (signed == null) ...[
             FilledButton(
               onPressed: busy ? null : () => run(approve),

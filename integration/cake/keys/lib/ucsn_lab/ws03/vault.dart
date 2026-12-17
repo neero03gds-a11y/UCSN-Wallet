@@ -279,6 +279,15 @@ class VaultSession {
   Future<SignedTransfer> signPayment(S05Peer peer, S05Order order) async {
     if (peer.network != order.intent['network'])
       throw StateError('Foreign payment network');
+    if (order.sender != address) throw StateError('Wrong signing account');
+    final fresh = await peer.quote(order.sender, order.recipient, order.amount);
+    if (S05Order.fields.any(
+      (k) => k != 'nonce' && fresh.intent[k] != order.intent[k],
+    )) {
+      throw StateError(
+        'A jóváhagyás előtt változott az ajánlat. Kérj új előnézetet. / Review the updated quote before signing.',
+      );
+    }
     final proof = await _sign(order.signingBytes, order.sender);
     return SignedTransfer(peer, order, hex(proof.bytes));
   }

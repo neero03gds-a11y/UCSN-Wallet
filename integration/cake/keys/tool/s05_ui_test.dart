@@ -91,16 +91,15 @@ void main() {
       await waitFor('Jóváhagyás, aláírás és küldés');
       final review = tester.widget<SelectableText>(
         find.byWidgetPredicate(
-          (w) =>
-              w is SelectableText && (w.data ?? '').contains('Teljes terhelés'),
+          (w) => w is SelectableText && (w.data ?? '').contains('Total debit'),
         ),
       );
       expect(review.data, contains(payee));
       for (final item in [
-        'Összeg: 1000000 atom',
-        'Jutalék (0,5%): 5000 atom',
-        'Üzemeltetési díj: 5 atom',
-        'Teljes terhelés: 1005005 atom',
+        'Amount: 1000000 atoms',
+        'Community commission (0.5%): 5000 atoms',
+        'Operating fee: 5 atoms',
+        'Total debit: 1005005 atoms',
       ]) {
         expect(review.data, contains(item));
       }

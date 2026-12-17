@@ -33,6 +33,16 @@ A saját cím **Infó lekérése** után a részvételi állapot mellett lehet k
 
 Az új változattal 48 különböző csomóponti, gazdasági és integrációs teszt, 13 Flutter-próba és a külön Dart–S05 hálózati próba ment át. A díjas próbában három szavazó és az üres naplóból felzárkózó olvasó ugyanazt az állapotot kapta. Kilépés után az új utalás teljesült, a szavazási tilalom megmaradt, és a régi voksok számítottak. A visszalépés után a korábbi teljesült utalás alapján ismét lehetett szavazni.
 
+## Utalás véglegesített kilépés után
+
+A tárca az utalás előnézetében külön mutatja a címzettnek küldött összeget, a közösségi jutalékot, az üzemeltetési díjat és a küldő teljes terhelését. A WS06-os küldő részvételi állapotát a saját címére kért hitelesített hálózati állapotból olvassa ki. Az állapot és az ajánlat azonos hálózathoz, blokkmagassághoz és előző végleges blokkhoz tartozik. Aláírás előtt a tárca újra ellenőriz. Változás esetén új előnézetet és jóváhagyást kér. A mentett, már aláírt megbízás újraküldése és a nyugta ellenőrzése az eredeti feltételekkel történik.
+
+**A csomóponttal egyeztetendő.** Kilépett küldőnél a `wallet-quote` mezői: `bps=0`, `commission=0`, `debit=amount+ops`. A csomópontnak ugyanezt kell ellenőriznie az aláírt megbízás elfogadásakor és a blokk újrajátszásakor, és így kell kiállítania a nyugtát. Az ellenőrzött S05-verzió (`e3c411a`) minden küldőnek 50 bázispontos ajánlatot adott. Ilyen ajánlatot a tárca kilépett küldőnél elutasít. A tárcateszt valós kilépési és visszalépési igazolásokkal és külön 0%-os próbaajánlattal fut.
+
+A részvételt nem kezelő régi teszthálózathoz a kapcsolati profil a genezishez kötött `binding` listát is tartalmazza. Ennek lenyomatát a tárca a hálózatazonosítóval egyezteti. Régi négymezős kapcsolatnál a tesztháló indításakor kiírt, kiegészített profilt kell használni az új utaláshoz. A korábban aláírt megbízások nyugtája a régi kapcsolattal is lekérhető.
+
+Példa: 10 UCSN küldése 5 atom üzemeltetési díj mellett a véglegesen kilépett küldőtől 10,00000005 UCSN terhelés, a címzettnek 10 UCSN jóváírás.
+
 ## Ellenőrzött tesztváltozat (ws06-v1)
 
 2026. december 17-én a [tárca forrásával](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/dc5d490c544e42e4e1dc0be208a1b931d4cdb33f) és a [korábbi Coin-verzióval](https://github.com/neero03gds-a11y/UCSN-Coin/tree/1fccecf9fb14225e32cde1f8277930b979f0bd48) mind a 26 csomóponti és 13 Flutter-próba átment. A külön Dart–S05 hálózati próba ellenőrizte a közvetlen tulajdonosi választ, a végleges utalást, a szavazásokat, a módosított összesítés elutasítását és a visszavont profil előzményét. A tesztváltozat rögzített közzétételi díja 0 atom.

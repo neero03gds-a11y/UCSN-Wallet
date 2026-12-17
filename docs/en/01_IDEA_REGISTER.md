@@ -37,6 +37,8 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 **2026-12-17 · Accepted.** Finalized voluntary exit suspends casting or changing data and trust votes. Previously cast votes continue to count under the card version and activity rules that applied to them. Votes can still be explicitly withdrawn. An outgoing payment does not cancel an exit. To vote again, the owner needs a network-confirmed re-entry and the applicable voting eligibility.
 
+**2026-12-17 · Accepted.** After a voluntary exit is finalized, new transfers from that wallet incur 0% community commission. The sender still pays the operating fee and the recipient receives the full intended amount. The recipient’s participation status does not affect the sender’s fee. Once re-entry is finalized the active sender rules apply to new transfers. An irrevocably initiated payment settles on its originally approved terms.
+
 <a id="w03"></a>
 ## W03 – Wallet statuses
 - BASELINE: equal fundamental economic rights; roles do not confer privilege.
@@ -369,7 +371,7 @@ A tie requires equal positive counts on both sides. Show no percentage when ther
 ## W04 – Transactions and economic display
 - IDEA: balance, available/reserved funds, pending transfers, history, payment requests, send/receive, QR, commission choice and preview of total debit.
 - BASELINE: under M01, the recipient receives the intended amount; the sender bears commission and any separate operating fee. The M06/M10 unified/dynamic fee direction remains under study.
-- BASELINE: universal fee choice under G14; normal 0.50%, discounted 0.25% and voluntarily increased as starting values; final rate and operating fee remain open.
+- BASELINE: universal fee choice under G14; normal 0.50%, discounted 0.25% and voluntarily increased as starting values; final rate and operating fee remain open. G14 fee choices apply to participating senders. A sender with a finalized voluntary exit pays the 0% community commission defined in [W02.1](#w02-1).
 - BASELINE: M02 rolling reference up to 365 days; incoming economic turnover first, outgoing if absent, excluding community credits. M03 proportional cumulative exclusion.
 - BASELINE: M05 suspends eligibility after 30 days of owner inactivity; automatic community credits are not owner activity. New activity may restore eligibility absent remaining exclusion.
 - IDEA: show reference turnover, eligibility, exclusion duration, accrued and paid community shares; verified network state, not the local app, is authoritative.
