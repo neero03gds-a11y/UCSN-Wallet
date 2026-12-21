@@ -14,7 +14,8 @@ sys.path.insert(0, str(lab))
 import v2_node as v2
 
 sender, recipient = sys.argv[2:4]
-discounted = sys.argv[4:] == ["--ws05"]
+shared = sys.argv[4:] == ["--shared"]
+discounted = shared or sys.argv[4:] == ["--ws05"]
 community = discounted or sys.argv[4:] == ["--ws06"]
 assert len(bytes.fromhex(sender)) == len(bytes.fromhex(recipient)) == 32 and sender != recipient
 cli = [sys.executable, "-B", str(coin / "ucsn.py"), "node"]
@@ -35,6 +36,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     config = root / "network.json"
     config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=voters,
                                      payments=dict(owners=[*voters, sender, recipient], ops=5, settlement="network-v2",
+                                                   **({"shared_levy": v2.payment.SHARED_LEVY} if shared else {}),
                                                    **({"wallet_economy": v2.payment.WALLET_ECONOMY} if discounted else {}),
                                                    **({"community": "ws06-v2", "profile_rates": [[1, 17], [5, 23]]} if community else {})))))
 
@@ -57,7 +59,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
             ports.append(start(2, ports[:1])["port"])
             ports.append(start("reader", ports[1:2])["port"])
             emit("joined")
-        elif cmd.strip() in {"verify", "verify-raised", "verify-discount"}:
+        elif cmd.strip() in {"verify", "verify-raised", "verify-discount", "verify-shared"}:
             states = []
             for port in ports:
                 end = time.monotonic() + 8
@@ -71,9 +73,9 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
                 states.append(state)
             assert len(states) == 4 and all(s == states[0] for s in states)
             expected = {"verify": [3994995, 1000000], "verify-raised": [3987495, 1000000],
-                        "verify-discount": [3997495, 1100000]}[cmd.strip()]
+                        "verify-discount": [3997495, 1100000], "verify-shared": [4998993, 100997]}[cmd.strip()]
             assert not any(state["reserved"]) and state["balances"][3:] == expected
-            if cmd.strip() == "verify-discount":
+            if cmd.strip() in {"verify-discount", "verify-shared"}:
                 _, packet = asyncio.run(v2.call(("127.0.0.1", ports[0]), a["network"], "get",
                                                 requester=v2.local_key(root / "0"), height=1))
                 witness = packet["body"]["input"]["external_payment"]
@@ -84,8 +86,14 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
                     _, data = asyncio.run(v2.call(("127.0.0.1", port), a["network"], "wallet-economy", owner=sender))
                     assert v2.check_wallet_economy(data, a["network"], sender) == "verified-checkpoint"
                     view = data["view"]
-                    assert view["reference_outgoing_atoms"] == 1000000
-                    assert view["remaining_exclusion_seconds"] == [86400, 1] and not view["eligible"]
+                    if cmd.strip() == "verify-shared":
+                        assert view["reference_outgoing_atoms"] == 1000
+                        _, received = asyncio.run(v2.call(("127.0.0.1", port), a["network"], "wallet-economy", owner=recipient))
+                        assert v2.check_wallet_economy(received, a["network"], recipient) == "verified-checkpoint"
+                        assert received["view"]["reference_incoming_atoms"] == 997
+                    else:
+                        assert view["reference_outgoing_atoms"] == 1000000
+                        assert view["remaining_exclusion_seconds"] == [86400, 1] and not view["eligible"]
                 assert all(r == receipts[0] for r in receipts) and receipts[0]["status"] == "finalized"
                 state = dict(state, receipt=receipts[0])
             emit(state)

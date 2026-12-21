@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 's05.dart';
 import 'vault.dart';
@@ -32,6 +33,8 @@ enum TransferUnit {
   }
 }
 
+enum _PaymentMode { send, request, pay }
+
 class S05SendPanel extends StatefulWidget {
   const S05SendPanel(this.vault, {super.key, this.openSource});
   final VaultSession vault;
@@ -46,6 +49,9 @@ class _S05SendState extends State<S05SendPanel> {
   final destination = TextEditingController();
   final commission = TextEditingController();
   final amount = TextEditingController();
+  final requestText = TextEditingController();
+  _PaymentMode mode = _PaymentMode.send;
+  String? recipientSignature;
   TransferUnit unit = TransferUnit.atoms;
   S05Peer? peer;
   S05Order? order;
@@ -115,6 +121,26 @@ class _S05SendState extends State<S05SendPanel> {
 
   Future<void> preview() async {
     final endpoint = S05Peer.fromJson(jsonDecode(profile.text) as Json);
+    if (mode == _PaymentMode.pay) {
+      final raw = jsonDecode(requestText.text.trim()) as Json;
+      if (raw.length != 2 ||
+          !raw.containsKey('intent') ||
+          !raw.containsKey('recipient_sig')) {
+        throw const FormatException('Érvénytelen kérelem. / Invalid request.');
+      }
+      final intent = raw['intent'] as Json;
+      final payee =
+          'ws03-local-${base64Url.encode(unhex(intent['destination_key'] as String, 32))}';
+      final request = S05Order(widget.vault.address, payee, intent);
+      final approval = raw['recipient_sig'] as String;
+      await request.checkRecipient(approval);
+      await request.checkFresh(endpoint);
+      if (!mounted) return;
+      peer = endpoint;
+      order = request;
+      recipientSignature = approval;
+      return;
+    }
     final int atoms;
     try {
       atoms = unit.parse(amount.text);
@@ -123,7 +149,7 @@ class _S05SendState extends State<S05SendPanel> {
     }
     int? bps;
     final rate = commission.text.trim();
-    if (rate.isNotEmpty) {
+    if (mode == _PaymentMode.send && rate.isNotEmpty) {
       final match = RegExp(
         r'^([0-9]{1,3})(?:[.,]([0-9]{1,2}))?$',
       ).firstMatch(rate);
@@ -141,10 +167,15 @@ class _S05SendState extends State<S05SendPanel> {
       }
     }
     final quote = await endpoint.quote(
-      widget.vault.address,
-      destination.text.trim(),
+      mode == _PaymentMode.request
+          ? destination.text.trim()
+          : widget.vault.address,
+      mode == _PaymentMode.request
+          ? widget.vault.address
+          : destination.text.trim(),
       atoms,
       requestedBps: bps,
+      shared: mode == _PaymentMode.request,
     );
     if (mounted) {
       peer = endpoint;
@@ -154,7 +185,15 @@ class _S05SendState extends State<S05SendPanel> {
 
   Future<void> approve() async {
     final vault = widget.vault;
-    final transfer = await vault.signPayment(peer!, order!);
+    if (mode == _PaymentMode.request) {
+      recipientSignature = await vault.approveSharedRequest(peer!, order!);
+      return;
+    }
+    final transfer = await vault.signPayment(
+      peer!,
+      order!,
+      recipientSignature: recipientSignature,
+    );
     if (!mounted) return;
     final raw = await vault.saveTransfer(previous, transfer);
     if (!mounted) return;
@@ -191,6 +230,7 @@ class _S05SendState extends State<S05SendPanel> {
 
   @override
   void dispose() {
+    requestText.dispose();
     profile.dispose();
     destination.dispose();
     amount.dispose();
@@ -201,6 +241,15 @@ class _S05SendState extends State<S05SendPanel> {
   @override
   Widget build(BuildContext context) {
     final quote = order;
+    final export =
+        mode == _PaymentMode.request &&
+            recipientSignature != null &&
+            quote != null
+        ? jsonEncode({
+            'intent': quote.intent,
+            'recipient_sig': recipientSignature,
+          })
+        : null;
     final status = receipt?['status'];
     final rate = quote == null
         ? ''
@@ -226,71 +275,121 @@ class _S05SendState extends State<S05SendPanel> {
               labelText: 'S05 kapcsolati profil (JSON)',
             ),
           ),
-          TextField(
-            controller: destination,
-            onChanged: (_) => setState(() => lookup = false),
-            enabled: !busy,
-            decoration: const InputDecoration(
-              labelText: 'Címzett WS03 próbacíme',
-            ),
-          ),
-          if (isWalletAddress(destination.text.trim()) && !lookup)
-            TextButton(
-              onPressed: busy ? null : () => setState(() => lookup = true),
-              child: Text(
-                Localizations.localeOf(context).languageCode == 'hu'
-                    ? 'Infó lekérés'
-                    : 'Look up',
+          DropdownButton<_PaymentMode>(
+            value: mode,
+            items: [
+              DropdownMenuItem(
+                value: _PaymentMode.send,
+                child: Text(hu ? 'Utalás' : 'Transfer'),
               ),
-            ),
-          if (lookup)
-            CommunityPanel(
-              widget.vault,
-              connection: profile.text,
-              lookupAddress: destination.text.trim(),
-              openSource: widget.openSource,
-            ),
-          SegmentedButton<TransferUnit>(
-            segments: [
-              ButtonSegment(
-                value: TransferUnit.atoms,
-                label: Text(hu ? 'atom' : 'atoms'),
+              DropdownMenuItem(
+                value: _PaymentMode.request,
+                child: Text(
+                  hu ? '50/50-es kérelem létrehozása' : 'Create 50/50 request',
+                ),
               ),
-              const ButtonSegment(
-                value: TransferUnit.ucsn,
-                label: Text('UCSN'),
+              DropdownMenuItem(
+                value: _PaymentMode.pay,
+                child: Text(
+                  hu ? '50/50-es kérelem fizetése' : 'Pay 50/50 request',
+                ),
               ),
             ],
-            selected: {unit},
-            onSelectionChanged: busy
+            onChanged: busy
                 ? null
-                : (units) => changeUnit(units.single),
+                : (value) => setState(() {
+                    mode = value!;
+                    lookup = false;
+                    recipientSignature = null;
+                    destination.clear();
+                    requestText.clear();
+                    error = '';
+                  }),
           ),
-          TextField(
-            controller: amount,
-            enabled: !busy,
-            keyboardType: TextInputType.numberWithOptions(
-              decimal: unit == TransferUnit.ucsn,
+          if (mode == _PaymentMode.pay)
+            TextField(
+              controller: requestText,
+              enabled: !busy,
+              decoration: InputDecoration(
+                labelText: hu
+                    ? 'Aláírt kérelem (JSON)'
+                    : 'Signed request (JSON)',
+              ),
+            )
+          else ...[
+            TextField(
+              controller: destination,
+              onChanged: (_) => setState(() => lookup = false),
+              enabled: !busy,
+              decoration: InputDecoration(
+                labelText: mode == _PaymentMode.request
+                    ? (hu ? 'Fizető WS03 próbacíme' : 'Payer WS03 address')
+                    : 'Címzett WS03 próbacíme',
+              ),
             ),
-            decoration: InputDecoration(
-              labelText: unit == TransferUnit.ucsn
-                  ? (hu ? 'Küldendő összeg (UCSN)' : 'Amount to send (UCSN)')
-                  : 'Küldendő összeg (atom)',
+            if (isWalletAddress(destination.text.trim()) && !lookup)
+              TextButton(
+                onPressed: busy ? null : () => setState(() => lookup = true),
+                child: Text(
+                  Localizations.localeOf(context).languageCode == 'hu'
+                      ? 'Infó lekérés'
+                      : 'Look up',
+                ),
+              ),
+            if (lookup)
+              CommunityPanel(
+                widget.vault,
+                connection: profile.text,
+                lookupAddress: destination.text.trim(),
+                openSource: widget.openSource,
+              ),
+            SegmentedButton<TransferUnit>(
+              segments: [
+                ButtonSegment(
+                  value: TransferUnit.atoms,
+                  label: Text(hu ? 'atom' : 'atoms'),
+                ),
+                const ButtonSegment(
+                  value: TransferUnit.ucsn,
+                  label: Text('UCSN'),
+                ),
+              ],
+              selected: {unit},
+              onSelectionChanged: busy
+                  ? null
+                  : (units) => changeUnit(units.single),
             ),
-          ),
-          TextField(
-            controller: commission,
-            enabled: !busy,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: hu
-                  ? 'Választott jutalék (%)'
-                  : 'Custom commission (%)',
-              helperText: hu
-                  ? 'Üresen a hálózati kulcs érvényes. Kedvezményes utaláshoz írj be 0,25-öt.'
-                  : 'Leave blank for the network rate. Enter 0.25 for a discounted transfer.',
+            TextField(
+              controller: amount,
+              enabled: !busy,
+              keyboardType: TextInputType.numberWithOptions(
+                decimal: unit == TransferUnit.ucsn,
+              ),
+              decoration: InputDecoration(
+                labelText: mode == _PaymentMode.request
+                    ? '${hu ? "Kért bruttó összeg" : "Gross request"} (${unit.name})'
+                    : unit == TransferUnit.ucsn
+                    ? (hu ? 'Küldendő összeg (UCSN)' : 'Amount to send (UCSN)')
+                    : 'Küldendő összeg (atom)',
+              ),
             ),
-          ),
+            if (mode == _PaymentMode.send)
+              TextField(
+                controller: commission,
+                enabled: !busy,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: hu
+                      ? 'Választott jutalék (%)'
+                      : 'Custom commission (%)',
+                  helperText: hu
+                      ? 'Üresen a hálózati kulcs érvényes. Kedvezményes utaláshoz írj be 0,25-öt.'
+                      : 'Leave blank for the network rate. Enter 0.25 for a discounted transfer.',
+                ),
+              ),
+          ],
           TextButton(
             onPressed: busy ? null : () => run(preview),
             child: const Text('Utalás ellenőrzése'),
@@ -312,6 +411,12 @@ class _S05SendState extends State<S05SendPanel> {
                   ? 'Küldendő összeg: ${ucsn(quote.amount)}\nTeljes terhelés: ${ucsn(quote.total)}'
                   : 'Amount to send: ${ucsn(quote.amount)}\nTotal to pay: ${ucsn(quote.total)}',
             ),
+          if (quote.shared)
+            Text(
+              hu
+                  ? 'Fizető: ${quote.sender}\nKüldő jutaléka: ${ucsn(quote.senderLevy)}\nFogadó jutaléka: ${ucsn(quote.recipientLevy)}\nFogadó jóváírása: ${ucsn(quote.credit)}'
+                  : 'Payer: ${quote.sender}\nSender share: ${ucsn(quote.senderLevy)}\nRecipient share: ${ucsn(quote.recipientLevy)}\nRecipient credit: ${ucsn(quote.credit)}',
+            ),
           if (quote.basisPoints == 25)
             Text(
               hu
@@ -325,12 +430,30 @@ class _S05SendState extends State<S05SendPanel> {
                   : 'The sender has left community participation. Only the operating fee applies.',
             ),
           if (signed == null) ...[
-            FilledButton(
-              onPressed: busy ? null : () => run(approve),
-              child: const Text('Jóváhagyás, aláírás és küldés'),
-            ),
+            if (export != null) ...[
+              SelectableText(export),
+              TextButton(
+                onPressed: () => Clipboard.setData(ClipboardData(text: export)),
+                child: Text(
+                  hu ? 'Aláírt kérelem másolása' : 'Copy signed request',
+                ),
+              ),
+            ] else
+              FilledButton(
+                onPressed: busy ? null : () => run(approve),
+                child: Text(
+                  mode == _PaymentMode.request
+                      ? (hu ? 'Kérelem aláírása' : 'Sign request')
+                      : 'Jóváhagyás, aláírás és küldés',
+                ),
+              ),
             TextButton(
-              onPressed: busy ? null : () => setState(() => order = null),
+              onPressed: busy
+                  ? null
+                  : () => setState(() {
+                      order = null;
+                      recipientSignature = null;
+                    }),
               child: const Text('Vissza a szerkesztéshez'),
             ),
           ] else ...[
@@ -344,11 +467,11 @@ class _S05SendState extends State<S05SendPanel> {
             if (status == 'finalized')
               SelectableText(
                 hu
-                    ? 'Címzett jóváírása: ${ucsn(receipt!['amount'])}\n'
+                    ? 'Címzett jóváírása: ${ucsn(receipt!['credit'] ?? receipt!['amount'])}\n'
                           'Közösségi jutalék: ${ucsn(receipt!['commission'])}\n'
                           'Üzemeltetési díj: ${ucsn(receipt!['operations'])}\n'
                           'Küldő terhelése: ${ucsn(receipt!['debit'])}'
-                    : 'Credited to recipient: ${ucsn(receipt!['amount'])}\n'
+                    : 'Credited to recipient: ${ucsn(receipt!['credit'] ?? receipt!['amount'])}\n'
                           'Community commission: ${ucsn(receipt!['commission'])}\n'
                           'Operating fee: ${ucsn(receipt!['operations'])}\n'
                           'Debited from sender: ${ucsn(receipt!['debit'])}',
@@ -378,6 +501,9 @@ class _S05SendState extends State<S05SendPanel> {
                           previous,
                           null,
                         );
+                        mode = _PaymentMode.send;
+                        recipientSignature = null;
+                        requestText.clear();
                         signed = null;
                         order = null;
                         receipt = null;

@@ -97,3 +97,15 @@ Az `integration/cake/keys` könyvtárból futtasd a küldőképernyő tesztjét 
 ```sh
 flutter test --dart-define=UCSN_COIN_ROOT=/path/to/UCSN-Coin test/ws05_discount_test.dart
 ```
+
+## Rögzített 50/50-es kérelem · 2026. december 21.
+
+Mindkét tárcában ugyanannak a `--shared-levy` v2 teszthálózatnak az ajánlatot kiadó szavazójához tartozó saját kapcsolati profilt használd. A fogadó az S05 utalási képernyőn válassza az **50/50-es kérelem létrehozása** módot, adja meg a fizető címét és a bruttó összeget. Az előnézet után írja alá a kérelmet, majd az **Aláírt kérelem másolása** gombbal adja át a JSON-t a fizetőnek. A fogadói aláírás önmagában nem foglal pénzt.
+
+A fizető válassza az **50/50-es kérelem fizetése** módot, és illessze be a kérelmet. Ellenőrizze a két címet, a jutalékrészeket, a nettó jóváírást és a teljes terhelést, majd hagyja jóvá. Ha közben új blokk zárult le, a fogadónak új kérelmet kell aláírnia. A már benyújtott megbízáshoz a mentett példányból kérhető le ismét a nyugta.
+
+1000 atom bruttó összegből 5 atom a jutalék. A fizető 2, a fogadó 3 atomot visel. Az 5 atom üzemeltetési díjat a fizető állja. A terhelés 1007, a jóváírás 997 atom. A referenciaforgalom a küldőnél 1000, a fogadónál 997 atom. Az új képernyő működését két független tárcatárral, három helyi szavazó és egy olvasó node mellett ellenőrzi a teszt.
+
+```sh
+flutter test --dart-define=UCSN_COIN_ROOT=/path/to/UCSN-Coin test/ws05_shared_test.dart
+```

@@ -62,10 +62,7 @@ extension AccountQueries on S05Peer {
             'operations',
             'debit',
           ].any((k) => row[k] is! int || row[k] < 0) ||
-          BigInt.from(row['debit']) !=
-              BigInt.from(row['amount']) +
-                  BigInt.from(row['commission']) +
-                  BigInt.from(row['operations'])) {
+          !_validSettlement(row)) {
         throw const FormatException('Invalid finalized transfer');
       }
       last = row['height'] as int;
@@ -79,4 +76,21 @@ extension AccountQueries on S05Peer {
     }
     return data;
   }
+}
+
+bool _validSettlement(Json row) {
+  final gross = BigInt.from(row['amount']);
+  final fee = BigInt.from(row['commission']);
+  final ops = BigInt.from(row['operations']);
+  final debit = BigInt.from(row['debit']);
+  const split = ['sender_levy', 'recipient_levy', 'credit'];
+  if (!split.any(row.containsKey)) return debit == gross + fee + ops;
+  if (split.any((k) => row[k] is! int || row[k] < 0)) return false;
+  final senderFee = fee ~/ BigInt.two;
+  final receiverFee = fee - senderFee;
+  return fee == gross ~/ BigInt.from(200) &&
+      BigInt.from(row['sender_levy']) == senderFee &&
+      BigInt.from(row['recipient_levy']) == receiverFee &&
+      BigInt.from(row['credit']) == gross - receiverFee &&
+      debit == gross + senderFee + ops;
 }

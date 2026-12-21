@@ -176,8 +176,8 @@ class _AccountState extends State<AccountPanel> {
                 ),
               Text(
                 tr(
-                  'A referenciaforgalomról, a visszaosztási jogosultságról és a járandóságokról az S05 még nem közöl igazolt adatot.',
-                  'S05 does not yet report verified reference turnover, redistribution eligibility or community entitlements.',
+                  'A referenciaforgalomról, a visszaosztási jogosultságról és a járandóságokról a Cake még nem jeleníti meg a hálózati igazolást.',
+                  'Cake does not yet display the network proof for reference turnover, redistribution eligibility or community entitlements.',
                 ),
               ),
             ],
@@ -191,10 +191,17 @@ class _AccountState extends State<AccountPanel> {
             ),
           for (final row in entries)
             ListTile(
-              title: Text("${money(row['amount'])} · #${row['height']}"),
+              title: Text(
+                "${money(row.containsKey('credit') ? row[outgoing ? 'debit' : 'credit'] : row['amount'])} · #${row['height']}",
+              ),
               subtitle: SelectableText(
                 [
                   'ws03-local-${base64Url.encode(unhex(row[outgoing ? 'recipient' : 'sender'], 32))}',
+                  if (row.containsKey('credit')) ...[
+                    "${tr('Kért bruttó összeg', 'Gross request')}: ${money(row['amount'])}",
+                    "${tr('Küldő jutaléka', 'Sender share')}: ${money(row['sender_levy'])}",
+                    "${tr('Fogadó jutaléka', 'Recipient share')}: ${money(row['recipient_levy'])}",
+                  ],
                   "${tr('Jutalék', 'Commission')}: ${money(row['commission'])}",
                   "${tr('Üzemeltetési díj', 'Operating fee')}: ${money(row['operations'])}",
                   "${tr('Megbízás', 'Payment')}: ${row['payment']}",

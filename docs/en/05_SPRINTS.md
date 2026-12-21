@@ -14,7 +14,7 @@
 | [WS02](#ws02) | Cake Wallet integration sprint and compatibility | In development, local trial passed | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
 | [WS03](#ws03) | Wallet and key management | Persistent local trial wallets verified | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
 | [WS04](#ws04) | UCSN connectivity and shared API | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) |
-| [WS05](#ws05) | Sending, receiving and payment requests | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s08) |
+| [WS05](#ws05) | Sending, receiving and payment requests | Partially integrated · see feature table below | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s08) |
 | [WS06](#ws06) | Public profile and community voting | Active | [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
 | [WS07](#ws07) | Economic information and eligibility | Planned | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s08) |
 | [WS08](#ws08) | Automation and notifications | Planned | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#s10) |
@@ -24,14 +24,14 @@
 <a id="wallet-tasks"></a>
 ## Open wallet implementation tasks
 
-UCSN-Wallet development branch status on 17 December 2026, reviewed at `9f236d6`.
+Cake development branch feature status on 21 December 2026.
 
 | Sprint | Feature | Current behaviour and remaining Cake work |
 | --- | --- | --- |
 | [WS05](#ws05) | Scan a recipient address | The wallet can display its own address as a QR code. Connect the scanner to the send screen, validate the address and fill the recipient field. |
 | [WS08](#ws08) | Notifications and scheduling | Implement UCSN event notifications, owner-authorized scheduling and cancellation. An approved operation must execute at most once after reconnecting or receiving a duplicate notification. |
 | [WS05](#ws05) | 0.25% transfer | Cake requests a 25-basis-point quote from a v2 wallet-economy network, shows the total debit and temporary exclusion, and refreshes the quote before signing. [Send form to final receipt test](../../integration/cake/keys/test/ws05_discount_test.dart) |
-| [WS05](#ws05) | Shared-commission payment request | The prospective recipient needs a way to create and send a request. The payer needs to review the terms and accept or decline. Settlement depends on ECO-R004 network support. |
+| [WS05](#ws05) | Fixed 50/50 payment request | The recipient signs and exports the request as JSON. The payer checks it against their node and approves. Both histories display the fee split and the incoming list shows net credit. [Two-wallet network test](../../integration/cake/keys/test/ws05_shared_test.dart) |
 | [WS07](#ws07) | Personal economic statement | Balance and community participation can be queried. Connect the personal economic view to network-reported reference turnover, redistribution eligibility and earned, paid and outstanding amounts. |
 
 ## Reviewed baseline

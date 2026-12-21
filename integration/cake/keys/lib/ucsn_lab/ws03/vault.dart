@@ -310,25 +310,28 @@ class VaultSession {
     return _sign(_challenge(nonce), address);
   }
 
-  Future<SignedTransfer> signPayment(S05Peer peer, S05Order order) async {
-    if (peer.network != order.intent['network'])
-      throw StateError('Foreign payment network');
-    if (order.sender != address) throw StateError('Wrong signing account');
-    final fresh = await peer.quote(
-      order.sender,
-      order.recipient,
-      order.amount,
-      requestedBps: order.basisPoints,
+  Future<String> approveSharedRequest(S05Peer peer, S05Order order) async {
+    if (!order.shared || address != order.recipient)
+      throw StateError('Wrong request recipient');
+    await order.checkFresh(peer);
+    return hex(
+      (await _sign(order.recipientSigningBytes, order.recipient)).bytes,
     );
-    if (S05Order.fields.any(
-      (k) => k != 'nonce' && fresh.intent[k] != order.intent[k],
-    )) {
-      throw StateError(
-        'A jóváhagyás előtt változott az ajánlat. Kérj új előnézetet. / Review the updated quote before signing.',
-      );
-    }
+  }
+
+  Future<SignedTransfer> signPayment(
+    S05Peer peer,
+    S05Order order, {
+    String? recipientSignature,
+  }) async {
+    if (order.sender != address) throw StateError('Wrong signing account');
+    if (order.shared != (recipientSignature != null))
+      throw StateError('Missing or unexpected recipient approval');
+    if (recipientSignature != null)
+      await order.checkRecipient(recipientSignature);
+    await order.checkFresh(peer);
     final proof = await _sign(order.signingBytes, order.sender);
-    return SignedTransfer(peer, order, hex(proof.bytes));
+    return SignedTransfer(peer, order, hex(proof.bytes), recipientSignature);
   }
 
   Future<String> signCardReply(String owner, Json data) async {

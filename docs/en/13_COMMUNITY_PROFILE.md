@@ -97,3 +97,15 @@ Run the send-screen test from `integration/cake/keys` with UCSN-Coin `fbb1ece` o
 ```sh
 flutter test --dart-define=UCSN_COIN_ROOT=/path/to/UCSN-Coin test/ws05_discount_test.dart
 ```
+
+## Fixed 50/50 request · 21 December 2026
+
+Use a locally configured connection profile for the quoting voter on the same `--shared-levy` v2 testnet in both wallets. On the S05 send screen the recipient chooses **Create 50/50 request**, enters the payer address and gross amount, reviews the terms and signs. **Copy signed request** exports JSON for the payer. The recipient signature alone reserves no funds.
+
+The payer chooses **Pay 50/50 request**, pastes the request, checks both addresses, both commission shares, net credit and total debit, then approves. If the checkpoint changes before approval, the recipient must sign a fresh request. Once submitted, the wallet can query the saved payment for the original receipt.
+
+For 1,000 gross atoms, the commission is 5 atoms. The payer covers 2 and the recipient covers 3. The payer also covers the 5-atom operating fee. The debit is 1,007 and the credit is 997 atoms. Reference turnover is 1,000 atoms for the payer and 997 for the recipient. The test exercises two independent wallet vaults, three local voters and one reader.
+
+```sh
+flutter test --dart-define=UCSN_COIN_ROOT=/path/to/UCSN-Coin test/ws05_shared_test.dart
+```

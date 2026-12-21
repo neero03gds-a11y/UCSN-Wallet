@@ -14,7 +14,7 @@
 | [WS02](#ws02) | Cake Wallet integrációs sprint és kompatibilitás | Fejlesztés folyamatban, helyi próba sikeres | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
 | [WS03](#ws03) | Tárcák és kulcsok kezelése | Tartós helyi próbatárcák ellenőrizve | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
 | [WS04](#ws04) | UCSN-kapcsolat és közös API | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
-| [WS05](#ws05) | Küldés, fogadás és fizetési kérelmek | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
+| [WS05](#ws05) | Küldés, fogadás és fizetési kérelmek | Részben integrálva · lásd az alábbi funkciólistát | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
 | [WS06](#ws06) | Nyilvános profil és közösségi értékelés | Aktív | [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
 | [WS07](#ws07) | Gazdasági adatok és jogosultságok | Tervezett | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
 | [WS08](#ws08) | Automatizálás és értesítések | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
@@ -24,14 +24,14 @@
 <a id="wallet-tasks"></a>
 ## Nyitott tárcaoldali programozási feladatok
 
-Az UCSN-Wallet fejlesztői ágának 2026. december 17-i állapota a `9f236d6` verzió alapján.
+A Cake fejlesztői ág funkcióinak állása 2026. december 21-én.
 
 | Sprint | Funkció | Mi van kész, és mit kell még megírni a Cake-ben? |
 | --- | --- | --- |
 | [WS05](#ws05) | Címzett QR-kódjának beolvasása | A saját cím QR-kódja megjeleníthető. A küldési képernyőn még be kell kötni a beolvasást, a cím ellenőrzését és a címzettmező kitöltését. |
 | [WS08](#ws08) | Értesítések és ütemezés | Nyitott az UCSN-események értesítése, a tulajdonos által engedélyezett ütemezés és a visszavonás kezelése. Offline visszatéréskor és ismételt értesítéskor is egyszer teljesülhet a jóváhagyott művelet. |
 | [WS05](#ws05) | 0,25%-os utalás | A Cake a gazdasági profilt támogató v2 hálózattól kéri a 25 bázispontos ajánlatot. A teljes terhelést és az átmeneti kizárást megjeleníti, majd aláírás előtt ellenőrzi a friss ajánlatot. [Próba a küldőfelülettől a végleges nyugtáig](../../integration/cake/keys/test/ws05_discount_test.dart) |
-| [WS05](#ws05) | Megosztott jutalékú fizetési kérelem | A leendő fogadónál hiányzik a kérelem létrehozása és elküldése. A fizetőnél hiányzik a feltételek áttekintése, az elfogadás és az elutasítás. A teljesítés az ECO-R004 hálózati támogatásától függ. |
+| [WS05](#ws05) | Rögzített 50/50-es fizetési kérelem | A fogadó aláírja és JSON-ként átadja a kérelmet. A fizető a saját profiljával ellenőrzi és jóváhagyja. A két tárca előzményeiben láthatók a jutalékrészek és a nettó jóváírás. [Két tárca hálózati próbája](../../integration/cake/keys/test/ws05_shared_test.dart) |
 | [WS07](#ws07) | Saját gazdasági elszámolás | Az egyenleg és a közösségi részvétel lekérhető. A referenciaforgalmat, a visszaosztási jogosultságot és a megszerzett, kifizetett, illetve még járó összegeket a hálózati válaszból kell bekötni a saját gazdasági nézetbe. |
 
 ## Ellenőrzött kiindulópont

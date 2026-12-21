@@ -10,6 +10,7 @@ import 'community.dart' show communityInfo;
 
 typedef Json = Map<String, dynamic>;
 const paymentDomain = 'UCSN-S05-external-payment-v1';
+const sharedLevy = 'gross-half-50bps-v1';
 const _version = 'ucsn-s05-r2_v2-1';
 String hex(List<int> bytes) =>
     bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
@@ -157,6 +158,7 @@ class S05Peer {
     String recipient,
     int amount, {
     int? requestedBps,
+    bool shared = false,
   }) async {
     final keys = {
       'sender': publicHex(sender),
@@ -164,7 +166,14 @@ class S05Peer {
       'amount': amount,
     };
     final discounted = requestedBps == 25;
-    final q = await call('wallet-quote', {...keys, if (discounted) 'bps': 25});
+    if (shared && requestedBps != null && requestedBps != 50) {
+      throw const FormatException('50/50 requires 0.5%');
+    }
+    final q = await call('wallet-quote', {
+      ...keys,
+      if (discounted) 'bps': 25,
+      if (shared) 'levy_split': sharedLevy,
+    });
     if (q['network'] != network ||
         keys.entries.any((e) => q[e.key] != e.value)) {
       throw const FormatException('Eltérő hálózat, összeg vagy címzett.');
@@ -221,6 +230,13 @@ class S05Peer {
         'A hálózat ennél a tárcánál nem engedélyezi a kedvezményes utalást. / Discount unavailable for this sender on this network.',
       );
     }
+    if (shared != q.containsKey('levy_split') ||
+        (shared &&
+            (!participates ||
+                policy['shared_levy'] != sharedLevy ||
+                q['levy_split'] != sharedLevy))) {
+      throw const FormatException('Incompatible shared commission quote');
+    }
     final expectedBps = discounted ? 25 : (participates ? 50 : 0);
     if (q['bps'] != expectedBps) {
       throw const FormatException(
@@ -235,9 +251,12 @@ class S05Peer {
       'source_key': keys['sender'],
       'destination_key': keys['recipient'],
       'nonce': _nonce(),
+      if (shared) 'levy_split': sharedLevy,
     };
     final order = S05Order(sender, recipient, intent);
-    if (q['commission'] != order.commission || q['debit'] != order.total) {
+    if (q['commission'] != order.commission ||
+        q['debit'] != order.total ||
+        !order.matchesSplit(q)) {
       throw const FormatException('Eltérő díjösszeg.');
     }
     if (requestedBps == null || requestedBps == order.basisPoints) return order;
@@ -265,7 +284,8 @@ class S05Peer {
 class S05Order {
   S05Order(this.sender, this.recipient, Json values)
     : intent = Map.unmodifiable(values) {
-    if (intent.length != fields.length ||
+    if (intent.length != fields.length + (shared ? 1 : 0) ||
+        (shared && intent['bps'] != 50) ||
         !fields.every(intent.containsKey) ||
         intent['source_key'] != publicHex(sender) ||
         intent['destination_key'] != publicHex(recipient) ||
@@ -318,18 +338,79 @@ class S05Order {
   int get commission =>
       (BigInt.from(amount) * BigInt.from(basisPoints) ~/ BigInt.from(10000))
           .toInt();
+  bool get shared => intent['levy_split'] == sharedLevy;
+  int get senderLevy => shared ? commission ~/ 2 : commission;
+  int get recipientLevy => commission - senderLevy;
+  int get credit => amount - recipientLevy;
+  bool matchesSplit(Json data) => shared
+      ? data['sender_levy'] == senderLevy &&
+            data['recipient_levy'] == recipientLevy &&
+            data['credit'] == credit
+      : !['sender_levy', 'recipient_levy', 'credit'].any(data.containsKey);
+
+  Future<void> checkFresh(S05Peer peer) async {
+    if (peer.network != intent['network'])
+      throw StateError('Foreign payment network');
+    final fresh = await peer.quote(
+      sender,
+      recipient,
+      amount,
+      requestedBps: basisPoints,
+      shared: shared,
+    );
+    if (intent.keys.any((k) => k != 'nonce' && fresh.intent[k] != intent[k])) {
+      throw StateError(
+        'Megváltozott az ajánlat. Új ajánlat és jóváhagyás szükséges. / The quote changed. Request a fresh quote and approval.',
+      );
+    }
+  }
+
+  List<int> get recipientSigningBytes =>
+      canonical([sharedLevy, 'recipient', intent]);
+  Future<void> checkRecipient(String signature) async {
+    if (!shared ||
+        !await Ed25519().verify(
+          recipientSigningBytes,
+          signature: Signature(
+            unhex(signature, 64),
+            publicKey: SimplePublicKey(
+              unhex(intent['destination_key'], 32),
+              type: KeyPairType.ed25519,
+            ),
+          ),
+        )) {
+      throw const FormatException(
+        'Érvénytelen fogadói jóváhagyás. / Invalid recipient approval.',
+      );
+    }
+  }
+
   BigInt get _total =>
-      BigInt.from(amount) + BigInt.from(commission) + BigInt.from(operations);
+      BigInt.from(amount) + BigInt.from(senderLevy) + BigInt.from(operations);
   int get total => _total.toInt();
   List<int> get signingBytes => canonical([paymentDomain, intent]);
 }
 
 class SignedTransfer {
-  SignedTransfer(this.peer, this.order, this.signature);
+  SignedTransfer(
+    this.peer,
+    this.order,
+    this.signature, [
+    this.recipientSignature,
+  ]) {
+    if (order.shared != (recipientSignature != null))
+      throw const FormatException('Missing or unexpected recipient approval');
+    if (recipientSignature != null) unhex(recipientSignature!, 64);
+  }
+  final String? recipientSignature;
   final S05Peer peer;
   final S05Order order;
   final String signature;
-  Json get payment => {'intent': order.intent, 'sig': signature};
+  Json get payment => {
+    'intent': order.intent,
+    'sig': signature,
+    if (recipientSignature != null) 'recipient_sig': recipientSignature,
+  };
   Json get stored => {
     'peer': peer.profile,
     'sender': order.sender,
@@ -346,7 +427,12 @@ class SignedTransfer {
     );
     if (peer.network != order.intent['network'])
       throw const FormatException('Eltérő mentett hálózat.');
-    return SignedTransfer(peer, order, payment['sig'] as String);
+    return SignedTransfer(
+      peer,
+      order,
+      payment['sig'] as String,
+      payment['recipient_sig'] as String?,
+    );
   }
   Future<Json> receipt({bool submit = false}) async {
     final data = await peer.call(submit ? 'submit' : 'payment-receipt', {
@@ -369,7 +455,8 @@ class SignedTransfer {
         if (data['amount'] != order.amount ||
             data['commission'] != order.commission ||
             data['operations'] != order.operations ||
-            data['debit'] != order.total) {
+            data['debit'] != order.total ||
+            !order.matchesSplit(data)) {
           throw const FormatException('Eltérő nyugtaösszeg.');
         }
       default:
