@@ -60,6 +60,23 @@ List<int> canonical(Object? value) {
   return ascii.encode(out.toString());
 }
 
+// The v2 encoder sorts object keys. Isolate a signed field without decoding and
+// re-encoding its mining targets, which may exceed the Dart integer range.
+String canonicalField(String raw, Json object, String field) {
+  final keys = object.keys.toList()..sort();
+  final i = keys.indexOf(field);
+  if (i < 0) throw const FormatException('Missing signed field');
+  String pair(String k) =>
+      '${jsonEncode(k)}:${ascii.decode(canonical(object[k]))}';
+  final before =
+      '{${[...keys.take(i).map(pair), jsonEncode(field)].join(',')}:';
+  final after = '${keys.skip(i + 1).map((k) => ',${pair(k)}').join()}}';
+  if (!raw.startsWith(before) || !raw.endsWith(after)) {
+    throw const FormatException('Invalid canonical packet');
+  }
+  return raw.substring(before.length, raw.length - after.length);
+}
+
 Future<String> _digest(Object? value) async =>
     hex((await Sha256().hash(canonical(value))).bytes);
 String _nonce() {
@@ -107,7 +124,7 @@ class S05Peer {
     );
     try {
       socket.add([...canonical(request), 10]);
-      final reply =
+      final raw =
           await (() async {
             await socket.flush();
             final bytes = <int>[];
@@ -115,30 +132,34 @@ class S05Peer {
               final end = chunk.indexOf(10);
               bytes.addAll(end < 0 ? chunk : chunk.sublist(0, end));
               if (bytes.length >
-                  (op == 'wallet-economy' ? 4 * 1024 * 1024 : 65536))
+                  (op == 'wallet-economy' || op == 'incoming-notice'
+                      ? 4 * 1024 * 1024
+                      : 65536))
                 throw const FormatException('Túl nagy csomóponti válasz.');
-              if (end >= 0) return jsonDecode(utf8.decode(bytes)) as Json;
+              if (end >= 0) return utf8.decode(bytes);
             }
-            throw const FormatException('Hiányos csomóponti válasz.');
+            throw const SocketException('Hiányos csomóponti válasz.');
           })().timeout(
             Duration(
               seconds: (op == 'submit' || op == 'community-submit') ? 120 : 8,
             ),
           );
+      final reply = jsonDecode(raw) as Json;
       if (reply.containsKey('error'))
         throw StateError(
           'A csomópont elutasította a kérést: ${reply['error']}',
         );
       final data = reply['data'] as Json;
+      final exact = op == 'incoming-notice'
+          ? canonicalField(raw, reply, 'data')
+          : null;
+      final dataHash = exact == null
+          ? await _digest(data)
+          : hex((await Sha256().hash(ascii.encode(exact))).bytes);
       final valid =
           reply['member'] == member &&
           await Ed25519().verify(
-            canonical([
-              _version,
-              'reply',
-              await _digest(request),
-              await _digest(data),
-            ]),
+            canonical([_version, 'reply', await _digest(request), dataHash]),
             signature: Signature(
               unhex(reply['signature'] as String, 64),
               publicKey: SimplePublicKey(
@@ -148,6 +169,9 @@ class S05Peer {
             ),
           );
       if (!valid) throw const FormatException('Hibás csomóponti aláírás.');
+      if (exact != null && data['packet'] != null) {
+        return {...data, 'packet': canonicalField(exact, data, 'packet')};
+      }
       return data;
     } finally {
       socket.destroy();

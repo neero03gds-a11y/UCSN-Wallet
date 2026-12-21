@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'account.dart';
@@ -7,7 +9,8 @@ import 's05.dart';
 import 'send_panel.dart' show TransferUnit;
 
 class AccountPanel extends StatefulWidget {
-  const AccountPanel(this.address, {super.key});
+  const AccountPanel(this.address, {super.key, this.collapsible = false});
+  final bool collapsible;
   final String address;
   @override
   State<AccountPanel> createState() => _AccountState();
@@ -23,6 +26,77 @@ class _AccountState extends State<AccountPanel> {
   Json? economy;
   bool genesis = false;
 
+  Timer? retry;
+  int generation = 0;
+  int? cursor;
+  Json? notice;
+  String watchError = '';
+
+  void stopWatching() {
+    generation++;
+    retry?.cancel();
+    cursor = null;
+    notice = null;
+    watchError = '';
+  }
+
+  void startWatching(S05Peer peer, int height) {
+    if (cursor != null) return;
+    cursor = height;
+    poll(peer, generation);
+  }
+
+  Future<void> poll(S05Peer peer, int token) async {
+    bool active() => mounted && token == generation;
+    var delay = const Duration(milliseconds: 450);
+    try {
+      final item = await incomingNotice(peer, widget.address, cursor!);
+      if (!active()) return;
+      final status = item['status'];
+      if (status == 'idle') {
+        cursor = item['height'];
+        delay = Duration.zero;
+      } else {
+        if (notice?['status'] == 'finalized' &&
+            status == 'held' &&
+            item['height'] <= notice?['height']) {
+          throw const FormatException('Stale hold notice');
+        }
+        final changed =
+            item['payment'] != notice?['payment'] ||
+            status != notice?['status'];
+        if (changed) setState(() => notice = item);
+        // Use the node's ledger for all balances and history, including after
+        // a repeated notice. Never increment a wallet balance in this listener.
+        final h = item['height'] as int;
+        final needsRefresh = status == 'finalized'
+            ? (balance?['height'] ?? -1) < h
+            : (balance?['height'] ?? -1) < h &&
+                  balance?['pending_incoming'] != item['credit'];
+        if (needsRefresh && !busy) await read();
+        if (!active()) return;
+        if (status == 'finalized' && (balance?['height'] ?? -1) >= h)
+          cursor = h;
+      }
+      if (watchError.isNotEmpty) setState(() => watchError = '');
+    } catch (e) {
+      if (!active()) return;
+      final disconnected = e is SocketException || e is TimeoutException;
+      final message = disconnected
+          ? tr(
+              'Kapcsolat megszakadt. Az utolsó ismert állapot látható. Újracsatlakozás…',
+              'Disconnected. Showing the last known state. Reconnecting…',
+            )
+          : tr(
+              'A frissítés nem ellenőrizhető. Az utolsó ismert állapot látható.',
+              'Update unavailable or unverified. Showing the last known state.',
+            );
+      if (watchError != message) setState(() => watchError = message);
+      delay = const Duration(seconds: 1);
+    }
+    if (active()) retry = Timer(delay, () => poll(peer, token));
+  }
+
   void clear() {
     balance = page = null;
     participating = null;
@@ -37,7 +111,6 @@ class _AccountState extends State<AccountPanel> {
     setState(() {
       busy = true;
       error = '';
-      if (!more) clear();
     });
     try {
       final peer = S05Peer.fromJson(jsonDecode(profile.text) as Json);
@@ -49,7 +122,8 @@ class _AccountState extends State<AccountPanel> {
       );
       final funds = await peer.balance(address);
       if (!mounted) return;
-      if (funds['checkpoint'] != next['checkpoint'] ||
+      if (funds['height'] < (balance?['height'] ?? 0) ||
+          funds['checkpoint'] != next['checkpoint'] ||
           (more && balance!['checkpoint'] != next['checkpoint'])) {
         throw StateError(
           tr(
@@ -58,9 +132,18 @@ class _AccountState extends State<AccountPanel> {
           ),
         );
       }
+      if (!more) {
+        entries.clear();
+        if (balance?['checkpoint'] != funds['checkpoint']) {
+          economy = null;
+          genesis = false;
+          participating = null;
+        }
+      }
       balance = funds;
       page = next;
       entries.addAll((next['receipts'] as List).cast<Json>());
+      startWatching(peer, funds['height']);
     } catch (e) {
       if (mounted) error = 'S05: $e';
     } finally {
@@ -147,6 +230,7 @@ class _AccountState extends State<AccountPanel> {
   String money(int n) => '${TransferUnit.ucsn.format(n, hu)} UCSN';
   @override
   void dispose() {
+    stopWatching();
     profile.dispose();
     super.dispose();
   }
@@ -154,7 +238,27 @@ class _AccountState extends State<AccountPanel> {
   @override
   Widget build(BuildContext context) {
     final funds = balance;
-    return Column(
+    final held =
+        notice?['status'] == 'held' &&
+        funds != null &&
+        notice!['height'] > funds['height'];
+    final pending = held ? notice!['credit'] : funds?['pending_incoming'];
+    final summary = notice == null && watchError.isEmpty
+        ? null
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (notice case final n?)
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    '${n["status"] == "held" ? tr("Bejövő utalás lefoglalva", "Incoming transfer held") : tr("Bejövő utalás jóváírva", "Incoming transfer credited")} · ${money(n["credit"])} · #${n["height"]}',
+                  ),
+                ),
+              if (watchError.isNotEmpty) Text(watchError),
+            ],
+          );
+    final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(
@@ -166,7 +270,10 @@ class _AccountState extends State<AccountPanel> {
               'S05 connection profile (JSON)',
             ),
           ),
-          onChanged: (_) => setState(clear),
+          onChanged: (_) => setState(() {
+            stopWatching();
+            clear();
+          }),
         ),
         SegmentedButton<bool>(
           segments: [
@@ -179,7 +286,8 @@ class _AccountState extends State<AccountPanel> {
               : (values) {
                   setState(() {
                     outgoing = values.single;
-                    clear();
+                    page = null;
+                    entries.clear();
                   });
                   if (profile.text.trim().isNotEmpty) read();
                 },
@@ -189,6 +297,7 @@ class _AccountState extends State<AccountPanel> {
           child: Text(tr('Frissítés', 'Refresh')),
         ),
         if (funds != null) ...[
+          if (!widget.collapsible && summary != null) summary,
           Text(
             "${tr('Végleges egyenleg', 'Confirmed balance')}: ${money(funds['confirmed'])}",
           ),
@@ -197,7 +306,7 @@ class _AccountState extends State<AccountPanel> {
           ),
           Text("${tr('Foglalt', 'Reserved')}: ${money(funds['reserved'])}"),
           Text(
-            "${tr('Függő beérkezés', 'Pending incoming')}: ${money(funds['pending_incoming'])}",
+            "${tr('Függő beérkezés', 'Pending incoming')}: ${money(pending)}",
           ),
           Text("${tr('Blokkmagasság', 'Block height')}: ${funds['height']}"),
           ExpansionTile(
@@ -318,6 +427,13 @@ class _AccountState extends State<AccountPanel> {
         if (busy) const LinearProgressIndicator(),
         if (error.isNotEmpty) Text(error),
       ],
+    );
+    if (!widget.collapsible) return content;
+    return ExpansionTile(
+      title: Text(tr('Egyenleg és előzmények', 'Balance and history')),
+      subtitle: summary,
+      maintainState: true,
+      children: [content],
     );
   }
 }

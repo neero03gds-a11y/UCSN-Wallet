@@ -61,6 +61,53 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
             ports.append(start(2, ports[:1])["port"])
             ports.append(start("reader", ports[1:2])["port"])
             emit("joined")
+        elif cmd.strip() == "notice-links":
+            from s05_test_link import link
+            backbone = stack.enter_context(link(ports[0], delay=1.2))
+            second = start(1, [backbone.server_address[1]])
+            ports.append(second["port"])
+            wallet_link = stack.enter_context(link(second["port"]))
+            emit(dict(host="127.0.0.1", port=wallet_link.server_address[1], member=second["node"],
+                      network=a["network"], binding=binding))
+        elif cmd.strip() == "cut":
+            backbone.cut()
+            wallet_link.cut()
+            cut_at = time.monotonic()
+            emit("cut")
+        elif cmd.strip() in {"isolated", "restore"}:
+            def read(port, op, **args):
+                return asyncio.run(v2.call(("127.0.0.1", port), a["network"], op, **args))[1]
+
+            frozen = [read(port, "wallet-balance", owner=recipient) for port in ports]
+            assert all(b["height"] == 0 and b["confirmed"] == 0 for b in frozen)
+            assert frozen[1]["pending_incoming"] == 1000000
+            elapsed = time.monotonic() - cut_at
+            if cmd.strip() == "restore":
+                assert wallet_link.rejected and backbone.rejected
+                backbone.restore()
+                wallet_link.restore()
+                ports.append(start(2, ports[:1])["port"])
+                ports.append(start("reader", ports[1:2])["port"])
+            emit(dict(elapsed_s=elapsed, balances=frozen, wallet_refused=wallet_link.rejected,
+                      peer_refused=backbone.rejected))
+        elif cmd.strip() == "notice-final":
+            end = time.monotonic() + 30
+            for port in ports:
+                while read(port, "status")["height"] != 1:
+                    if time.monotonic() >= end:
+                        raise AssertionError("node failed to converge")
+                    time.sleep(.05)
+            states = [read(port, "status") for port in ports]
+            assert len(ports) == 4 and states == [states[0]] * 4
+            assert states[0]["balances"][3:] == [3994995, 1000000] and not any(states[0]["reserved"])
+            receipts = []
+            for port in ports:
+                page = read(port, "incoming-transfers", recipient=recipient, limit=20)
+                assert len(page["receipts"]) == 1 and not page["more"]
+                receipts.append(page["receipts"][0])
+            assert receipts == [receipts[0]] * 4
+            emit(dict(nodes=4, height=1, balances=states[0]["balances"][3:], receipt=receipts[0],
+                      history_rows=[1]*4))
         elif cmd.strip().startswith("economy "):
             height = int(cmd.strip().split()[1])
             views = []

@@ -10,7 +10,7 @@ const _version = 'ucsn-s05-r2_v2-1';
 void _check(bool ok) {
   if (!ok)
     throw const FormatException(
-      'Érvénytelen gazdasági igazolás. / Invalid economic proof.',
+      'Érvénytelen hálózati igazolás. / Invalid network proof.',
     );
 }
 
@@ -123,8 +123,9 @@ Future<void> _phases(
   Json body,
   List roster,
   String network,
-  String root,
-) async {
+  String root, {
+  bool held = false,
+}) async {
   final input = body['input'] as Json;
   if (!input.containsKey('external_payment')) {
     _check(input.containsKey('system_message'));
@@ -141,7 +142,11 @@ Future<void> _phases(
         debit >= credit,
   );
   var prev = await _hash(input['external_payment']);
-  for (final phase in ['hold', 'debit', 'credit']) {
+  final evidence = packet['settlement'] as Json;
+  const phases = ['hold', 'debit', 'credit'];
+  _check(evidence.keys.every(phases.contains));
+  var quorum = true;
+  for (final phase in phases) {
     final command = phase == 'credit'
         ? [order['destination'], credit.toInt()]
         : [order['source'], debit.toInt()];
@@ -155,41 +160,39 @@ Future<void> _phases(
       prev,
       command,
     ];
-    final attestations = packet['settlement'][phase] as Json;
+    final attestations = (evidence[phase] ?? <String, dynamic>{}) as Json;
     _check(
-      attestations.length >= 2 && attestations.keys.every(roster.contains),
+      (quorum || attestations.isEmpty) &&
+          attestations.keys.every(roster.contains),
     );
+    quorum = attestations.length >= 2;
+    if (phase == 'hold') _check(quorum);
     for (final a in attestations.entries) {
       await _verify(a.key, a.value, message);
     }
     prev = await _hash(message);
   }
+  _check(held != quorum);
 }
 
 // The packet is canonical JSON with "body" first. Preserve its exact bytes:
 // native work targets can be larger than Dart's integer range.
 Future<Json> _certifiedBody(
-  String encoded,
+  String raw,
   List roster,
   String network,
-  String root,
-  int height,
-) async {
-  final raw = ascii.decode(base64.decode(encoded));
-  const prefix = '{"body":';
-  _check(raw.startsWith(prefix));
+  String? expectedRoot,
+  int height, {
+  bool held = false,
+}) async {
   final packet = jsonDecode(raw) as Json;
-  final tail = ascii.decode(
-    canonical(Map<String, dynamic>.from(packet)..remove('body')),
-  );
-  final suffix = ',' + tail.substring(1);
-  _check(raw.endsWith(suffix));
-  final bodyText = raw.substring(prefix.length, raw.length - suffix.length);
-  _check(hex((await Sha256().hash(ascii.encode(bodyText))).bytes) == root);
-  final body = jsonDecode(bodyText) as Json;
+  final bodyText = canonicalField(raw, packet, 'body');
+  final root = hex((await Sha256().hash(ascii.encode(bodyText))).bytes);
+  _check(expectedRoot == null || root == expectedRoot);
+  final body = packet['body'] as Json;
   _check(body['height'] == height && body['profile'] == 'network-v2');
   await _votes(packet['votes'] as List, roster, network, root, body);
-  await _phases(packet, body, roster, network, root);
+  await _phases(packet, body, roster, network, root, held: held);
   return body;
 }
 
@@ -253,7 +256,7 @@ Future<Json?> verifyEconomyReply(
   final roster = binding[2] as List;
   _check(roster.length == 3 && roster.toSet().length == 3);
   final body = await _certifiedBody(
-    reply['certificate'],
+    ascii.decode(base64.decode(reply['certificate'])),
     roster,
     network,
     checkpoint,
@@ -308,4 +311,91 @@ Future<Json?> verifyEconomyReply(
         ['none', 'incoming', 'outgoing'].contains(view['reference_source']),
   );
   return view;
+}
+
+/// Returns the next signed incoming settlement after the last finalized cursor.
+Future<Json> incomingNotice(S05Peer peer, String address, int after) async {
+  final owner = publicHex(address);
+  final reply = await peer.call('incoming-notice', {
+    'owner': owner,
+    'after': after,
+    'wait_ms': 1500,
+  });
+  final h = reply['height'];
+  final status = reply['status'];
+  _check(h is int && h >= after);
+  if (status == 'idle') {
+    _check(reply['packet'] == null);
+    return {'status': status, 'height': h};
+  }
+  final binding = reply['binding'] as List;
+  _check(
+    (status == 'held' || status == 'finalized') &&
+        h > after &&
+        binding.length == 5 &&
+        binding.first == _version &&
+        binding[3] == paymentDomain &&
+        await _hash(binding) == peer.network &&
+        binding[4]['settlement'] == 'network-v2',
+  );
+  final voters = binding[2] as List;
+  _check(voters.length == 3 && voters.toSet().length == 3);
+  final body = await _certifiedBody(
+    reply['packet'],
+    voters,
+    peer.network,
+    null,
+    h,
+    held: status == 'held',
+  );
+  final witness = body['input']['external_payment'] as Json;
+  final intent = witness['intent'] as Json;
+  final owners = binding[4]['owners'] as List;
+  final terms = body['payload']['payment'] as Json;
+  final src = intent['source'] as int, dst = intent['destination'] as int;
+  _check(
+    src >= 0 &&
+        src < owners.length &&
+        dst >= 0 &&
+        dst < owners.length &&
+        owners[dst] == owner &&
+        intent['network'] == peer.network &&
+        intent['prev'] == body['prev'] &&
+        intent['height'] == h &&
+        intent['producer'] == body['input']['miner'] &&
+        intent['ops'] == binding[4]['ops'],
+  );
+  final senderKey = owners[src] as String;
+  final keyed =
+      intent.containsKey('source_key') || intent.containsKey('destination_key');
+  final order = S05Order(
+    'ws03-local-${base64Url.encode(unhex(senderKey, 32))}',
+    address,
+    {
+      ...intent,
+      if (!keyed) ...{'source_key': senderKey, 'destination_key': owner},
+    },
+  );
+  _check(
+    terms['tx'] == 3 * h + intent['producer'] &&
+        terms['source'] == src &&
+        terms['destination'] == dst &&
+        terms['amount'] == order.amount &&
+        terms['ops'] == order.operations &&
+        terms['bps'] == order.basisPoints &&
+        terms['fee'] == order.commission &&
+        (terms['recipient_fee'] ?? 0) == order.recipientLevy &&
+        witness.length == (order.shared ? 3 : 2),
+  );
+  await _verify(senderKey, witness['sig'], [paymentDomain, intent]);
+  if (order.shared) {
+    _check(keyed && binding[4]['shared_levy'] == sharedLevy);
+    await order.checkRecipient(witness['recipient_sig']);
+  }
+  return {
+    'status': status,
+    'height': h,
+    'payment': await _hash([paymentDomain, intent]),
+    'credit': order.credit,
+  };
 }

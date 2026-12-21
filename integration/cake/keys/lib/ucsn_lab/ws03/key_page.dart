@@ -349,12 +349,10 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                     Builder(builder: (_) => buildQr(s.address, qrLabel)),
                   ],
                 ),
-              ExpansionTile(
+              AccountPanel(
+                s.address,
                 key: ValueKey('account-${s.address}'),
-                title: Text(
-                  hu ? 'Egyenleg és előzmények' : 'Balance and history',
-                ),
-                children: [AccountPanel(s.address)],
+                collapsible: true,
               ),
               ExpansionTile(
                 key: ValueKey('ws06-${s.address}'),
