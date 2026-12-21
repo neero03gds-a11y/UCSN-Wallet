@@ -9,7 +9,7 @@ cake = here.parents[1]
 host = Path(sys.argv[1]).resolve()
 subprocess.run(["flutter", "create", "--platforms=ios", "--no-pub", "--project-name", "cake_wallet", str(host)], check=True)
 shutil.copytree(cake / "keys/lib/ucsn_lab", host / "lib/ucsn_lab")
-(host / "pubspec.yaml").write_text((cake / "keys/pubspec.yaml").read_text().replace("name: ucsn_ws03_lab","name: cake_wallet"))
+(host / "pubspec.yaml").write_text((cake / "keys/pubspec.yaml").read_text().replace("name: ucsn_ws03_lab","name: cake_wallet\nversion: 1.0.0+1"))
 shutil.copyfile(cake / "keys/pubspec.lock",host / "pubspec.lock")
 delegate = host / "ios/Runner/AppDelegate.swift"
 s = delegate.read_text()

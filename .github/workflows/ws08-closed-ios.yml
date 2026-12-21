@@ -11,6 +11,7 @@ permissions:
   contents: read
 jobs:
   ios:
+    needs: isolated-ios
     runs-on: macos-15
     timeout-minutes: 180
     env:
@@ -98,10 +99,17 @@ jobs:
         run: |
           python3 integration/cake/checks/closed_alert/stage_test.py upstream
           (cd upstream && CARGO_NET_GIT_FETCH_WITH_CLI=true flutter build ios --simulator --debug --no-pub --target=lib/ws08_simulator.dart)
+      - name: Archive the instrumented simulator for delivery retries
+        run: ditto -c -k --keepParent upstream/build/ios/iphonesimulator/Runner.app "$RUNNER_TEMP/closed-cake.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: closed-cake-simulator-test-bundle
+          path: ${{ runner.temp }}/closed-cake.zip
+          retention-days: 2
+          compression-level: 0
       - name: Deliver a verified hold through SpringBoard while Cake is terminated
         run: |
-          brew tap wix/brew
-          brew install applesimutils
+          source integration/cake/checks/closed_alert/install_simulator_utils.sh
           python3 -m venv "$RUNNER_TEMP/ucsn-venv"
           source "$RUNNER_TEMP/ucsn-venv/bin/activate"
           pip install -r coin/simulations/computational/system_lab/requirements.txt
@@ -144,8 +152,7 @@ jobs:
           flutter build ios --simulator --debug --no-pub --target=lib/ws08_simulator.dart
       - name: Verify the delivered system notification and one reopened credit
         run: |
-          brew tap wix/brew
-          brew install applesimutils
+          source integration/cake/checks/closed_alert/install_simulator_utils.sh
           python3 -m venv "$RUNNER_TEMP/ucsn-venv"
           source "$RUNNER_TEMP/ucsn-venv/bin/activate"
           pip install -r coin/simulations/computational/system_lab/requirements.txt
