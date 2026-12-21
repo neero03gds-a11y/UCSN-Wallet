@@ -456,8 +456,8 @@ class _AccountState extends State<AccountPanel> {
               if (request case final active?) ...[
                 Text(
                   tr(
-                    'A kód a következő hálózati blokk lezárásáig fizethető.',
-                    'Pay before the next network block is finalized.',
+                    'A kód az első igazolt foglalásig fizethető.',
+                    'Pay until the first verified hold.',
                   ),
                 ),
                 SelectableText(
@@ -475,7 +475,7 @@ class _AccountState extends State<AccountPanel> {
                             'Payment finalized for this request',
                           ),
                   )
-                else if (funds['height'] >= active.height)
+                else if (!active.durable && funds['height'] >= active.height)
                   Text(
                     tr(
                       'A kód lejárt. Új fizetéshez készíts új kódot.',
