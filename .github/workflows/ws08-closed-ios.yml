@@ -86,10 +86,18 @@ jobs:
           ref: c77d05a6cd35ee24cd84ebe5d0223feb469cd3f6
           path: coin
           persist-credentials: false
+      - name: Fetch the scanner's Rust dependencies outside the Xcode build sandbox
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+          CARGO_NET_RETRY: '5'
+        run: |
+          manifest=$(find "${PUB_CACHE:-$HOME/.pub-cache}/git" -path '*/sp_scanner-*/rust/Cargo.toml' -print -quit)
+          test -f "$manifest"
+          cargo fetch --manifest-path "$manifest"
       - name: Build the instrumented Cake simulator application
         run: |
           python3 integration/cake/checks/closed_alert/stage_test.py upstream
-          (cd upstream && flutter build ios --simulator --debug --no-pub --target=lib/ws08_simulator.dart)
+          (cd upstream && CARGO_NET_GIT_FETCH_WITH_CLI=true flutter build ios --simulator --debug --no-pub --target=lib/ws08_simulator.dart)
       - name: Deliver a verified hold through SpringBoard while Cake is terminated
         run: |
           brew tap wix/brew
@@ -110,4 +118,48 @@ jobs:
         with:
           name: closed-cake-ios-receipt
           path: ws08-ios.json
+          if-no-files-found: error
+  isolated-ios:
+    runs-on: macos-15
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: neero03gds-a11y/UCSN-Coin
+          ref: c77d05a6cd35ee24cd84ebe5d0223feb469cd3f6
+          path: coin
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+      - name: Build the Cake UCSN wallet, iOS receiver and test entrypoint
+        run: |
+          python3 integration/cake/checks/closed_alert/prepare_host.py "$RUNNER_TEMP/ucsn_host"
+          cd "$RUNNER_TEMP/ucsn_host"
+          flutter pub get
+          flutter build ios --simulator --debug --no-pub --target=lib/ws08_simulator.dart
+      - name: Verify the delivered system notification and one reopened credit
+        run: |
+          brew tap wix/brew
+          brew install applesimutils
+          python3 -m venv "$RUNNER_TEMP/ucsn-venv"
+          source "$RUNNER_TEMP/ucsn-venv/bin/activate"
+          pip install -r coin/simulations/computational/system_lab/requirements.txt
+          python3 - <<'PYCODE'
+          import sys, subprocess, os
+          sys.path.insert(0,'integration/cake/checks/full_ui')
+          from run import ios_device
+          uid, env = ios_device()
+          subprocess.run([sys.executable,'integration/cake/checks/closed_alert/trial.py','--coin','coin',
+                          '--device',uid,'--app',os.environ['RUNNER_TEMP']+'/ucsn_host/build/ios/iphonesimulator/Runner.app',
+                          '--out','ws08-overlay-ios.json'],env=env,check=True)
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: closed-cake-overlay-ios-receipt
+          path: ws08-overlay-ios.json
           if-no-files-found: error
