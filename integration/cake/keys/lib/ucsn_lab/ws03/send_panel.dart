@@ -132,9 +132,11 @@ class _S05SendState extends State<S05SendPanel> {
             int.parse(match[1]!) * 100 +
             int.parse((match[2] ?? '').padRight(2, '0'));
       }
-      if (bps == null || bps < 50 || bps > 10000) {
+      if (bps == null || (bps != 25 && bps < 50) || bps > 10000) {
         throw FormatException(
-          hu ? '0,50–100,00% adható meg.' : 'Enter 0.50–100.00%.',
+          hu
+              ? '0,25% vagy 0,50–100,00% adható meg.'
+              : 'Enter 0.25% or 0.50–100.00%.',
         );
       }
     }
@@ -285,8 +287,8 @@ class _S05SendState extends State<S05SendPanel> {
                   ? 'Választott jutalék (%)'
                   : 'Custom commission (%)',
               helperText: hu
-                  ? 'Üresen a hálózati díjszabás érvényes.'
-                  : 'Leave blank for the network rate.',
+                  ? 'Üresen a hálózati kulcs érvényes. Kedvezményes utaláshoz írj be 0,25-öt.'
+                  : 'Leave blank for the network rate. Enter 0.25 for a discounted transfer.',
             ),
           ),
           TextButton(
@@ -309,6 +311,12 @@ class _S05SendState extends State<S05SendPanel> {
               hu
                   ? 'Küldendő összeg: ${ucsn(quote.amount)}\nTeljes terhelés: ${ucsn(quote.total)}'
                   : 'Amount to send: ${ucsn(quote.amount)}\nTotal to pay: ${ucsn(quote.total)}',
+            ),
+          if (quote.basisPoints == 25)
+            Text(
+              hu
+                  ? 'A 0,25%-os utalás átmenetileg kizár a közösségi visszaosztásból. A hálózat a meglévő kizárást meghosszabbítja.'
+                  : 'The 0.25% transfer temporarily excludes you from community redistribution. The network extends any existing exclusion.',
             ),
           if (quote.basisPoints == 0)
             Text(

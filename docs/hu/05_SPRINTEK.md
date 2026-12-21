@@ -30,7 +30,7 @@ Az UCSN-Wallet fejlesztői ágának 2026. december 17-i állapota a `9f236d6` ve
 | --- | --- | --- |
 | [WS05](#ws05) | Címzett QR-kódjának beolvasása | A saját cím QR-kódja megjeleníthető. A küldési képernyőn még be kell kötni a beolvasást, a cím ellenőrzését és a címzettmező kitöltését. |
 | [WS08](#ws08) | Értesítések és ütemezés | Nyitott az UCSN-események értesítése, a tulajdonos által engedélyezett ütemezés és a visszavonás kezelése. Offline visszatéréskor és ismételt értesítéskor is egyszer teljesülhet a jóváhagyott művelet. |
-| [WS05](#ws05) | 0,25%-os utalás | A hálózati jutalék integrációja folyamatban van. A jelenlegi küldőmező és díjellenőrzés elutasítja a 0,25%-ot. A hálózati díjajánlathoz kell kötni a választást, a teljes terhelés előnézetét és az aláírás előtti újraellenőrzést. |
+| [WS05](#ws05) | 0,25%-os utalás | A Cake a gazdasági profilt támogató v2 hálózattól kéri a 25 bázispontos ajánlatot. A teljes terhelést és az átmeneti kizárást megjeleníti, majd aláírás előtt ellenőrzi a friss ajánlatot. [Próba a küldőfelülettől a végleges nyugtáig](../../integration/cake/keys/test/ws05_discount_test.dart) |
 | [WS05](#ws05) | Megosztott jutalékú fizetési kérelem | A leendő fogadónál hiányzik a kérelem létrehozása és elküldése. A fizetőnél hiányzik a feltételek áttekintése, az elfogadás és az elutasítás. A teljesítés az ECO-R004 hálózati támogatásától függ. |
 | [WS07](#ws07) | Saját gazdasági elszámolás | Az egyenleg és a közösségi részvétel lekérhető. A referenciaforgalmat, a visszaosztási jogosultságot és a megszerzett, kifizetett, illetve még járó összegeket a hálózati válaszból kell bekötni a saját gazdasági nézetbe. |
 

@@ -84,8 +84,16 @@ The Dart–S05 test restores to two fresh vaults and reads the finalized state f
 
 Open **Balance and history**, paste your S05 connection profile and select **Refresh** to see confirmed and available funds, reservations and pending incoming funds. Choose a direction to browse finalized transfers. Each entry shows the counterparty, amount, commission, operating fee and payment ID. Refresh the list if a new block arrives while paging.
 
-Under **My economic activity**, request your community participation state from a WS06-v2 network. S05 does not yet expose reference turnover, redistribution eligibility or community entitlements to wallet owners. These fields are excluded from the public card.
+Under **My economic activity**, request your community participation state from a WS06-v2 network. The v2 node can now certify reference turnover, redistribution eligibility and entitlements. Their display in Cake is still pending. These fields are excluded from the public card.
 
-Leave **Custom commission** blank to use the network rate. Active wallets default to 0.50%. Choose a higher rate in increments of 0.01 percentage points up to 100%. Review the total debit before signing. An opted-out wallet defaults to zero commission and pays the operating fee. S05 does not yet settle the 0.25% rate or shared-commission payment requests.
+Leave **Custom commission** blank to use the network rate. Active wallets default to 0.50%. Choose a higher rate in increments of 0.01 percentage points up to 100%. Review the total debit before signing. An opted-out wallet defaults to zero commission and pays the operating fee. Enter 0.25 for a discounted transfer. The sender must participate in the community and the network must enable the discount (S05 testnet option `--wallet-economy`). Cake requests the rate from the node, shows the total and the temporary redistribution exclusion, and rechecks the quote and checkpoint before signing.
 
 To enable **Device unlock**, open the vault with its passphrase, select **Enable on this device** and authenticate with Cake. The device's secure storage holds this vault’s unlock key. Once locked, use the Cake PIN or biometrics enabled in Cake. To revoke access select **Disable device unlock**. Keep the passphrase for restoring the encrypted backup on another device. If Cake TOTP is enabled, use the vault passphrase.
+
+## Reproducing the 0.25% transfer
+
+Run the send-screen test from `integration/cake/keys` with UCSN-Coin `fbb1ece` or compatible v2 source. The test creates temporary wallets and a network. The gross transfer is 1,000,000 atoms, the commission is 2,500 and the operating fee is 5. It checks the pending and final receipts, duplicate submission, balances and redistribution exclusion.
+
+```sh
+flutter test --dart-define=UCSN_COIN_ROOT=/path/to/UCSN-Coin test/ws05_discount_test.dart
+```

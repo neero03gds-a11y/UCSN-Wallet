@@ -163,7 +163,8 @@ class S05Peer {
       'recipient': publicHex(recipient),
       'amount': amount,
     };
-    final q = await call('wallet-quote', keys);
+    final discounted = requestedBps == 25;
+    final q = await call('wallet-quote', {...keys, if (discounted) 'bps': 25});
     if (q['network'] != network ||
         keys.entries.any((e) => q[e.key] != e.value)) {
       throw const FormatException('Eltérő hálózat, összeg vagy címzett.');
@@ -211,7 +212,17 @@ class S05Peer {
         'Eltérő hálózati díjajánlat. / Payment quote does not match the network.',
       );
     }
-    if (q['bps'] != (participates ? 50 : 0)) {
+    if (discounted &&
+        (!participates ||
+            policy['wallet_economy'] != 'm02-m03-proof-v1' ||
+            q['commission_rates'] is! Map ||
+            q['commission_rates']['discount'] != 25)) {
+      throw const FormatException(
+        'A hálózat ennél a tárcánál nem engedélyezi a kedvezményes utalást. / Discount unavailable for this sender on this network.',
+      );
+    }
+    final expectedBps = discounted ? 25 : (participates ? 50 : 0);
+    if (q['bps'] != expectedBps) {
       throw const FormatException(
         'A jutalék nem felel meg a küldő igazolt részvételének. / Commission does not match the sender’s confirmed participation.',
       );
@@ -276,7 +287,9 @@ class S05Order {
         intent['height'] == 0 ||
         intent['producer'] > 2 ||
         amount == 0 ||
-        !(basisPoints == 0 || (basisPoints >= 50 && basisPoints <= 10000)) ||
+        !(basisPoints == 0 ||
+            basisPoints == 25 ||
+            (basisPoints >= 50 && basisPoints <= 10000)) ||
         !_total.isValidInt)
       throw const FormatException('Érvénytelen utalási feltételek.');
     unhex(intent['network'] as String, 32);

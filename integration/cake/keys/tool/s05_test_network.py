@@ -14,7 +14,8 @@ sys.path.insert(0, str(lab))
 import v2_node as v2
 
 sender, recipient = sys.argv[2:4]
-community = sys.argv[4:] == ["--ws06"]
+discounted = sys.argv[4:] == ["--ws05"]
+community = discounted or sys.argv[4:] == ["--ws06"]
 assert len(bytes.fromhex(sender)) == len(bytes.fromhex(recipient)) == 32 and sender != recipient
 cli = [sys.executable, "-B", str(coin / "ucsn.py"), "node"]
 
@@ -34,6 +35,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     config = root / "network.json"
     config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=voters,
                                      payments=dict(owners=[*voters, sender, recipient], ops=5, settlement="network-v2",
+                                                   **({"wallet_economy": v2.payment.WALLET_ECONOMY} if discounted else {}),
                                                    **({"community": "ws06-v2", "profile_rates": [[1, 17], [5, 23]]} if community else {})))))
 
     def start(name, peers=()):
@@ -55,7 +57,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
             ports.append(start(2, ports[:1])["port"])
             ports.append(start("reader", ports[1:2])["port"])
             emit("joined")
-        elif cmd.strip() in {"verify", "verify-raised"}:
+        elif cmd.strip() in {"verify", "verify-raised", "verify-discount"}:
             states = []
             for port in ports:
                 end = time.monotonic() + 8
@@ -68,7 +70,24 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
                     time.sleep(.04)
                 states.append(state)
             assert len(states) == 4 and all(s == states[0] for s in states)
-            assert not any(state["reserved"]) and state["balances"][3:] == [3987495 if cmd.strip() == "verify-raised" else 3994995, 1000000]
+            expected = {"verify": [3994995, 1000000], "verify-raised": [3987495, 1000000],
+                        "verify-discount": [3997495, 1100000]}[cmd.strip()]
+            assert not any(state["reserved"]) and state["balances"][3:] == expected
+            if cmd.strip() == "verify-discount":
+                _, packet = asyncio.run(v2.call(("127.0.0.1", ports[0]), a["network"], "get",
+                                                requester=v2.local_key(root / "0"), height=1))
+                witness = packet["body"]["input"]["external_payment"]
+                receipts = []
+                for port in ports:
+                    _, receipt = asyncio.run(v2.call(("127.0.0.1", port), a["network"], "payment-receipt", payment=witness))
+                    receipts.append(receipt)
+                    _, data = asyncio.run(v2.call(("127.0.0.1", port), a["network"], "wallet-economy", owner=sender))
+                    assert v2.check_wallet_economy(data, a["network"], sender) == "verified-checkpoint"
+                    view = data["view"]
+                    assert view["reference_outgoing_atoms"] == 1000000
+                    assert view["remaining_exclusion_seconds"] == [86400, 1] and not view["eligible"]
+                assert all(r == receipts[0] for r in receipts) and receipts[0]["status"] == "finalized"
+                state = dict(state, receipt=receipts[0])
             emit(state)
         else:
             raise ValueError("unexpected test command")

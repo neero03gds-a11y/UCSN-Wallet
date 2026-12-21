@@ -30,7 +30,7 @@ UCSN-Wallet development branch status on 17 December 2026, reviewed at `9f236d6`
 | --- | --- | --- |
 | [WS05](#ws05) | Scan a recipient address | The wallet can display its own address as a QR code. Connect the scanner to the send screen, validate the address and fill the recipient field. |
 | [WS08](#ws08) | Notifications and scheduling | Implement UCSN event notifications, owner-authorized scheduling and cancellation. An approved operation must execute at most once after reconnecting or receiving a duplicate notification. |
-| [WS05](#ws05) | 0.25% transfer | Network commission integration is in progress. The current send form and fee validation reject 0.25%. Connect rate selection, the total debit preview and the pre-signing check to the network quote. |
+| [WS05](#ws05) | 0.25% transfer | Cake requests a 25-basis-point quote from a v2 wallet-economy network, shows the total debit and temporary exclusion, and refreshes the quote before signing. [Send form to final receipt test](../../integration/cake/keys/test/ws05_discount_test.dart) |
 | [WS05](#ws05) | Shared-commission payment request | The prospective recipient needs a way to create and send a request. The payer needs to review the terms and accept or decline. Settlement depends on ECO-R004 network support. |
 | [WS07](#ws07) | Personal economic statement | Balance and community participation can be queried. Connect the personal economic view to network-reported reference turnover, redistribution eligibility and earned, paid and outstanding amounts. |
 

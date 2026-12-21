@@ -165,6 +165,8 @@ Future<void> main(List<String> args) async {
     );
     // The recipient is now the selected wallet. Its exit does not waive
     // the sender's commission. An earlier finalized receipt remains readable.
+    // This older WS06 profile has no wallet-economy discount.
+    await rejectsQuote(() => peer.quote(owner, voter, 10000, requestedBps: 25));
     final activeOrder = await peer.quote(owner, voter, 10000);
     await update('participation', false);
     check(

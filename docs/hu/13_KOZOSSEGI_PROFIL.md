@@ -84,8 +84,16 @@ A Dart–S05 próba két friss tárcatárba állít vissza, és valódi helyi cs
 
 Az **Egyenleg és előzmények** képernyőn illeszd be a saját S05 kapcsolati profilodat, majd nyomj a **Frissítés** gombra. Itt látod a végleges és az elkölthető egyenleget, a foglalásokat és a függő beérkezéseket. Válassz irányt az utalásokhoz. Minden végleges tétel megmutatja a másik címet, az összeget, a jutalékot, az üzemeltetési díjat és a megbízás azonosítóját. Ha lapozás közben új blokk érkezik, frissítsd a listát.
 
-A **Saját gazdasági adatok** alatt külön lekérheted a közösségi részvételt a WS06-v2 hálózatról. A referenciaforgalomhoz, a visszaosztási jogosultsághoz és a járandóságokhoz még hiányzik a tulajdonosnak elérhető hálózati válasz. Ezek az adatok a nyilvános névjegyből is kimaradnak.
+A **Saját gazdasági adatok** alatt külön lekérheted a közösségi részvételt a WS06-v2 hálózatról. A referenciaforgalmat, a visszaosztási jogosultságot és a járandóságokat a v2 már igazolni tudja. A Cake gazdasági képernyőjén ezek kijelzése külön feladat. Ezek az adatok a nyilvános névjegyből is kimaradnak.
 
-Küldésnél üresen hagyhatod a **Választott jutalék** mezőt. Aktív tárcánál az S05 alapértéke 0,50%. Önkéntesen emelheted a jutalékot két tizedesjegy pontossággal, legfeljebb 100%-ig. A jóváhagyás előtt ellenőrizd a teljes terhelést. Kilépett tárcánál a hálózati alapérték 0%, az üzemeltetési díj megmarad. A 0,25%-os utalás és a megosztott jutalékú fizetési kérelem hálózati elszámolása még hiányzik.
+Küldésnél üresen hagyhatod a **Választott jutalék** mezőt. Aktív tárcánál az S05 alapértéke 0,50%. Önkéntesen emelheted a jutalékot két tizedesjegy pontossággal, legfeljebb 100%-ig. A jóváhagyás előtt ellenőrizd a teljes terhelést. Kilépett tárcánál a hálózati alapérték 0%, az üzemeltetési díj megmarad. Kedvezményes utaláshoz írd be a 0,25 értéket. Ehhez közösségi részvétel és a kedvezményes kulcsot engedélyező hálózat szükséges (S05 teszthálózaton `--wallet-economy`). A Cake a hálózattól kéri az ajánlatot, megmutatja a teljes terhelést és a visszaosztásból való átmeneti kizárást. Aláírás előtt újra ellenőrzi a díjat és a lezárási magasságot.
 
 Az **Eszközfeloldás** bekapcsolásához nyisd meg a tárat jelmondattal, válaszd az **Engedélyezés ezen az eszközön** gombot és hitelesíts a Cake-ben. A helyi biztonságos tárolóba az adott tár feloldókulcsa kerül. Zárolás után a Cake PIN-nel vagy az ott engedélyezett biometriával is feloldhatod. Az eszközfeloldást ugyanitt kapcsolhatod ki. Másik eszközön a titkosított mentéshez továbbra is kell a jelmondat. Bekapcsolt Cake TOTP esetén a tárcatár a jelmondatos feloldást kínálja.
+
+## A 0,25%-os utalás megismételhető próbája
+
+Az `integration/cake/keys` könyvtárból futtasd a küldőképernyő tesztjét az UCSN-Coin `fbb1ece` vagy kompatibilis v2 forrásával. A próba ideiglenes tárcákat és hálózatot hoz létre. Az 1 000 000 atomos utaláson 2500 atom a közösségi jutalék, 5 atom az üzemeltetési díj. A teszt ellenőrzi a függő és a végleges nyugtát, az ismételt beadást, a számlaegyenlegeket és a visszaosztási kizárást.
+
+```sh
+flutter test --dart-define=UCSN_COIN_ROOT=/path/to/UCSN-Coin test/ws05_discount_test.dart
+```
