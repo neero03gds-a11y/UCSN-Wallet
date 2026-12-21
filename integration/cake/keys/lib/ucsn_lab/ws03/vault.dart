@@ -310,6 +310,9 @@ class VaultSession {
     return _sign(_challenge(nonce), address);
   }
 
+  Future<String> signReceiveRequest(ReceiveRequest request) async => request
+      .uri(hex((await _sign(request.signingBytes, request.address)).bytes));
+
   Future<Json> signShopRequest(S05Peer peer, ShopRequest request) async {
     if (address != request.order.recipient)
       throw StateError('Wrong shop wallet');
