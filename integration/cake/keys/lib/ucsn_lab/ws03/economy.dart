@@ -314,12 +314,17 @@ Future<Json?> verifyEconomyReply(
 }
 
 /// Returns the next signed incoming settlement after the last finalized cursor.
-Future<Json> incomingNotice(S05Peer peer, String address, int after) async {
+Future<Json> incomingNotice(
+  S05Peer peer,
+  String address,
+  int after, {
+  int waitMs = 1500,
+}) async {
   final owner = publicHex(address);
   final reply = await peer.call('incoming-notice', {
     'owner': owner,
     'after': after,
-    'wait_ms': 1500,
+    'wait_ms': waitMs,
   });
   final h = reply['height'];
   final status = reply['status'];
