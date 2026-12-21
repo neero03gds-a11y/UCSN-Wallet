@@ -18,7 +18,7 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final dir = Directory.systemTemp.createTempSync('ws08-');
       late SignedTransfer signed;
-      late VaultSession payer;
+      late VaultSession payer, receiver;
       late S05Peer peer;
       late Json profile;
       late String recipient;
@@ -44,7 +44,7 @@ void main() {
           VaultFile(File('${dir.path}/payer')),
           'Disposable payer passphrase',
         );
-        final receiver = await VaultSession.create(
+        receiver = await VaultSession.create(
           VaultFile(File('${dir.path}/recipient')),
           'Disposable recipient passphrase',
         );
@@ -88,6 +88,7 @@ void main() {
               child: AccountPanel(
                 recipient,
                 collapsible: true,
+                signRequest: receiver.signReceiveRequest,
                 buildQr: (uri, label) => Text(uri, key: const Key('shop-qr')),
               ),
             ),
@@ -108,6 +109,14 @@ void main() {
       expect(qr, findsNothing);
       await tester.enterText(price, '0,01');
       await tester.pump();
+      await tester.runAsync(() => tester.tap(find.text('Create payment QR')));
+      final deadline = DateTime.now().add(const Duration(seconds: 10));
+      while (qr.evaluate().isEmpty && DateTime.now().isBefore(deadline)) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 40)),
+        );
+        await tester.pump();
+      }
       final request = readReceivingAddress(tester.widget<Text>(qr).data!);
       expect(request.address, recipient);
       expect(request.atoms, 1000000);
@@ -115,7 +124,9 @@ void main() {
       await tester.runAsync(() async {
         signed = await payer.signPayment(
           peer,
-          await peer.quote(payer.address, request.address, request.atoms!),
+          request.request!.bind(
+            await peer.quote(payer.address, request.address, request.atoms!),
+          ),
         );
         paymentId = (await signed.receipt(submit: true))['payment'] as String;
       });
