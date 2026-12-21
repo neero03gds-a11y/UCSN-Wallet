@@ -455,6 +455,97 @@ class S05Order {
   List<int> get signingBytes => canonical([paymentDomain, intent]);
 }
 
+/// One receiving request targets the next S05 checkpoint, where at most one
+/// payment can obtain a hold quorum. Both payers sign against that same slot.
+class ReceiveRequest {
+  ReceiveRequest(
+    this.address,
+    this.network,
+    this.member,
+    this.atoms,
+    this.id,
+    this.height,
+    this.prev,
+  ) {
+    publicHex(address);
+    unhex(network, 32);
+    unhex(member, 32);
+    unhex(id, 16);
+    unhex(prev, 32);
+    if (atoms <= 0 || height <= 0)
+      throw const FormatException('Invalid payment request');
+  }
+
+  final String address, network, member, id, prev;
+  final int atoms, height;
+  factory ReceiveRequest.issue(
+    String address,
+    S05Peer peer,
+    int atoms,
+    Json balance,
+  ) => ReceiveRequest(
+    address,
+    peer.network,
+    peer.member,
+    atoms,
+    _nonce(),
+    balance['height'] + 1,
+    balance['checkpoint'],
+  );
+  Map<String, String> get fields => {
+    'network': network,
+    'node': member,
+    'atoms': atoms.toString(),
+    'payment': id,
+    'height': height.toString(),
+    'prev': prev,
+  };
+  List<int> get signingBytes =>
+      canonical(['UCSN-receiver-request-v1', address, fields]);
+  String uri(String signature) => Uri(
+    scheme: 'ucsn',
+    path: address,
+    queryParameters: {...fields, 'sig': signature},
+  ).toString();
+  Future<void> verify(String signature) async {
+    if (!await Ed25519().verify(
+      signingBytes,
+      signature: Signature(
+        unhex(signature, 64),
+        publicKey: SimplePublicKey(
+          unhex(publicHex(address), 32),
+          type: KeyPairType.ed25519,
+        ),
+      ),
+    )) {
+      throw const FormatException('Invalid receiving request signature');
+    }
+  }
+
+  S05Order bind(S05Order quote) {
+    final intent = quote.intent;
+    if (quote.shared ||
+        quote.recipient != address ||
+        quote.amount != atoms ||
+        intent['network'] != network ||
+        intent['height'] != height ||
+        intent['prev'] != prev) {
+      throw StateError(
+        'A fizetési kérelem lejárt. Kérj új QR-kódot. / Request expired. Ask for a new code.',
+      );
+    }
+    return S05Order(quote.sender, address, {...intent, 'nonce': id});
+  }
+
+  bool matches(Json notice) =>
+      notice['request_nonce'] == id &&
+      notice['height'] == height &&
+      notice['prev'] == prev &&
+      notice['recipient'] == address &&
+      notice['network'] == network &&
+      notice['credit'] == atoms;
+}
+
 /// A reusable reference to one immutable payer-approved network intent.
 class ShopRequest {
   ShopRequest(this.order, this.member, this.reference) {
