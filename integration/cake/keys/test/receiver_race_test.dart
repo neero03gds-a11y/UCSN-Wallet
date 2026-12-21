@@ -76,6 +76,28 @@ void main() {
         altered.request!.verify(altered.signature!),
         throwsFormatException,
       );
+      // Another transaction advances the tip while both wallets hold the same QR.
+      final missed = await wallets[2].signPayment(
+        entry,
+        request.bind(
+          await entry.quote(wallets[2].address, receiver.address, atoms),
+        ),
+      );
+      final other = await wallets[1].signPayment(
+        entry,
+        await entry.quote(wallets[1].address, wallets[2].address, 100),
+      );
+      await other.receipt(submit: true);
+      for (final route in routes) {
+        while ((await other.receipt(via: route))['status'] != 'finalized') {
+          await Future<void>.delayed(const Duration(milliseconds: 35));
+        }
+      }
+      expect((await missed.receipt())['status'], 'not-included');
+      final opening = [
+        for (final wallet in wallets.skip(1))
+          (await entry.balance(wallet.address))['confirmed'] as int,
+      ];
       final signed = await Future.wait(
         List.generate(2, (i) async {
           final wallet = wallets[i + 1], peer = routes[i];
@@ -127,7 +149,10 @@ void main() {
         final won = receipts[i]['status'] == 'finalized';
         final funds = await entry.balance(wallets[i + 1].address);
         expect(funds['reserved'], 0);
-        expect(funds['confirmed'], 5000000 - (won ? signed[i].order.total : 0));
+        expect(
+          funds['confirmed'],
+          opening[i] - (won ? signed[i].order.total : 0),
+        );
         expect(
           (await signed[i].receipt(submit: true))['status'],
           receipts[i]['status'],
@@ -143,7 +168,31 @@ void main() {
         receiver.address,
         atoms,
       );
-      expect(() => request.bind(nextQuote), throwsStateError);
+      final duplicate = await wallets[1].signPayment(
+        entry,
+        request.bind(nextQuote),
+      );
+      await expectLater(
+        duplicate.receipt(submit: true),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message.toString(),
+            'reason',
+            contains('already paid'),
+          ),
+        ),
+      );
+      final proof = await incomingNotice(
+        entry,
+        receiver.address,
+        0,
+        waitMs: 0,
+        requestId: request.id,
+        requestAtoms: atoms,
+      );
+      expect(request.matches(proof), isTrue);
+      expect(proof['status'], 'finalized');
+      expect((await entry.balance(receiver.address))['confirmed'], atoms);
     },
     skip: coin.isEmpty,
     timeout: const Timeout(Duration(minutes: 3)),
