@@ -96,10 +96,11 @@ void main() {
       );
       await tester.enterText(
         inputs.at(1),
-        receivingUri(payee, S05Peer.fromJson(profile)),
+        receivingUri(payee, S05Peer.fromJson(profile), atoms: 1000000),
       );
-      await tester.enterText(inputs.at(2), '1000000');
-      await tester.enterText(inputs.at(3), '0,25');
+      await tester.pump();
+      expect(find.textContaining('Shop price:'), findsOneWidget);
+      await tester.enterText(inputs.at(2), '0,25');
       await press('Utalás ellenőrzése');
       await waitFor(find.textContaining('temporarily excludes you'));
       final preview = tester
