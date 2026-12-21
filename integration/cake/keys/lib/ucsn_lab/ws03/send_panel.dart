@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 's05.dart';
 import 'payment_route.dart';
 import 'vault.dart';
+import 'economy.dart' show incomingNotice;
 import 'community_panel.dart';
 
 // The S05 wire format uses positive native integers for transfer amounts.
@@ -35,7 +36,7 @@ enum TransferUnit {
   }
 }
 
-enum _PaymentMode { send, request, pay }
+enum _PaymentMode { send, request, pay, shopIssue, shopOpen }
 
 class S05SendPanel extends StatefulWidget {
   const S05SendPanel(this.vault, {super.key, this.openSource, this.requestQr});
@@ -55,6 +56,61 @@ class _S05SendState extends State<S05SendPanel> {
   final requestText = TextEditingController();
   _PaymentMode mode = _PaymentMode.send;
   String? recipientSignature;
+  final shopReference = TextEditingController();
+  bool get issuing =>
+      mode == _PaymentMode.request || mode == _PaymentMode.shopIssue;
+  bool get opening => mode == _PaymentMode.pay || mode == _PaymentMode.shopOpen;
+  ShopRequest? shop;
+  Json? shopExport, shopNotice;
+
+  void resetShop() {
+    shop = null;
+    shopExport = null;
+    shopNotice = null;
+  }
+
+  Future<Json?> checkShopNotice(S05Peer entry, ShopRequest request) async {
+    final notice = await incomingNotice(
+      entry,
+      request.order.recipient,
+      request.order.intent['height'] - 1,
+      waitMs: 0,
+    );
+    return notice['payment'] == await request.paymentId ? notice : null;
+  }
+
+  Future<void> openShop(Json directory) async {
+    resetShop();
+    final request = await ShopRequest.verify(
+      jsonDecode(requestText.text.trim()) as Json,
+    );
+    final entry = S05Peer.fromJson(directory);
+    if (entry.network != request.order.intent['network'])
+      throw StateError('Foreign payment network');
+    final owner = widget.vault.address;
+    if (owner != request.order.sender && owner != request.order.recipient)
+      throw StateError('Wrong wallet');
+    final notice = await checkShopNotice(entry, request);
+    if (notice != null || owner == request.order.recipient) {
+      if (!mounted) return;
+      shop = request;
+      shopNotice = notice ?? {'status': 'unconfirmed'};
+      return;
+    }
+    final endpoint = await selectPaymentPeer(
+      directory,
+      area: area,
+      request: request.order,
+      preferredMember: request.member,
+    );
+    await request.order.checkFresh(endpoint);
+    await rememberRoute(directory, endpoint);
+    if (!mounted) return;
+    shop = request;
+    peer = endpoint;
+    order = request.order;
+  }
+
   TransferUnit unit = TransferUnit.atoms;
   S05Peer? peer, receiptPeer;
   S05Order? order;
@@ -185,6 +241,10 @@ class _S05SendState extends State<S05SendPanel> {
   String? rememberedRoutes;
   Future<void> preview() async {
     final directory = jsonDecode(profile.text) as Json;
+    if (mode == _PaymentMode.shopOpen) {
+      await openShop(directory);
+      return;
+    }
     if (mode == _PaymentMode.pay) {
       final raw = jsonDecode(requestText.text.trim()) as Json;
       if (raw.length != 2 ||
@@ -212,7 +272,7 @@ class _S05SendState extends State<S05SendPanel> {
       return;
     }
     final target = readReceivingAddress(destination.text.trim());
-    if (mode == _PaymentMode.request && target.atoms != null) {
+    if (issuing && target.atoms != null) {
       throw FormatException(
         hu ? "A fizető címét add meg." : "Enter the payer address.",
       );
@@ -252,11 +312,11 @@ class _S05SendState extends State<S05SendPanel> {
       directory,
       area: area,
       preferredMember: mode == _PaymentMode.send ? target.member : null,
-      receiving: mode == _PaymentMode.request,
+      receiving: issuing,
     );
     final quote = await endpoint.quote(
-      mode == _PaymentMode.request ? target.address : widget.vault.address,
-      mode == _PaymentMode.request ? widget.vault.address : target.address,
+      issuing ? target.address : widget.vault.address,
+      issuing ? widget.vault.address : target.address,
       atoms,
       requestedBps: bps,
       shared: mode == _PaymentMode.request,
@@ -264,12 +324,23 @@ class _S05SendState extends State<S05SendPanel> {
     await rememberRoute(directory, endpoint);
     if (mounted) {
       peer = endpoint;
+      if (mode == _PaymentMode.shopIssue) {
+        shop = ShopRequest(
+          quote,
+          S05Peer.fromJson(directory).member,
+          shopReference.text.trim(),
+        );
+      }
       order = quote;
     }
   }
 
   Future<void> approve() async {
     final vault = widget.vault;
+    if (mode == _PaymentMode.shopIssue) {
+      shopExport = await vault.signShopRequest(peer!, shop!);
+      return;
+    }
     if (mode == _PaymentMode.request) {
       recipientSignature = await vault.approveSharedRequest(peer!, order!);
       return;
@@ -346,8 +417,18 @@ class _S05SendState extends State<S05SendPanel> {
     }
   }
 
+  Widget shopDetails(ShopRequest request) => SelectableText(
+    [
+      '${hu ? "Bolt csomópontja" : "Shop node"}: ${request.member}',
+      if (request.reference.isNotEmpty)
+        '${hu ? "Bolti hivatkozás" : "Shop reference"}: ${request.reference}',
+      '${request.order.recipient} · ${TransferUnit.ucsn.format(request.order.amount, hu)} UCSN',
+    ].join('\n'),
+  );
+
   @override
   void dispose() {
+    shopReference.dispose();
     requestText.dispose();
     profile.dispose();
     destination.dispose();
@@ -359,10 +440,11 @@ class _S05SendState extends State<S05SendPanel> {
   @override
   Widget build(BuildContext context) {
     final quote = order;
-    final export =
-        mode == _PaymentMode.request &&
-            recipientSignature != null &&
-            quote != null
+    final export = shopExport != null
+        ? jsonEncode(shopExport)
+        : mode == _PaymentMode.request &&
+              recipientSignature != null &&
+              quote != null
         ? jsonEncode({
             'intent': quote.intent,
             'recipient_sig': recipientSignature,
@@ -387,7 +469,10 @@ class _S05SendState extends State<S05SendPanel> {
         if (loaded && quote == null) ...[
           TextField(
             controller: profile,
-            onChanged: (_) => setState(() => lookup = false),
+            onChanged: (_) => setState(() {
+              lookup = false;
+              resetShop();
+            }),
             enabled: !busy,
             decoration: const InputDecoration(
               labelText: 'S05 kapcsolati profil (JSON)',
@@ -418,6 +503,18 @@ class _S05SendState extends State<S05SendPanel> {
                 ),
               ),
               DropdownMenuItem(
+                value: _PaymentMode.shopIssue,
+                child: Text(
+                  hu
+                      ? 'Egyszeri bolti kód kiállítása'
+                      : 'Create single-payment shop code',
+                ),
+              ),
+              DropdownMenuItem(
+                value: _PaymentMode.shopOpen,
+                child: Text(hu ? 'Bolti kód megnyitása' : 'Open shop code'),
+              ),
+              DropdownMenuItem(
                 value: _PaymentMode.pay,
                 child: Text(
                   hu ? '50/50-es kérelem fizetése' : 'Pay 50/50 request',
@@ -428,6 +525,8 @@ class _S05SendState extends State<S05SendPanel> {
                 ? null
                 : (value) => setState(() {
                     mode = value!;
+                    resetShop();
+                    shopReference.clear();
                     lookup = false;
                     recipientSignature = null;
                     destination.clear();
@@ -435,9 +534,10 @@ class _S05SendState extends State<S05SendPanel> {
                     error = '';
                   }),
           ),
-          if (mode == _PaymentMode.pay)
+          if (opening)
             TextField(
               controller: requestText,
+              onChanged: (_) => setState(resetShop),
               enabled: !busy,
               decoration: InputDecoration(
                 labelText: hu
@@ -451,11 +551,21 @@ class _S05SendState extends State<S05SendPanel> {
               onChanged: (_) => setState(() => lookup = false),
               enabled: !busy,
               decoration: InputDecoration(
-                labelText: mode == _PaymentMode.request
+                labelText: issuing
                     ? (hu ? 'Fizető WS03 próbacíme' : 'Payer WS03 address')
                     : 'Címzett WS03 próbacíme',
               ),
             ),
+            if (mode == _PaymentMode.shopIssue)
+              TextField(
+                controller: shopReference,
+                enabled: !busy,
+                decoration: InputDecoration(
+                  labelText: hu
+                      ? 'Bolti bizonylat hivatkozása (opcionális)'
+                      : 'Shop receipt reference (optional)',
+                ),
+              ),
             if (enteredAddress != null && !lookup)
               TextButton(
                 onPressed: busy ? null : () => setState(() => lookup = true),
@@ -536,6 +646,9 @@ class _S05SendState extends State<S05SendPanel> {
             child: const Text('Utalás ellenőrzése'),
           ),
         ],
+        if (quote == null && shopNotice != null && shop != null) ...[
+          shopDetails(shop!),
+        ],
         if (quote != null) ...[
           SelectableText(
             hu
@@ -546,6 +659,7 @@ class _S05SendState extends State<S05SendPanel> {
                       'Amount: ${quote.amount} atoms\nCommunity commission ($rate%): ${quote.commission} atoms\n'
                       'Operating fee: ${quote.operations} atoms\nTotal debit: ${quote.total} atoms',
           ),
+          if (shop case final request?) shopDetails(request),
           if (signed == null && unit == TransferUnit.ucsn)
             Text(
               hu
@@ -577,6 +691,22 @@ class _S05SendState extends State<S05SendPanel> {
                   export,
                   hu ? 'Aláírt fizetési kérelem' : 'Signed payment request',
                 ),
+              if (shopExport != null)
+                TextButton(
+                  onPressed: busy
+                      ? null
+                      : () => run(() async {
+                          final entry = S05Peer.fromJson(
+                            jsonDecode(profile.text) as Json,
+                          );
+                          shopNotice =
+                              await checkShopNotice(entry, shop!) ??
+                              {'status': 'unconfirmed'};
+                        }),
+                  child: Text(
+                    hu ? 'Foglalás ellenőrzése' : 'Check shop payment',
+                  ),
+                ),
               SelectableText(export),
               TextButton(
                 onPressed: () => Clipboard.setData(ClipboardData(text: export)),
@@ -588,7 +718,7 @@ class _S05SendState extends State<S05SendPanel> {
               FilledButton(
                 onPressed: busy ? null : () => run(approve),
                 child: Text(
-                  mode == _PaymentMode.request
+                  issuing
                       ? (hu ? 'Kérelem aláírása' : 'Sign request')
                       : 'Jóváhagyás, aláírás és küldés',
                 ),
@@ -598,6 +728,7 @@ class _S05SendState extends State<S05SendPanel> {
                   ? null
                   : () => setState(() {
                       order = null;
+                      resetShop();
                       recipientSignature = null;
                     }),
               child: const Text('Vissza a szerkesztéshez'),
@@ -674,6 +805,7 @@ class _S05SendState extends State<S05SendPanel> {
                           previous,
                           null,
                         );
+                        resetShop();
                         mode = _PaymentMode.send;
                         recipientSignature = null;
                         requestText.clear();
@@ -685,6 +817,19 @@ class _S05SendState extends State<S05SendPanel> {
                 child: const Text('Új utalás'),
               ),
           ],
+        ],
+        if (shopNotice case final notice?) ...[
+          Text(switch (notice['status']) {
+            'held' => hu ? 'Foglalás igazolva' : 'Verified hold',
+            'finalized' =>
+              hu ? 'Fizetés véglegesen jóváírva' : 'Payment credited',
+            _ =>
+              hu
+                  ? 'Ehhez a kódhoz még nincs igazolt fizetés'
+                  : 'No verified payment for this code',
+          }),
+          if (notice['payment'] case final String id)
+            SelectableText('${hu ? "Fizetési azonosító" : "Payment ID"}: $id'),
         ],
         if (busy) const LinearProgressIndicator(),
         if (error.isNotEmpty) Text(error),
