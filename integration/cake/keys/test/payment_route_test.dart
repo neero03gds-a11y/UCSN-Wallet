@@ -28,6 +28,8 @@ void main() {
         network: net,
         member: peer.member,
         atoms: null,
+        request: null,
+        signature: null,
       ));
       expect(readReceivingAddress(address).member, isNull);
       final priced = receivingUri(address, peer, atoms: 1000000);
