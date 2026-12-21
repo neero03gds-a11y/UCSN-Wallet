@@ -401,6 +401,10 @@ Future<Json> incomingNotice(
     'status': status,
     'height': h,
     'payment': await _hash([paymentDomain, intent]),
+    'request_nonce': intent['nonce'],
+    'prev': intent['prev'],
+    'recipient': address,
+    'network': peer.network,
     'credit': order.credit,
   };
 }
