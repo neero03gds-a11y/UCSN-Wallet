@@ -117,6 +117,8 @@ class _S05SendState extends State<S05SendPanel> {
 
   TransferUnit unit = TransferUnit.atoms;
   S05Peer? peer, receiptPeer;
+  ({S05Peer peer, S05Order order})? retryQuote;
+  bool covered = false;
   S05Order? order;
   SignedTransfer? signed;
   Json? receipt;
@@ -326,8 +328,10 @@ class _S05SendState extends State<S05SendPanel> {
       final notice = await incomingNotice(
         endpoint,
         fixed.address,
-        fixed.height - 1,
+        fixed.durable ? 0 : fixed.height - 1,
         waitMs: 0,
+        requestId: fixed.durable ? fixed.id : null,
+        requestAtoms: fixed.atoms,
       );
       if (fixed.matches(notice)) {
         if (mounted) shopNotice = notice;
@@ -354,6 +358,24 @@ class _S05SendState extends State<S05SendPanel> {
       recipientSignature = await vault.approveSharedRequest(peer!, order!);
       return;
     }
+    if (order!.intent['receiver_request'] case final String id) {
+      final notice = await incomingNotice(
+        peer!,
+        order!.recipient,
+        0,
+        waitMs: 0,
+        requestId: id,
+        requestAtoms: order!.amount,
+      );
+      if (notice['status'] != 'idle') {
+        if (mounted)
+          setState(() {
+            order = null;
+            shopNotice = notice;
+          });
+        return;
+      }
+    }
     final transfer = await vault.signPayment(
       peer!,
       order!,
@@ -368,8 +390,100 @@ class _S05SendState extends State<S05SendPanel> {
     await deliver();
   }
 
+  Future<bool> requestAlreadyHeld(
+    SignedTransfer transfer,
+    S05Peer entry,
+  ) async {
+    final id = transfer.order.intent['receiver_request'] as String?;
+    if (id == null) return false;
+    final notice = await incomingNotice(
+      entry,
+      transfer.order.recipient,
+      0,
+      waitMs: 0,
+      requestId: id,
+      requestAtoms: transfer.order.amount,
+    );
+    if (!mounted || notice['status'] == 'idle') return false;
+    final other = notice['payment'] != await transfer.order.paymentId;
+    if (mounted)
+      setState(() {
+        shopNotice = notice;
+        covered = other;
+        retryQuote = null;
+      });
+    return true;
+  }
+
+  Future<void> retrySaved({bool approve = false}) async {
+    final original = signed!;
+    final id = original.order.intent['receiver_request'] as String;
+    final via = receiptPeer ?? original.peer;
+    if (await requestAlreadyHeld(original, via)) return;
+    if ((await original.receipt(via: via))['status'] != 'not-included') {
+      throw StateError(
+        'A korábbi megbízás még nincs lezárva. / Prior attempt unresolved.',
+      );
+    }
+    if (!approve) {
+      final directory = profile.text.trim().isEmpty
+          ? original.peer.profile
+          : jsonDecode(profile.text) as Json;
+      if (directory['network'] != original.peer.network)
+        throw StateError('Foreign payment network');
+      final next = await selectPaymentPeer(directory, area: area);
+      final fresh = await next.quote(
+        original.order.sender,
+        original.order.recipient,
+        original.order.amount,
+        requestedBps: original.order.basisPoints,
+      );
+      retryQuote = (
+        peer: next,
+        order: S05Order(fresh.sender, fresh.recipient, {
+          ...fresh.intent,
+          'nonce': id,
+          'receiver_request': id,
+        }),
+      );
+      return;
+    }
+    final choice = retryQuote!;
+    if (await requestAlreadyHeld(original, choice.peer)) return;
+    final replacement = await widget.vault.signPayment(
+      choice.peer,
+      choice.order,
+    );
+    final raw = await widget.vault.saveTransfer(previous, replacement);
+    if (!mounted) return;
+    setState(() {
+      previous = raw;
+      signed = replacement;
+      order = choice.order;
+      peer = choice.peer;
+      receiptPeer = null;
+      receipt = null;
+      retryQuote = null;
+      shopNotice = null;
+      covered = false;
+    });
+    await deliver();
+  }
+
   Future<void> deliver() async {
-    receipt = await signed!.receipt(submit: true);
+    final transfer = signed!;
+    if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer)) {
+      if (!covered && mounted) await checkReceipt();
+      return;
+    }
+    try {
+      receipt = await transfer.receipt(submit: true);
+    } on StateError {
+      if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer) &&
+          covered)
+        return;
+      rethrow;
+    }
     if (mounted) await checkReceipt();
   }
 
@@ -379,6 +493,10 @@ class _S05SendState extends State<S05SendPanel> {
     final entry = S05Peer.fromJson(directory);
     if (entry.network != transfer.peer.network)
       throw const FormatException('Foreign payment network');
+    if (await requestAlreadyHeld(transfer, entry) && covered) {
+      receiptPeer = entry;
+      return;
+    }
     final reply = await transfer.receipt(via: entry);
     if (!mounted) return;
     receiptPeer = entry;
@@ -409,6 +527,9 @@ class _S05SendState extends State<S05SendPanel> {
 
   Future<void> checkReceipt() async {
     final transfer = signed!;
+    if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer) &&
+        covered)
+      return;
     for (var i = 0; i < 12 && mounted; i++) {
       final reply = await transfer.receipt(via: receiptPeer);
       if (!mounted) return;
@@ -457,7 +578,7 @@ class _S05SendState extends State<S05SendPanel> {
             'recipient_sig': recipientSignature,
           })
         : null;
-    final status = receipt?['status'];
+    final status = covered ? 'covered' : receipt?['status'];
     final rate = quote == null
         ? ''
         : (quote.basisPoints / 100)
@@ -734,6 +855,10 @@ class _S05SendState extends State<S05SendPanel> {
             Text(switch (status) {
               'finalized' => 'Végleges nyugta',
               'pending' => 'Függőben – véglegesítésre vár',
+              'covered' =>
+                hu
+                    ? 'A kérelmet már teljesítették.'
+                    : 'This request is already covered.',
               'not-included' => 'Másik megbízás került a blokkba',
               'unknown' => 'A csomópont még nem ismeri a megbízást',
               _ => 'Az aláírt megbízás mentve',
@@ -793,7 +918,33 @@ class _S05SendState extends State<S05SendPanel> {
                 onPressed: busy ? null : () => run(deliver),
                 child: const Text('Az eredeti megbízás újraküldése'),
               ),
-            if (status == 'finalized' || status == 'not-included')
+            if (status == 'not-included' &&
+                signed?.order.intent['receiver_request'] != null) ...[
+              TextButton(
+                onPressed: busy ? null : () => run(() => retrySaved()),
+                child: Text(
+                  hu
+                      ? 'Új ajánlat a mentett kérelemhez'
+                      : 'Get a fresh quote for saved request',
+                ),
+              ),
+              if (retryQuote case final choice?) ...[
+                Text(
+                  '${choice.order.recipient} · ${ucsn(choice.order.amount)} · ${hu ? "Teljes terhelés" : "Total debit"}: ${ucsn(choice.order.total)}',
+                ),
+                FilledButton(
+                  onPressed: busy
+                      ? null
+                      : () => run(() => retrySaved(approve: true)),
+                  child: Text(
+                    hu ? 'Újrapróbálás jóváhagyása' : 'Approve retry',
+                  ),
+                ),
+              ],
+            ],
+            if (status == 'covered' ||
+                status == 'finalized' ||
+                status == 'not-included')
               TextButton(
                 onPressed: busy
                     ? null
@@ -807,6 +958,8 @@ class _S05SendState extends State<S05SendPanel> {
                         recipientSignature = null;
                         requestText.clear();
                         signed = null;
+                        covered = false;
+                        retryQuote = null;
                         receiptPeer = null;
                         order = null;
                         receipt = null;
