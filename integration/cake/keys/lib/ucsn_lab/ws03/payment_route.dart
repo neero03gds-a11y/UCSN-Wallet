@@ -6,24 +6,39 @@ import 's05.dart';
 typedef RouteArea = ({double lat, double lon});
 
 // A QR may suggest a node identity. It never supplies a socket address.
-typedef ReceivingAddress = ({String address, String? network, String? member});
+typedef ReceivingAddress = ({
+  String address,
+  String? network,
+  String? member,
+  int? atoms,
+});
 
-String receivingUri(String address, S05Peer peer) => Uri(
-  scheme: 'ucsn',
-  path: address,
-  queryParameters: {'network': peer.network, 'node': peer.member},
-).toString();
+String receivingUri(String address, S05Peer peer, {int? atoms}) {
+  if (atoms != null && atoms <= 0) throw ArgumentError.value(atoms);
+  return Uri(
+    scheme: 'ucsn',
+    path: address,
+    queryParameters: {
+      'network': peer.network,
+      'node': peer.member,
+      if (atoms != null) 'atoms': atoms.toString(),
+    },
+  ).toString();
+}
 
 ReceivingAddress readReceivingAddress(String input) {
   if (!input.startsWith('ucsn:')) {
     publicHex(input);
-    return (address: input, network: null, member: null);
+    return (address: input, network: null, member: null, atoms: null);
   }
   final uri = Uri.parse(input);
   final fields = uri.queryParametersAll;
   if (uri.hasAuthority ||
       uri.hasFragment ||
-      fields.length != 2 ||
+      fields.keys.any(
+        (key) => !const {'node', 'network', 'atoms'}.contains(key),
+      ) ||
+      (fields.containsKey('atoms') && fields['atoms']!.length != 1) ||
       fields['node']?.length != 1 ||
       fields['network']?.length != 1) {
     throw const FormatException('Invalid UCSN payment address');
@@ -32,7 +47,13 @@ ReceivingAddress readReceivingAddress(String input) {
   final network = fields['network']!.single, member = fields['node']!.single;
   unhex(network, 32);
   unhex(member, 32);
-  return (address: uri.path, network: network, member: member);
+  final price = fields['atoms']?.single;
+  final atoms = price == null ? null : int.tryParse(price, radix: 10);
+  if (price != null &&
+      (atoms == null || atoms <= 0 || atoms.toString() != price)) {
+    throw const FormatException('Invalid UCSN payment amount');
+  }
+  return (address: uri.path, network: network, member: member, atoms: atoms);
 }
 
 RouteArea? readArea(dynamic data) {
