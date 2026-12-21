@@ -211,9 +211,15 @@ class _S05SendState extends State<S05SendPanel> {
       recipientSignature = approval;
       return;
     }
+    final target = readReceivingAddress(destination.text.trim());
+    if (mode == _PaymentMode.request && target.atoms != null) {
+      throw FormatException(
+        hu ? "A fizető címét add meg." : "Enter the payer address.",
+      );
+    }
     final int atoms;
     try {
-      atoms = unit.parse(amount.text);
+      atoms = target.atoms ?? unit.parse(amount.text);
     } on FormatException {
       throw FormatException(amountError);
     }
@@ -236,7 +242,7 @@ class _S05SendState extends State<S05SendPanel> {
         );
       }
     }
-    final target = readReceivingAddress(destination.text.trim());
+
     if (target.network != null && target.network != directory['network']) {
       throw const FormatException(
         'Másik UCSN-hálózat / Foreign payment network',
@@ -332,12 +338,11 @@ class _S05SendState extends State<S05SendPanel> {
     }
   }
 
-  bool isWalletAddress(String value) {
+  ReceivingAddress? get enteredAddress {
     try {
-      readReceivingAddress(value);
-      return true;
+      return readReceivingAddress(destination.text.trim());
     } on FormatException {
-      return false;
+      return null;
     }
   }
 
@@ -451,7 +456,7 @@ class _S05SendState extends State<S05SendPanel> {
                     : 'Címzett WS03 próbacíme',
               ),
             ),
-            if (isWalletAddress(destination.text.trim()) && !lookup)
+            if (enteredAddress != null && !lookup)
               TextButton(
                 onPressed: busy ? null : () => setState(() => lookup = true),
                 child: Text(
@@ -469,36 +474,46 @@ class _S05SendState extends State<S05SendPanel> {
                 ).address,
                 openSource: widget.openSource,
               ),
-            SegmentedButton<TransferUnit>(
-              segments: [
-                ButtonSegment(
-                  value: TransferUnit.atoms,
-                  label: Text(hu ? 'atom' : 'atoms'),
-                ),
-                const ButtonSegment(
-                  value: TransferUnit.ucsn,
-                  label: Text('UCSN'),
-                ),
-              ],
-              selected: {unit},
-              onSelectionChanged: busy
-                  ? null
-                  : (units) => changeUnit(units.single),
-            ),
-            TextField(
-              controller: amount,
-              enabled: !busy,
-              keyboardType: TextInputType.numberWithOptions(
-                decimal: unit == TransferUnit.ucsn,
+            if (mode == _PaymentMode.send && enteredAddress?.atoms != null)
+              Text(
+                hu
+                    ? 'Bolti vételár: ${ucsn(enteredAddress!.atoms!)}'
+                    : 'Shop price: ${ucsn(enteredAddress!.atoms!)}',
+              )
+            else ...[
+              SegmentedButton<TransferUnit>(
+                segments: [
+                  ButtonSegment(
+                    value: TransferUnit.atoms,
+                    label: Text(hu ? 'atom' : 'atoms'),
+                  ),
+                  const ButtonSegment(
+                    value: TransferUnit.ucsn,
+                    label: Text('UCSN'),
+                  ),
+                ],
+                selected: {unit},
+                onSelectionChanged: busy
+                    ? null
+                    : (units) => changeUnit(units.single),
               ),
-              decoration: InputDecoration(
-                labelText: mode == _PaymentMode.request
-                    ? '${hu ? "Kért bruttó összeg" : "Gross request"} (${unit.name})'
-                    : unit == TransferUnit.ucsn
-                    ? (hu ? 'Küldendő összeg (UCSN)' : 'Amount to send (UCSN)')
-                    : 'Küldendő összeg (atom)',
+              TextField(
+                controller: amount,
+                enabled: !busy,
+                keyboardType: TextInputType.numberWithOptions(
+                  decimal: unit == TransferUnit.ucsn,
+                ),
+                decoration: InputDecoration(
+                  labelText: mode == _PaymentMode.request
+                      ? '${hu ? "Kért bruttó összeg" : "Gross request"} (${unit.name})'
+                      : unit == TransferUnit.ucsn
+                      ? (hu
+                            ? 'Küldendő összeg (UCSN)'
+                            : 'Amount to send (UCSN)')
+                      : 'Küldendő összeg (atom)',
+                ),
               ),
-            ),
+            ],
             if (mode == _PaymentMode.send)
               TextField(
                 controller: commission,
