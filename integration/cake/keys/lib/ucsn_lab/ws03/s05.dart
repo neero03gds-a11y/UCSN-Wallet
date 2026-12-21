@@ -455,6 +455,61 @@ class S05Order {
   List<int> get signingBytes => canonical([paymentDomain, intent]);
 }
 
+/// A reusable reference to one immutable payer-approved network intent.
+class ShopRequest {
+  ShopRequest(this.order, this.member, this.reference) {
+    unhex(member, 32);
+    if (order.shared ||
+        !RegExp(r'^[A-Za-z0-9._/-]{0,80}$').hasMatch(reference)) {
+      throw const FormatException('Invalid shop payment request');
+    }
+  }
+
+  final S05Order order;
+  final String member;
+  final String reference;
+  static const domain = 'UCSN-shop-request-v1';
+  Json get body => {
+    'type': domain,
+    'node': member,
+    'reference': reference,
+    'intent': order.intent,
+  };
+  List<int> get signingBytes => canonical([domain, body]);
+  Future<String> get paymentId => _digest([paymentDomain, order.intent]);
+
+  static Future<ShopRequest> verify(Json data) async {
+    if (data.length != 5 ||
+        data['type'] != domain ||
+        data['intent'] is! Json ||
+        data['node'] is! String ||
+        data['reference'] is! String ||
+        data['signature'] is! String) {
+      throw const FormatException('Invalid shop payment request');
+    }
+    final intent = data['intent'] as Json;
+    String address(String key) =>
+        'ws03-local-${base64Url.encode(unhex(intent[key] as String, 32))}';
+    final request = ShopRequest(
+      S05Order(address('source_key'), address('destination_key'), intent),
+      data['node'],
+      data['reference'],
+    );
+    final valid = await Ed25519().verify(
+      request.signingBytes,
+      signature: Signature(
+        unhex(data['signature'], 64),
+        publicKey: SimplePublicKey(
+          unhex(intent['destination_key'], 32),
+          type: KeyPairType.ed25519,
+        ),
+      ),
+    );
+    if (!valid) throw const FormatException('Invalid shop signature');
+    return request;
+  }
+}
+
 class SignedTransfer {
   SignedTransfer(
     this.peer,
