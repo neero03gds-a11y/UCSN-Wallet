@@ -43,13 +43,16 @@ ReceivingAddress readReceivingAddress(String input) {
   final uri = Uri.parse(input);
   final fields = uri.queryParametersAll;
   final fixed = fields.containsKey('payment');
+  final durable = fields.containsKey('v');
   final allowed = {
+    if (fixed && durable) 'v',
     'node',
     'network',
     'atoms',
     if (fixed) ...{'payment', 'height', 'prev', 'sig'},
   };
-  if (uri.hasAuthority ||
+  if ((durable && fields['v']?.join() != '2') ||
+      uri.hasAuthority ||
       uri.hasFragment ||
       fields.keys.any((key) => !allowed.contains(key)) ||
       fields.values.any((v) => v.length != 1) ||
@@ -85,6 +88,7 @@ ReceivingAddress readReceivingAddress(String input) {
       fields['payment']!.single,
       height,
       fields['prev']!.single,
+      durable: durable,
     );
   }
   return (
