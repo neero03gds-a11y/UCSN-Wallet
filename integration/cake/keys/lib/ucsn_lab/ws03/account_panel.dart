@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'account.dart';
 import 'community.dart';
+import 'economy.dart';
 import 's05.dart';
 import 'send_panel.dart' show TransferUnit;
 
@@ -19,10 +20,14 @@ class _AccountState extends State<AccountPanel> {
   bool outgoing = false, busy = false;
   String error = '';
   bool? participating;
+  Json? economy;
+  bool genesis = false;
 
   void clear() {
     balance = page = null;
     participating = null;
+    economy = null;
+    genesis = false;
     entries.clear();
     error = '';
   }
@@ -90,6 +95,51 @@ class _AccountState extends State<AccountPanel> {
     } finally {
       if (mounted) setState(() => busy = false);
     }
+  }
+
+  Future<void> readEconomy() async {
+    if (busy || balance == null) return;
+    setState(() {
+      busy = true;
+      error = '';
+      economy = null;
+      genesis = false;
+    });
+    try {
+      final peer = S05Peer.fromJson(jsonDecode(profile.text) as Json);
+      final view = await verifiedEconomy(
+        peer,
+        widget.address,
+        checkpoint: balance!['checkpoint'],
+        height: balance!['height'],
+      );
+      if (!mounted) return;
+      economy = view;
+      genesis = view == null;
+    } catch (e) {
+      if (mounted) error = 'S05: $e';
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  String duration(List value) {
+    final seconds = BigInt.from(value[0]);
+    final divisor = BigInt.from(value[1]);
+    final days = divisor * BigInt.from(86400);
+    if (seconds > BigInt.zero && seconds % days == BigInt.zero) {
+      final count = seconds ~/ days;
+      return '$count ${tr("nap", count == BigInt.one ? "day" : "days")}';
+    }
+    final hour = divisor * BigInt.from(3600);
+    if (seconds > BigInt.zero && seconds % hour == BigInt.zero) {
+      final count = seconds ~/ hour;
+      return '$count ${tr("óra", count == BigInt.one ? "hour" : "hours")}';
+    }
+    final exact = seconds % divisor == BigInt.zero
+        ? '${seconds ~/ divisor}'
+        : '${value[0]}/${value[1]}';
+    return '$exact ${tr("másodperc", seconds == divisor ? "second" : "seconds")}';
   }
 
   bool get hu => Localizations.localeOf(context).languageCode == 'hu';
@@ -174,12 +224,63 @@ class _AccountState extends State<AccountPanel> {
                           'The wallet has left community participation.',
                         ),
                 ),
-              Text(
-                tr(
-                  'A referenciaforgalomról, a visszaosztási jogosultságról és a járandóságokról a Cake még nem jeleníti meg a hálózati igazolást.',
-                  'Cake does not yet display the network proof for reference turnover, redistribution eligibility or community entitlements.',
+              TextButton(
+                onPressed: busy ? null : readEconomy,
+                child: Text(
+                  tr(
+                    'Gazdasági adatok ellenőrzése',
+                    'Verify economic statement',
+                  ),
                 ),
               ),
+              if (genesis)
+                Text(
+                  tr(
+                    'Az első végleges blokk után lesz igazolt kimutatás.',
+                    'The first finalized block will certify the statement.',
+                  ),
+                ),
+              if (economy case final view?) ...[
+                Text(
+                  '${tr("Igazolt blokkmagasság", "Verified block height")}: ${funds["height"]}',
+                ),
+                Text(
+                  '${tr("Bejövő referenciaforgalom", "Incoming reference turnover")}: ${money(view["reference_incoming_atoms"])}',
+                ),
+                Text(
+                  '${tr("Kimenő referenciaforgalom", "Outgoing reference turnover")}: ${money(view["reference_outgoing_atoms"])}',
+                ),
+                Text(
+                  '${tr("Referenciaalap", "Reference basis")}: ${money(view["reference_atoms"])} (${switch (view["reference_source"]) {
+                    "incoming" => tr("bejövő", "incoming"),
+                    "outgoing" => tr("kimenő", "outgoing"),
+                    _ => tr("nincs forgalom", "no turnover"),
+                  }})',
+                ),
+                Text(
+                  view["eligible"]
+                      ? tr(
+                          "Visszaosztásra jogosult",
+                          "Eligible for redistribution",
+                        )
+                      : tr(
+                          "Visszaosztásra jelenleg nem jogosult",
+                          "Currently ineligible for redistribution",
+                        ),
+                ),
+                Text(
+                  '${tr("Hátralévő kizárás", "Remaining exclusion")}: ${duration(view["remaining_exclusion_seconds"])}',
+                ),
+                Text(
+                  '${tr("Megszerzett járandóság", "Earned entitlements")}: ${money(view["earned_atoms"])}',
+                ),
+                Text(
+                  '${tr("Kifizetve", "Paid")}: ${money(view["paid_atoms"])}',
+                ),
+                Text(
+                  '${tr("Függő járandóság", "Pending entitlements")}: ${money(view["pending_atoms"])}',
+                ),
+              ],
             ],
           ),
           if (entries.isEmpty)

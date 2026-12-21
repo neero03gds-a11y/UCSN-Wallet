@@ -2,6 +2,7 @@
 import asyncio
 from contextlib import ExitStack
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -53,12 +54,34 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     scenario, roster, policy = v2.load_config(config)
     binding = [v2.VERSION, v2.identity(scenario, "r2_v2"), roster, v2.payment.DOMAIN, policy]
     emit(dict(host="127.0.0.1", port=a["port"], network=a["network"], member=a["node"], binding=binding))
+    measurements = []
     for cmd in sys.stdin:
         if cmd.strip() == "quorum":
             ports.append(start(1, ports[:1])["port"])
             ports.append(start(2, ports[:1])["port"])
             ports.append(start("reader", ports[1:2])["port"])
             emit("joined")
+        elif cmd.strip().startswith("economy "):
+            height = int(cmd.strip().split()[1])
+            views = []
+            for port in ports:
+                for owner in (sender, recipient):
+                    end = time.monotonic() + 10
+                    while True:
+                        _, reply = asyncio.run(v2.call(("127.0.0.1", port), a["network"], "wallet-economy", owner=owner))
+                        if reply["height"] == height:
+                            break
+                        if time.monotonic() >= end:
+                            raise AssertionError("economic checkpoint unavailable")
+                        time.sleep(.04)
+                    assert v2.check_wallet_economy(reply, a["network"], owner) == "verified-checkpoint"
+                    views.append(reply["view"])
+            assert len(ports) == 4 and views == views[:2] * 4
+            if path := os.environ.get("UCSN_WS07_REPORT"):
+                measurements.append(dict(height=height, checkpoint=reply["checkpoint"], sender=views[0], recipient=views[1]))
+                Path(path).write_text(json.dumps(dict(node_processes=len(ports), network=a["network"], statements=measurements),
+                                                 indent=2) + "\n")
+            emit(views[:2])
         elif cmd.strip() in {"verify", "verify-raised", "verify-discount", "verify-shared"}:
             states = []
             for port in ports:

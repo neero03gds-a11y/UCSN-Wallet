@@ -114,7 +114,8 @@ class S05Peer {
             await for (final chunk in socket) {
               final end = chunk.indexOf(10);
               bytes.addAll(end < 0 ? chunk : chunk.sublist(0, end));
-              if (bytes.length > 65536)
+              if (bytes.length >
+                  (op == 'wallet-economy' ? 4 * 1024 * 1024 : 65536))
                 throw const FormatException('Túl nagy csomóponti válasz.');
               if (end >= 0) return jsonDecode(utf8.decode(bytes)) as Json;
             }
