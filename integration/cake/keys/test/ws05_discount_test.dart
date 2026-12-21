@@ -21,7 +21,7 @@ void main() {
       final dir = Directory.systemTemp.createTempSync('ws05-cake-');
       addTearDown(() => dir.deleteSync(recursive: true));
       late VaultSession vault;
-      late String payer, payee;
+      late String payer, payee, code;
       late Process server;
       late StreamIterator<String> lines;
       late Json profile;
@@ -33,7 +33,6 @@ void main() {
         payer = vault.address;
         await vault.addWallet();
         payee = vault.address;
-        await vault.select(0);
         server = await Process.start('python3', [
           '-B',
           'tool/s05_test_network.py',
@@ -48,10 +47,21 @@ void main() {
         );
         expect(await lines.moveNext(), isTrue);
         profile = jsonDecode(lines.current) as Json;
+        final shop = S05Peer.fromJson(profile);
+        final request = ReceiveRequest.issue(
+          payee,
+          shop,
+          1000000,
+          await shop.balance(payee),
+        );
+        code = await vault.signReceiveRequest(request);
+        await vault.select(0);
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
-              body: SingleChildScrollView(child: S05SendPanel(vault)),
+              body: SingleChildScrollView(
+                child: S05SendPanel(vault, scanQr: (_) async => code),
+              ),
             ),
           ),
         );
@@ -94,14 +104,8 @@ void main() {
           'payment_peers': [profile],
         }),
       );
-      await tester.enterText(
-        inputs.at(1),
-        receivingUri(payee, S05Peer.fromJson(profile), atoms: 1000000),
-      );
-      await tester.pump();
-      expect(find.textContaining('Shop price:'), findsOneWidget);
-      await tester.enterText(inputs.at(2), '0,25');
-      await press('Utalás ellenőrzése');
+      await tester.enterText(inputs.at(3), '0,25');
+      await press('Scan payment QR');
       await waitFor(find.textContaining('temporarily excludes you'));
       final preview = tester
           .widget<SelectableText>(find.byType(SelectableText))
