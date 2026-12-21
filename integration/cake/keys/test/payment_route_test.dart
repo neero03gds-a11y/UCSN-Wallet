@@ -27,8 +27,25 @@ void main() {
         address: address,
         network: net,
         member: peer.member,
+        atoms: null,
       ));
       expect(readReceivingAddress(address).member, isNull);
+      final priced = receivingUri(address, peer, atoms: 1000000);
+      expect(readReceivingAddress(priced).atoms, 1000000);
+      for (final suffix in [
+        '',
+        '0',
+        '-1',
+        '1.2',
+        '01',
+        '9223372036854775808',
+        '1&atoms=2',
+      ]) {
+        expect(
+          () => readReceivingAddress('$qr&atoms=$suffix'),
+          throwsFormatException,
+        );
+      }
       expect(
         () => readReceivingAddress('$qr&host=remote'),
         throwsFormatException,
