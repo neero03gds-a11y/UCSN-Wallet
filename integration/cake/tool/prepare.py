@@ -24,6 +24,9 @@ import "package:cake_wallet/src/widgets/primary_button.dart";
 import "package:cake_wallet/src/screens/auth/auth_page.dart" show AuthPageState;
 import "package:url_launcher/url_launcher.dart" as ws06links;
 import "package:qr_flutter/qr_flutter.dart" as ucsnQr;
+import "package:cake_wallet/entities/qr_scanner.dart" as ucsnScan;
+import "package:cake_wallet/utils/permission_handler.dart" as ucsnCamera;
+import "package:permission_handler_platform_interface/permission_handler_platform_interface.dart" as ucsnPermissions;
 '''
 TILE = """                  if (kDebugMode && const bool.fromEnvironment('UCSN_LAB'))
                     const UcsnLabTile(),
@@ -53,6 +56,11 @@ KEY_ROW = """            if ((kDebugMode && const bool.fromEnvironment('UCSN_LAB
                         write: (id, value) => authService.secureStorage.write(key: id, value: value),
                         remove: (id) => authService.secureStorage.delete(key: id),
                       ),
+                      scanQr: (ctx) async {
+                        final ok = await ucsnCamera.PermissionHandler.checkPermission(ucsnPermissions.Permission.camera, ctx);
+                        if (!ok || !ctx.mounted) return null;
+                        return ucsnScan.presentQRScanner(ctx);
+                      },
                       addressQr: (address, label) => ucsnQr.QrImageView(
                         data: address,
                         size: 232,
