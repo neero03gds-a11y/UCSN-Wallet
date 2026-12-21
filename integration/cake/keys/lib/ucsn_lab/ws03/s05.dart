@@ -9,6 +9,7 @@ import 'account.dart';
 import 'community.dart' show communityInfo;
 
 typedef Json = Map<String, dynamic>;
+const receiverRequestPolicy = 'until-held-v2';
 const paymentDomain = 'UCSN-S05-external-payment-v1';
 const sharedLevy = 'gross-half-50bps-v1';
 const _version = 'ucsn-s05-r2_v2-1';
@@ -348,7 +349,12 @@ class S05Peer {
 class S05Order {
   S05Order(this.sender, this.recipient, Json values)
     : intent = Map.unmodifiable(values) {
-    if (intent.length != fields.length + (shared ? 1 : 0) ||
+    if (intent.length !=
+            fields.length +
+                (shared ? 1 : 0) +
+                (intent.containsKey('receiver_request') ? 1 : 0) ||
+        (intent.containsKey('receiver_request') &&
+            (shared || intent['receiver_request'] != intent['nonce'])) ||
         (shared && intent['bps'] != 50) ||
         !fields.every(intent.containsKey) ||
         intent['source_key'] != publicHex(sender) ||
@@ -396,6 +402,7 @@ class S05Order {
   ];
   final String sender, recipient;
   final Json intent;
+  Future<String> get paymentId => _digest([paymentDomain, intent]);
   int get amount => intent['amount'] as int;
   int get operations => intent['ops'] as int;
   int get basisPoints => intent['bps'] as int;
@@ -422,7 +429,12 @@ class S05Order {
       requestedBps: basisPoints,
       shared: shared,
     );
-    if (intent.keys.any((k) => k != 'nonce' && fresh.intent[k] != intent[k])) {
+    if (intent.keys.any(
+      (k) =>
+          k != 'nonce' &&
+          k != 'receiver_request' &&
+          fresh.intent[k] != intent[k],
+    )) {
       throw StateError(
         'Megváltozott az ajánlat. Új ajánlat és jóváhagyás szükséges. / The quote changed. Request a fresh quote and approval.',
       );
@@ -455,8 +467,7 @@ class S05Order {
   List<int> get signingBytes => canonical([paymentDomain, intent]);
 }
 
-/// One receiving request targets the next S05 checkpoint, where at most one
-/// payment can obtain a hold quorum. Both payers sign against that same slot.
+/// Version 1 signs a single slot. Version 2 signs a request that survives new slots.
 class ReceiveRequest {
   ReceiveRequest(
     this.address,
@@ -465,8 +476,9 @@ class ReceiveRequest {
     this.atoms,
     this.id,
     this.height,
-    this.prev,
-  ) {
+    this.prev, {
+    this.durable = false,
+  }) {
     publicHex(address);
     unhex(network, 32);
     unhex(member, 32);
@@ -478,30 +490,43 @@ class ReceiveRequest {
 
   final String address, network, member, id, prev;
   final int atoms, height;
+  final bool durable;
   factory ReceiveRequest.issue(
     String address,
     S05Peer peer,
     int atoms,
     Json balance,
-  ) => ReceiveRequest(
-    address,
-    peer.network,
-    peer.member,
-    atoms,
-    _nonce(),
-    balance['height'] + 1,
-    balance['checkpoint'],
-  );
+  ) {
+    if (balance['receiver_requests'] != receiverRequestPolicy) {
+      throw StateError(
+        'A hálózat nem támogat tartós fizetési kérelmet. / Network does not support durable requests.',
+      );
+    }
+    return ReceiveRequest(
+      address,
+      peer.network,
+      peer.member,
+      atoms,
+      _nonce(),
+      balance['height'] + 1,
+      balance['checkpoint'],
+      durable: true,
+    );
+  }
   Map<String, String> get fields => {
     'network': network,
     'node': member,
     'atoms': atoms.toString(),
     'payment': id,
+    if (durable) 'v': '2',
     'height': height.toString(),
     'prev': prev,
   };
-  List<int> get signingBytes =>
-      canonical(['UCSN-receiver-request-v1', address, fields]);
+  List<int> get signingBytes => canonical([
+    durable ? 'UCSN-receiver-request-v2' : 'UCSN-receiver-request-v1',
+    address,
+    fields,
+  ]);
   String uri(String signature) => Uri(
     scheme: 'ucsn',
     path: address,
@@ -528,19 +553,25 @@ class ReceiveRequest {
         quote.recipient != address ||
         quote.amount != atoms ||
         intent['network'] != network ||
-        intent['height'] != height ||
-        intent['prev'] != prev) {
+        (durable
+            ? intent['height'] < height
+            : (intent['height'] != height || intent['prev'] != prev))) {
       throw StateError(
         'A fizetési kérelem lejárt. Kérj új QR-kódot. / Request expired. Ask for a new code.',
       );
     }
-    return S05Order(quote.sender, address, {...intent, 'nonce': id});
+    return S05Order(quote.sender, address, {
+      ...intent,
+      'nonce': id,
+      if (durable) 'receiver_request': id,
+    });
   }
 
   bool matches(Json notice) =>
       notice['request_nonce'] == id &&
-      notice['height'] == height &&
-      notice['prev'] == prev &&
+      (durable
+          ? notice['receiver_request'] == id && notice['height'] >= height
+          : notice['height'] == height && notice['prev'] == prev) &&
       notice['recipient'] == address &&
       notice['network'] == network &&
       notice['credit'] == atoms;
@@ -653,7 +684,7 @@ class SignedTransfer {
     final data = await endpoint.call(submit ? 'submit' : 'payment-receipt', {
       'payment': payment,
     });
-    final id = await _digest([paymentDomain, order.intent]);
+    final id = await order.paymentId;
     if (data['payment'] != id || data['height'] != order.intent['height']) {
       throw const FormatException('Másik megbízáshoz tartozó nyugta.');
     }
