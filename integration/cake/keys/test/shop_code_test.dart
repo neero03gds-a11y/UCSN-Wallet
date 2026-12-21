@@ -104,11 +104,7 @@ void main() {
         await press(mode);
       }
 
-      await launch(payee, 'Create single-payment shop code');
       final fields = find.byType(TextField);
-      await tester.enterText(fields.at(1), payer.address);
-      await tester.enterText(fields.at(2), 'SHOP-001');
-      await tester.enterText(fields.at(3), '1000');
       // Network I/O continues in real time while the widget test clock is paused.
       Future<void> action(String name) async {
         final button = find.text(name);
@@ -117,15 +113,17 @@ void main() {
         await tester.pump();
       }
 
-      await action('Utalás ellenőrzése');
-      await waitFor(find.text('Sign request'));
-      await action('Sign request');
-      await waitFor(find.text('Copy signed request'));
-      final export = tester
-          .widgetList<SelectableText>(find.byType(SelectableText))
-          .map((w) => w.data!)
-          .singleWhere((s) => s.startsWith('{'));
-      await launch(payer, 'Open shop code');
+      final export = (await tester.runAsync(() async {
+        final peer = S05Peer.fromJson(profile);
+        final order = await peer.quote(payer.address, payee.address, 1000);
+        return jsonEncode(
+          await payee.signShopRequest(
+            peer,
+            ShopRequest(order, peer.member, 'SHOP-001'),
+          ),
+        );
+      }))!;
+      await launch(payer, 'Open legacy shop code');
       await tester.enterText(fields.at(1), export);
       await action('Utalás ellenőrzése');
       await waitFor(find.text('Jóváhagyás, aláírás és küldés'));
@@ -204,7 +202,7 @@ void main() {
       await action('Új utalás');
       await waitFor(find.text('Transfer'));
       await press('Transfer');
-      await press('Open shop code');
+      await press('Open legacy shop code');
       await tester.enterText(fields.at(1), export);
       await action('Utalás ellenőrzése');
       await waitFor(find.text('Payment credited'));
