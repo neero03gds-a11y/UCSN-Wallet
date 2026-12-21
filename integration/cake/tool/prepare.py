@@ -76,6 +76,25 @@ KEY_ROW = """            if ((kDebugMode && const bool.fromEnvironment('UCSN_LAB
 """
 
 
+def stage_route_area(tree):
+    runner = tree / "ios/Runner"
+    delegate = runner / "AppDelegate.swift"
+    text = delegate.read_text()
+    anchor = "    installUcsnPush("
+    if text.count(anchor) != 1:
+        raise ValueError("Missing UCSN messenger installation")
+    start = text.index(anchor)
+    line = text[start:text.index("\n", start)]
+    delegate.write_text("import CoreLocation\n" + text.replace(line, line + "\n" +
+                        line.replace("installUcsnPush", "UcsnRouteArea.install")) +
+                        "\n" + (ROOT / "routing/area.swift.inc").read_text())
+    plist = runner / "Info.plist"
+    info = plistlib.loads(plist.read_bytes())
+    info.setdefault("NSLocationWhenInUseUsageDescription",
+                    "Allow approximate location to find nearby UCSN payment nodes.")
+    plist.write_bytes(plistlib.dumps(info))
+
+
 def stage_push(tree):
     delegate = tree / "ios/Runner/AppDelegate.swift"
     entitlement = tree / "ios/Runner/Runner.entitlements"
@@ -142,6 +161,7 @@ dependencies:
             shutil.copytree(ROOT / "lib/ucsn_lab", tree / "lib/ucsn_lab")
             shutil.copytree(ROOT / "keys/lib/ucsn_lab/ws03", tree / "lib/ucsn_lab/ws03")
             stage_push(tree)
+            stage_route_area(tree)
             asset = "assets/images/ucsn_coin.png"
             shutil.copyfile(ROOT.parents[1] / "docs/images/UCSN-Coin_rez-cian.png", tree / asset)
             group = '            "wallet_general": _buildRows(context, _sectionsResolver.walletGeneral(S.of(context))),'

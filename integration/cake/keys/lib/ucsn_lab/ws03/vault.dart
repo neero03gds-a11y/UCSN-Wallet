@@ -357,9 +357,23 @@ class VaultSession {
   );
   List<int> get _draftDomain => utf8.encode('UCSN-WS06-draft-v1/$address');
 
-  Future<(String?, Json?)> readProfileDraft() async {
-    final aad = _draftDomain;
-    final raw = await _profileDraft.read();
+  Future<(String?, Json?)> readProfileDraft() =>
+      _readLocalJson(_profileDraft, _draftDomain);
+  Future<String> saveProfileDraft(String? previous, Json draft) =>
+      _saveLocalJson(_profileDraft, _draftDomain, previous, draft);
+
+  VaultFile get _routeFile => VaultFile(
+    File('${store.file.path}.${publicHex(address)}.routes'),
+    maxBytes: 262144,
+  );
+  List<int> get _routeDomain => utf8.encode('UCSN-S05-routes-v1/$address');
+  Future<(String?, Json?)> readRoutes() =>
+      _readLocalJson(_routeFile, _routeDomain);
+  Future<String> saveRoutes(String? previous, Json routes) =>
+      _saveLocalJson(_routeFile, _routeDomain, previous, routes);
+
+  Future<(String?, Json?)> _readLocalJson(VaultFile file, List<int> aad) async {
+    final raw = await file.read();
     if (raw == null) return (null, null);
     final box = SecretBox.fromConcatenation(
       base64Url.decode(raw),
@@ -370,12 +384,16 @@ class VaultSession {
     return (raw, jsonDecode(utf8.decode(bytes)) as Json);
   }
 
-  Future<String> saveProfileDraft(String? previous, Json draft) async {
-    final file = _profileDraft;
+  Future<String> _saveLocalJson(
+    VaultFile file,
+    List<int> aad,
+    String? previous,
+    Json draft,
+  ) async {
     final box = await _cipher.encrypt(
       canonical(draft),
       secretKey: _key,
-      aad: _draftDomain,
+      aad: aad,
     );
     final raw = base64Url.encode(box.concatenation());
     await file.replace(previous, raw);

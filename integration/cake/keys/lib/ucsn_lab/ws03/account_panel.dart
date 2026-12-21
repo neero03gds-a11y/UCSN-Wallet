@@ -7,10 +7,17 @@ import 'account.dart';
 import 'community.dart';
 import 'economy.dart';
 import 's05.dart';
+import 'payment_route.dart';
 import 'send_panel.dart' show TransferUnit;
 
 class AccountPanel extends StatefulWidget {
-  const AccountPanel(this.address, {super.key, this.collapsible = false});
+  const AccountPanel(
+    this.address, {
+    super.key,
+    this.collapsible = false,
+    this.buildQr,
+  });
+  final Widget Function(String, String)? buildQr;
   final bool collapsible;
   final String address;
   @override
@@ -18,6 +25,7 @@ class AccountPanel extends StatefulWidget {
 }
 
 class _AccountState extends State<AccountPanel> {
+  S05Peer? observedPeer;
   final profile = TextEditingController();
   Json? balance, page;
   final entries = <Json>[];
@@ -200,6 +208,7 @@ class _AccountState extends State<AccountPanel> {
           participating = null;
         }
       }
+      observedPeer = peer;
       balance = funds;
       page = next;
       entries.addAll((next['receipts'] as List).cast<Json>());
@@ -356,6 +365,26 @@ class _AccountState extends State<AccountPanel> {
           onPressed: busy ? null : () => read(),
           child: Text(tr('Frissítés', 'Refresh')),
         ),
+        if (funds != null && observedPeer != null && widget.buildQr != null)
+          ExpansionTile(
+            title: Text(
+              tr('Fogadási QR a csomópontommal', 'Receive QR with my node'),
+            ),
+            children: [
+              widget.buildQr!(
+                receivingUri(widget.address, observedPeer!),
+                tr('Fogadási cím csomóponttal', 'Receive address with node'),
+              ),
+              TextButton(
+                onPressed: () => Clipboard.setData(
+                  ClipboardData(
+                    text: receivingUri(widget.address, observedPeer!),
+                  ),
+                ),
+                child: Text(tr('Cím másolása', 'Copy address')),
+              ),
+            ],
+          ),
         if (funds != null) ...[
           if (Platform.isIOS)
             TextButton(

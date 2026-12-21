@@ -149,12 +149,15 @@ class S05Peer {
         throw StateError(
           'A csomópont elutasította a kérést: ${reply['error']}',
         );
-      final data = reply['data'] as Json;
+      final payload = reply['data'];
+      final data = op == 'peer-exchange'
+          ? {'contacts': payload as List}
+          : payload as Json;
       final exact = op == 'incoming-notice'
           ? canonicalField(raw, reply, 'data')
           : null;
       final dataHash = exact == null
-          ? await _digest(data)
+          ? await _digest(payload)
           : hex((await Sha256().hash(ascii.encode(exact))).bytes);
       final valid =
           reply['member'] == member &&
@@ -176,6 +179,42 @@ class S05Peer {
     } finally {
       socket.destroy();
     }
+  }
+
+  Future<List<S05Peer>> discoverPaymentPeers() async {
+    final rules = binding;
+    if (rules == null) return [];
+    if (rules.length != 5 || await _digest(rules) != network) {
+      throw const FormatException('Invalid payment network binding');
+    }
+    final voters = rules[2] as List;
+    final reply = await call('peer-exchange', {'contacts': []});
+    final contacts = reply['contacts'] as List;
+    if (contacts.length > voters.length)
+      throw const FormatException('Invalid voter directory');
+    final result = <S05Peer>[];
+    for (final record in contacts) {
+      final key = record['member'] as String;
+      final ip = record['host'] as String;
+      final port = record['port'] as int;
+      final seq = record['seq'] as int;
+      if (!voters.contains(key) ||
+          InternetAddress.tryParse(ip) == null ||
+          seq < 1 ||
+          result.any((p) => p.member == key))
+        throw const FormatException('Invalid voter contact');
+      final valid = await Ed25519().verify(
+        canonical(['UCSN-S05-voter-contact-v1', network, key, ip, port, seq]),
+        signature: Signature(
+          unhex(record['sig'] as String, 64),
+          publicKey: SimplePublicKey(unhex(key, 32), type: KeyPairType.ed25519),
+        ),
+      );
+      if (!valid)
+        throw const FormatException('Invalid voter contact signature');
+      result.add(S05Peer(ip, port, network, key, binding: rules));
+    }
+    return result;
   }
 
   Future<S05Order> quote(
@@ -459,8 +498,13 @@ class SignedTransfer {
       payment['recipient_sig'] as String?,
     );
   }
-  Future<Json> receipt({bool submit = false}) async {
-    final data = await peer.call(submit ? 'submit' : 'payment-receipt', {
+  Future<Json> receipt({bool submit = false, S05Peer? via}) async {
+    final endpoint = via ?? peer;
+    if (endpoint.network != peer.network ||
+        (submit && endpoint.member != peer.member)) {
+      throw const FormatException('Incompatible payment route');
+    }
+    final data = await endpoint.call(submit ? 'submit' : 'payment-receipt', {
       'payment': payment,
     });
     final id = await _digest([paymentDomain, order.intent]);

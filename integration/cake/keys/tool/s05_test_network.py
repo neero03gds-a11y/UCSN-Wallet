@@ -15,7 +15,8 @@ sys.path.insert(0, str(lab))
 import v2_node as v2
 
 sender, recipient = sys.argv[2:4]
-shared = sys.argv[4:] == ["--shared"]
+discover = "--discover" in sys.argv[4:]
+shared = "--shared" in sys.argv[4:]
 discounted = shared or sys.argv[4:] == ["--ws05"]
 community = discounted or sys.argv[4:] == ["--ws06"]
 assert len(bytes.fromhex(sender)) == len(bytes.fromhex(recipient)) == 32 and sender != recipient
@@ -43,6 +44,8 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
 
     def start(name, peers=()):
         args = [*cli, "serve", "--config", str(config), "--dir", str(root / str(name)), "--listen", "127.0.0.1:0"]
+        if discover:
+            args.append("--discover")
         for port in peers:
             args.extend(["--peer", f"127.0.0.1:{port}"])
         p = stack.enter_context(subprocess.Popen(args, stdout=subprocess.PIPE, text=True))
@@ -56,11 +59,24 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     emit(dict(host="127.0.0.1", port=a["port"], network=a["network"], member=a["node"], binding=binding))
     measurements = []
     for cmd in sys.stdin:
-        if cmd.strip() == "quorum":
+        if cmd.strip() == "reader-entry":
+            reader = start("entry", ports[:1])
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                _, contacts = asyncio.run(v2.call(("127.0.0.1", reader["port"]), a["network"], "peer-exchange", contacts=[]))
+                if any(c["member"] == a["node"] for c in contacts):
+                    break
+                time.sleep(.1)
+            else:
+                raise RuntimeError("Reader did not discover the payment producer")
+            emit(dict(host="127.0.0.1", port=reader["port"], network=a["network"], member=reader["node"], binding=binding))
+        elif cmd.strip() == "quorum":
             ports.append(start(1, ports[:1])["port"])
             ports.append(start(2, ports[:1])["port"])
             ports.append(start("reader", ports[1:2])["port"])
             emit("joined")
+        elif cmd.strip() == "second-producer":
+            emit(dict(host="127.0.0.1", port=ports[1], member=voters[1], network=a["network"], binding=binding))
         elif cmd.strip() == "notice-links":
             from s05_test_link import link
             backbone = stack.enter_context(link(ports[0], delay=1.2))

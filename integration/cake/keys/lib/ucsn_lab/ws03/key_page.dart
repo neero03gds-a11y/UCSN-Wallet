@@ -353,6 +353,7 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                 s.address,
                 key: ValueKey('account-${s.address}'),
                 collapsible: true,
+                buildQr: widget.addressQr,
               ),
               ExpansionTile(
                 key: ValueKey('ws06-${s.address}'),
@@ -367,7 +368,13 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                 key: ValueKey(s.address),
                 maintainState: false,
                 title: const Text('Utalás az S05 teszthálózaton'),
-                children: [S05SendPanel(s, openSource: widget.openSource)],
+                children: [
+                  S05SendPanel(
+                    s,
+                    openSource: widget.openSource,
+                    requestQr: widget.addressQr,
+                  ),
+                ],
               ),
               TextButton(
                 onPressed: busy ? null : () => _run(s.addWallet),
