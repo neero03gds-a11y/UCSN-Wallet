@@ -27,6 +27,15 @@ class AccountPanel extends StatefulWidget {
 class _AccountState extends State<AccountPanel> {
   S05Peer? observedPeer;
   final profile = TextEditingController();
+  String price = '';
+  int? get priceAtoms {
+    try {
+      return TransferUnit.ucsn.parse(price);
+    } on FormatException {
+      return null;
+    }
+  }
+
   Json? balance, page;
   final entries = <Json>[];
   bool outgoing = false, busy = false;
@@ -317,13 +326,17 @@ class _AccountState extends State<AccountPanel> {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (notice case final n?)
+              if (notice case final n?) ...[
                 Semantics(
                   liveRegion: true,
                   child: Text(
                     '${n["status"] == "held" ? tr("Bejövő utalás lefoglalva", "Incoming transfer held") : tr("Bejövő utalás jóváírva", "Incoming transfer credited")} · ${money(n["credit"])} · #${n["height"]}',
                   ),
                 ),
+                SelectableText(
+                  '${tr("Fizetési azonosító", "Payment ID")}: ${n["payment"]}',
+                ),
+              ],
               if (watchError.isNotEmpty) Text(watchError),
             ],
           );
@@ -371,18 +384,53 @@ class _AccountState extends State<AccountPanel> {
               tr('Fogadási QR a csomópontommal', 'Receive QR with my node'),
             ),
             children: [
-              widget.buildQr!(
-                receivingUri(widget.address, observedPeer!),
-                tr('Fogadási cím csomóponttal', 'Receive address with node'),
+              TextField(
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: tr(
+                    'Vételár UCSN-ben (opcionális)',
+                    'Price in UCSN (optional)',
+                  ),
+                  errorText: price.isNotEmpty && (priceAtoms ?? 0) <= 0
+                      ? tr(
+                          'Adj meg pozitív összeget, legfeljebb 8 tizedesjeggyel.',
+                          'Enter a positive amount with up to 8 decimal places.',
+                        )
+                      : null,
+                ),
+                onChanged: (value) => setState(() => price = value),
               ),
-              TextButton(
-                onPressed: () => Clipboard.setData(
-                  ClipboardData(
-                    text: receivingUri(widget.address, observedPeer!),
+              if (price.isEmpty || (priceAtoms ?? 0) > 0) ...[
+                widget.buildQr!(
+                  receivingUri(
+                    widget.address,
+                    observedPeer!,
+                    atoms: priceAtoms,
+                  ),
+                  tr('Fogadási cím csomóponttal', 'Receive address with node'),
+                ),
+                TextButton(
+                  onPressed: () => Clipboard.setData(
+                    ClipboardData(
+                      text: receivingUri(
+                        widget.address,
+                        observedPeer!,
+                        atoms: priceAtoms,
+                      ),
+                    ),
+                  ),
+                  child: Text(
+                    price.isEmpty
+                        ? tr('Cím másolása', 'Copy address')
+                        : tr(
+                            'Fizetési kérelem másolása',
+                            'Copy payment request',
+                          ),
                   ),
                 ),
-                child: Text(tr('Cím másolása', 'Copy address')),
-              ),
+              ],
             ],
           ),
         if (funds != null) ...[
