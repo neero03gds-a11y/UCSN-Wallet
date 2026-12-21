@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import plistlib
 from pathlib import Path
 import shutil
 import tempfile
@@ -75,6 +76,22 @@ KEY_ROW = """            if ((kDebugMode && const bool.fromEnvironment('UCSN_LAB
 """
 
 
+def stage_push(tree):
+    delegate = tree / "ios/Runner/AppDelegate.swift"
+    entitlement = tree / "ios/Runner/Runner.entitlements"
+    text = delegate.read_text()
+    anchor = "    let messenger = engineBridge.applicationRegistrar.messenger()"
+    if text.count(anchor) != 1 or text.count("private func keyWindow()") != 1:
+        raise ValueError("Unexpected Cake iOS app delegate")
+    methods = (ROOT / "push/receiver.swift.inc").read_text()
+    delegate.write_text(text.replace(anchor, anchor + "\n    installUcsnPush(messenger)")
+                        .replace("private func keyWindow()", methods + "\nprivate func keyWindow()"))
+    with entitlement.open("rb") as stream:
+        rules = plistlib.load(stream)
+    rules.setdefault("aps-environment", "development")
+    entitlement.write_bytes(plistlib.dumps(rules))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cake", type=Path, help="Unmodified Cake v6.6.1 source directory")
@@ -124,6 +141,7 @@ dependencies:
                             ignore=shutil.ignore_patterns(".git", ".dart_tool", "build"))
             shutil.copytree(ROOT / "lib/ucsn_lab", tree / "lib/ucsn_lab")
             shutil.copytree(ROOT / "keys/lib/ucsn_lab/ws03", tree / "lib/ucsn_lab/ws03")
+            stage_push(tree)
             asset = "assets/images/ucsn_coin.png"
             shutil.copyfile(ROOT.parents[1] / "docs/images/UCSN-Coin_rez-cian.png", tree / asset)
             group = '            "wallet_general": _buildRows(context, _sectionsResolver.walletGeneral(S.of(context))),'

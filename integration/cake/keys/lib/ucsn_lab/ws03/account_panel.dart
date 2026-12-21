@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'account.dart';
 import 'community.dart';
 import 'economy.dart';
@@ -31,6 +32,65 @@ class _AccountState extends State<AccountPanel> {
   int? cursor;
   Json? notice;
   String watchError = '';
+
+  static const push = MethodChannel('org.ucsn.wallet/alerts');
+
+  @override
+  void initState() {
+    super.initState();
+    if (Platform.isIOS) restorePushProfile();
+  }
+
+  Future<void> restorePushProfile() async {
+    try {
+      final saved = await push.invokeMethod<String>('profile', widget.address);
+      if (mounted && profile.text.isEmpty && saved != null) {
+        profile.text = saved;
+        await read();
+      }
+    } on MissingPluginException {
+      return;
+    } on PlatformException {
+      return;
+    }
+  }
+
+  Future<void> enablePush() async {
+    final snapshot = balance;
+    if (busy || snapshot == null) return;
+    final address = widget.address;
+    final language = hu ? 'hu' : 'en';
+    final peer = S05Peer.fromJson(jsonDecode(profile.text) as Json);
+    setState(() {
+      busy = true;
+      error = '';
+    });
+    try {
+      final registration = await push.invokeMapMethod<String, String>('token');
+      if (!mounted || registration == null) return;
+      final data = {
+        'version': 1,
+        ...registration,
+        'lang': language,
+        'owner': publicHex(address),
+        'after': snapshot['height'],
+        'peer': peer.profile,
+      };
+      await push.invokeMethod<bool>('export', {
+        'json': jsonEncode(data),
+        'address': address,
+        'profile': jsonEncode(peer.profile),
+      });
+    } catch (e) {
+      if (mounted)
+        error = tr(
+          'Az értesítési regisztráció nem sikerült. Ellenőrizd az iOS engedélyeit és az APNs-beállítást.',
+          'Notification registration failed. Check iOS permissions and APNs configuration.',
+        );
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
 
   void stopWatching() {
     generation++;
@@ -297,6 +357,17 @@ class _AccountState extends State<AccountPanel> {
           child: Text(tr('Frissítés', 'Refresh')),
         ),
         if (funds != null) ...[
+          if (Platform.isIOS)
+            TextButton(
+              onPressed: busy ? null : enablePush,
+              child: Text(
+                tr(
+                  'Rendszerértesítés – privát regisztráció exportálása a saját node-hoz',
+                  'System alerts – export private registration for your node',
+                ),
+              ),
+            ),
+
           if (!widget.collapsible && summary != null) summary,
           Text(
             "${tr('Végleges egyenleg', 'Confirmed balance')}: ${money(funds['confirmed'])}",
