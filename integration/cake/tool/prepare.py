@@ -88,11 +88,12 @@ def stage_route_area(tree):
     delegate.write_text("import CoreLocation\n" + text.replace(line, line + "\n" +
                         line.replace("installUcsnPush", "UcsnRouteArea.install")) +
                         "\n" + (ROOT / "routing/area.swift.inc").read_text())
-    plist = runner / "Info.plist"
-    info = plistlib.loads(plist.read_bytes())
-    info.setdefault("NSLocationWhenInUseUsageDescription",
-                    "Allow approximate location to find nearby UCSN payment nodes.")
-    plist.write_bytes(plistlib.dumps(info))
+    # Cake generates Info.plist from InfoBase.plist during iOS configuration.
+    for plist in (runner / "InfoBase.plist", *runner.glob("Info.plist")):
+        info = plistlib.loads(plist.read_bytes())
+        info.setdefault("NSLocationWhenInUseUsageDescription",
+                        "Allow approximate location to find nearby UCSN payment nodes.")
+        plist.write_bytes(plistlib.dumps(info))
 
 
 def stage_push(tree):
