@@ -15,6 +15,7 @@ sys.path.insert(0, str(lab))
 import v2_node as v2
 
 sender, recipient = sys.argv[2:4]
+second_sender = sys.argv[5] if sys.argv[4:5] == ["--paired"] else None
 discover = "--discover" in sys.argv[4:]
 shared = "--shared" in sys.argv[4:]
 discounted = shared or sys.argv[4:] == ["--ws05"]
@@ -35,9 +36,14 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     genesis.pop("blocks")
     genesis.update(work_profile="q15-active48-v2-lab-v1")
     genesis["opening"][3:] = [[0, 5000000], [0, 100000 if community else 0]]
+    owners = [*voters, sender, recipient]
+    if second_sender:
+        assert len(bytes.fromhex(second_sender)) == 32 and second_sender not in owners
+        owners.append(second_sender)
+        genesis["opening"].append([0, 5000000])
     config = root / "network.json"
     config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=voters,
-                                     payments=dict(owners=[*voters, sender, recipient], ops=5, settlement="network-v2",
+                                     payments=dict(owners=owners, ops=5, settlement="network-v2",
                                                    **({"shared_levy": v2.payment.SHARED_LEVY} if shared else {}),
                                                    **({"wallet_economy": v2.payment.WALLET_ECONOMY} if discounted else {}),
                                                    **({"community": "ws06-v2", "profile_rates": [[1, 17], [5, 23]]} if community else {})))))
@@ -59,7 +65,29 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     emit(dict(host="127.0.0.1", port=a["port"], network=a["network"], member=a["node"], binding=binding))
     measurements = []
     for cmd in sys.stdin:
-        if cmd.strip() == "reader-entry":
+        if cmd.strip() == "paired-links" and second_sender:
+            from s05_test_link import link
+
+            def delayed(port, rtt_ms):
+                half = rtt_ms / 2000
+                return stack.enter_context(link(port, half, half)).server_address[1]
+
+            far_to_shop = delayed(a["port"], 188)
+            distant = start(1, [far_to_shop])
+            shop_to_far = delayed(distant["port"], 188)
+            witness = start(2, [delayed(a["port"], 4), shop_to_far])
+            ports.extend([distant["port"], witness["port"]])
+
+            def endpoint(node, port):
+                return dict(host="127.0.0.1", port=port, network=a["network"], member=node["node"], binding=binding)
+
+            near_shop = endpoint(a, delayed(a["port"], 4))
+            near_distant = endpoint(distant, delayed(distant["port"], 4))
+            emit(dict(shop=near_shop, remote=near_distant,
+                      shop_from_remote=endpoint(a, far_to_shop),
+                      remote_from_shop=endpoint(distant, shop_to_far),
+                      witness=endpoint(witness, witness["port"])))
+        elif cmd.strip() == "reader-entry":
             reader = start("entry", ports[:1])
             deadline = time.monotonic() + 10
             while time.monotonic() < deadline:

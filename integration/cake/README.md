@@ -61,3 +61,5 @@ A küldő az S05 kapcsolati profilból indul. Egy felderítést engedélyező ol
 Az iPhone használat közben, a felhasználó kérésére adhat hozzávetőleges helyet a jelöltek helyi sorba rendezéséhez. Helyengedély nélkül is működik a válaszidő mérése. A tárca a megvizsgált, hitelesített válaszok közül a legfrissebb, egyező végleges állapot alapján választ. Az S05 fizetési ajánlatot a befogadó állítja ki. Aláírás után annak azonosítója a megbízás része.
 
 A fogadó a számla frissítése után megnyithatja a csomópontot tartalmazó QR-címet. Formátuma `ucsn:<tárcacím>?network=<hálózatazonosító>&node=<csomópontazonosító>`. A küldő címmezője ezt és a sima tárcacímet is elfogadja. A QR-ban megjelölt befogadó azonos végleges állapot esetén legfeljebb 100 ms válaszidő-különbségig élvez elsőbbséget. Egy olvasócsomópont továbbra is csak fogadási és felderítési pontként használható. A QR nem tartalmaz készülékkoordinátát vagy hálózati hosztcímet.
+
+[A helyi és távoli tárca egyidejű fizetési próbája](checks/paired_checkout/README.md)
