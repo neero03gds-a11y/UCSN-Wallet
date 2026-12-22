@@ -44,6 +44,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     config = root / "network.json"
     config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=voters,
                                      payments=dict(owners=owners, ops=5, settlement="network-v2",
+                                                   **({"receiver_requests": v2.payment.RECEIVER_REQUESTS} if hasattr(v2.payment, "RECEIVER_REQUESTS") else {}),
                                                    **({"shared_levy": v2.payment.SHARED_LEVY} if shared else {}),
                                                    **({"wallet_economy": v2.payment.WALLET_ECONOMY} if discounted else {}),
                                                    **({"community": "ws06-v2", "profile_rates": [[1, 17], [5, 23]]} if community else {})))))

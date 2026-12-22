@@ -9,6 +9,7 @@ import 'account.dart';
 import 'community.dart' show communityInfo;
 
 typedef Json = Map<String, dynamic>;
+const receiverRequestPolicy = 'until-held-v2';
 const paymentDomain = 'UCSN-S05-external-payment-v1';
 const sharedLevy = 'gross-half-50bps-v1';
 const _version = 'ucsn-s05-r2_v2-1';
@@ -348,7 +349,12 @@ class S05Peer {
 class S05Order {
   S05Order(this.sender, this.recipient, Json values)
     : intent = Map.unmodifiable(values) {
-    if (intent.length != fields.length + (shared ? 1 : 0) ||
+    if (intent.length !=
+            fields.length +
+                (shared ? 1 : 0) +
+                (intent.containsKey('receiver_request') ? 1 : 0) ||
+        (intent.containsKey('receiver_request') &&
+            (shared || intent['receiver_request'] != intent['nonce'])) ||
         (shared && intent['bps'] != 50) ||
         !fields.every(intent.containsKey) ||
         intent['source_key'] != publicHex(sender) ||
@@ -396,6 +402,7 @@ class S05Order {
   ];
   final String sender, recipient;
   final Json intent;
+  Future<String> get paymentId => _digest([paymentDomain, intent]);
   int get amount => intent['amount'] as int;
   int get operations => intent['ops'] as int;
   int get basisPoints => intent['bps'] as int;
@@ -422,7 +429,12 @@ class S05Order {
       requestedBps: basisPoints,
       shared: shared,
     );
-    if (intent.keys.any((k) => k != 'nonce' && fresh.intent[k] != intent[k])) {
+    if (intent.keys.any(
+      (k) =>
+          k != 'nonce' &&
+          k != 'receiver_request' &&
+          fresh.intent[k] != intent[k],
+    )) {
       throw StateError(
         'Megváltozott az ajánlat. Új ajánlat és jóváhagyás szükséges. / The quote changed. Request a fresh quote and approval.',
       );
@@ -453,6 +465,171 @@ class S05Order {
       BigInt.from(amount) + BigInt.from(senderLevy) + BigInt.from(operations);
   int get total => _total.toInt();
   List<int> get signingBytes => canonical([paymentDomain, intent]);
+}
+
+/// Version 1 signs a single slot. Version 2 signs a request that survives new slots.
+class ReceiveRequest {
+  ReceiveRequest(
+    this.address,
+    this.network,
+    this.member,
+    this.atoms,
+    this.id,
+    this.height,
+    this.prev, {
+    this.durable = false,
+  }) {
+    publicHex(address);
+    unhex(network, 32);
+    unhex(member, 32);
+    unhex(id, 16);
+    unhex(prev, 32);
+    if (atoms <= 0 || height <= 0)
+      throw const FormatException('Invalid payment request');
+  }
+
+  final String address, network, member, id, prev;
+  final int atoms, height;
+  final bool durable;
+  factory ReceiveRequest.issue(
+    String address,
+    S05Peer peer,
+    int atoms,
+    Json balance,
+  ) {
+    if (balance['receiver_requests'] != receiverRequestPolicy) {
+      throw StateError(
+        'A hálózat nem támogat tartós fizetési kérelmet. / Network does not support durable requests.',
+      );
+    }
+    return ReceiveRequest(
+      address,
+      peer.network,
+      peer.member,
+      atoms,
+      _nonce(),
+      balance['height'] + 1,
+      balance['checkpoint'],
+      durable: true,
+    );
+  }
+  Map<String, String> get fields => {
+    'network': network,
+    'node': member,
+    'atoms': atoms.toString(),
+    'payment': id,
+    if (durable) 'v': '2',
+    'height': height.toString(),
+    'prev': prev,
+  };
+  List<int> get signingBytes => canonical([
+    durable ? 'UCSN-receiver-request-v2' : 'UCSN-receiver-request-v1',
+    address,
+    fields,
+  ]);
+  String uri(String signature) => Uri(
+    scheme: 'ucsn',
+    path: address,
+    queryParameters: {...fields, 'sig': signature},
+  ).toString();
+  Future<void> verify(String signature) async {
+    if (!await Ed25519().verify(
+      signingBytes,
+      signature: Signature(
+        unhex(signature, 64),
+        publicKey: SimplePublicKey(
+          unhex(publicHex(address), 32),
+          type: KeyPairType.ed25519,
+        ),
+      ),
+    )) {
+      throw const FormatException('Invalid receiving request signature');
+    }
+  }
+
+  S05Order bind(S05Order quote) {
+    final intent = quote.intent;
+    if (quote.shared ||
+        quote.recipient != address ||
+        quote.amount != atoms ||
+        intent['network'] != network ||
+        (durable
+            ? intent['height'] < height
+            : (intent['height'] != height || intent['prev'] != prev))) {
+      throw StateError(
+        'A fizetési kérelem lejárt. Kérj új QR-kódot. / Request expired. Ask for a new code.',
+      );
+    }
+    return S05Order(quote.sender, address, {
+      ...intent,
+      'nonce': id,
+      if (durable) 'receiver_request': id,
+    });
+  }
+
+  bool matches(Json notice) =>
+      notice['request_nonce'] == id &&
+      (durable
+          ? notice['receiver_request'] == id && notice['height'] >= height
+          : notice['height'] == height && notice['prev'] == prev) &&
+      notice['recipient'] == address &&
+      notice['network'] == network &&
+      notice['credit'] == atoms;
+}
+
+/// A reusable reference to one immutable payer-approved network intent.
+class ShopRequest {
+  ShopRequest(this.order, this.member, this.reference) {
+    unhex(member, 32);
+    if (order.shared ||
+        !RegExp(r'^[A-Za-z0-9._/-]{0,80}$').hasMatch(reference)) {
+      throw const FormatException('Invalid shop payment request');
+    }
+  }
+
+  final S05Order order;
+  final String member;
+  final String reference;
+  static const domain = 'UCSN-shop-request-v1';
+  Json get body => {
+    'type': domain,
+    'node': member,
+    'reference': reference,
+    'intent': order.intent,
+  };
+  List<int> get signingBytes => canonical([domain, body]);
+  Future<String> get paymentId => _digest([paymentDomain, order.intent]);
+
+  static Future<ShopRequest> verify(Json data) async {
+    if (data.length != 5 ||
+        data['type'] != domain ||
+        data['intent'] is! Json ||
+        data['node'] is! String ||
+        data['reference'] is! String ||
+        data['signature'] is! String) {
+      throw const FormatException('Invalid shop payment request');
+    }
+    final intent = data['intent'] as Json;
+    String address(String key) =>
+        'ws03-local-${base64Url.encode(unhex(intent[key] as String, 32))}';
+    final request = ShopRequest(
+      S05Order(address('source_key'), address('destination_key'), intent),
+      data['node'],
+      data['reference'],
+    );
+    final valid = await Ed25519().verify(
+      request.signingBytes,
+      signature: Signature(
+        unhex(data['signature'], 64),
+        publicKey: SimplePublicKey(
+          unhex(intent['destination_key'], 32),
+          type: KeyPairType.ed25519,
+        ),
+      ),
+    );
+    if (!valid) throw const FormatException('Invalid shop signature');
+    return request;
+  }
 }
 
 class SignedTransfer {
@@ -507,7 +684,7 @@ class SignedTransfer {
     final data = await endpoint.call(submit ? 'submit' : 'payment-receipt', {
       'payment': payment,
     });
-    final id = await _digest([paymentDomain, order.intent]);
+    final id = await order.paymentId;
     if (data['payment'] != id || data['height'] != order.intent['height']) {
       throw const FormatException('Másik megbízáshoz tartozó nyugta.');
     }

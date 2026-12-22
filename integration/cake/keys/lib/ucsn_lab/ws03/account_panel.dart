@@ -16,8 +16,10 @@ class AccountPanel extends StatefulWidget {
     super.key,
     this.collapsible = false,
     this.buildQr,
+    this.signRequest,
   });
   final Widget Function(String, String)? buildQr;
+  final Future<String> Function(ReceiveRequest)? signRequest;
   final bool collapsible;
   final String address;
   @override
@@ -27,6 +29,43 @@ class AccountPanel extends StatefulWidget {
 class _AccountState extends State<AccountPanel> {
   S05Peer? observedPeer;
   final profile = TextEditingController();
+  String price = '';
+  int? get priceAtoms {
+    try {
+      return TransferUnit.ucsn.parse(price);
+    } on FormatException {
+      return null;
+    }
+  }
+
+  ReceiveRequest? request;
+  String? requestCode;
+  Json? matchedNotice;
+  Future<void> issue() async {
+    final peer = observedPeer!, atoms = priceAtoms!;
+    setState(() {
+      busy = true;
+      error = '';
+      request = null;
+      requestCode = null;
+      matchedNotice = null;
+    });
+    try {
+      final current = await peer.balance(widget.address);
+      final next = ReceiveRequest.issue(widget.address, peer, atoms, current);
+      final code = await widget.signRequest!(next);
+      if (mounted)
+        setState(() {
+          request = next;
+          requestCode = code;
+        });
+    } catch (e) {
+      if (mounted) setState(() => error = 'S05: $e');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   Json? balance, page;
   final entries = <Json>[];
   bool outgoing = false, busy = false;
@@ -133,7 +172,11 @@ class _AccountState extends State<AccountPanel> {
         final changed =
             item['payment'] != notice?['payment'] ||
             status != notice?['status'];
-        if (changed) setState(() => notice = item);
+        if (changed)
+          setState(() {
+            notice = item;
+            if (request?.matches(item) == true) matchedNotice = item;
+          });
         // Use the node's ledger for all balances and history, including after
         // a repeated notice. Never increment a wallet balance in this listener.
         final h = item['height'] as int;
@@ -166,6 +209,9 @@ class _AccountState extends State<AccountPanel> {
   }
 
   void clear() {
+    request = null;
+    requestCode = null;
+    matchedNotice = null;
     balance = page = null;
     participating = null;
     economy = null;
@@ -307,6 +353,9 @@ class _AccountState extends State<AccountPanel> {
   @override
   Widget build(BuildContext context) {
     final funds = balance;
+    final receivingCode = price.isEmpty && observedPeer != null
+        ? receivingUri(widget.address, observedPeer!)
+        : requestCode;
     final held =
         notice?['status'] == 'held' &&
         funds != null &&
@@ -317,13 +366,17 @@ class _AccountState extends State<AccountPanel> {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (notice case final n?)
+              if (notice case final n?) ...[
                 Semantics(
                   liveRegion: true,
                   child: Text(
                     '${n["status"] == "held" ? tr("Bejövő utalás lefoglalva", "Incoming transfer held") : tr("Bejövő utalás jóváírva", "Incoming transfer credited")} · ${money(n["credit"])} · #${n["height"]}',
                   ),
                 ),
+                SelectableText(
+                  '${tr("Fizetési azonosító", "Payment ID")}: ${n["payment"]}',
+                ),
+              ],
               if (watchError.isNotEmpty) Text(watchError),
             ],
           );
@@ -371,18 +424,83 @@ class _AccountState extends State<AccountPanel> {
               tr('Fogadási QR a csomópontommal', 'Receive QR with my node'),
             ),
             children: [
-              widget.buildQr!(
-                receivingUri(widget.address, observedPeer!),
-                tr('Fogadási cím csomóponttal', 'Receive address with node'),
+              TextField(
+                enabled: !busy,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: tr(
+                    'Vételár UCSN-ben (opcionális)',
+                    'Price in UCSN (optional)',
+                  ),
+                  errorText: price.isNotEmpty && (priceAtoms ?? 0) <= 0
+                      ? tr(
+                          'Adj meg pozitív összeget, legfeljebb 8 tizedesjeggyel.',
+                          'Enter a positive amount with up to 8 decimal places.',
+                        )
+                      : null,
+                ),
+                onChanged: (value) => setState(() {
+                  price = value;
+                  request = null;
+                  requestCode = null;
+                  matchedNotice = null;
+                }),
               ),
-              TextButton(
-                onPressed: () => Clipboard.setData(
-                  ClipboardData(
-                    text: receivingUri(widget.address, observedPeer!),
+              if (priceAtoms != null && widget.signRequest != null)
+                TextButton(
+                  onPressed: busy ? null : issue,
+                  child: Text(tr('Új fizetési QR-kód', 'Create payment QR')),
+                ),
+              if (request case final active?) ...[
+                Text(
+                  tr(
+                    'A kód az első igazolt foglalásig fizethető.',
+                    'Pay until the first verified hold.',
                   ),
                 ),
-                child: Text(tr('Cím másolása', 'Copy address')),
-              ),
+                SelectableText(
+                  '${tr("Kérelemazonosító", "Request ID")}: ${active.id}',
+                ),
+                if (matchedNotice != null)
+                  Text(
+                    matchedNotice!['status'] == 'held'
+                        ? tr(
+                            'Ehhez a kérelemhez a foglalás igazolt',
+                            'Verified hold for this request',
+                          )
+                        : tr(
+                            'Ehhez a kérelemhez a fizetés végleges',
+                            'Payment finalized for this request',
+                          ),
+                  )
+                else if (!active.durable && funds['height'] >= active.height)
+                  Text(
+                    tr(
+                      'A kód lejárt. Új fizetéshez készíts új kódot.',
+                      'Code expired. Create a new code for a new payment.',
+                    ),
+                  ),
+              ],
+              if (receivingCode != null) ...[
+                widget.buildQr!(
+                  receivingCode,
+                  tr('Fogadási cím csomóponttal', 'Receive address with node'),
+                ),
+                TextButton(
+                  onPressed: () =>
+                      Clipboard.setData(ClipboardData(text: receivingCode)),
+                  child: Text(
+                    price.isEmpty
+                        ? tr('Cím másolása', 'Copy address')
+                        : tr(
+                            'Fizetési kérelem másolása',
+                            'Copy payment request',
+                          ),
+                  ),
+                ),
+              ],
             ],
           ),
         if (funds != null) ...[

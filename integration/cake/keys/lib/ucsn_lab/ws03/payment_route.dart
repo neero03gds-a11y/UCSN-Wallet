@@ -6,24 +6,57 @@ import 's05.dart';
 typedef RouteArea = ({double lat, double lon});
 
 // A QR may suggest a node identity. It never supplies a socket address.
-typedef ReceivingAddress = ({String address, String? network, String? member});
+typedef ReceivingAddress = ({
+  String address,
+  String? network,
+  String? member,
+  int? atoms,
+  ReceiveRequest? request,
+  String? signature,
+});
 
-String receivingUri(String address, S05Peer peer) => Uri(
-  scheme: 'ucsn',
-  path: address,
-  queryParameters: {'network': peer.network, 'node': peer.member},
-).toString();
+String receivingUri(String address, S05Peer peer, {int? atoms}) {
+  if (atoms != null && atoms <= 0) throw ArgumentError.value(atoms);
+  return Uri(
+    scheme: 'ucsn',
+    path: address,
+    queryParameters: {
+      'network': peer.network,
+      'node': peer.member,
+      if (atoms != null) 'atoms': atoms.toString(),
+    },
+  ).toString();
+}
 
 ReceivingAddress readReceivingAddress(String input) {
   if (!input.startsWith('ucsn:')) {
     publicHex(input);
-    return (address: input, network: null, member: null);
+    return (
+      address: input,
+      network: null,
+      member: null,
+      atoms: null,
+      request: null,
+      signature: null,
+    );
   }
   final uri = Uri.parse(input);
   final fields = uri.queryParametersAll;
-  if (uri.hasAuthority ||
+  final fixed = fields.containsKey('payment');
+  final durable = fields.containsKey('v');
+  final allowed = {
+    if (fixed && durable) 'v',
+    'node',
+    'network',
+    'atoms',
+    if (fixed) ...{'payment', 'height', 'prev', 'sig'},
+  };
+  if ((durable && fields['v']?.join() != '2') ||
+      uri.hasAuthority ||
       uri.hasFragment ||
-      fields.length != 2 ||
+      fields.keys.any((key) => !allowed.contains(key)) ||
+      fields.values.any((v) => v.length != 1) ||
+      (fixed && fields.length != allowed.length) ||
       fields['node']?.length != 1 ||
       fields['network']?.length != 1) {
     throw const FormatException('Invalid UCSN payment address');
@@ -32,7 +65,40 @@ ReceivingAddress readReceivingAddress(String input) {
   final network = fields['network']!.single, member = fields['node']!.single;
   unhex(network, 32);
   unhex(member, 32);
-  return (address: uri.path, network: network, member: member);
+  final price = fields['atoms']?.single;
+  final atoms = price == null ? null : int.tryParse(price, radix: 10);
+  if (price != null &&
+      (atoms == null || atoms <= 0 || atoms.toString() != price)) {
+    throw const FormatException('Invalid UCSN payment amount');
+  }
+  ReceiveRequest? request;
+  final signature = fields['sig']?.single;
+  if (fixed) {
+    final rawHeight = fields['height']!.single;
+    final height = int.tryParse(rawHeight, radix: 10);
+    if (height == null || height.toString() != rawHeight || atoms == null) {
+      throw const FormatException('Invalid payment request');
+    }
+    unhex(signature!, 64);
+    request = ReceiveRequest(
+      uri.path,
+      network,
+      member,
+      atoms,
+      fields['payment']!.single,
+      height,
+      fields['prev']!.single,
+      durable: durable,
+    );
+  }
+  return (
+    address: uri.path,
+    network: network,
+    member: member,
+    atoms: atoms,
+    request: request,
+    signature: signature,
+  );
 }
 
 RouteArea? readArea(dynamic data) {
