@@ -30,7 +30,7 @@ if not files or not __debug__:
 
 
 def read(p):
-    return json.loads(Path(p).read_text())
+    return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
 runs = [read(p) for p in files]
@@ -162,7 +162,7 @@ def aggregate(rs):
 
 
 def save(obj, p):
-    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def fmt(n):
@@ -237,7 +237,7 @@ def summarize():
                 + " | ".join(fmt(v[j]) for j in ("median", "p95", "maximum"))
                 + " |"
             )
-    Path("tables.md").write_text("\n".join(out) + "\n")
+    Path("tables.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(
         "payment median",
         stat(
