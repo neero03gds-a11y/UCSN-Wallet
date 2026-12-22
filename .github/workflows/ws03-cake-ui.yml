@@ -2,7 +2,7 @@ name: WS03 full Cake UI transfer
 on:
   workflow_dispatch:
   push:
-    branches: [ws03/cake-native-trial-packages]
+    branches: [ws03/cake-native-trial-packages, wallet/adaptive-payment-entry, wallet/merchant-price-qr]
     paths:
       - .github/workflows/ws03-cake-ui.yml
   pull_request:
