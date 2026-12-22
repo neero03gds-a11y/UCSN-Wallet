@@ -321,6 +321,7 @@ Future<Json> incomingNotice(
   int waitMs = 1500,
   String? requestId,
   int? requestAtoms,
+  String? expectedCheckpoint,
 }) async {
   final owner = publicHex(address);
   final reply = await peer.call('incoming-notice', {
@@ -359,7 +360,7 @@ Future<Json> incomingNotice(
     reply['packet'],
     voters,
     peer.network,
-    null,
+    expectedCheckpoint,
     h,
     held: status == 'held',
   );
@@ -417,6 +418,7 @@ Future<Json> incomingNotice(
   return {
     if (intent.containsKey('receiver_request'))
       'receiver_request': intent['receiver_request'],
+    'block': body['payload']['h'],
     'sender': order.sender,
     'status': status,
     'height': h,
@@ -427,4 +429,31 @@ Future<Json> incomingNotice(
     'network': peer.network,
     'credit': order.credit,
   };
+}
+
+/// A node's receipt summary alone does not certify a merchant payment.
+extension MerchantReceipt on SignedTransfer {
+  Future<Json> checkedReceipt({bool submit = false, S05Peer? via}) async {
+    final result = await receipt(submit: submit, via: via);
+    final request = order.intent['receiver_request'] as String?;
+    if (request != null && result['status'] == 'finalized') {
+      final proof = await incomingNotice(
+        via ?? peer,
+        order.recipient,
+        0,
+        waitMs: 0,
+        requestId: request,
+        requestAtoms: order.credit,
+        expectedCheckpoint: result['checkpoint'] as String,
+      );
+      _check(
+        proof['status'] == 'finalized' &&
+            proof['payment'] == result['payment'] &&
+            proof['sender'] == order.sender &&
+            proof['height'] == result['height'] &&
+            proof['block'] == result['block'],
+      );
+    }
+    return result;
+  }
 }
