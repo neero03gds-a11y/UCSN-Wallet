@@ -15,7 +15,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ws03-full-cake-ui-${{ github.ref }}
+  group: ws03-full-cake-ui-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   windows-create:
