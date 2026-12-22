@@ -27,8 +27,43 @@ jobs:
           flutter-version: 3.41.9
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze --no-pub lib test tool
-      - run: flutter test --no-pub -j 1 -r expanded
       - run: dart tool/check_restart.dart
+  s05:
+    name: Wallet and Coin S05 integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # For pull_request this is GitHub's proposed merge, including the target branch.
+      - uses: actions/checkout@v4
+        with:
+          path: wallet
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: neero03gds-a11y/UCSN-Coin
+          ref: 841bc6f863d05e21760c95f4684ae94d307d0dbb
+          path: coin
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r coin/simulations/computational/system_lab/requirements.txt
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+      - run: flutter pub get --enforce-lockfile
+        working-directory: wallet/integration/cake/keys
+      - run: python3 -B wallet/integration/cake/keys/tool/test_check_s05.py
+      - name: Run every Wallet test and require all nine S05 cases
+        run: python3 -B wallet/integration/cake/keys/tool/check_s05.py coin s05.json
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('s05.json') != ''
+        with:
+          name: s05-evidence
+          path: s05.json
+          retention-days: 14
+          if-no-files-found: error
+
   windows-export:
     runs-on: windows-2022
     timeout-minutes: 30
