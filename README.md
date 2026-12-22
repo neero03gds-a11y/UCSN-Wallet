@@ -8,6 +8,8 @@
 
 A közös fejlesztési ág a `prototype`. A fizetés, fogadás, helyreállítás és az asztali build ugyanebből a forrásból működik. The canonical development branch is `prototype`. [Wallet source](integration/cake) · [Coin 389dab91](https://github.com/neero03gds-a11y/UCSN-Coin/tree/389dab917288d2a39a0ba030c8bdf38c3a75bc33)
 
+[Az egységes verzió tesztjegyzőkönyve · Unified prototype test results](integration/cake/checks/merchant_qr/2026-12-22-unified-prototype.json)
+
 ## Magyar
 
 [A tárca funkciói és a bolti fizetési próbák](docs/hu/FUNKCIOK.md)

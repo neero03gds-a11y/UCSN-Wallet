@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-22",
+  "wallet_commit": "d204eac0a44def52ea2cc9dc89c591fde8fac91b",
+  "tested_git_tree": "3462dec19210512ebd0bca32f4da9d8a899f0b47",
+  "coin_commit": "389dab917288d2a39a0ba030c8bdf38c3a75bc33",
+  "cake_commit": "aca188cc41874c86157f5bfa88364626188861b5",
+  "flutter": "3.41.9",
+  "platform": "Linux, loopback TCP",
+  "wallet_suite": {
+    "wallet_sha": "51b3a713642d132c68c17d59480cb522d201f63f",
+    "coin_sha": "389dab917288d2a39a0ba030c8bdf38c3a75bc33",
+    "success": true,
+    "passed": 25,
+    "integrations": 13,
+    "problems": [],
+    "cases": [
+      {
+        "file": "key_page_test.dart",
+        "name": "share selected address, lock, unlock and sign from the key screen (variant: TargetPlatform.iOS)",
+        "required_s05": false
+      },
+      {
+        "file": "key_page_test.dart",
+        "name": "share selected address, lock, unlock and sign from the key screen (variant: TargetPlatform.macOS)",
+        "required_s05": false
+      },
+      {
+        "file": "key_page_test.dart",
+        "name": "share selected address, lock, unlock and sign from the key screen (variant: TargetPlatform.windows)",
+        "required_s05": false
+      },
+      {
+        "file": "merchant_outage_test.dart",
+        "name": "Recipient sees the hold through a link cut, then one credit",
+        "required_s05": true
+      },
+      {
+        "file": "paired_checkout_test.dart",
+        "name": "Local and distant payers settle at one shop through different nodes",
+        "required_s05": true
+      },
+      {
+        "file": "payment_route_test.dart",
+        "name": "QR round trip, legacy address, and rejection of arbitrary endpoint fields",
+        "required_s05": false
+      },
+      {
+        "file": "payment_route_test.dart",
+        "name": "recent signed state wins over recipient preference and conflicting tips stop selection",
+        "required_s05": false
+      },
+      {
+        "file": "payment_route_test.dart",
+        "name": "regional shortlist, optional receiver hint and fallback beyond dead local seeds",
+        "required_s05": false
+      },
+      {
+        "file": "receiver_race_test.dart",
+        "name": "Two wallets use the same receiver-issued code at different nodes",
+        "required_s05": true
+      },
+      {
+        "file": "recovery_test.dart",
+        "name": "Drop and slow response use pinned addresses, ignoring late replies",
+        "required_s05": false
+      },
+      {
+        "file": "recovery_test.dart",
+        "name": "Recover the same signed payment after restart, a lost reply and gateway failure",
+        "required_s05": true
+      },
+      {
+        "file": "recovery_test.dart",
+        "name": "Validation errors cannot be hidden by retrying another gateway",
+        "required_s05": false
+      },
+      {
+        "file": "s06_route_choice_test.dart",
+        "name": "Choose between two live producers and fall back after receiver link loss",
+        "required_s05": true
+      },
+      {
+        "file": "saved_request_retry_test.dart",
+        "name": "Retry a saved request, or accept an intervening third-party payment",
+        "required_s05": true
+      },
+      {
+        "file": "shop_code_test.dart",
+        "name": "One signed shop code pays once and reopens its receipt via another node",
+        "required_s05": true
+      },
+      {
+        "file": "tls_test.dart",
+        "name": "Reject unpinned off-device traffic before opening a socket",
+        "required_s05": false
+      },
+      {
+        "file": "tls_test.dart",
+        "name": "TLS card exchange accepts the provisioned identity and rejects another certificate",
+        "required_s05": true
+      },
+      {
+        "file": "vault_test.dart",
+        "name": "concurrent creates and stale edits preserve the winning snapshot",
+        "required_s05": false
+      },
+      {
+        "file": "vault_test.dart",
+        "name": "reject wrong passphrase, corrupt backup, unknown version and overwrite",
+        "required_s05": false
+      },
+      {
+        "file": "vault_test.dart",
+        "name": "reopen and recover both signing identities, selection and encrypted snapshot",
+        "required_s05": false
+      },
+      {
+        "file": "ws05_discount_test.dart",
+        "name": "Cake discount preview, signature, submission and final receipt",
+        "required_s05": true
+      },
+      {
+        "file": "ws05_shared_test.dart",
+        "name": "Two Cake wallets sign a shared request and read both histories",
+        "required_s05": true
+      },
+      {
+        "file": "ws07_economy_test.dart",
+        "name": "Verify both economic statements at three consecutive finalized checkpoints",
+        "required_s05": true
+      },
+      {
+        "file": "ws08_notice_test.dart",
+        "name": "Recipient sees the hold through a link cut, then one credit",
+        "required_s05": true
+      },
+      {
+        "file": "ws08_notice_test.dart",
+        "name": "Two Cake approvals for one merchant QR",
+        "required_s05": true
+      }
+    ]
+  },
+  "cake_local_tests": 20,
+  "evidence_checker_tests": 6,
+  "restart_processes": 3,
+  "dart_analysis": "Analyzing lib, test, tool...\nNo issues found!",
+  "ping01_healthy_checkout": {
+    "qr": "ucsn:ws03-local-WHkOB3U75xFbuagSSkiEY2-hzwhEJU83QnojoPhQWzw=?network=8818e5033c377224047f4feed9d49349dc76e7500fcb48c744daee105c9b57d0&node=fbf0fb1ac64c5034a6d437fe1206fd37ef266c08b76c0953e7abafdf72765a6e&atoms=1000000&payment=dcd174f7a2278b21bb9047210858ba9a&v=2&height=1&prev=a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a&sig=93469c53e47569c88d808acff70e9202148c9ddb08f301a82abd880786875a9a01bfb40316b009c552edabadd5520cfa14d037ca6fc10387ff40ec9153d84001",
+    "qr_request": "dcd174f7a2278b21bb9047210858ba9a",
+    "approved_payment": "f755e5dd23db7ed73235b1428a48274eee892ae7a8ceeabcbd692109e441d319",
+    "approved_via_payer_ui": true,
+    "outage": null,
+    "final_state": {
+      "nodes": 4,
+      "height": 1,
+      "balances": [
+        3994995,
+        1000000
+      ],
+      "receipt": {
+        "amount": 1000000,
+        "block": "cceb7949c292bce9f7e98d6ac46af9a2c73a2595b19b13f401e8f8ef57d66628",
+        "checkpoint": "1b62f27d65a7292ec1a6a1297d2b0000093ef54580901831e8cd9be9d997ca52",
+        "commission": 5000,
+        "debit": 1005005,
+        "height": 1,
+        "operations": 5,
+        "payment": "f755e5dd23db7ed73235b1428a48274eee892ae7a8ceeabcbd692109e441d319",
+        "sender": "c10f445e7923339fcaa7b707fe421e105814c6d5e0870bd67c9d5b5f14881a0c",
+        "status": "finalized"
+      },
+      "history_rows": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "observations": [
+        {
+          "member": "21f784ae7450e0a8e1cf903f79fd5623cd1876be0bbef62a511cce593253fd71",
+          "payment": "f755e5dd23db7ed73235b1428a48274eee892ae7a8ceeabcbd692109e441d319",
+          "credits": 1,
+          "confirmed": 1000000,
+          "pending": 0
+        },
+        {
+          "member": "fbf0fb1ac64c5034a6d437fe1206fd37ef266c08b76c0953e7abafdf72765a6e",
+          "payment": "f755e5dd23db7ed73235b1428a48274eee892ae7a8ceeabcbd692109e441d319",
+          "credits": 1,
+          "confirmed": 1000000,
+          "pending": 0
+        },
+        {
+          "member": "766aae7cea3ab7ff2c782d65aafcd23af048ea59906616351847b742edd5f790",
+          "payment": "f755e5dd23db7ed73235b1428a48274eee892ae7a8ceeabcbd692109e441d319",
+          "credits": 1,
+          "confirmed": 1000000,
+          "pending": 0
+        },
+        {
+          "member": "e886c3ea4f3c9f17e4fd3ac3020db5ed7560b4160021f8876107865ed5ed2bd9",
+          "payment": "f755e5dd23db7ed73235b1428a48274eee892ae7a8ceeabcbd692109e441d319",
+          "credits": 1,
+          "confirmed": 1000000,
+          "pending": 0
+        }
+      ]
+    },
+    "replayed_receipt": {
+      "amount": 1000000,
+      "block": "cceb7949c292bce9f7e98d6ac46af9a2c73a2595b19b13f401e8f8ef57d66628",
+      "checkpoint": "1b62f27d65a7292ec1a6a1297d2b0000093ef54580901831e8cd9be9d997ca52",
+      "commission": 5000,
+      "debit": 1005005,
+      "height": 1,
+      "operations": 5,
+      "payment": "f755e5dd23db7ed73235b1428a48274eee892ae7a8ceeabcbd692109e441d319",
+      "status": "finalized"
+    },
+    "trace": "healthy",
+    "probe_enabled": true,
+    "scan_to_approval_ready_us": 2473854,
+    "approval_to_held_ui_us": 3972734,
+    "approval_to_credited_ui_us": 10543114,
+    "producer": "21f784ae7450e0a8e1cf903f79fd5623cd1876be0bbef62a511cce593253fd71",
+    "metrics": {
+      "node_cpu_s": 6.720000000000001,
+      "wallet": {
+        "refused": 0,
+        "forwarded": 18,
+        "app_bytes": 50707,
+        "peak_connections": 2,
+        "probes": [
+          {
+            "request_bytes": 141,
+            "reply_bytes": 614,
+            "relay_us": 597,
+            "reply": {
+              "data": {
+                "active_other": 1,
+                "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+                "height": 0,
+                "member": "fbf0fb1ac64c5034a6d437fe1206fd37ef266c08b76c0953e7abafdf72765a6e",
+                "neighbours": [
+                  {
+                    "age_ms": 715,
+                    "member": "21f784ae7450e0a8e1cf903f79fd5623cd1876be0bbef62a511cce593253fd71",
+                    "rtt_us": 1210840
+                  }
+                ],
+                "network": "8818e5033c377224047f4feed9d49349dc76e7500fcb48c744daee105c9b57d0"
+              },
+              "member": "fbf0fb1ac64c5034a6d437fe1206fd37ef266c08b76c0953e7abafdf72765a6e",
+              "signature": "0e3002564efcec6657f29d2281093f82835f019822e79485b5227ce3b5da3b2d3e49b068b2cac6d71ec89d115b3059df3095824752a41876a89c44d88b597206"
+            }
+          }
+        ]
+      },
+      "backbone": {
+        "refused": 0,
+        "forwarded": 17,
+        "app_bytes": 56689,
+        "peak_connections": 1,
+        "probes": []
+      }
+    },
+    "held_visible_before_cut": false,
+    "held_visible_offline": false,
+    "final_recipient_atoms": 1000000
+  }
+}
