@@ -1,0 +1,54 @@
+{
+  "network": "da251da18937d57e8db353710d65587f70cae824365ebe92281317df66ab352c",
+  "coin_sha": "841bc6f863d05e21760c95f4684ae94d307d0dbb",
+  "wallet_sha": "61d72c78b531cf9403beba63f1f02aa647309ffd",
+  "scope": "Disposable loopback star. Four independent Coin processes. Simulated link loss, no desktop shutdown.",
+  "one_voter_cut": {
+    "final_ms": 663.897,
+    "lagging_height": 0,
+    "others_height": 1,
+    "catchup_ms": 74.314,
+    "payment": "3696a700c2dde24198528880f050391a307dadc01ccada690d11e1be7533286a"
+  },
+  "both_remote_voters_cut": {
+    "observed_ms": 3036.367,
+    "status": "pending",
+    "height": 1,
+    "balances": [
+      4899495,
+      100000
+    ],
+    "reserved": [
+      0,
+      0
+    ],
+    "after_one_returns_ms": 597.344,
+    "payment": "271935b63c38346f1b86d40f778ab2b4cefbdc79391371aa90c2e966775b68e0",
+    "replay_equal": true
+  },
+  "gateway_cut": {
+    "observed_ms": 1025.561,
+    "failed_wallet_queries": 2,
+    "healthy_local_journals": 4,
+    "after_restore_height": 2
+  },
+  "producer_restart": {
+    "reopen_ms": 291.209,
+    "same_identity": true,
+    "same_checkpoint": true,
+    "replay_equal": true,
+    "credits_per_node": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "height": 2,
+  "checkpoint": "34fb2ff15167a098cb5c27710756c0e54d1383f29131596eb818166000a70d99",
+  "balances": [
+    4698490,
+    300000
+  ],
+  "utc": "2026-12-22T11:34:26+00:00"
+}

@@ -1,0 +1,100 @@
+{
+  "wallet_sha": "1a54ec182361f9151fb25078201571c686c33c6c",
+  "coin_sha": "841bc6f863d05e21760c95f4684ae94d307d0dbb",
+  "success": true,
+  "passed": 18,
+  "integrations": 9,
+  "problems": [],
+  "cases": [
+    {
+      "file": "key_page_test.dart",
+      "name": "share selected address, lock, unlock and sign from the key screen (variant: TargetPlatform.iOS)",
+      "required_s05": false
+    },
+    {
+      "file": "key_page_test.dart",
+      "name": "share selected address, lock, unlock and sign from the key screen (variant: TargetPlatform.macOS)",
+      "required_s05": false
+    },
+    {
+      "file": "key_page_test.dart",
+      "name": "share selected address, lock, unlock and sign from the key screen (variant: TargetPlatform.windows)",
+      "required_s05": false
+    },
+    {
+      "file": "paired_checkout_test.dart",
+      "name": "Local and distant payers settle at one shop through different nodes",
+      "required_s05": true
+    },
+    {
+      "file": "payment_route_test.dart",
+      "name": "QR round trip, legacy address, and rejection of arbitrary endpoint fields",
+      "required_s05": false
+    },
+    {
+      "file": "payment_route_test.dart",
+      "name": "recent signed state wins over recipient preference and conflicting tips stop selection",
+      "required_s05": false
+    },
+    {
+      "file": "payment_route_test.dart",
+      "name": "regional shortlist, optional receiver hint and fallback beyond dead local seeds",
+      "required_s05": false
+    },
+    {
+      "file": "receiver_race_test.dart",
+      "name": "Two wallets use the same receiver-issued code at different nodes",
+      "required_s05": true
+    },
+    {
+      "file": "saved_request_retry_test.dart",
+      "name": "Retry a saved request, or accept an intervening third-party payment",
+      "required_s05": true
+    },
+    {
+      "file": "shop_code_test.dart",
+      "name": "One signed shop code pays once and reopens its receipt via another node",
+      "required_s05": true
+    },
+    {
+      "file": "vault_test.dart",
+      "name": "concurrent creates and stale edits preserve the winning snapshot",
+      "required_s05": false
+    },
+    {
+      "file": "vault_test.dart",
+      "name": "reject wrong passphrase, corrupt backup, unknown version and overwrite",
+      "required_s05": false
+    },
+    {
+      "file": "vault_test.dart",
+      "name": "reopen and recover both signing identities, selection and encrypted snapshot",
+      "required_s05": false
+    },
+    {
+      "file": "ws05_discount_test.dart",
+      "name": "Cake discount preview, signature, submission and final receipt",
+      "required_s05": true
+    },
+    {
+      "file": "ws05_shared_test.dart",
+      "name": "Two Cake wallets sign a shared request and read both histories",
+      "required_s05": true
+    },
+    {
+      "file": "ws07_economy_test.dart",
+      "name": "Verify both economic statements at three consecutive finalized checkpoints",
+      "required_s05": true
+    },
+    {
+      "file": "ws08_notice_test.dart",
+      "name": "Recipient sees the hold through a link cut, then one credit",
+      "required_s05": true
+    },
+    {
+      "file": "ws08_notice_test.dart",
+      "name": "Two Cake approvals for one merchant QR",
+      "required_s05": true
+    }
+  ]
+}

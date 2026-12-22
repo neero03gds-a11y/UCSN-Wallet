@@ -1,0 +1,58 @@
+{
+  "loopback": true,
+  "verified": true,
+  "observations": [
+    {
+      "kind": "publish",
+      "message": "b87a66acd3b1462af48b395599964ba77fcab2e89c6c5f59de2294f223d212af",
+      "height": 1,
+      "sign_final_us": 435411
+    },
+    {
+      "kind": "direct_owner_match",
+      "roundtrip_us": 24657
+    },
+    {
+      "kind": "data_vote",
+      "value": true,
+      "message": "9f002183fa7dd2c70528e6db459320dee97a2e84421dc74c2f8aef9cf5e59e2f",
+      "height": 3,
+      "sign_final_us": 395210
+    },
+    {
+      "kind": "trust_vote",
+      "value": false,
+      "message": "34347e3a39ebaca375dd479d4ec25f2000d6ca30c8733715876203cbb8a34946",
+      "height": 4,
+      "sign_final_us": 391109
+    },
+    {
+      "kind": "data_vote",
+      "value": null,
+      "message": "0e317e3e1bc425f8c12595d2d7b3f6d1d9d6eac4e8a1f319c58464d004a00357",
+      "height": 5,
+      "sign_final_us": 394640
+    },
+    {
+      "kind": "withdraw",
+      "value": null,
+      "message": "2e8a6de05d21b64c52d2aca67908b09d820b6ea53eead036203dffc36e77dc35",
+      "height": 6,
+      "sign_final_us": 396042
+    },
+    {
+      "kind": "participation",
+      "value": false,
+      "message": "20bb28012ff16bb7b4f0c3b3c2f26bfb878a5f6d394ef8e3d00d308516be0764",
+      "height": 7,
+      "sign_final_us": 405426
+    },
+    {
+      "kind": "participation",
+      "value": true,
+      "message": "45bd2cf1c977ed98f8ce2f0d37010a4265027ce627c4275f17ddafcb2570f354",
+      "height": 9,
+      "sign_final_us": 412953
+    }
+  ]
+}

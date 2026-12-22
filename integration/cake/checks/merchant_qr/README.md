@@ -70,3 +70,7 @@ python3 -B "$DRIVER/native.py" --wallet "$WALLET" --coin "$COIN" \
 ```
 
 A képernyőképek, a feloldási adatok, a kulcsok és az eszközök helyi azonosítói nem részei a jegyzőkönyvnek. Az ismétlések hálózat- és fizetésazonosítói változnak.
+
+## Helyi teszthálózat, időmérés és helyreállás
+
+A [2026. december 22-i hálózati értékelés](2026-12-22-halozat.md) tartalmazza a Mac és Windows kétirányú fizetését, a négy csomópont ellenőrzését, az üzenet- és tranzakcióidőket, az időtúllépéseket és a mért gyenge pontokat. A [működtetési leírás](network/README.md) és az [eredményeket összevető program](check_evidence.py) ugyanitt található.
