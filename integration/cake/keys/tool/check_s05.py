@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 import subprocess
-import sys
+import tempfile
 from pathlib import Path
 
 KEYS = Path(__file__).resolve().parents[1]
@@ -115,31 +115,28 @@ def main():
     if os.getenv("PYTHONOPTIMIZE"):
         raise ValueError("S05 fixtures require Python assertions")
     subprocess.run(["python3", "-B", "-c", "import cryptography, networkx"], check=True)
-    run = subprocess.run(
-        [
-            "flutter",
-            "test",
-            "--no-pub",
-            "-j",
-            "1",
-            "--machine",
-            f"--dart-define=UCSN_COIN_ROOT={coin}",
-        ],
-        cwd=KEYS,
-        stdout=subprocess.PIPE,
-        text=True,
-    )
-
-    def events():
-        for line in run.stdout.splitlines():
-            if not line.strip():
-                continue
-            event = json.loads(line)
-            if isinstance(event, dict) and event.get("type") == "error":
-                print(event.get("error", "Flutter error"), file=sys.stderr)
-            yield event
-
-    passed, problems = evaluate(events())
+    # The Flutter console can mix "Shell:" log lines into --machine output.
+    # Only the dedicated JSON reporter provides an isolated event stream.
+    with tempfile.TemporaryDirectory() as work:
+        events = Path(work) / "events.jsonl"
+        run = subprocess.run(
+            [
+                "flutter",
+                "test",
+                "--no-pub",
+                "-j",
+                "1",
+                "-r",
+                "expanded",
+                f"--file-reporter=json:{events}",
+                f"--dart-define=UCSN_COIN_ROOT={coin}",
+            ],
+            cwd=KEYS,
+        )
+        with events.open(encoding="utf-8") as lines:
+            passed, problems = evaluate(
+                json.loads(line) for line in lines if line.strip()
+            )
     if run.returncode:
         problems.append(f"flutter test exited with {run.returncode}")
     if (revision(WALLET), revision(coin)) != (wallet_sha, coin_sha):
