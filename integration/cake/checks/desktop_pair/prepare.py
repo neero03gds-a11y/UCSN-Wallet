@@ -22,3 +22,12 @@ for name in ['DebugProfile','Release']:
     data = ent.read_text()
     if 'com.apple.security.network.client' not in data:
         ent.write_text(data.replace('</dict>', '<key>com.apple.security.network.client</key><true/>\n</dict>'))
+
+# Use a deployment target supported by newer Xcode installations too.
+project = target / 'macos/Runner.xcodeproj/project.pbxproj'
+project.write_text(project.read_text().replace('MACOSX_DEPLOYMENT_TARGET = 10.15;', 'MACOSX_DEPLOYMENT_TARGET = 12.0;'))
+podfile = target / 'macos/Podfile'
+if podfile.exists():
+    podfile.write_text(podfile.read_text().replace("platform :osx, '10.15'", "platform :osx, '12.0'").replace(
+        "flutter_additional_macos_build_settings(target)",
+        "flutter_additional_macos_build_settings(target)\n    target.build_configurations.each { |cfg| cfg.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '12.0' }"))

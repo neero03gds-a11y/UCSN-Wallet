@@ -7,6 +7,7 @@ import os
 import shlex
 import secrets
 import sys
+import subprocess
 import tempfile
 import time
 import traceback
@@ -148,18 +149,33 @@ async def main():
     ]
     # Generate a random per-run wrapping password locally on each host.
     # No secret goes through SSH, command arguments, configuration or reports.
+    password = secrets.token_urlsafe(32)
     if sys.platform == "win32":
-        from keyring.backends.Windows import WinVaultKeyring as LocalKeyring
+        # SSH sessions may have no Credential Manager logon session. Use
+        # CurrentUser DPAPI locally. Only the protected blob goes to disk.
+        protect = """
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Security
+$scope = [Security.Cryptography.DataProtectionScope]::CurrentUser
+$value = [Text.Encoding]::UTF8.GetBytes([Console]::ReadLine())
+$sealed = [Security.Cryptography.ProtectedData]::Protect($value, $null, $scope)
+[IO.File]::WriteAllBytes('trial.dpapi', $sealed)
+$stored = [IO.File]::ReadAllBytes('trial.dpapi')
+$clear = [Security.Cryptography.ProtectedData]::Unprotect($stored, $null, $scope)
+if (-not [Linq.Enumerable]::SequenceEqual($value, $clear)) { exit 1 }
+"""
+        subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", protect],
+                       input=password + "\n", text=True, cwd=tmp, check=True,
+                       stdout=subprocess.DEVNULL)
     elif sys.platform == "darwin":
-        from keyring.backends.macOS import Keyring as LocalKeyring
+        from keyring.backends.macOS import Keyring
+        keyring = Keyring()
+        service = "org.ucsn.s05.measure"
+        keyring.set_password(service, tmp.name, password)
+        if keyring.get_password(service, tmp.name) != password:
+            raise RuntimeError("Cannot recover the trial key")
     else:
         raise RuntimeError("The paired benchmark requires a supported local key store")
-    keyring = LocalKeyring()
-    service = "org.ucsn.s05.measure"
-    password = secrets.token_urlsafe(32)
-    keyring.set_password(service, tmp.name, password)
-    if keyring.get_password(service, tmp.name) != password:
-        raise RuntimeError("Cannot recover the trial key")
     wallet = await spawn(
         os.environ.get("DARTVM", "./dartvm.exe"),
         "money.dill",
