@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
+import 'package:ucsn_ws03_lab/ucsn_lab/ws03/recovery.dart';
 import 'package:ucsn_ws03_lab/ucsn_lab/ws03/account.dart';
 import 'package:ucsn_ws03_lab/ucsn_lab/ws03/community.dart';
 import 'package:ucsn_ws03_lab/ucsn_lab/ws03/economy.dart';
@@ -84,13 +84,6 @@ Future<Json> message(Peer p, String op) async {
 
 Future<void> main(List<String> args) async {
   final receiver = args.single == 'receiver';
-  final tmp = await Directory.systemTemp.createTemp('s05bench-');
-  final random = Random.secure();
-  final vault = await VaultSession.create(
-    VaultFile(File('${tmp.path}/session')),
-    base64Url.encode(List.generate(32, (_) => random.nextInt(256))),
-  );
-  final address = vault.address;
   final input = StreamIterator(
     stdin.transform(utf8.decoder).transform(const LineSplitter()),
   );
@@ -99,6 +92,12 @@ Future<void> main(List<String> args) async {
     return jsonDecode(input.current) as Json;
   }
 
+  final local = await read();
+  final vault = await VaultSession.create(
+    VaultFile(File(local['vault'] as String)),
+    local.remove('password') as String,
+  );
+  final address = vault.address;
   try {
     tell({'owner': publicHex(address)});
     final config = await read();
@@ -112,7 +111,10 @@ Future<void> main(List<String> args) async {
       'roster',
     );
     final other = label(owners[receiver ? 3 : 4]);
-    final opening = await peer.balance(address);
+    final opening = await ReadRoutes(
+      peer,
+      config,
+    ).read((p) => p.balance(address));
     check(
       opening['height'] == 0 &&
           opening['confirmed'] == (receiver ? 100000 : 5000000),
@@ -311,15 +313,22 @@ Future<void> main(List<String> args) async {
         recipientSignature: approval,
       );
       final previous = await vault.readTransfer();
+      await vault.saveRoutes((await vault.readRoutes()).$1, config);
       await vault.saveTransfer(previous.$1, tx);
       final start = now();
-      var receipt = await tx.checkedReceipt(submit: true);
-      final first = now();
-      final initial = receipt['status'];
-      while (receipt['status'] == 'pending' && now() - start < 60000000) {
-        await Future<void>.delayed(const Duration(milliseconds: 60));
-        receipt = await tx.checkedReceipt();
+      Json? firstReply;
+      try {
+        firstReply = await tx.checkedReceipt(submit: true);
+      } catch (e) {
+        if (!interrupted(e)) rethrow;
       }
+      final first = now();
+      final initial = firstReply?['status'] ?? 'unconfirmed';
+      final receipt = await waitForReceipt(
+        tx,
+        ReadRoutes(p, {...config, 'port': p.port}),
+        initial: firstReply,
+      );
       final end = now();
       check(receipt['status'] == 'finalized', 'terminal status');
       final proof = await message(p, 'trial-proof');
@@ -365,6 +374,5 @@ Future<void> main(List<String> args) async {
   } finally {
     vault.close();
     await input.cancel();
-    await tmp.delete(recursive: true);
   }
 }

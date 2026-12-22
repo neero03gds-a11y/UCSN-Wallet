@@ -1,0 +1,53 @@
+name: Isolated S05 desktop pair
+on:
+  push:
+    branches: [codex/s05-desktop-pair, codex/merchant-qr-finality]
+    paths: ['integration/cake/keys/lib/**', 'integration/cake/checks/desktop_pair/**', '.github/workflows/s05-desktop-pair.yml']
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            target: windows
+          - os: macos-15
+            target: macos
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+      - name: Stage the unmodified Cake S05 wallet modules
+        run: python integration/cake/checks/desktop_pair/prepare.py trial
+      - run: flutter pub get --enforce-lockfile
+        working-directory: trial
+      - run: flutter analyze --no-pub lib
+        working-directory: trial
+      - run: flutter build ${{ matrix.target }} --release --no-pub
+        working-directory: trial
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path 'trial/build/windows/x64/runner/Release/*' -DestinationPath s05-windows.zip
+          (Get-FileHash s05-windows.zip -Algorithm SHA256).Hash | Set-Content -Encoding ascii sha256.txt
+      - if: runner.os == 'macOS'
+        run: |
+          app=trial/build/macos/Build/Products/Release/ucsn_s05_trial.app
+          codesign --verify --deep --strict "$app"
+          ditto -c -k --keepParent "$app" s05-macos.zip
+          shasum -a 256 s05-macos.zip | cut -d ' ' -f1 >sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s05-${{ matrix.target }}
+          path: |
+            s05-*.zip
+            sha256.txt
+          if-no-files-found: error
+          retention-days: 7

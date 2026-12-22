@@ -7,6 +7,7 @@ import 'account.dart';
 import 'community.dart';
 import 'economy.dart';
 import 's05.dart';
+import 'recovery.dart';
 import 'payment_route.dart';
 import 'send_panel.dart' show TransferUnit;
 
@@ -74,6 +75,7 @@ class _AccountState extends State<AccountPanel> {
   Json? economy;
   bool genesis = false;
 
+  ReadRoutes? routes;
   Timer? retry;
   int generation = 0;
   int? cursor;
@@ -157,7 +159,11 @@ class _AccountState extends State<AccountPanel> {
     bool active() => mounted && token == generation;
     var delay = const Duration(milliseconds: 450);
     try {
-      final item = await incomingNotice(peer, widget.address, cursor!);
+      final after = cursor!;
+      final item = await routes!.read(
+        (p) => incomingNotice(p, widget.address, after),
+        grace: const Duration(milliseconds: 2200),
+      );
       if (!active()) return;
       final status = item['status'];
       if (status == 'idle') {
@@ -209,6 +215,8 @@ class _AccountState extends State<AccountPanel> {
   }
 
   void clear() {
+    routes = null;
+    observedPeer = null;
     request = null;
     requestCode = null;
     matchedNotice = null;
@@ -227,15 +235,27 @@ class _AccountState extends State<AccountPanel> {
       error = '';
     });
     try {
-      final peer = S05Peer.fromJson(jsonDecode(profile.text) as Json);
-      final address = widget.address;
-      final next = await peer.history(
-        address,
-        outgoing: outgoing,
-        cursor: more ? page!['cursor'] as Json : null,
+      final directory = jsonDecode(profile.text) as Json;
+      final reader = routes ??= ReadRoutes(
+        S05Peer.fromJson(directory),
+        directory,
       );
-      final funds = await peer.balance(address);
-      if (!mounted) return;
+      final address = widget.address;
+      final from = more ? page!['cursor'] as Json : null;
+      final (peer, next, funds) = await reader.read((p) async {
+        final history = await p.history(
+          address,
+          outgoing: outgoing,
+          cursor: from,
+        );
+        final balance = await p.balance(address);
+        return (p, history, balance);
+      });
+      if (!mounted || reader != routes) return;
+      if (balance?['height'] == funds['height'] &&
+          balance?['checkpoint'] != funds['checkpoint']) {
+        throw const FormatException('Conflicting checkpoint');
+      }
       if (funds['height'] < (balance?['height'] ?? 0) ||
           funds['checkpoint'] != next['checkpoint'] ||
           (more && balance!['checkpoint'] != next['checkpoint'])) {

@@ -182,6 +182,15 @@ class S05Peer {
     }
   }
 
+  Future<Set<String>> trustedVoters() async {
+    final rules = binding;
+    if (rules == null) return {};
+    if (rules.length != 5 || await _digest(rules) != network) {
+      throw const FormatException('Invalid payment network binding');
+    }
+    return (rules[2] as List).cast<String>().toSet();
+  }
+
   Future<List<S05Peer>> discoverPaymentPeers() async {
     final rules = binding;
     if (rules == null) return [];

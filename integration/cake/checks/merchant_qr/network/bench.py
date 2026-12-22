@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import shlex
+import secrets
 import sys
 import tempfile
 import time
@@ -145,11 +146,27 @@ async def main():
         v.public(v.local_key(tmp / name))
         for name in (["V1", "V2"] if win else ["V0", "R"])
     ]
+    # Generate a random per-run wrapping password locally on each host.
+    # No secret goes through SSH, command arguments, configuration or reports.
+    if sys.platform == "win32":
+        from keyring.backends.Windows import WinVaultKeyring as LocalKeyring
+    elif sys.platform == "darwin":
+        from keyring.backends.macOS import Keyring as LocalKeyring
+    else:
+        raise RuntimeError("The paired benchmark requires a supported local key store")
+    keyring = LocalKeyring()
+    service = "org.ucsn.s05.measure"
+    password = secrets.token_urlsafe(32)
+    keyring.set_password(service, tmp.name, password)
+    if keyring.get_password(service, tmp.name) != password:
+        raise RuntimeError("Cannot recover the trial key")
     wallet = await spawn(
         os.environ.get("DARTVM", "./dartvm.exe"),
         "money.dill",
         "sender" if win else "receiver",
     )
+    send(wallet, dict(vault=str(tmp / "trial.vault"), password=password))
+    del password
     if not win:
         remote = await spawn(*shlex.split(os.environ["SSH"]), os.environ["TARGET"])
     owner = (await read(wallet))["owner"]
@@ -192,6 +209,10 @@ async def main():
         await node("V2", addr)
         tell({"joined": True})
         assert input().strip() == "true"
+        profile["payment_peers"] = [
+            dict(host="127.0.0.1", port=row["port"], member=row["node"], network=net)
+            for row in nodes.values()
+        ]
         send(wallet, profile)
         while True:
             data = await read(wallet)
@@ -346,7 +367,7 @@ async def main():
             state=state,
             system_blocks=[r for r in reports["V0"]["entries"] if "message" in r],
             coin_sha="841bc6f863d05e21760c95f4684ae94d307d0dbb",
-            wallet_sha="61d72c78b531cf9403beba63f1f02aa647309ffd",
+            wallet_sha=os.environ["UCSN_WALLET_SHA"],
             kernel_sha256=hashlib.sha256(Path("money.dill").read_bytes()).hexdigest(),
         )
         Path("timing-" + net[:10] + ".json").write_text(
@@ -373,8 +394,13 @@ async def run():
                     await p.wait()
 
 
-with tempfile.TemporaryDirectory(prefix="s05-measure-") as name:
-    tmp = Path(name)
-    cfg = tmp / "network.json"
-    nodes = {}
-    a.run(run())
+if not win and (len(os.environ.get("UCSN_WALLET_SHA","")) != 40 or
+                set(os.environ["UCSN_WALLET_SHA"]) - set("0123456789abcdef")):
+    raise SystemExit("Supply the exact UCSN_WALLET_SHA used for this benchmark")
+# No automatic cleanup. A timed-out process may still have a payment in flight.
+private = Path.home() / ".ucsn-s05-measure"
+private.mkdir(mode=0o700, exist_ok=True)
+tmp = Path(tempfile.mkdtemp(prefix="s05-measure-", dir=private))
+cfg = tmp / "network.json"
+nodes = {}
+a.run(run())

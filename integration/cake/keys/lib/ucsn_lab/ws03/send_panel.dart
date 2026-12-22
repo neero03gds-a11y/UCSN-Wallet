@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 's05.dart';
+import 'recovery.dart';
 import 'payment_route.dart';
 import 'vault.dart';
 import 'economy.dart' show MerchantReceipt, incomingNotice;
@@ -392,20 +393,40 @@ class _S05SendState extends State<S05SendPanel> {
     await deliver();
   }
 
+  ReadRoutes recovery(SignedTransfer transfer) {
+    final directory = rememberedRoutes == null
+        ? null
+        : jsonDecode(rememberedRoutes!) as Json;
+    return ReadRoutes(
+      transfer.peer,
+      directory?['network'] == transfer.peer.network
+          ? directory!
+          : transfer.peer.profile,
+    );
+  }
+
   Future<bool> requestAlreadyHeld(
     SignedTransfer transfer,
-    S05Peer entry,
-  ) async {
+    S05Peer entry, {
+    ReadRoutes? readRoutes,
+  }) async {
     final id = transfer.order.intent['receiver_request'] as String?;
     if (id == null) return false;
-    final notice = await incomingNotice(
-      entry,
-      transfer.order.recipient,
-      0,
-      waitMs: 0,
-      requestId: id,
-      requestAtoms: transfer.order.amount,
-    );
+    final notice =
+        await (readRoutes ??
+                (entry == transfer.peer
+                    ? recovery(transfer)
+                    : ReadRoutes(entry, entry.profile)))
+            .read(
+              (p) => incomingNotice(
+                p,
+                transfer.order.recipient,
+                0,
+                waitMs: 0,
+                requestId: id,
+                requestAtoms: transfer.order.amount,
+              ),
+            );
     if (!mounted || notice['status'] == 'idle') return false;
     final other = notice['payment'] != await transfer.order.paymentId;
     if (mounted)
@@ -421,7 +442,11 @@ class _S05SendState extends State<S05SendPanel> {
     final id = original.order.intent['receiver_request'] as String;
     final via = receiptPeer ?? original.peer;
     if (await requestAlreadyHeld(original, via)) return;
-    if ((await original.checkedReceipt(via: via))['status'] != 'not-included') {
+    if ((await (receiptPeer == null
+                ? recovery(original)
+                : ReadRoutes(via, via.profile))
+            .receipt(original))['status'] !=
+        'not-included') {
       throw StateError(
         'A korábbi megbízás még nincs lezárva. / Prior attempt unresolved.',
       );
@@ -480,7 +505,12 @@ class _S05SendState extends State<S05SendPanel> {
     try {
       receipt = await transfer.checkedReceipt(submit: true);
       if (receipt?['status'] == 'finalized') return;
-    } on StateError {
+    } catch (e) {
+      if (interrupted(e)) {
+        if (mounted) await checkReceipt();
+        return;
+      }
+      if (e is! StateError) rethrow;
       if (transfer.order.intent['receiver_request'] == null) rethrow;
       await checkReceipt();
       if (covered ||
@@ -533,36 +563,42 @@ class _S05SendState extends State<S05SendPanel> {
 
   Future<void> checkReceipt() async {
     final transfer = signed!;
-    if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer) &&
-        covered)
-      return;
+    if (receipt?['status'] == 'finalized' || covered) return;
     final via = receiptPeer ?? transfer.peer;
+    final routes = receiptPeer == null
+        ? recovery(transfer)
+        : ReadRoutes(via, via.profile);
     final merchant = transfer.order.intent['receiver_request'] != null;
-    for (var i = 0; i < 12 && mounted; i++) {
-      if (i > 0) {
-        await Future<void>.delayed(const Duration(milliseconds: 350));
-        if (!mounted) return;
-      }
-      final Json reply;
-      try {
-        reply = await transfer.checkedReceipt(via: via);
-      } on StateError {
-        // A competing order can occupy this height before a hold is visible.
-        if (!merchant) rethrow;
-        if (await requestAlreadyHeld(transfer, via) && covered) return;
-        if (i == 11) rethrow;
-        continue;
-      }
-      if (!mounted) return;
-      final status = reply['status'];
-      if (merchant &&
-          (status == 'not-included' || status == 'unknown') &&
-          await requestAlreadyHeld(transfer, via) &&
-          covered)
-        return;
-      if (!mounted) return;
-      setState(() => receipt = reply);
-      if (status != 'pending' && !(merchant && status == 'unknown')) return;
+    bool active() => mounted && !covered && identical(signed, transfer);
+    Future<bool> taken() async =>
+        await requestAlreadyHeld(transfer, via, readRoutes: routes) && covered;
+    try {
+      if (merchant && await taken()) return;
+    } catch (e) {
+      if (!interrupted(e)) rethrow;
+    }
+    if (!active()) return;
+    try {
+      await waitForReceipt(
+        transfer,
+        routes,
+        initial: receipt,
+        active: active,
+        covered: merchant ? taken : null,
+        progress: (reply) {
+          if (active()) setState(() => receipt = reply);
+        },
+      );
+    } catch (e) {
+      if (!interrupted(e)) rethrow;
+    }
+    if (active() &&
+        !{'finalized', 'not-included'}.contains(receipt?['status'])) {
+      setState(
+        () => error = hu
+            ? 'A végleges nyugta még nem érkezett meg. A mentett megbízás újra ellenőrizhető.'
+            : 'Awaiting final receipt. You can check the saved payment again.',
+      );
     }
   }
 

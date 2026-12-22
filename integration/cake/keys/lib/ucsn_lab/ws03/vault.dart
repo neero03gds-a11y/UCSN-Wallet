@@ -373,6 +373,17 @@ class VaultSession {
   Future<String> saveProfileDraft(String? previous, Json draft) =>
       _saveLocalJson(_profileDraft, _draftDomain, previous, draft);
 
+  // Journal the paired trial separately from the editable routing profile.
+  VaultFile get _pairFile => VaultFile(
+    File('${store.file.path}.${publicHex(address)}.pair'),
+    maxBytes: 65536,
+  );
+  List<int> get _pairDomain => utf8.encode('UCSN-S05-pair-v1/$address');
+  Future<(String?, Json?)> readPairState() =>
+      _readLocalJson(_pairFile, _pairDomain);
+  Future<String> savePairState(String? previous, Json state) =>
+      _saveLocalJson(_pairFile, _pairDomain, previous, state);
+
   VaultFile get _routeFile => VaultFile(
     File('${store.file.path}.${publicHex(address)}.routes'),
     maxBytes: 262144,

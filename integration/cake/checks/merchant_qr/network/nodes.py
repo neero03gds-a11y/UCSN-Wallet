@@ -121,9 +121,10 @@ async def gateway(port):
                 op = msg.get("op")
                 if op == "trial-qr":
                     if (
-                        role in codes
-                        or len(raw) > 16384
+                        len(raw) > 16384
+                        or not isinstance(msg.get("code"), str)
                         or not msg["code"].startswith("ucsn:")
+                        or (role in codes and codes[role] != msg["code"])
                     ):
                         return
                     codes[role] = msg["code"]
@@ -198,6 +199,13 @@ async def serve(role):
     else:
         raise ValueError(role)
     write("nodes", nodes)
+    # This profile stays on the client host. Its loopback addresses are local.
+    wallet_profile = read("profile")
+    wallet_profile["payment_peers"] = [
+        dict(host="127.0.0.1", port=row["port"], network=network, member=row["node"])
+        for row in nodes.values() if row["node"] in roster
+    ]
+    write("wallet-profile", wallet_profile)
     while not Path("STOP").exists() and all(p.poll() is None for p in children):
         await asyncio.sleep(2)
 
