@@ -97,7 +97,17 @@ def run_ui(source, phase, incoming, output):
         defines = f"--dart-define-from-file={flags}"
         command = [shutil.which("flutter"), "drive", "-d", device, "--debug", "--no-pub", target,
                    "--driver=test_driver/ws03.dart", defines]
-        if phase != "ios":
+        if phase == "ios":
+            # Build the exact flagged app first, then let drive only install and attach.
+            # A combined build-and-drive occasionally finishes Xcode but never exposes
+            # its VM service on GitHub's simulator runner.
+            run(shutil.which("flutter"), "build", "ios", "--simulator", "--debug", "--no-pub",
+                target, defines, cwd=source)
+            bundle = source / "build/ios/iphonesimulator/Runner.app"
+            if not bundle.is_dir():
+                raise FileNotFoundError(bundle)
+            command.append(f"--use-application-binary={bundle.resolve()}")
+        else:
             run(shutil.which("flutter"), "build", "windows", "--debug", "--no-pub", target, defines,
                 cwd=source)
             bundle, = (source / "build/windows/x64/runner/Debug").glob("*.exe")
