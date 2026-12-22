@@ -17,7 +17,13 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 <a id="w02"></a>
 ## W02 – Tárcaazonosítás és kulcskezelés
-- ALAP: általános felhasználói személyazonosítás nem kötelező; szerepköri hitelesítés elkülönítve.
+**2026-12-22 · Követelmény az új tárcákhoz.** A személyes adatok megadása kötelező az érvényes UCSN-azonosító kiadásához. Az első regisztrációkor a felhasználó maga választja ki, melyik támogatott szolgáltató melyik fiókját kapcsolja hozzá gyorsbelépéshez.
+
+- A név, születési dátum és lakcím hiányában az aktiválás megáll. A kitöltött űrlap önmagában még nem igazolja az adatokat.
+- A regisztrációs szolgáltatásnak ugyanazt az igazolt személyt szolgáltatótól függetlenül fel kell ismernie. Egy személyhez egyszerre egy aktív gazdasági jogosultság adható ki, egyidejű kérelmek esetén is.
+- Új készüléken vagy új tárcával a korábban kapcsolt szolgáltató ugyanazon fiókjával lehet visszatérni a meglévő regisztrációhoz. Egy másik fiók vagy azonos e-mail-cím önmagában nem alap új jogosultságra vagy átkötésre.
+- A gyorsbelépés a regisztrációhoz ad hozzáférést. Az utalás jóváhagyása továbbra is a tárcakulccsal történik. Személyes adatok és állandó személyazonosító nem kerülhetnek a fizetési QR-ba vagy a nyilvános főkönyvbe.
+- A prototípus jelenlegi helyi tárcalétrehozása még nem valósítja meg az aktiválást. Nyitott a hitelesítő kiválasztása, az elveszett gyorsbelépési fiók helyreállítása és a korábban létrehozott tárcák átvezetése.
 - NYITOTT: konszenzusszinten igazolható tárcalétrehozás, tárcaazonosító és címek kapcsolata, több cím, helyreállítás, címadatvédelem, aláírási séma.
 - ÖTLET: HD kulcskezelés, titkosított helyi tárolás, biztonsági mentés, helyi biometrikus vagy PIN-védelem, QR-címzés, címjegyzék; szabványok és kompatibilitás vizsgálandó.
 
@@ -55,7 +61,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A tulajdonos választott státusza kívülről megtekinthető, a tárcához kapcsolt nyilvános adatokkal együtt.
 - A névjegyen a cég- és szervezeti dokumentumok az első kiadásban hivatkozásként érhetők el ([W03.23](#w03-23)). A kötelező forrás szabályát a [W03.18](#w03-18) rögzíti.
 - A közösségi hitelesítés ténye külön, kívülről látható jelzéssel jelenik meg. A választott státusz önmagában nem azonos a közösségi hitelesítéssel. A Magánszemély státusz kivétel ([W03.17](#w03-17)).
-- A státuszlistát a [W03.16](#w03-16) rögzíti. Az általános személyazonosítás nem válik kötelezővé (W02); a státusz önmagában nem ad gazdasági jogosultságot.
+- A státuszlistát a [W03.16](#w03-16) rögzíti. Az új tárca regisztrációját a [W02](#w02) szabályozza. A státusz önmagában nem ad gazdasági jogosultságot.
 - NYITOTT: az adatmezők és a hivatkozások tárolási formátuma, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
@@ -104,7 +110,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A W03.3 szavazati többlet elve az adathitelesítési döntésre vonatkozó elfogadott tervezési irányként marad meg; az index számítása ettől elkülönül. Az összesítést a [W03.7](#w03-7) és a [W03.26](#w03-26) részletezi.
 - ÖTLET: az adathitelesítők számát és a bizalmi értékelések számát külön jelenítse meg a névjegy; a közzétett adatok módosítása esetén az érintett adatok korábbi hitelesítésének érvényességét újra lehessen vizsgálni.
 - NYITOTT: az ellenőrizhető források és egyezés kritériumai, a hitelesítés hatóköre és aktualitása, a tárcacímhez való bizonyítható összerendelés, a hitelesítési és bizalmi szavazatok jogosultsági/felülvizsgálati feltételei, illetve a bizalmi index képlete és skálája.
-- Az egységes tárca, az általános személyazonosítás önkéntessége és a tulajdonosi rendelkezés változatlan. A W03.4 hitelesítési jelzés kiváltására vonatkozó alternatívája e döntéssel SUPERSEDED; a számszerű bizalmi index ötlete megmarad.
+- Az egységes tárca és a tulajdonosi rendelkezés elve érvényes. Az új tárcák regisztrációját a [W02](#w02) szabályozza. A W03.4 hitelesítési jelzés kiváltására vonatkozó alternatívája e döntéssel SUPERSEDED; a számszerű bizalmi index ötlete megmarad.
 
 <a id="w03-6"></a>
 ### W03.6 – Fogadói névjegy egyszerű megjelenítése

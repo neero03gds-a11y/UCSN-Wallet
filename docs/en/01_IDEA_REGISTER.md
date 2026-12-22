@@ -17,7 +17,13 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 <a id="w02"></a>
 ## W02 – Wallet identity and keys
-- BASELINE: general user identification is not mandatory; role verification is separate.
+**2026-12-22 · Requirement for new wallets.** Personal details are required before issuing a valid UCSN identifier. At first registration the user chooses which supported provider and account to link for quick sign-in.
+
+- Activation must stop if name, date of birth or residential address is missing. Completing the form alone does not verify its contents.
+- The registrar must recognize the same verified person across providers. Only one active economic entitlement may be issued per person, including concurrent requests.
+- On a new device or wallet the user returns to the existing registration using the same account at the originally linked provider. A different account or matching email address alone cannot establish entitlement or authorize relinking.
+- Quick sign-in grants access to registration. Transfers still require wallet-key approval. Personal details and the persistent identity identifier must stay out of payment QRs and the public ledger.
+- The current prototype's local wallet creation flow does not implement activation. Selecting an identity verifier, recovering a lost quick sign-in account and migrating existing wallets remain open.
 - OPEN: consensus-verifiable creation, wallet identity/address relationship, multiple addresses, recovery, address privacy, signature scheme.
 - IDEA: HD keys, encrypted local storage, backups, local biometric/PIN protection, QR addressing and address book; standards and compatibility to be assessed.
 
@@ -55,7 +61,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - The owner's selected status is externally visible, together with the public data associated with the wallet.
 - In the first release the card links to company and organization documents ([W03.23](#w03-23)). See [W03.18](#w03-18) for the source requirement.
 - Community verification is indicated by a separate, externally visible marker. A selected status alone is not equivalent to community verification. Individual cards are exempt ([W03.17](#w03-17)).
-- [W03.16](#w03-16) defines the status list. General identity verification does not become mandatory (W02); status alone does not grant economic entitlements.
+- [W03.16](#w03-16) defines the status list. New wallet registration follows [W02](#w02). Status alone does not grant economic entitlements.
 - OPEN: storage format for fields and links, publication and update rules, and the community verification process, evidence and revocability.
 - IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
@@ -104,7 +110,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - The W03.3 voting-majority principle remains an accepted design direction for data verification decisions; calculation of the trust index is separate. See [W03.7](#w03-7) and [W03.26](#w03-26) for tally rules.
 - IDEA: display the number of data verifiers and the number of trust ratings separately; allow re-evaluation of the validity of prior verification for modified published data.
 - OPEN: criteria for verifiable sources and matches, verification scope and freshness, verifiable binding to the wallet address, eligibility/review rules for verification and trust votes, and trust-index formula and scale.
-- The common wallet, optional general identity verification and owner control remain unchanged. The W03.4 alternative of replacing the verification marker is SUPERSEDED by this decision; the numeric trust index idea remains.
+- The common wallet and owner control apply. New wallet registration follows [W02](#w02). The W03.4 alternative of replacing the verification marker is SUPERSEDED by this decision; the numeric trust index idea remains.
 
 <a id="w03-6"></a>
 ### W03.6 – Simple recipient contact card presentation
