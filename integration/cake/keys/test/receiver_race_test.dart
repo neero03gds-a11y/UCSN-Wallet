@@ -110,10 +110,13 @@ void main() {
         }),
       );
       final holds = <String>{};
-      Future<void> observe() async {
-        for (int i = 0; i < 80; i++) {
+      // Each replay goes to its signed producer. An entry-side final notice
+      // alone does not mean that the remote producer has caught up.
+      Future<void> observe(S05Peer route) async {
+        final deadline = DateTime.now().add(const Duration(seconds: 30));
+        while (DateTime.now().isBefore(deadline)) {
           final notice = await incomingNotice(
-            entry,
+            route,
             receiver.address,
             request.height - 1,
           );
@@ -123,11 +126,11 @@ void main() {
           if (notice['status'] == 'finalized') return;
           await Future<void>.delayed(const Duration(milliseconds: 20));
         }
-        fail('Neither payment finalized');
+        fail('No final merchant proof at ${route.member}');
       }
 
       await Future.wait([
-        observe(),
+        for (final route in routes) observe(route),
         for (final transfer in signed)
           () async {
             try {
@@ -147,16 +150,14 @@ void main() {
       );
       for (int i = 0; i < 2; i++) {
         final won = receipts[i]['status'] == 'finalized';
+        expect(holds.contains(await signed[i].order.paymentId), won);
         final funds = await entry.balance(wallets[i + 1].address);
         expect(funds['reserved'], 0);
         expect(
           funds['confirmed'],
           opening[i] - (won ? signed[i].order.total : 0),
         );
-        expect(
-          (await signed[i].receipt(submit: true))['status'],
-          receipts[i]['status'],
-        );
+        expect(await signed[i].checkedReceipt(submit: true), receipts[i]);
       }
       expect((await entry.balance(receiver.address))['confirmed'], atoms);
       expect(

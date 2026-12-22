@@ -148,8 +148,10 @@ void main() {
         );
       });
       await press('Approve retry');
-      await waitFor('This request is already covered.');
+      await waitFor('This request has already been reserved.');
       expect(find.text('Approve retry'), findsNothing);
+      expect(find.text('Payment credited'), findsNothing);
+      expect(find.text('Végleges nyugta'), findsNothing);
       await tester.runAsync(() async {
         final (_, saved) = await payer.readTransfer();
         expect(saved!.signature, second.signature);

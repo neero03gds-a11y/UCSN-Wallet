@@ -1,0 +1,397 @@
+{
+  "injected_rtt_ms": {
+    "local": 4,
+    "distant": 188
+  },
+  "nodes": 3,
+  "local_producer": "5bd33d1ef0810fb29cd94fef1d6d1234b73460fb06a99953f59740e9d0e5e05e",
+  "distant_producer": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+  "network": "d99cac8b2610e373a67b7905935bf75dcf5997141ef0a30ed297d2d3b914080e",
+  "pairs": [
+    {
+      "pair": 1,
+      "payments": [
+        {
+          "payer": "local",
+          "atoms": 10000,
+          "attempts": [
+            {
+              "selected_member": "5bd33d1ef0810fb29cd94fef1d6d1234b73460fb06a99953f59740e9d0e5e05e",
+              "height": 1,
+              "selected_us": 260354,
+              "ready_us": 380787,
+              "submit_us": 391821,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "18603a1dd7cef062afa81d85bb72e88facb17fa53303baeefb1f225396d99f53"
+            }
+          ],
+          "notice": {
+            "credit": 10000,
+            "held_us": 538244,
+            "finalized_us": 942930
+          }
+        },
+        {
+          "payer": "distant",
+          "atoms": 20000,
+          "attempts": [
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 1,
+              "selected_us": 268955,
+              "ready_us": 388835,
+              "submit_us": 392216,
+              "submit_status": "pending",
+              "outcome": "not-included",
+              "payment": "831e38e7a82a8ec52eaafe7ce42f27af9aec60d1dc299cc640d7646e278367dd"
+            },
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 2,
+              "selected_us": 1220234,
+              "ready_us": 1268546,
+              "submit_us": 1268696,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "536727b69b7e53dbe28cbfb6223ac1813c10946ec490857e329499021c15a8bf"
+            }
+          ],
+          "notice": {
+            "credit": 20000,
+            "held_us": 1932035,
+            "finalized_us": 2236303
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "payments": [
+        {
+          "payer": "local",
+          "atoms": 10000,
+          "attempts": [
+            {
+              "selected_member": "5bd33d1ef0810fb29cd94fef1d6d1234b73460fb06a99953f59740e9d0e5e05e",
+              "height": 3,
+              "selected_us": 214217,
+              "ready_us": 294714,
+              "submit_us": 294860,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "5668642a2b0250ff1e783a1a6da6c5a5a8c72105aed8edbf141eb0c01b999225"
+            }
+          ],
+          "notice": {
+            "credit": 10000,
+            "held_us": 428395,
+            "finalized_us": 977844
+          }
+        },
+        {
+          "payer": "distant",
+          "atoms": 20000,
+          "attempts": [
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 3,
+              "selected_us": 222770,
+              "ready_us": 292287,
+              "submit_us": 294891,
+              "submit_status": "pending",
+              "outcome": "not-included",
+              "payment": "2f1fa0f882193d56e72a96c89cda3ef6eaf0102ce7e980719b8c438161db4c03"
+            },
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 4,
+              "selected_us": 1249791,
+              "ready_us": 1297045,
+              "submit_us": 1297236,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "8355c8f8ca56fb6ad695206462e28cd11cc58ed7156d6f65bc5629e27ad576e6"
+            }
+          ],
+          "notice": {
+            "credit": 20000,
+            "held_us": 1634227,
+            "finalized_us": 1916213
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "payments": [
+        {
+          "payer": "local",
+          "atoms": 10000,
+          "attempts": [
+            {
+              "selected_member": "5bd33d1ef0810fb29cd94fef1d6d1234b73460fb06a99953f59740e9d0e5e05e",
+              "height": 5,
+              "selected_us": 217742,
+              "ready_us": 291991,
+              "submit_us": 292187,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "319bf387c15758c5a2e62510182530590c9ececfa6b402fba5caa1d62409ffc8"
+            }
+          ],
+          "notice": {
+            "credit": 10000,
+            "held_us": 452720,
+            "finalized_us": 1017926
+          }
+        },
+        {
+          "payer": "distant",
+          "atoms": 20000,
+          "attempts": [
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 5,
+              "selected_us": 218644,
+              "ready_us": 288652,
+              "submit_us": 292224,
+              "submit_status": "pending",
+              "outcome": "not-included",
+              "payment": "b926d8fe2c770623936e62c882793af46ccf289d2fdc085b24399ce34713bcf3"
+            },
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 6,
+              "selected_us": 1480067,
+              "ready_us": 1547443,
+              "submit_us": 1547563,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "4ded7307b64dd95f290adbf6befba3d81c8bffbaf80d2dd9fd6fd85eb4072280"
+            }
+          ],
+          "notice": {
+            "credit": 20000,
+            "held_us": 1993396,
+            "finalized_us": 2561167
+          }
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "payments": [
+        {
+          "payer": "local",
+          "atoms": 10000,
+          "attempts": [
+            {
+              "selected_member": "5bd33d1ef0810fb29cd94fef1d6d1234b73460fb06a99953f59740e9d0e5e05e",
+              "height": 7,
+              "selected_us": 223421,
+              "ready_us": 310422,
+              "submit_us": 318552,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "bf1744009c87d6d39fd0cd37e299ce9b7a33f714a21490ceaec0c35eef0d1a99"
+            }
+          ],
+          "notice": {
+            "credit": 10000,
+            "held_us": 508966,
+            "finalized_us": 1190603
+          }
+        },
+        {
+          "payer": "distant",
+          "atoms": 20000,
+          "attempts": [
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 7,
+              "selected_us": 214296,
+              "ready_us": 318359,
+              "submit_us": 318587,
+              "submit_status": "pending",
+              "outcome": "not-included",
+              "payment": "44e7f9fb3f08b5ddb2d6ccdedab25ef82a1bf8fdf4ac35165ad837a16fa8102e"
+            },
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 8,
+              "selected_us": 1535278,
+              "ready_us": 1596271,
+              "submit_us": 1596448,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "f5235841d787ef48777fd053a0157886be04508c5afde32d22aeebc03cd6cec4"
+            }
+          ],
+          "notice": {
+            "credit": 20000,
+            "held_us": 2112730,
+            "finalized_us": 2501906
+          }
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "payments": [
+        {
+          "payer": "local",
+          "atoms": 10000,
+          "attempts": [
+            {
+              "selected_member": "5bd33d1ef0810fb29cd94fef1d6d1234b73460fb06a99953f59740e9d0e5e05e",
+              "height": 9,
+              "selected_us": 227974,
+              "ready_us": 314589,
+              "submit_us": 314705,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "550368b5b1bde6ec525facc614ee2588c3216419e05515cd68bd69135f3a00b7"
+            }
+          ],
+          "notice": {
+            "credit": 10000,
+            "held_us": 590959,
+            "finalized_us": 1439048
+          }
+        },
+        {
+          "payer": "distant",
+          "atoms": 20000,
+          "attempts": [
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 9,
+              "selected_us": 230214,
+              "ready_us": 309371,
+              "submit_us": 314725,
+              "submit_status": "pending",
+              "outcome": "not-included",
+              "payment": "3d97bb4a8249fc876c6de6e2d98008740e0b854a360d461507c751ead12b4dce"
+            },
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 10,
+              "selected_us": 1816815,
+              "ready_us": 1930712,
+              "submit_us": 1930843,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "1f8d0a29013e4f943ba76466eef629d769ea731454d0d02d0277bce01c9f1100"
+            }
+          ],
+          "notice": {
+            "credit": 20000,
+            "held_us": 2385270,
+            "finalized_us": 2825402
+          }
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "payments": [
+        {
+          "payer": "local",
+          "atoms": 10000,
+          "attempts": [
+            {
+              "selected_member": "5bd33d1ef0810fb29cd94fef1d6d1234b73460fb06a99953f59740e9d0e5e05e",
+              "height": 11,
+              "selected_us": 225508,
+              "ready_us": 359512,
+              "submit_us": 359637,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "19cfc3fe8448497fd83132ff1ec2634e35c05de8e83ad639c26c980c52d50131"
+            }
+          ],
+          "notice": {
+            "credit": 10000,
+            "held_us": 643373,
+            "finalized_us": 1328927
+          }
+        },
+        {
+          "payer": "distant",
+          "atoms": 20000,
+          "attempts": [
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 11,
+              "selected_us": 215966,
+              "ready_us": 346679,
+              "submit_us": 359656,
+              "submit_status": "pending",
+              "outcome": "not-included",
+              "payment": "804be1ba2c0961ac8e80c0034ff9076edfa6dbd5bd85c38cfb85e59419736dc7"
+            },
+            {
+              "selected_member": "550a7cd06989508f34fadb0b6d5441f8fa8810afab96175e48b681665d3ba040",
+              "height": 12,
+              "selected_us": 1603148,
+              "ready_us": 1686961,
+              "submit_us": 1687104,
+              "submit_status": "pending",
+              "outcome": "finalized",
+              "payment": "ece6d0a7a8d441ac28cd345a47be85820ae9dcc9b2f36a259253e23a72b1c824"
+            }
+          ],
+          "notice": {
+            "credit": 20000,
+            "held_us": 2394272,
+            "finalized_us": 2743650
+          }
+        }
+      ]
+    }
+  ],
+  "unique_final_ids": 12,
+  "receiver_states": [
+    {
+      "available": 180000,
+      "checkpoint": "891f277e6a68511726936b8c978cb48f41d78d9f02005c3381d108a1f3ca6b3e",
+      "confirmed": 180000,
+      "height": 12,
+      "network": "d99cac8b2610e373a67b7905935bf75dcf5997141ef0a30ed297d2d3b914080e",
+      "owner": "934d203ea06ed8961b5c692f2a69f2ed1da55bd7e99c05ee6cff6e51de6f30a5",
+      "pending_incoming": 0,
+      "receiver_requests": "until-held-v2",
+      "reserved": 0,
+      "version": 1
+    },
+    {
+      "available": 180000,
+      "checkpoint": "891f277e6a68511726936b8c978cb48f41d78d9f02005c3381d108a1f3ca6b3e",
+      "confirmed": 180000,
+      "height": 12,
+      "network": "d99cac8b2610e373a67b7905935bf75dcf5997141ef0a30ed297d2d3b914080e",
+      "owner": "934d203ea06ed8961b5c692f2a69f2ed1da55bd7e99c05ee6cff6e51de6f30a5",
+      "pending_incoming": 0,
+      "receiver_requests": "until-held-v2",
+      "reserved": 0,
+      "version": 1
+    },
+    {
+      "available": 180000,
+      "checkpoint": "891f277e6a68511726936b8c978cb48f41d78d9f02005c3381d108a1f3ca6b3e",
+      "confirmed": 180000,
+      "height": 12,
+      "network": "d99cac8b2610e373a67b7905935bf75dcf5997141ef0a30ed297d2d3b914080e",
+      "owner": "934d203ea06ed8961b5c692f2a69f2ed1da55bd7e99c05ee6cff6e51de6f30a5",
+      "pending_incoming": 0,
+      "receiver_requests": "until-held-v2",
+      "reserved": 0,
+      "version": 1
+    }
+  ],
+  "sender_balances": [
+    4939670,
+    4879370
+  ]
+}

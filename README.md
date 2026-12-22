@@ -4,6 +4,8 @@
 
 ## Magyar
 
+[A tárca funkciói és a bolti fizetési próbák](docs/hu/FUNKCIOK.md)
+
 [Első helyi fizetési próba](docs/hu/09_HELYI_FIZETESI_PROBA.md) · [Forráskód](integration/cake)
 
 [Wallet-sprintek](docs/hu/05_SPRINTEK.md) · [Wallet-kérdések](docs/hu/06_KERDESEK.md) · [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Platformvizsgálat](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/04_TOEBBPLATFORMOS_TARCAALAP_VIZSGALAT.md) · [Coin-sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Coin-kérdések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [Változáskövetés](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/workflows/ucsn-peer-docs.yml)

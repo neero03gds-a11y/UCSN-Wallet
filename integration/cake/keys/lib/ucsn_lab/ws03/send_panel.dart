@@ -5,9 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 's05.dart';
+import 'recovery.dart';
 import 'payment_route.dart';
 import 'vault.dart';
-import 'economy.dart' show incomingNotice;
+import 'economy.dart' show MerchantReceipt, incomingNotice;
 import 'community_panel.dart';
 
 // The S05 wire format uses positive native integers for transfer amounts.
@@ -71,6 +72,7 @@ class _S05SendState extends State<S05SendPanel> {
   void resetShop() {
     shop = null;
     shopNotice = null;
+    covered = false;
   }
 
   Future<Json?> checkShopNotice(S05Peer entry, ShopRequest request) async {
@@ -232,6 +234,7 @@ class _S05SendState extends State<S05SendPanel> {
           'host': endpoint.host,
           'port': endpoint.port,
           'member': endpoint.member,
+          if (endpoint.tlsDer != null) 'tls_der': endpoint.tlsDer,
           'network': endpoint.network,
         });
       }
@@ -246,6 +249,7 @@ class _S05SendState extends State<S05SendPanel> {
 
   String? rememberedRoutes;
   Future<void> preview() async {
+    resetShop();
     final directory = jsonDecode(profile.text) as Json;
     if (mode == _PaymentMode.shopOpen) {
       await openShop(directory);
@@ -334,7 +338,7 @@ class _S05SendState extends State<S05SendPanel> {
         requestAtoms: fixed.atoms,
       );
       if (fixed.matches(notice)) {
-        if (mounted) shopNotice = notice;
+        if (mounted) covered = true;
         return;
       }
     }
@@ -371,7 +375,7 @@ class _S05SendState extends State<S05SendPanel> {
         if (mounted)
           setState(() {
             order = null;
-            shopNotice = notice;
+            covered = true;
           });
         return;
       }
@@ -390,25 +394,44 @@ class _S05SendState extends State<S05SendPanel> {
     await deliver();
   }
 
+  ReadRoutes recovery(SignedTransfer transfer) {
+    final directory = rememberedRoutes == null
+        ? null
+        : jsonDecode(rememberedRoutes!) as Json;
+    return ReadRoutes(
+      transfer.peer,
+      directory?['network'] == transfer.peer.network
+          ? directory!
+          : transfer.peer.profile,
+    );
+  }
+
   Future<bool> requestAlreadyHeld(
     SignedTransfer transfer,
-    S05Peer entry,
-  ) async {
+    S05Peer entry, {
+    ReadRoutes? readRoutes,
+  }) async {
     final id = transfer.order.intent['receiver_request'] as String?;
     if (id == null) return false;
-    final notice = await incomingNotice(
-      entry,
-      transfer.order.recipient,
-      0,
-      waitMs: 0,
-      requestId: id,
-      requestAtoms: transfer.order.amount,
-    );
+    final notice =
+        await (readRoutes ??
+                (entry == transfer.peer
+                    ? recovery(transfer)
+                    : ReadRoutes(entry, entry.profile)))
+            .read(
+              (p) => incomingNotice(
+                p,
+                transfer.order.recipient,
+                0,
+                waitMs: 0,
+                requestId: id,
+                requestAtoms: transfer.order.amount,
+              ),
+            );
     if (!mounted || notice['status'] == 'idle') return false;
     final other = notice['payment'] != await transfer.order.paymentId;
     if (mounted)
       setState(() {
-        shopNotice = notice;
         covered = other;
         retryQuote = null;
       });
@@ -420,7 +443,11 @@ class _S05SendState extends State<S05SendPanel> {
     final id = original.order.intent['receiver_request'] as String;
     final via = receiptPeer ?? original.peer;
     if (await requestAlreadyHeld(original, via)) return;
-    if ((await original.receipt(via: via))['status'] != 'not-included') {
+    if ((await (receiptPeer == null
+                ? recovery(original)
+                : ReadRoutes(via, via.profile))
+            .receipt(original))['status'] !=
+        'not-included') {
       throw StateError(
         'A korábbi megbízás még nincs lezárva. / Prior attempt unresolved.',
       );
@@ -477,10 +504,20 @@ class _S05SendState extends State<S05SendPanel> {
       return;
     }
     try {
-      receipt = await transfer.receipt(submit: true);
-    } on StateError {
-      if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer) &&
-          covered)
+      receipt = await transfer.checkedReceipt(submit: true);
+      if (receipt?['status'] == 'finalized') return;
+    } catch (e) {
+      if (interrupted(e)) {
+        if (mounted) await checkReceipt();
+        return;
+      }
+      if (e is! StateError) rethrow;
+      if (transfer.order.intent['receiver_request'] == null) rethrow;
+      await checkReceipt();
+      if (covered ||
+          receipt?['status'] == 'finalized' ||
+          receipt?['status'] == 'pending' ||
+          receipt?['status'] == 'not-included')
         return;
       rethrow;
     }
@@ -497,7 +534,7 @@ class _S05SendState extends State<S05SendPanel> {
       receiptPeer = entry;
       return;
     }
-    final reply = await transfer.receipt(via: entry);
+    final reply = await transfer.checkedReceipt(via: entry);
     if (!mounted) return;
     receiptPeer = entry;
     receipt = reply;
@@ -514,7 +551,7 @@ class _S05SendState extends State<S05SendPanel> {
           transfer.signature,
           transfer.recipientSignature,
         );
-        final data = await next.receipt();
+        final data = await next.checkedReceipt();
         final saved = await widget.vault.saveTransfer(previous, next);
         if (!mounted) return;
         signed = next;
@@ -527,15 +564,42 @@ class _S05SendState extends State<S05SendPanel> {
 
   Future<void> checkReceipt() async {
     final transfer = signed!;
-    if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer) &&
-        covered)
-      return;
-    for (var i = 0; i < 12 && mounted; i++) {
-      final reply = await transfer.receipt(via: receiptPeer);
-      if (!mounted) return;
-      setState(() => receipt = reply);
-      if (reply['status'] != 'pending' || i == 11) return;
-      await Future<void>.delayed(const Duration(milliseconds: 350));
+    if (receipt?['status'] == 'finalized' || covered) return;
+    final via = receiptPeer ?? transfer.peer;
+    final routes = receiptPeer == null
+        ? recovery(transfer)
+        : ReadRoutes(via, via.profile);
+    final merchant = transfer.order.intent['receiver_request'] != null;
+    bool active() => mounted && !covered && identical(signed, transfer);
+    Future<bool> taken() async =>
+        await requestAlreadyHeld(transfer, via, readRoutes: routes) && covered;
+    try {
+      if (merchant && await taken()) return;
+    } catch (e) {
+      if (!interrupted(e)) rethrow;
+    }
+    if (!active()) return;
+    try {
+      await waitForReceipt(
+        transfer,
+        routes,
+        initial: receipt,
+        active: active,
+        covered: merchant ? taken : null,
+        progress: (reply) {
+          if (active()) setState(() => receipt = reply);
+        },
+      );
+    } catch (e) {
+      if (!interrupted(e)) rethrow;
+    }
+    if (active() &&
+        !{'finalized', 'not-included'}.contains(receipt?['status'])) {
+      setState(
+        () => error = hu
+            ? 'A végleges nyugta még nem érkezett meg. A mentett megbízás újra ellenőrizhető.'
+            : 'Awaiting final receipt. You can check the saved payment again.',
+      );
     }
   }
 
@@ -578,6 +642,9 @@ class _S05SendState extends State<S05SendPanel> {
             'recipient_sig': recipientSignature,
           })
         : null;
+    final reservedText = hu
+        ? 'Ezt a kérelmet már lefoglalták.'
+        : 'This request has already been reserved.';
     final status = covered ? 'covered' : receipt?['status'];
     final rate = quote == null
         ? ''
@@ -780,6 +847,7 @@ class _S05SendState extends State<S05SendPanel> {
             child: const Text('Utalás ellenőrzése'),
           ),
         ],
+        if (quote == null && covered) Text(reservedText),
         if (quote == null && shopNotice != null && shop != null) ...[
           shopDetails(shop!),
         ],
@@ -855,10 +923,7 @@ class _S05SendState extends State<S05SendPanel> {
             Text(switch (status) {
               'finalized' => 'Végleges nyugta',
               'pending' => 'Függőben – véglegesítésre vár',
-              'covered' =>
-                hu
-                    ? 'A kérelmet már teljesítették.'
-                    : 'This request is already covered.',
+              'covered' => reservedText,
               'not-included' => 'Másik megbízás került a blokkba',
               'unknown' => 'A csomópont még nem ismeri a megbízást',
               _ => 'Az aláírt megbízás mentve',
@@ -902,7 +967,7 @@ class _S05SendState extends State<S05SendPanel> {
                   ),
                 ],
               ),
-            if (receipt != null)
+            if (!covered && receipt != null)
               SelectableText(
                 'Megbízás: ${receipt!['payment']}' +
                     (receipt!['block'] == null
@@ -958,7 +1023,6 @@ class _S05SendState extends State<S05SendPanel> {
                         recipientSignature = null;
                         requestText.clear();
                         signed = null;
-                        covered = false;
                         retryQuote = null;
                         receiptPeer = null;
                         order = null;

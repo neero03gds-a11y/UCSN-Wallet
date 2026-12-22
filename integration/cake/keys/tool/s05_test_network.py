@@ -61,6 +61,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
 
     a = start(0)
     ports = [a["port"]]
+    members = [a["node"]]
     scenario, roster, policy = v2.load_config(config)
     binding = [v2.VERSION, v2.identity(scenario, "r2_v2"), roster, v2.payment.DOMAIN, policy]
     emit(dict(host="127.0.0.1", port=a["port"], network=a["network"], member=a["node"], binding=binding))
@@ -111,6 +112,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
             backbone = stack.enter_context(link(ports[0], delay=1.2))
             second = start(1, [backbone.server_address[1]])
             ports.append(second["port"])
+            members.append(second["node"])
             wallet_link = stack.enter_context(link(second["port"]))
             emit(dict(host="127.0.0.1", port=wallet_link.server_address[1], member=second["node"],
                       network=a["network"], binding=binding))
@@ -131,8 +133,9 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
                 assert wallet_link.rejected and backbone.rejected
                 backbone.restore()
                 wallet_link.restore()
-                ports.append(start(2, ports[:1])["port"])
-                ports.append(start("reader", ports[1:2])["port"])
+                for node in (start(2, ports[:1]), start("reader", ports[1:2])):
+                    ports.append(node["port"])
+                    members.append(node["node"])
             emit(dict(elapsed_s=elapsed, balances=frozen, wallet_refused=wallet_link.rejected,
                       peer_refused=backbone.rejected))
         elif cmd.strip() == "notice-final":
@@ -144,15 +147,25 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
                     time.sleep(.05)
             states = [read(port, "status") for port in ports]
             assert len(ports) == 4 and states == [states[0]] * 4
-            assert states[0]["balances"][3:] == [3994995, 1000000] and not any(states[0]["reserved"])
+            expected = [3994995, 1000000] + ([5000000] if second_sender else [])
+            assert states[0]["balances"][3:] == expected and not any(states[0]["reserved"])
+            assert len(set(members)) == 4
+            rows = []
             receipts = []
-            for port in ports:
+            for member, port in zip(members, ports, strict=True):
                 page = read(port, "incoming-transfers", recipient=recipient, limit=20)
                 assert len(page["receipts"]) == 1 and not page["more"]
-                receipts.append(page["receipts"][0])
+                receipt = page["receipts"][0]
+                balance = read(port, "wallet-balance", owner=recipient)
+                assert balance["confirmed"] == 1000000 and balance["pending_incoming"] == 0
+                assert balance["checkpoint"] == receipt["checkpoint"] == page["checkpoint"]
+                assert receipt["status"] == "finalized" and receipt["sender"] == sender
+                receipts.append(receipt)
+                rows.append(dict(member=member, payment=receipt["payment"], credits=len(page["receipts"]),
+                                 confirmed=balance["confirmed"], pending=balance["pending_incoming"]))
             assert receipts == [receipts[0]] * 4
             emit(dict(nodes=4, height=1, balances=states[0]["balances"][3:], receipt=receipts[0],
-                      history_rows=[1]*4))
+                      history_rows=[r["credits"] for r in rows], observations=rows))
         elif cmd.strip().startswith("economy "):
             height = int(cmd.strip().split()[1])
             views = []
