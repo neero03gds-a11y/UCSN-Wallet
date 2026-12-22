@@ -1,0 +1,86 @@
+{
+  "utc": "2026-12-22T09:28:31+00:00",
+  "wallet_sha": "6b324d8ecd427b1d49b0ac022fa5170d878a8555",
+  "coin_sha": "841bc6f863d05e21760c95f4684ae94d307d0dbb",
+  "scope": "Cake Flutter widgets, QR payload callback, loopback S05 processes",
+  "unit": "atom",
+  "same_qr": {
+    "request": "66f2d9f80dba9f99c9f5042ced6f21e7",
+    "approvals": 2,
+    "winner_index": 0,
+    "payer_payment": "86e87de98e337c0634ae895c0995e55432cfc4f2dcf53bf51979db3847db4861",
+    "shop_payment": "86e87de98e337c0634ae895c0995e55432cfc4f2dcf53bf51979db3847db4861",
+    "checkpoint": "7d91549ad2540be72d29353c3e9ba59bfa1d3f0b11adaf31179052b76e7780ec",
+    "other_payment": "e82a3d3128aa2e16cb32b58f30d030e9eff69a6aaec073bebf9cae36c1ac2bcf",
+    "winner_ui": "Végleges nyugta",
+    "other_ui": "This request has already been reserved.",
+    "other_status": "not-included",
+    "winner_status": "finalized",
+    "success_count": 1,
+    "payer_balances": [
+      3994995,
+      5000000
+    ],
+    "shop_confirmed": 1000000,
+    "credits": 1
+  },
+  "disconnect": {
+    "request": "34add3d18ac6b93f7d11ef57b721c542",
+    "payer_payment": "74cfdea8eb5c2c58a24c4b75335cd0444337a8156e465114a535640b0e605578",
+    "offline": {
+      "seconds": 3.627,
+      "held_payment": "74cfdea8eb5c2c58a24c4b75335cd0444337a8156e465114a535640b0e605578",
+      "ui_held": true,
+      "ui_pending": 1000000,
+      "ui_confirmed": 0,
+      "pending": 1000000,
+      "confirmed": 0,
+      "wallet_refused": 4,
+      "peer_refused": 18
+    },
+    "shop_payment": "74cfdea8eb5c2c58a24c4b75335cd0444337a8156e465114a535640b0e605578",
+    "shop_ui_confirmed": 1000000,
+    "identical_receipt": true,
+    "replayed_receipt": {
+      "amount": 1000000,
+      "block": "83c6686175cef33bfefaa8da2fe77e5453e1b9e60ab573552a041154f6b170f5",
+      "checkpoint": "c51dcdbb31f99b5f9cc5630f670e66e9a3f8f0dde53f84048d3728a2c3f9d19e",
+      "commission": 5000,
+      "debit": 1005005,
+      "height": 1,
+      "operations": 5,
+      "payment": "74cfdea8eb5c2c58a24c4b75335cd0444337a8156e465114a535640b0e605578",
+      "status": "finalized"
+    },
+    "nodes": [
+      {
+        "member": "43db1e8d7f9072625f130f4c4dad5c998856ebd5bf442966ab66a50511a9f520",
+        "payment": "74cfdea8eb5c2c58a24c4b75335cd0444337a8156e465114a535640b0e605578",
+        "credits": 1,
+        "confirmed": 1000000,
+        "pending": 0
+      },
+      {
+        "member": "4aed736a13df08e53aaf9e9e0b194ed90a2c0320bff74f87d284e0cbcaebb22f",
+        "payment": "74cfdea8eb5c2c58a24c4b75335cd0444337a8156e465114a535640b0e605578",
+        "credits": 1,
+        "confirmed": 1000000,
+        "pending": 0
+      },
+      {
+        "member": "e8aae9dfa540fd6765734a3ab58e94716a73d9b7b2d871cfe01b03c381deca27",
+        "payment": "74cfdea8eb5c2c58a24c4b75335cd0444337a8156e465114a535640b0e605578",
+        "credits": 1,
+        "confirmed": 1000000,
+        "pending": 0
+      },
+      {
+        "member": "5dc53f4eb24b59cd6d16a048a5fd39932c89d40904f6f7146272cb6cc1ba8371",
+        "payment": "74cfdea8eb5c2c58a24c4b75335cd0444337a8156e465114a535640b0e605578",
+        "credits": 1,
+        "confirmed": 1000000,
+        "pending": 0
+      }
+    ]
+  }
+}

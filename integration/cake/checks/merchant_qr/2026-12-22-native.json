@@ -1,0 +1,113 @@
+{
+  "wallet_sha": "61d72c78b531cf9403beba63f1f02aa647309ffd",
+  "coin_sha": "841bc6f863d05e21760c95f4684ae94d307d0dbb",
+  "cake_sha": "aca188cc41874c86157f5bfa88364626188861b5",
+  "driver_sha256": "b61580cb6345af1156572d60c49db0ff273f4dfc085e1df27602b3838f2e9b90",
+  "kernel_sha256": "c7160088de9ac27d11f4e27b1bb240d290782ca6e20e839052d2083a4411841d",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+  "model": "com.apple.CoreSimulator.SimDeviceType.iPhone-16e",
+  "qr": "simctl display PNG -> ZXing -> Cake recipient field",
+  "camera": false,
+  "unit": "atom",
+  "cut": {
+    "request": "05f97ab9fa05b9e4b375d7ed5c54b9e4",
+    "approvals": 1,
+    "qr_text_sha256": "c62bb9775639864a7edb3e155b85343156734d072c7625c95c7df0451f5e29ab",
+    "offline": {
+      "pending": 1000000,
+      "confirmed": 0,
+      "payment": "2d45a7f738e28e82bd0c7d6257608260e1f8c50ab1ca396724acebd3103a038f",
+      "seconds": 3.639,
+      "wallet_refused": 5,
+      "peer_refused": 17
+    },
+    "nodes": [
+      {
+        "member": "f1b25bdf363229c04879ffc5f8d0eb0027df01b6fd5778108de175089bbcfb89",
+        "payment": "2d45a7f738e28e82bd0c7d6257608260e1f8c50ab1ca396724acebd3103a038f",
+        "credits": 1,
+        "confirmed": 1000000,
+        "pending": 0
+      },
+      {
+        "member": "617117df774f6896a1bf4e1016d12fcd39948e0f649a6377b67046f4b8a1f000",
+        "payment": "2d45a7f738e28e82bd0c7d6257608260e1f8c50ab1ca396724acebd3103a038f",
+        "credits": 1,
+        "confirmed": 1000000,
+        "pending": 0
+      },
+      {
+        "member": "b6797eaa23912745efe31afcea404ee395a4a1d8b0abfa5271e2ac8aa2bdf313",
+        "payment": "2d45a7f738e28e82bd0c7d6257608260e1f8c50ab1ca396724acebd3103a038f",
+        "credits": 1,
+        "confirmed": 1000000,
+        "pending": 0
+      },
+      {
+        "member": "0926ef28617976782b7498cac5025b532e1e1ebe6511677463f4d775dcc5e283",
+        "payment": "2d45a7f738e28e82bd0c7d6257608260e1f8c50ab1ca396724acebd3103a038f",
+        "credits": 1,
+        "confirmed": 1000000,
+        "pending": 0
+      }
+    ],
+    "replay_equal": true,
+    "payer_ui": {
+      "A": "Végleges nyugta"
+    },
+    "receipt": {
+      "amount": 1000000,
+      "block": "3d4b9001f490863276a67a129b0c7f7d30249d401ab6954deeb5887b635f966f",
+      "checkpoint": "2a017bebe13af204b46ca2d9fe6b9a97669f600d7e0247be373c111bf7a6c34e",
+      "commission": 5000,
+      "debit": 1005005,
+      "height": 1,
+      "operations": 5,
+      "payment": "2d45a7f738e28e82bd0c7d6257608260e1f8c50ab1ca396724acebd3103a038f",
+      "status": "finalized"
+    },
+    "shop_ui": {
+      "payment": "2d45a7f738e28e82bd0c7d6257608260e1f8c50ab1ca396724acebd3103a038f",
+      "confirmed": 1000000,
+      "pending": 0,
+      "credits": 1
+    },
+    "confirmed": {
+      "shop": 1000000,
+      "A": 3994995
+    }
+  },
+  "race": {
+    "request": "f9f221c1e3066031aaab879623093db2",
+    "approvals": 2,
+    "qr_text_sha256": "578e5b20f7aebcc8728113ad2e0e3fa3b219278afc0fb6f476197fad5aed6400",
+    "other_attempt": "0333072b14bbb552363caee93e1734d6962086505c40ca6a0a1d21be96d1222d",
+    "payer_ui": {
+      "A": "Végleges nyugta",
+      "B": "This request has already been reserved."
+    },
+    "receipt": {
+      "amount": 1000000,
+      "block": "a94ceb35941545e8d80203bbefdbb86b3fed031a28b926681c0361bf0fcc0a6f",
+      "checkpoint": "7565d764b8d9607e25208a80b5ccf66ffc9f831caaecbb2022f4ba9af16700fd",
+      "commission": 5000,
+      "debit": 1005005,
+      "height": 1,
+      "operations": 5,
+      "payment": "c41b48fde44a36d351048ff5868ce24934bfb80f172d57ca0351f2cc739605fc",
+      "status": "finalized"
+    },
+    "shop_ui": {
+      "payment": "c41b48fde44a36d351048ff5868ce24934bfb80f172d57ca0351f2cc739605fc",
+      "confirmed": 1000000,
+      "pending": 0,
+      "credits": 1
+    },
+    "confirmed": {
+      "shop": 1000000,
+      "A": 3994995,
+      "B": 5000000
+    }
+  },
+  "utc": "2026-12-22T11:33:06+00:00"
+}

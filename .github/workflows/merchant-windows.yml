@@ -1,0 +1,109 @@
+name: Cake merchant trial for Windows 2026-12-22
+on:
+  workflow_dispatch:
+  push:
+    branches: [prototype]
+    paths: [.github/workflows/merchant-windows.yml]
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS06 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - id: flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+          pub-cache: false
+      - name: Restore Windows packages
+        id: packages
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.PUB_CACHE }}
+          key: ${{ steps.flutter.outputs.PUB-CACHE-KEY }}-${{ hashFiles('upstream/pubspec.lock', 'upstream/pubspec_overrides.yaml') }}
+          restore-keys: ${{ steps.flutter.outputs.PUB-CACHE-KEY }}
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - name: Prepare upstream Windows dependencies and generated sources
+        shell: bash
+        working-directory: upstream
+        run: |
+          bash scripts/patch_git_sources.sh
+          bash ../integration/cake/checks/full_ui/prepare_windows.sh
+      - name: Compile and package the interactive Cake application
+        run: python integration/cake/tool/build_trial.py windows-x64 --series ws06 --source upstream --out packages/windows-x64
+      - name: Verify the ZIP and write its checksum to the run summary
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path("packages/windows-x64")
+          manifest = json.loads((root / "manifest.json").read_text())
+          archive = root / manifest["file"]
+          with archive.open('rb') as f:
+              checksum = hashlib.sha256()
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  checksum.update(chunk)
+              digest = checksum.hexdigest()
+          assert digest == manifest["sha256"]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert any(n.endswith("assets/images/ucsn_coin.png") for n in z.namelist())
+          print(f"Verified {archive.name} {digest}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
+          PY
+      - name: Open the unpacked Windows program and wait for its window
+        shell: pwsh
+        run: |
+          $manifest = Get-Content packages/windows-x64/manifest.json -Raw | ConvertFrom-Json
+          $appDir = Join-Path $env:RUNNER_TEMP trial
+          Expand-Archive -LiteralPath (Join-Path packages/windows-x64 $manifest.file) -DestinationPath $appDir
+          $process = Start-Process -FilePath (Join-Path $appDir $manifest.entry) -WorkingDirectory $appDir -PassThru
+          try {
+            for ($n = 0; $n -lt 90; $n++) {
+              $process.Refresh()
+              if ($process.HasExited) { throw "Cake exited with $($process.ExitCode)" }
+              if ($process.MainWindowHandle -ne [IntPtr]::Zero) {
+                Start-Sleep -Seconds 5
+                $process.Refresh()
+                if ($process.HasExited) { throw 'Cake exited after creating its window' }
+                Write-Output 'Packaged Cake opened a Windows desktop window.'
+                return
+              }
+              Start-Sleep -Seconds 1
+            }
+            throw 'Cake did not open a window.'
+          } finally {
+            if (!$process.HasExited) { Stop-Process -Id $process.Id }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ucsn-ws06-windows-x64
+          path: packages/windows-x64/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0

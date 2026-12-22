@@ -1,0 +1,173 @@
+name: Open packaged Cake on fresh hosts
+on:
+  workflow_dispatch:
+    inputs:
+      package_run:
+        description: Package workflow run ID (defaults to the latest build on the trial branch)
+        required: false
+        type: string
+  workflow_run:
+    workflows: [WS03 native Cake test packages]
+    types: [completed]
+    branches: [ws03/cake-native-trial-packages]
+  push:
+    branches: [ws03/cake-native-trial-packages]
+    paths: [.github/workflows/ws03-package-start.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 205
+    outputs:
+      matrix: ${{ steps.find.outputs.matrix }}
+      found: ${{ steps.find.outputs.found }}
+    steps:
+      - id: find
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const branch = 'ws03/cake-native-trial-packages';
+            const params = context.repo;
+            const workflow = 'ws03-packages.yml';
+            let run = context.payload.workflow_run;
+            if (!run) {
+              let id = context.payload.inputs?.package_run;
+              if (id && !/^\d+$/.test(id)) throw new Error('Expected a numeric package run ID.');
+              if (!id) {
+                const recent = await github.rest.actions.listWorkflowRuns({...params, workflow_id: workflow, branch, per_page: 1});
+                id = recent.data.workflow_runs[0]?.id;
+              }
+              if (!id) throw new Error('No package workflow run exists on the trial branch.');
+              do {
+                run = (await github.rest.actions.getWorkflowRun({...params, run_id: id})).data;
+                if (run.head_branch !== branch || !run.path.endsWith('/' + workflow)) throw new Error('Unexpected package source.');
+                if (run.status !== 'completed') await new Promise(resolve => setTimeout(resolve, 45000));
+              } while (run.status !== 'completed');
+            }
+            const hosts = {'windows-x64': 'windows-2022', 'macos-arm64': 'macos-15', 'ios-simulator-arm64': 'macos-15'};
+            const artifacts = (await github.rest.actions.listWorkflowRunArtifacts({...params, run_id: run.id})).data.artifacts;
+            const include = Object.entries(hosts)
+              .filter(([target]) => artifacts.some(a => !a.expired && a.name === 'ucsn-ws03-' + target))
+              .map(([target, host]) => ({target, host, run: run.id}));
+            core.info('Testing published packages from run ' + run.id + ': ' + include.map(t => t.target).join(', '));
+            core.setOutput('matrix', JSON.stringify({include}));
+            core.setOutput('found', include.length > 0);
+  launch:
+    needs: packages
+    if: needs.packages.outputs.found == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.packages.outputs.matrix) }}
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ucsn-ws03-${{ matrix.target }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: incoming
+      - name: Verify the inner archive against its manifest
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('incoming')
+          data = json.loads((root / 'manifest.json').read_text())
+          assert data['target'] == '${{ matrix.target }}' and data['walletRevision'] == '3107ece533c7aaec78d660b5792825e39b3aa966'
+          assert data['cakeRevision'] == 'aca188cc41874c86157f5bfa88364626188861b5'
+          digest = hashlib.sha256()
+          with (root / data['file']).open('rb') as f:
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  digest.update(chunk)
+          assert digest.hexdigest() == data['sha256']
+          print('Verified', data['file'], data['sha256'])
+          PY
+      - name: Open the unpacked Windows program and wait for its window
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $manifest = Get-Content incoming/manifest.json -Raw | ConvertFrom-Json
+          $appDir = Join-Path $env:RUNNER_TEMP trial
+          Expand-Archive -LiteralPath (Join-Path incoming $manifest.file) -DestinationPath $appDir
+          $process = Start-Process -FilePath (Join-Path $appDir $manifest.entry) -WorkingDirectory $appDir -PassThru
+          try {
+            for ($n = 0; $n -lt 90; $n++) {
+              $process.Refresh()
+              if ($process.HasExited) { throw "Cake exited with $($process.ExitCode)" }
+              if ($process.MainWindowHandle -ne [IntPtr]::Zero) {
+                Start-Sleep -Seconds 5
+                $process.Refresh()
+                if ($process.HasExited) { throw 'Cake exited after creating its window' }
+                Write-Output 'Packaged Cake opened a Windows desktop window.'
+                return
+              }
+              Start-Sleep -Seconds 1
+            }
+            throw 'Cake did not open a window.'
+          } finally {
+            if (!$process.HasExited) { Stop-Process -Id $process.Id }
+          }
+      - name: Expand and verify the Apple bundle
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p "$RUNNER_TEMP/installed"
+          ditto -x -k incoming/ucsn-ws03-*.zip "$RUNNER_TEMP/installed"
+          app=("$RUNNER_TEMP/installed/"*.app)
+          echo "TRIAL_APP=${app[0]}" >> "$GITHUB_ENV"
+          test -d "${app[0]}"
+      - name: Launch the macOS app and check its window
+        if: matrix.target == 'macos-arm64'
+        run: |
+          codesign --verify --deep --strict "$TRIAL_APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$TRIAL_APP/Contents/Info.plist"
+          open -n "$TRIAL_APP"
+          cat > "$RUNNER_TEMP/window.swift" <<'SWIFT'
+          import AppKit
+          import CoreGraphics
+          import Foundation
+          let path = URL(fileURLWithPath: CommandLine.arguments[1]).standardizedFileURL
+          let deadline = Date().addingTimeInterval(90)
+          while Date() < deadline {
+              if let app = NSWorkspace.shared.runningApplications.first(where: { $0.bundleURL?.standardizedFileURL == path }) {
+                  let windows = CGWindowListCopyWindowInfo([.optionAll, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+                  if windows.contains(where: { ($0[kCGWindowOwnerPID as String] as? Int32) == app.processIdentifier && ($0[kCGWindowLayer as String] as? Int) == 0 }) {
+                      print("Packaged Cake opened a macOS window.")
+                      exit(0)
+                  }
+              }
+              RunLoop.current.run(until: Date().addingTimeInterval(1))
+          }
+          exit(1)
+          SWIFT
+          if ! swift "$RUNNER_TEMP/window.swift" "$TRIAL_APP"; then
+            find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 1 -iname '*cake*.ips' -exec head -c 8192 {} \; || true
+            exit 1
+          fi
+      - name: Install and launch the bundle on an iPhone simulator
+        if: matrix.target == 'ios-simulator-arm64'
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, plistlib, subprocess, time
+          def sim(*args):
+              return subprocess.check_output(['xcrun', 'simctl', *args], text=True).strip()
+          devices = json.loads(sim('list', 'devices', 'available', '-j'))['devices']
+          runtime, phone = next((r, d) for r, group in devices.items() if '.iOS-' in r
+                                for d in group if d['name'].startswith('iPhone') and d['isAvailable'])
+          device = phone['udid']
+          if phone['state'] != 'Booted':
+              sim('boot', device)
+          sim('bootstatus', device, '-b')
+          app = pathlib.Path(os.environ['TRIAL_APP'])
+          with (app / 'Info.plist').open('rb') as f:
+              app_id = plistlib.load(f)['CFBundleIdentifier']
+          sim('install', device, str(app))
+          installed = sim('get_app_container', device, app_id, 'app')
+          pid = int(sim('launch', device, app_id).rsplit(':', 1)[1])
+          for _ in range(20):
+              time.sleep(1)
+              os.kill(pid, 0)
+          print('Installed and launched', pathlib.Path(installed).name, 'on', phone['name'], runtime)
+          PY

@@ -1,0 +1,16 @@
+name: ucsn_ws03_lab
+publish_to: none
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: 2.1.5
+  cryptography:
+    git:
+      url: https://github.com/dint-dev/cryptography
+      path: cryptography
+      ref: 87f42fad6f7f120feb8e47854164016ceac3dfd0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

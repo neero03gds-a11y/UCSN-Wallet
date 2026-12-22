@@ -1,0 +1,429 @@
+name: WS06 native Cake test packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [ws03/cake-native-trial-packages]
+    paths:
+      - .github/workflows/ws06-packages.yml
+      - integration/cake/tool/build_trial.py
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS06 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - id: flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+          pub-cache: false
+      - name: Restore Windows packages
+        id: packages
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.PUB_CACHE }}
+          key: ${{ steps.flutter.outputs.PUB-CACHE-KEY }}-${{ hashFiles('upstream/pubspec.lock', 'upstream/pubspec_overrides.yaml') }}
+          restore-keys: ${{ steps.flutter.outputs.PUB-CACHE-KEY }}
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - name: Prepare upstream Windows dependencies and generated sources
+        shell: bash
+        working-directory: upstream
+        run: |
+          bash scripts/patch_git_sources.sh
+          bash ../integration/cake/checks/full_ui/prepare_windows.sh
+      - name: Compile and package the interactive Cake application
+        run: python integration/cake/tool/build_trial.py windows-x64 --series ws06 --source upstream --out packages/windows-x64
+      - name: Verify the ZIP and write its checksum to the run summary
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path("packages/windows-x64")
+          manifest = json.loads((root / "manifest.json").read_text())
+          archive = root / manifest["file"]
+          with archive.open('rb') as f:
+              checksum = hashlib.sha256()
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  checksum.update(chunk)
+              digest = checksum.hexdigest()
+          assert digest == manifest["sha256"]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert any(n.endswith("assets/images/ucsn_coin.png") for n in z.namelist())
+          print(f"Verified {archive.name} {digest}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
+          PY
+      - name: Open the unpacked Windows program and wait for its window
+        shell: pwsh
+        run: |
+          $manifest = Get-Content packages/windows-x64/manifest.json -Raw | ConvertFrom-Json
+          $appDir = Join-Path $env:RUNNER_TEMP trial
+          Expand-Archive -LiteralPath (Join-Path packages/windows-x64 $manifest.file) -DestinationPath $appDir
+          $process = Start-Process -FilePath (Join-Path $appDir $manifest.entry) -WorkingDirectory $appDir -PassThru
+          try {
+            for ($n = 0; $n -lt 90; $n++) {
+              $process.Refresh()
+              if ($process.HasExited) { throw "Cake exited with $($process.ExitCode)" }
+              if ($process.MainWindowHandle -ne [IntPtr]::Zero) {
+                Start-Sleep -Seconds 5
+                $process.Refresh()
+                if ($process.HasExited) { throw 'Cake exited after creating its window' }
+                Write-Output 'Packaged Cake opened a Windows desktop window.'
+                return
+              }
+              Start-Sleep -Seconds 1
+            }
+            throw 'Cake did not open a window.'
+          } finally {
+            if (!$process.HasExited) { Stop-Process -Id $process.Id }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ucsn-ws06-windows-x64
+          path: packages/windows-x64/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS06 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - id: flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: upstream/cw_mweb/go/go.mod
+          cache-dependency-path: upstream/cw_mweb/go/go.sum
+      - name: Install protobuf compiler
+        run: |
+          curl -fsSL --retry 3 https://github.com/protocolbuffers/protobuf/releases/download/v35.1/protoc-35.1-osx-universal_binary.zip -o "$RUNNER_TEMP/protoc.zip"
+          unzip -qo "$RUNNER_TEMP/protoc.zip" -d "$RUNNER_TEMP/ws03-protoc"
+          echo "$RUNNER_TEMP/ws03-protoc/bin" >> "$GITHUB_PATH"
+      - name: Prepare native dependencies for the iPhone simulator
+        working-directory: upstream
+        run: |
+          bash scripts/patch_git_sources.sh
+          go version
+          # Cake consumes the published Monero XCFramework inputs in this lane.
+          # The verified upstream script can skip cloning the native sources and
+          # installing another Go distribution. Compile the UI target in run.py.
+          echo '4bc6ead43f2b45d1268923019098279ce4dccae15e5170883ac87ea6e5ababed  scripts/ci/ios_sim_build.sh' | shasum -a 256 -c
+          sed -e '/^\.\/scripts\/prepare_moneroc\.sh$/d' \
+              -e 's@\./build_mwebd\.sh --install@./build_mwebd.sh@' \
+              -e '/^flutter build ios --simulator --debug/,$d' \
+              scripts/ci/ios_sim_build.sh > "$RUNNER_TEMP/prepare-cake-ios.sh"
+          bash "$RUNNER_TEMP/prepare-cake-ios.sh" "$PWD"
+      - name: Reserve build space and install the ARM64 simulator target
+        working-directory: upstream
+        run: bash ../integration/cake/checks/full_ui/prepare_ios_runner.sh
+      - name: Configure only Cake's WebKit plugin for the 18.5 simulator
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          pod = Path('upstream/ios/Podfile')
+          source = pod.read_text()
+          setting = "config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'"
+          assert source.count(setting) == 1
+          pod.write_text(source.replace(setting, setting + "\n      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET[sdk=iphonesimulator*]'] = '18.4' if target.name == 'flutter_inappwebview_ios'"))
+          PY
+          (cd upstream/ios && pod install)
+      - name: Compile and package the interactive Cake application
+        run: |
+          set -eo pipefail
+          build() { python3 integration/cake/tool/build_trial.py ios-simulator-arm64 --series ws06 --source upstream --out packages/ios-simulator-arm64; }
+          if ! build 2>&1 | tee "$RUNNER_TEMP/ios-package.log"; then
+            if ! grep -F 'assetcatalog_dependencies' "$RUNNER_TEMP/ios-package.log" | grep -q 'empty operand'; then exit 1; fi
+            # Regenerate the offending pod's intermediate asset catalog on the same hosted machine.
+            find "$HOME/Library/Developer/Xcode/DerivedData" -type d -name 'DKPhotoGallery-DKPhotoGallery.build' -prune -exec rm -rf -- {} +
+            build
+          fi
+      - name: Verify the ZIP and write its checksum to the run summary
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path("packages/ios-simulator-arm64")
+          manifest = json.loads((root / "manifest.json").read_text())
+          archive = root / manifest["file"]
+          with archive.open('rb') as f:
+              checksum = hashlib.sha256()
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  checksum.update(chunk)
+              digest = checksum.hexdigest()
+          assert digest == manifest["sha256"]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert any(n.endswith("assets/images/ucsn_coin.png") for n in z.namelist())
+          print(f"Verified {archive.name} {digest}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
+          PY
+      - name: Expand and verify the Apple bundle
+        run: |
+          mkdir -p "$RUNNER_TEMP/installed"
+          ditto -x -k packages/ios-simulator-arm64/ucsn-ws06-ios-simulator-arm64.zip "$RUNNER_TEMP/installed"
+          app=("$RUNNER_TEMP/installed/"*.app)
+          echo "TRIAL_APP=${app[0]}" >> "$GITHUB_ENV"
+          test -d "${app[0]}"
+      - name: Install and launch the bundle on an iPhone simulator
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, plistlib, subprocess, time
+          def sim(*args):
+              return subprocess.check_output(['xcrun', 'simctl', *args], text=True).strip()
+          devices = json.loads(sim('list', 'devices', 'available', '-j'))['devices']
+          runtime, phone = next((r, d) for r, group in devices.items() if '.iOS-' in r
+                                for d in group if d['name'].startswith('iPhone') and d['isAvailable'])
+          device = phone['udid']
+          if phone['state'] != 'Booted':
+              sim('boot', device)
+          sim('bootstatus', device, '-b')
+          app = pathlib.Path(os.environ['TRIAL_APP'])
+          with (app / 'Info.plist').open('rb') as f:
+              app_id = plistlib.load(f)['CFBundleIdentifier']
+          sim('install', device, str(app))
+          installed = sim('get_app_container', device, app_id, 'app')
+          pid = int(sim('launch', device, app_id).rsplit(':', 1)[1])
+          for _ in range(20):
+              time.sleep(1)
+              os.kill(pid, 0)
+          print('Installed and launched', pathlib.Path(installed).name, 'on', phone['name'], runtime)
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ucsn-ws06-ios-simulator-arm64
+          path: packages/ios-simulator-arm64/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      DART_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Preserve upstream bytes and support long dependency paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          git config --global user.name "WS06 CI"
+          git config --global user.email "ci@example.invalid"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cake-tech/cake_wallet
+          ref: aca188cc41874c86157f5bfa88364626188861b5
+          path: upstream
+          persist-credentials: false
+      - id: flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.9
+          cache: true
+      - name: Stage verified Cake overlays and UI driver
+        run: python integration/cake/checks/full_ui/run.py stage
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: upstream/cw_mweb/go/go.mod
+          cache-dependency-path: upstream/cw_mweb/go/go.sum
+      - name: Install protobuf compiler
+        run: |
+          curl -fsSL --retry 3 https://github.com/protocolbuffers/protobuf/releases/download/v35.1/protoc-35.1-osx-universal_binary.zip -o "$RUNNER_TEMP/protoc.zip"
+          unzip -qo "$RUNNER_TEMP/protoc.zip" -d "$RUNNER_TEMP/ws03-protoc"
+          echo "$RUNNER_TEMP/ws03-protoc/bin" >> "$GITHUB_PATH"
+      - name: Select a macOS SDK with Icon Composer support
+        run: |
+          xcode=$(python3 - <<'PY'
+          import pathlib, re
+          choices = []
+          for path in pathlib.Path('/Applications').glob('Xcode_*.app'):
+              m = re.fullmatch(r'Xcode_(26(?:\.[0-9]+)*)\.app', path.name)
+              if m:
+                  choices.append((tuple(map(int, m[1].split('.'))), path))
+          print(max(choices)[1])
+          PY
+          )
+          sudo xcode-select --switch "$xcode/Contents/Developer"
+          xcodebuild -version
+      - name: Prepare native macOS dependencies
+        working-directory: upstream
+        run: bash ../integration/cake/checks/full_ui/prepare_macos.sh
+      - name: Compile and package the interactive Cake application
+        run: python integration/cake/tool/build_trial.py macos-arm64 --series ws06 --source upstream --out packages/macos-arm64
+      - name: Verify the ZIP and write its checksum to the run summary
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path("packages/macos-arm64")
+          manifest = json.loads((root / "manifest.json").read_text())
+          archive = root / manifest["file"]
+          with archive.open('rb') as f:
+              checksum = hashlib.sha256()
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  checksum.update(chunk)
+              digest = checksum.hexdigest()
+          assert digest == manifest["sha256"]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert any(n.endswith("assets/images/ucsn_coin.png") for n in z.namelist())
+          print(f"Verified {archive.name} {digest}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"{archive.name} — SHA-256: `{digest}`", file=summary)
+          PY
+      - name: Expand and verify the Apple bundle
+        run: |
+          mkdir -p "$RUNNER_TEMP/installed"
+          ditto -x -k packages/macos-arm64/ucsn-ws06-macos-arm64.zip "$RUNNER_TEMP/installed"
+          app=("$RUNNER_TEMP/installed/"*.app)
+          echo "TRIAL_APP=${app[0]}" >> "$GITHUB_ENV"
+          test -d "${app[0]}"
+      - name: Launch the macOS app and check its window
+        run: |
+          codesign --verify --deep --strict "$TRIAL_APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$TRIAL_APP/Contents/Info.plist"
+          open -n "$TRIAL_APP"
+          cat > "$RUNNER_TEMP/window.swift" <<'SWIFT'
+          import AppKit
+          import CoreGraphics
+          import Foundation
+          let path = URL(fileURLWithPath: CommandLine.arguments[1]).standardizedFileURL
+          let deadline = Date().addingTimeInterval(90)
+          while Date() < deadline {
+              if let app = NSWorkspace.shared.runningApplications.first(where: { $0.bundleURL?.standardizedFileURL == path }) {
+                  let windows = CGWindowListCopyWindowInfo([.optionAll, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+                  if windows.contains(where: { ($0[kCGWindowOwnerPID as String] as? Int32) == app.processIdentifier && ($0[kCGWindowLayer as String] as? Int) == 0 }) {
+                      print("Packaged Cake opened a macOS window.")
+                      exit(0)
+                  }
+              }
+              RunLoop.current.run(until: Date().addingTimeInterval(1))
+          }
+          exit(1)
+          SWIFT
+          if ! swift "$RUNNER_TEMP/window.swift" "$TRIAL_APP"; then
+            find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 1 -iname '*cake*.ips' -exec head -c 8192 {} \; || true
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ucsn-ws06-macos-arm64
+          path: packages/macos-arm64/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+
+  catalog:
+    needs: [windows, ios, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ucsn-ws06-*
+          path: incoming
+      - name: Prepare the three verified downloads for review
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          python3 - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          platforms = {"windows-x64": "Windows", "macos-arm64": "macOS", "ios-simulator-arm64": "IOS"}
+          for target, platform in platforms.items():
+              stem = f"ucsn-ws06-{target}"
+              source = Path("incoming", stem)
+              folder = Path("Tárca prototípus", platform)
+              manifest = json.loads((source / "manifest.json").read_text())
+              name = stem + ".zip"
+              if (manifest["target"], manifest["walletRevision"], manifest["file"]) != (target, os.environ["GITHUB_SHA"], name):
+                  raise ValueError(f"{target}: unexpected package identity")
+              with (source / name).open("rb") as stream:
+                  if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["sha256"]:
+                      raise ValueError(f"{target}: checksum mismatch")
+              shutil.copyfile(source / name, folder / name)
+              shutil.copyfile(source / "manifest.json", folder / "ws06-manifest.json")
+              readme = folder / "README.md"
+              lines = readme.read_text().splitlines()
+              link = f"**[WS06 tesztcsomag / WS06 test package](./{name}?raw=1)** · [SHA-256](./ws06-manifest.json)"
+              if link not in lines:
+                  lines[1:1] = ["", link]
+              readme.write_text("\n".join(lines) + "\n")
+          PY
+          git add -- 'Tárca prototípus'
+          for zip in 'Tárca prototípus'/*/ucsn-ws06-*.zip; do
+            git show ":$zip" | git lfs pointer --check --stdin
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Add three launch-tested WS06 Cake packages"
+          branch="packages/ws06-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Download branch: [$branch]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$branch)" >> "$GITHUB_STEP_SUMMARY"
