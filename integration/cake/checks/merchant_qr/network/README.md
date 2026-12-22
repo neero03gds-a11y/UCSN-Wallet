@@ -2,7 +2,20 @@
 
 2026. december 22. · Elkülönített S05 labor, szintetikus adatokkal. A [kétblokkos jegyzőkönyv](../2026-12-22-lan.json) az asztali munkamenethez tartozik. A [mérési jegyzőkönyv](../2026-12-22-timing.json) külön hálózatokat összegez. A méréseket külön kell értelmezni, az egyenlegek nem adhatók össze.
 
-## Felépítés
+## December 22-i frissítés a titkosított próbához
+
+A [javítások mérése](../2026-12-22-halozat.md#javitasok) és a [frissített funkciólista](../../../../../docs/hu/FUNKCIOK.md) tartalmazza a jelenlegi működést. A lentebb leírt első futás a történeti összehasonlítást szolgálja. Új indításkor az alábbi változtatások érvényesek.
+
+1. Mindkét gépen a [secure_link.py](secure_link.py) ugyanabban a könyvtárban legyen, mint a [nodes.py](nodes.py), illetve az időmérésnél a [bench.py](bench.py). A Coin rögzített Python-függőségei szükségesek. A Mac saját helyi címéhez 60 napos teszttanúsítvány készül. Az átjáró titkos kulcsa helyben marad, az ellenőrzött csatornán átadott profil csak a nyilvános tanúsítványt tartalmazza. Hiányos, lejárt vagy más címhez tartozó helyi azonosságnál új, ellenőrzött beállítás szükséges.
+2. A Mac által létrehozott `profile.json` kerül át a Windowsra az előre hitelesített SSH-kapcsolaton. A Windows csomópontjainak helyi közvetítője ellenőrzi a Mac tanúsítványát és TLS 1.3 kapcsolaton továbbít. A tárca konfigurációjába mindkét gépen a saját `wallet-profile.json` tartalma kerül a `profile` mezőbe. A visszacsatolási címek gépenként különböznek. Ezeket a profilokat tilos a nyilvános jegyzőkönyvhöz csatolni.
+3. A [páros alkalmazást](../../desktop_pair/main.dart) a `--pair-test` argumentummal indítva helyi tesztjelmondat kell a létrehozáshoz és a folytatáshoz. A páros munkamenet külön tárat használ. Azonos, aláírt kérés ismételt cseréjét az átjáró elfogadja. Eltérő kérés nem cserélheti le ugyanazt a szerepet a futó próbában. A korábbi programok a régi végpontot tárolják, új kapcsolathoz friss kliens és profil kell.
+4. A közvetlen névjegy külön TLS-azonosságot igényel. A fogadó saját gépén a `python3 -B secure_link.py "$APP_SUPPORT/s05-card-tls" "$LOCAL_IP"` parancs hozhatja létre a helyi tanúsítványt. Az APP_SUPPORT az adott alkalmazás saját adattára. A megosztott címhez csak a nyilvános tanúsítvány tartozik. A kiszolgálás tényleges lehetőségét az operációs rendszer engedélyei is befolyásolják.
+5. Új időméréskor Macen a `keyring==25.7.0` csomag is kell. A `UCSN_WALLET_SHA` a fordításhoz használt teljes Wallet-azonosító. Az időmérő saját, helyi `.ucsn-s05-measure` könyvtárban tartja meg a futásokat. Windows alatt a DPAPI az adott felhasználóhoz kötve védi a feloldóadatot. A régi, ideiglenes mérőkönyvtárakra vonatkozó automatikus takarítást megszüntettük.
+6. Az [átváltást ellenőrző eszköz](../../../keys/tool/check_fallback.dart) a december 22-i kétblokkos állapotra készült. A kulcskönyvtárból a `dart tool/check_fallback.dart "$S05"` paranccsal fut. Csak olvas, a valódi átjáró leállítása nélkül. A külön hálózatokon futtatott átutalások jegyzőkönyve a [mérési JSON](../2026-12-22-recovery-tls.json).
+
+## Az első mérés eredeti elrendezése
+
+### Felépítés
 
 ```text
 Mac                                             Windows

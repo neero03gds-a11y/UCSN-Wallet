@@ -136,3 +136,43 @@ assert len(checks["standalone"]["passed"]) == 7 and len(checks["q18"]["passed"])
 print(
     "OK: native, LAN, paired checkout, recovery, timing and integration records agree."
 )
+
+# Compare the updated reports independently of the original baseline.
+from statistics import median
+from math import ceil
+
+updated = read("2026-12-22-recovery-tls.json")
+local, ci = read("network/tls-s05.json"), read("network/ci-tls-s05.json")
+assert updated["wallet_sha"] == local["wallet_sha"]
+assert updated["coin_sha"] == coin
+for check in (local, ci):
+    assert check["coin_sha"] == coin and check["success"] and not check["problems"]
+    assert check["passed"] == len(check["cases"]) == 23
+    assert sum(case["required_s05"] for case in check["cases"]) == check["integrations"] == 11
+assert local["cases"] == ci["cases"]
+runs = updated["runs"]
+assert len(runs) == 7
+for run in runs:
+    assert run["checked_nodes"] == 4
+    assert [row["height"] for row in run["records"]] == list(range(1, 17))
+    payments = [row for row in run["records"] if "mode" in row]
+    assert len(payments) == 12 and len({row["mode"] for row in payments}) == 12
+    assert all(row["proof_matches"] and row["replay_equal"] for row in payments)
+for run in runs[4:]:
+    assert run["wallet_sha"] == local["wallet_sha"] and run["transport"] == "TLSv1.3"
+for label, batch in [("historical_slow_poll", runs[:1]), ("adjusted_before_tls", runs[1:4]),
+                     ("adjusted_tls", runs[4:])]:
+    totals = updated[label]
+    assert sum(run["normal_receipt_reads"] for run in batch) == totals["normal_receipt_reads"]
+    rows = [row for run in batch for row in run["records"]]
+    groups = {
+        "normal_us": [r["submit_final_us"] for r in rows if "mode" in r and r["mode"] != "delayed_qr"],
+        "delayed_qr_us": [r["submit_final_us"] for r in rows if r.get("mode") == "delayed_qr"],
+        "system_us": [r["sign_to_final_us"] for r in rows if "system" in r],
+    }
+    for key, times in groups.items():
+        assert totals[key] == dict(n=len(times), median=median(times),
+                                   p95=sorted(times)[ceil(.95 * len(times)) - 1], max=max(times))
+assert updated["live_network"]["unchanged_audits"] == 4
+assert updated["separate_coin_fixture"]["credits"] == 1
+print("OK: TLS, fallback, payment timings and 23 local/CI results agree.")

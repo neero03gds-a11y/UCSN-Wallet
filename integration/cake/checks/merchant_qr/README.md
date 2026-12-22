@@ -1,5 +1,8 @@
 # Bolti QR fizetési próba · 2026. december 22.
 
+[A kétgépes hálózat javításai, TLS és helyreállítás](2026-12-22-halozat.md#javitasok) · [Frissített időmérések](2026-12-22-recovery-tls.json)
+
+
 [A futás JSON-jegyzőkönyve](2026-12-22.json) két külön teszthálózat eredményét tartalmazza. A fizetésazonosítókat egy eseten belül kell összevetni. A végleges nyugta mindkét esetben ugyanazt a fizetést azonosítja, mint a bolt jóváírása.
 
 | Vizsgált forrás | Git SHA |
