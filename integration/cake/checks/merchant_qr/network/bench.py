@@ -1,6 +1,7 @@
 """One disposable S05 network. SSH transports launch settings and audit results only."""
 
 import asyncio as a
+import secure_link
 import hashlib
 import json
 import os
@@ -220,7 +221,8 @@ if (-not [Linq.Enumerable]::SequenceEqual($value, $clear)) { exit 1 }
     if win:
         profile = json.loads(input())
         assert profile["network"] == net and profile["host"].startswith("192.168.")
-        addr = profile["host"] + ":" + str(profile["port"])
+        tunnel = await secure_link.bridge(profile, v.LIMIT)
+        addr = "127.0.0.1:" + str(tunnel.sockets[0].getsockname()[1])
         await node("V1", addr)
         await node("V2", addr)
         tell({"joined": True})
@@ -318,9 +320,10 @@ if (-not [Linq.Enumerable]::SequenceEqual($value, $clear)) { exit 1 }
         finally:
             await v.close_writer(wr)
 
+    tls, der = secure_link.identity(tmp / "tls", lan["mac"])
     servers = [
         await a.start_server(
-            lambda r, w, d=d: accept(r, w, d), lan["mac"], 0, limit=v.LIMIT
+            lambda r, w, d=d: accept(r, w, d), lan["mac"], 0, limit=v.LIMIT, ssl=tls, ssl_handshake_timeout=5
         )
         for d in [False, True]
     ]
@@ -328,6 +331,7 @@ if (-not [Linq.Enumerable]::SequenceEqual($value, $clear)) { exit 1 }
         regular, delayed = [srv.sockets[0].getsockname()[1] for srv in servers]
         profile = dict(
             host=lan["mac"],
+            tls_der=der,
             port=regular,
             delayed=delayed,
             network=net,
@@ -336,7 +340,7 @@ if (-not [Linq.Enumerable]::SequenceEqual($value, $clear)) { exit 1 }
         )
         send(remote, profile)
         assert (await read(remote))["joined"]
-        send(wallet, dict(profile, host="127.0.0.1", port=port))
+        send(wallet, dict(profile, host="127.0.0.1", port=port, tls_der=None))
         assert (await read(wallet))["online"]
         print("four nodes ready", flush=True)
         send(remote, True)
@@ -375,6 +379,7 @@ if (-not [Linq.Enumerable]::SequenceEqual($value, $clear)) { exit 1 }
             utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
             network=net,
             clock="microseconds, monotonic by process",
+            transport="TLSv1.3",
             delayed_qr_added_rtt_ms=188,
             windows_sender_calls=data["ops"],
             mac_receiver_calls=other["ops"],

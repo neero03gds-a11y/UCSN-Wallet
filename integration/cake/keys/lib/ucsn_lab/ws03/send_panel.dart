@@ -234,6 +234,7 @@ class _S05SendState extends State<S05SendPanel> {
           'host': endpoint.host,
           'port': endpoint.port,
           'member': endpoint.member,
+          if (endpoint.tlsDer != null) 'tls_der': endpoint.tlsDer,
           'network': endpoint.network,
         });
       }

@@ -27,6 +27,7 @@ class Peer extends S05Peer {
         p['network'],
         p['member'],
         binding: p['binding'],
+        tlsDer: p['tls_der'],
       );
   @override
   Future<Json> call(String op, Json fields) async {
@@ -60,11 +61,7 @@ const modes = [
 int atoms(String mode) => mode == 'shared' ? 101000 : 100000;
 Future<Json> message(Peer p, String op) async {
   final t = now();
-  final socket = await Socket.connect(
-    p.host,
-    p.port,
-    timeout: const Duration(seconds: 8),
-  );
+  final socket = await p.connect();
   try {
     socket.writeln(jsonEncode({'op': op, 'mode': kind, 'network': p.network}));
     await socket.flush();

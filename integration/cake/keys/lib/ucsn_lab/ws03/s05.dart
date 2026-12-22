@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:cryptography/cryptography.dart';
 
 import 'account.dart';
+import 'secure_link.dart';
 import 'community.dart' show communityInfo;
 
 typedef Json = Map<String, dynamic>;
@@ -86,7 +87,14 @@ String _nonce() {
 }
 
 class S05Peer {
-  S05Peer(this.host, this.port, this.network, this.member, {this.binding}) {
+  S05Peer(
+    this.host,
+    this.port,
+    this.network,
+    this.member, {
+    this.binding,
+    this.tlsDer,
+  }) {
     if (host.isEmpty || port < 1 || port > 65535)
       throw const FormatException('Érvénytelen társcím.');
     unhex(network, 32);
@@ -99,16 +107,20 @@ class S05Peer {
     data['network'] as String,
     data['member'] as String,
     binding: data['binding'] as List?,
+    tlsDer: data['tls_der'] as String?,
   );
   final String host, network, member;
   final int port;
   final List? binding;
+  final String? tlsDer;
+  Future<Socket> connect() => openTrialSocket(host, port, tlsDer);
   Json get profile => {
     'host': host,
     'port': port,
     'network': network,
     'member': member,
     if (binding != null) 'binding': binding,
+    if (tlsDer != null) 'tls_der': tlsDer,
   };
 
   Future<Json> call(String op, Json fields) async {
@@ -118,11 +130,7 @@ class S05Peer {
       'nonce': _nonce(),
       ...fields,
     };
-    final socket = await Socket.connect(
-      host,
-      port,
-      timeout: const Duration(seconds: 5),
-    );
+    final socket = await connect();
     try {
       socket.add([...canonical(request), 10]);
       final raw =
@@ -222,7 +230,12 @@ class S05Peer {
       );
       if (!valid)
         throw const FormatException('Invalid voter contact signature');
-      result.add(S05Peer(ip, port, network, key, binding: rules));
+      // Discovery cannot add new TLS trust or redirect a remote client to loopback.
+      if (tlsDer == null &&
+          InternetAddress.tryParse(host)?.isLoopback == true &&
+          InternetAddress.tryParse(ip)?.isLoopback == true) {
+        result.add(S05Peer(ip, port, network, key, binding: rules));
+      }
     }
     return result;
   }

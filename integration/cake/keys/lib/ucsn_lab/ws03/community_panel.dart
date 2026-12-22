@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'direct_card.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'community.dart';
 import 's05.dart';
@@ -647,10 +648,16 @@ class _CommunityState extends State<CommunityPanel> {
                 () async {
                   final q = await query(peer(), owner);
                   if (!mounted) return;
+                  final address = InternetAddress(bind.text.trim());
                   final started = await WalletCardHost.start(
-                    InternetAddress(bind.text.trim()),
+                    address,
                     widget.vault,
                     q,
+                    identity: address.isLoopback
+                        ? null
+                        : Directory(
+                            '${(await getApplicationSupportDirectory()).path}/s05-card-tls',
+                          ),
                   );
                   if (!mounted) {
                     await started.close();
@@ -660,9 +667,7 @@ class _CommunityState extends State<CommunityPanel> {
                 },
               )
             else ...[
-              SelectableText(
-                '${host!.socket.address.address}:${host!.socket.port}',
-              ),
+              SelectableText(host!.endpoint),
               button(tr('Megosztás leállítása', 'Stop sharing'), () async {
                 await host?.close();
                 host = null;
@@ -687,8 +692,8 @@ class _CommunityState extends State<CommunityPanel> {
         enabled: !busy,
         decoration: InputDecoration(
           labelText: tr(
-            'Címzett közvetlen címe (host:port, választható)',
-            'Direct owner endpoint (host:port, optional)',
+            'Címzett közvetlen címe (host:port#TLS, választható)',
+            'Direct owner endpoint (host:port#TLS, optional)',
           ),
         ),
       ),

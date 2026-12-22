@@ -12,6 +12,10 @@ WALLET = KEYS.parents[2]
 COIN_SHA = "841bc6f863d05e21760c95f4684ae94d307d0dbb"
 REQUIRED = {
     (
+        "tls_test.dart",
+        "TLS card exchange accepts the provisioned identity and rejects another certificate",
+    ),
+    (
         "recovery_test.dart",
         "Recover the same signed payment after restart, a lost reply and gateway failure",
     ),

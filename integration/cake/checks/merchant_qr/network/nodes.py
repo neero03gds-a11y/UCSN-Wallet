@@ -1,4 +1,5 @@
 import asyncio
+import secure_link
 import json
 import os
 import subprocess
@@ -101,7 +102,7 @@ def start(name, *peers):
     return row["port"]
 
 
-async def gateway(port):
+async def gateway(port, tls):
     codes = {}
     paired = asyncio.Event()
     calls = Counter()
@@ -170,7 +171,7 @@ async def gateway(port):
         finally:
             await v2.close_writer(w)
 
-    return await asyncio.start_server(accept, lan["mac"], 0, limit=v2.LIMIT)
+    return await asyncio.start_server(accept, lan["mac"], 0, limit=v2.LIMIT, ssl=tls, ssl_handshake_timeout=5)
 
 
 async def serve(role):
@@ -178,11 +179,13 @@ async def serve(role):
     if role == "mac":
         port = start("mac-v0")
         start("mac-reader", "127.0.0.1:" + str(port))
-        srv = await gateway(port)
+        tls, der = secure_link.identity(home / "tls", lan["mac"])
+        srv = await gateway(port, tls)
         write(
             "profile",
             dict(
                 host=lan["mac"],
+                tls_der=der,
                 port=srv.sockets[0].getsockname()[1],
                 network=network,
                 member=nodes["mac-v0"]["node"],
@@ -192,7 +195,8 @@ async def serve(role):
     elif role == "windows":
         profile = read("profile")
         assert profile["network"] == network and profile["host"] == lan["mac"]
-        addr = profile["host"], profile["port"]
+        srv = await secure_link.bridge(profile, v2.LIMIT)
+        addr = ("127.0.0.1", srv.sockets[0].getsockname()[1])
         await v2.call(addr, network, "status", expected_member=profile["member"])
         for name in ["win-v1", "win-v2"]:
             start(name, "%s:%s" % addr)

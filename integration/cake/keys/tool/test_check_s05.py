@@ -36,7 +36,7 @@ class Gate(unittest.TestCase):
     def test_all(self):
         cases, errors = evaluate(sample())
         self.assertEqual(errors, [])
-        self.assertEqual(len(cases), 10)
+        self.assertEqual(len(cases), 11)
 
     def test_green_but_skipped(self):
         events = sample()

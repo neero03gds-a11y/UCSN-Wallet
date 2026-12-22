@@ -130,11 +130,7 @@ class _PairScreenState extends State<PairScreen> {
 
   Future<String> exchange(String code) async {
     final p = peer!;
-    final socket = await Socket.connect(
-      p.host,
-      p.port,
-      timeout: const Duration(seconds: 8),
-    );
+    final socket = await p.connect();
     try {
       socket.writeln(
         jsonEncode({'op': 'trial-qr', 'network': p.network, 'code': code}),
