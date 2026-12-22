@@ -20,7 +20,7 @@ void main() {
       late VaultSession payer, payee;
       late Process server;
       late StreamIterator<String> lines;
-      late Json profile;
+      late Json profile, readerEntry;
       await tester.runAsync(() async {
         payer = await VaultSession.create(
           VaultFile(File('${dir.path}/payer')),
@@ -37,6 +37,7 @@ void main() {
           publicHex(payer.address),
           publicHex(payee.address),
           '--shared',
+          '--discover',
         ]);
         server.stderr.listen(stderr.add);
         lines = StreamIterator(
@@ -44,6 +45,10 @@ void main() {
         );
         expect(await lines.moveNext(), isTrue);
         profile = jsonDecode(lines.current) as Json;
+        server.stdin.writeln('reader-entry');
+        expect(await lines.moveNext(), isTrue);
+        readerEntry = jsonDecode(lines.current) as Json;
+        expect(readerEntry['member'], isNot(profile['member']));
       });
       addTearDown(() async {
         await server.stdin.close();
@@ -93,7 +98,7 @@ void main() {
         await waitFor(find.byType(TextField));
         await tester.enterText(
           find.byType(TextField).first,
-          jsonEncode(profile),
+          jsonEncode(vault == payer ? readerEntry : profile),
         );
         await press('Transfer');
         await press(mode);
@@ -158,6 +163,18 @@ void main() {
           [1000, 2, 3, 5, 1007, 997],
         );
         expect(await restored.receipt(submit: true), receipt);
+        final reader = S05Peer.fromJson(readerEntry);
+        Json other = {};
+        for (var i = 0; i < 50; i++) {
+          other = await restored.receipt(via: reader);
+          if (other['status'] == 'finalized') break;
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+        }
+        expect(other, receipt);
+        await expectLater(
+          restored.receipt(via: reader, submit: true),
+          throwsFormatException,
+        );
         await expectLater(
           restored.order.checkFresh(restored.peer),
           throwsStateError,

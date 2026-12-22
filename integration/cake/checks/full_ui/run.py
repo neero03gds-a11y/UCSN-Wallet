@@ -25,8 +25,13 @@ def stage(source):
         staged = Path(tmp) / "staged"
         import sys
         run(sys.executable, CAKE / "tool/prepare.py", source, "--stage", staged)
-        for path in ("ios/Runner/AppDelegate.swift", "ios/Runner/Runner.entitlements", "assets/images/ucsn_coin.png", "lib/new-ui/pages/settings_page.dart", "lib/src/screens/new_wallet/new_wallet_type_page.dart"):
+        for path in ("ios/Runner/AppDelegate.swift", "ios/Runner/Runner.entitlements",
+                     "ios/Runner/InfoBase.plist", "assets/images/ucsn_coin.png",
+                     "lib/new-ui/pages/settings_page.dart", "lib/src/screens/new_wallet/new_wallet_type_page.dart"):
             shutil.copyfile(staged / path, source / path)
+        generated_plist = Path("ios/Runner/Info.plist")
+        if (staged / generated_plist).is_file():
+            shutil.copyfile(staged / generated_plist, source / generated_plist)
         shutil.copytree(staged / "lib/ucsn_lab", source / "lib/ucsn_lab")
     shutil.copyfile(HERE / "ws03_ui_test.dart", source / "integration_test/ws03_ui_test.dart")
     (source / "test_driver").mkdir(exist_ok=True)

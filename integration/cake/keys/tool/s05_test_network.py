@@ -15,7 +15,9 @@ sys.path.insert(0, str(lab))
 import v2_node as v2
 
 sender, recipient = sys.argv[2:4]
-shared = sys.argv[4:] == ["--shared"]
+second_sender = sys.argv[5] if sys.argv[4:5] == ["--paired"] else None
+discover = "--discover" in sys.argv[4:]
+shared = "--shared" in sys.argv[4:]
 discounted = shared or sys.argv[4:] == ["--ws05"]
 community = discounted or sys.argv[4:] == ["--ws06"]
 assert len(bytes.fromhex(sender)) == len(bytes.fromhex(recipient)) == 32 and sender != recipient
@@ -34,15 +36,23 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     genesis.pop("blocks")
     genesis.update(work_profile="q15-active48-v2-lab-v1")
     genesis["opening"][3:] = [[0, 5000000], [0, 100000 if community else 0]]
+    owners = [*voters, sender, recipient]
+    if second_sender:
+        assert len(bytes.fromhex(second_sender)) == 32 and second_sender not in owners
+        owners.append(second_sender)
+        genesis["opening"].append([0, 5000000])
     config = root / "network.json"
     config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=voters,
-                                     payments=dict(owners=[*voters, sender, recipient], ops=5, settlement="network-v2",
+                                     payments=dict(owners=owners, ops=5, settlement="network-v2",
+                                                   **({"receiver_requests": v2.payment.RECEIVER_REQUESTS} if hasattr(v2.payment, "RECEIVER_REQUESTS") else {}),
                                                    **({"shared_levy": v2.payment.SHARED_LEVY} if shared else {}),
                                                    **({"wallet_economy": v2.payment.WALLET_ECONOMY} if discounted else {}),
                                                    **({"community": "ws06-v2", "profile_rates": [[1, 17], [5, 23]]} if community else {})))))
 
     def start(name, peers=()):
         args = [*cli, "serve", "--config", str(config), "--dir", str(root / str(name)), "--listen", "127.0.0.1:0"]
+        if discover:
+            args.append("--discover")
         for port in peers:
             args.extend(["--peer", f"127.0.0.1:{port}"])
         p = stack.enter_context(subprocess.Popen(args, stdout=subprocess.PIPE, text=True))
@@ -56,11 +66,46 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     emit(dict(host="127.0.0.1", port=a["port"], network=a["network"], member=a["node"], binding=binding))
     measurements = []
     for cmd in sys.stdin:
-        if cmd.strip() == "quorum":
+        if cmd.strip() == "paired-links" and second_sender:
+            from s05_test_link import link
+
+            def delayed(port, rtt_ms):
+                half = rtt_ms / 2000
+                return stack.enter_context(link(port, half, half)).server_address[1]
+
+            far_to_shop = delayed(a["port"], 188)
+            distant = start(1, [far_to_shop])
+            shop_to_far = delayed(distant["port"], 188)
+            witness = start(2, [delayed(a["port"], 4), shop_to_far])
+            ports.extend([distant["port"], witness["port"]])
+
+            def endpoint(node, port):
+                return dict(host="127.0.0.1", port=port, network=a["network"], member=node["node"], binding=binding)
+
+            near_shop = endpoint(a, delayed(a["port"], 4))
+            near_distant = endpoint(distant, delayed(distant["port"], 4))
+            emit(dict(shop=near_shop, remote=near_distant,
+                      shop_from_remote=endpoint(a, far_to_shop),
+                      remote_from_shop=endpoint(distant, shop_to_far),
+                      witness=endpoint(witness, witness["port"])))
+        elif cmd.strip() == "reader-entry":
+            reader = start("entry", ports[:1])
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                _, contacts = asyncio.run(v2.call(("127.0.0.1", reader["port"]), a["network"], "peer-exchange", contacts=[]))
+                if any(c["member"] == a["node"] for c in contacts):
+                    break
+                time.sleep(.1)
+            else:
+                raise RuntimeError("Reader did not discover the payment producer")
+            emit(dict(host="127.0.0.1", port=reader["port"], network=a["network"], member=reader["node"], binding=binding))
+        elif cmd.strip() == "quorum":
             ports.append(start(1, ports[:1])["port"])
             ports.append(start(2, ports[:1])["port"])
             ports.append(start("reader", ports[1:2])["port"])
             emit("joined")
+        elif cmd.strip() == "second-producer":
+            emit(dict(host="127.0.0.1", port=ports[1], member=voters[1], network=a["network"], binding=binding))
         elif cmd.strip() == "notice-links":
             from s05_test_link import link
             backbone = stack.enter_context(link(ports[0], delay=1.2))

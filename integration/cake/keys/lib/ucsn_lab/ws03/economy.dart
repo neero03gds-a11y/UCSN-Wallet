@@ -314,18 +314,33 @@ Future<Json?> verifyEconomyReply(
 }
 
 /// Returns the next signed incoming settlement after the last finalized cursor.
-Future<Json> incomingNotice(S05Peer peer, String address, int after) async {
+Future<Json> incomingNotice(
+  S05Peer peer,
+  String address,
+  int after, {
+  int waitMs = 1500,
+  String? requestId,
+  int? requestAtoms,
+}) async {
   final owner = publicHex(address);
   final reply = await peer.call('incoming-notice', {
     'owner': owner,
     'after': after,
-    'wait_ms': 1500,
+    'wait_ms': waitMs,
+    if (requestId != null) ...{
+      'receiver_request': requestId,
+      'amount': requestAtoms,
+    },
   });
   final h = reply['height'];
   final status = reply['status'];
   _check(h is int && h >= after);
   if (status == 'idle') {
-    _check(reply['packet'] == null);
+    _check(
+      reply['packet'] == null &&
+          (requestId == null ||
+              reply['receiver_requests'] == receiverRequestPolicy),
+    );
     return {'status': status, 'height': h};
   }
   final binding = reply['binding'] as List;
@@ -392,10 +407,24 @@ Future<Json> incomingNotice(S05Peer peer, String address, int after) async {
     _check(keyed && binding[4]['shared_levy'] == sharedLevy);
     await order.checkRecipient(witness['recipient_sig']);
   }
+  if (intent.containsKey('receiver_request')) {
+    _check(keyed && binding[4]['receiver_requests'] == receiverRequestPolicy);
+  }
+  if (requestId != null)
+    _check(
+      intent['receiver_request'] == requestId && order.credit == requestAtoms,
+    );
   return {
+    if (intent.containsKey('receiver_request'))
+      'receiver_request': intent['receiver_request'],
+    'sender': order.sender,
     'status': status,
     'height': h,
     'payment': await _hash([paymentDomain, intent]),
+    'request_nonce': intent['nonce'],
+    'prev': intent['prev'],
+    'recipient': address,
+    'network': peer.network,
     'credit': order.credit,
   };
 }

@@ -24,6 +24,9 @@ import "package:cake_wallet/src/widgets/primary_button.dart";
 import "package:cake_wallet/src/screens/auth/auth_page.dart" show AuthPageState;
 import "package:url_launcher/url_launcher.dart" as ws06links;
 import "package:qr_flutter/qr_flutter.dart" as ucsnQr;
+import "package:cake_wallet/entities/qr_scanner.dart" as ucsnScan;
+import "package:cake_wallet/utils/permission_handler.dart" as ucsnCamera;
+import "package:permission_handler_platform_interface/permission_handler_platform_interface.dart" as ucsnPermissions;
 '''
 TILE = """                  if (kDebugMode && const bool.fromEnvironment('UCSN_LAB'))
                     const UcsnLabTile(),
@@ -53,6 +56,11 @@ KEY_ROW = """            if ((kDebugMode && const bool.fromEnvironment('UCSN_LAB
                         write: (id, value) => authService.secureStorage.write(key: id, value: value),
                         remove: (id) => authService.secureStorage.delete(key: id),
                       ),
+                      scanQr: (ctx) async {
+                        final ok = await ucsnCamera.PermissionHandler.checkPermission(ucsnPermissions.Permission.camera, ctx);
+                        if (!ok || !ctx.mounted) return null;
+                        return ucsnScan.presentQRScanner(ctx);
+                      },
                       addressQr: (address, label) => ucsnQr.QrImageView(
                         data: address,
                         size: 232,
@@ -74,6 +82,26 @@ KEY_ROW = """            if ((kDebugMode && const bool.fromEnvironment('UCSN_LAB
                 ),
               ],
 """
+
+
+def stage_route_area(tree):
+    runner = tree / "ios/Runner"
+    delegate = runner / "AppDelegate.swift"
+    text = delegate.read_text()
+    anchor = "    installUcsnPush("
+    if text.count(anchor) != 1:
+        raise ValueError("Missing UCSN messenger installation")
+    start = text.index(anchor)
+    line = text[start:text.index("\n", start)]
+    delegate.write_text("import CoreLocation\n" + text.replace(line, line + "\n" +
+                        line.replace("installUcsnPush", "UcsnRouteArea.install")) +
+                        "\n" + (ROOT / "routing/area.swift.inc").read_text())
+    # Cake generates Info.plist from InfoBase.plist during iOS configuration.
+    for plist in (runner / "InfoBase.plist", *runner.glob("Info.plist")):
+        info = plistlib.loads(plist.read_bytes())
+        info.setdefault("NSLocationWhenInUseUsageDescription",
+                        "Allow approximate location to find nearby UCSN payment nodes.")
+        plist.write_bytes(plistlib.dumps(info))
 
 
 def stage_push(tree):
@@ -142,6 +170,7 @@ dependencies:
             shutil.copytree(ROOT / "lib/ucsn_lab", tree / "lib/ucsn_lab")
             shutil.copytree(ROOT / "keys/lib/ucsn_lab/ws03", tree / "lib/ucsn_lab/ws03")
             stage_push(tree)
+            stage_route_area(tree)
             asset = "assets/images/ucsn_coin.png"
             shutil.copyfile(ROOT.parents[1] / "docs/images/UCSN-Coin_rez-cian.png", tree / asset)
             group = '            "wallet_general": _buildRows(context, _sectionsResolver.walletGeneral(S.of(context))),'

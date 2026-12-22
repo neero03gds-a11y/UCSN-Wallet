@@ -10,9 +10,10 @@ class Relay(socketserver.ThreadingTCPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, port, delay):
+    def __init__(self, port, delay, response_delay=0):
         self.target = port
         self.delay = delay
+        self.response_delay = response_delay
         self.online = True
         self.lock = threading.Lock()
         self.sockets = set()
@@ -46,6 +47,8 @@ class Forward(socketserver.BaseRequestHandler):
                 time.sleep(relay.delay)
                 upstream.sendall(request)
                 response = remote.readline()
+                if relay.response_delay:
+                    time.sleep(relay.response_delay)
                 self.request.sendall(response)
         except OSError:
             pass
@@ -55,8 +58,8 @@ class Forward(socketserver.BaseRequestHandler):
 
 
 @contextmanager
-def link(port, delay=0):
-    with Relay(port, delay) as relay:
+def link(port, delay=0, response_delay=0):
+    with Relay(port, delay, response_delay) as relay:
         thread = threading.Thread(target=relay.serve_forever, daemon=True)
         thread.start()
         try:

@@ -1,10 +1,13 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 's05.dart';
+import 'payment_route.dart';
 import 'vault.dart';
+import 'economy.dart' show incomingNotice;
 import 'community_panel.dart';
 
 // The S05 wire format uses positive native integers for transfer amounts.
@@ -33,10 +36,18 @@ enum TransferUnit {
   }
 }
 
-enum _PaymentMode { send, request, pay }
+enum _PaymentMode { send, request, pay, shopOpen }
 
 class S05SendPanel extends StatefulWidget {
-  const S05SendPanel(this.vault, {super.key, this.openSource});
+  const S05SendPanel(
+    this.vault, {
+    super.key,
+    this.openSource,
+    this.requestQr,
+    this.scanQr,
+  });
+  final Widget Function(String, String)? requestQr;
+  final Future<String?> Function(BuildContext)? scanQr;
   final VaultSession vault;
   final Future<bool> Function(Uri)? openSource;
 
@@ -52,13 +63,96 @@ class _S05SendState extends State<S05SendPanel> {
   final requestText = TextEditingController();
   _PaymentMode mode = _PaymentMode.send;
   String? recipientSignature;
+  bool get issuing => mode == _PaymentMode.request;
+  bool get opening => mode == _PaymentMode.pay || mode == _PaymentMode.shopOpen;
+  ShopRequest? shop;
+  Json? shopNotice;
+
+  void resetShop() {
+    shop = null;
+    shopNotice = null;
+  }
+
+  Future<Json?> checkShopNotice(S05Peer entry, ShopRequest request) async {
+    final notice = await incomingNotice(
+      entry,
+      request.order.recipient,
+      request.order.intent['height'] - 1,
+      waitMs: 0,
+    );
+    return notice['payment'] == await request.paymentId ? notice : null;
+  }
+
+  Future<void> openShop(Json directory) async {
+    resetShop();
+    final request = await ShopRequest.verify(
+      jsonDecode(requestText.text.trim()) as Json,
+    );
+    final entry = S05Peer.fromJson(directory);
+    if (entry.network != request.order.intent['network'])
+      throw StateError('Foreign payment network');
+    final owner = widget.vault.address;
+    if (owner != request.order.sender && owner != request.order.recipient)
+      throw StateError('Wrong wallet');
+    final notice = await checkShopNotice(entry, request);
+    if (notice != null || owner == request.order.recipient) {
+      if (!mounted) return;
+      shop = request;
+      shopNotice = notice ?? {'status': 'unconfirmed'};
+      return;
+    }
+    final endpoint = await selectPaymentPeer(
+      directory,
+      area: area,
+      request: request.order,
+      preferredMember: request.member,
+    );
+    await request.order.checkFresh(endpoint);
+    await rememberRoute(directory, endpoint);
+    if (!mounted) return;
+    shop = request;
+    peer = endpoint;
+    order = request.order;
+  }
+
   TransferUnit unit = TransferUnit.atoms;
-  S05Peer? peer;
+  S05Peer? peer, receiptPeer;
+  ({S05Peer peer, S05Order order})? retryQuote;
+  bool covered = false;
   S05Order? order;
   SignedTransfer? signed;
   Json? receipt;
-  String? previous;
+  String? previous, routeSnapshot;
   bool lookup = false;
+  RouteArea? lastArea;
+  DateTime? areaTime;
+  RouteArea? get area =>
+      areaTime != null &&
+          DateTime.now().difference(areaTime!) < const Duration(minutes: 10)
+      ? lastArea
+      : null;
+  String areaStatus = '';
+
+  Future<void> locate() async {
+    try {
+      final value = await const MethodChannel(
+        'org.ucsn.wallet/route',
+      ).invokeMethod<List<dynamic>>('area');
+      lastArea = readArea(value);
+      areaTime = DateTime.now();
+    } on PlatformException {
+      lastArea = null;
+    } on MissingPluginException {
+      lastArea = null;
+    }
+    if (mounted)
+      areaStatus = area == null
+          ? (hu
+                ? 'Helyadat nélkül, válaszidő alapján.'
+                : 'Using response time without location.')
+          : (hu ? 'Közeli csomópontok előnyben.' : 'Nearby nodes preferred.');
+  }
+
   String error = '';
   bool busy = false, loaded = false;
 
@@ -70,7 +164,10 @@ class _S05SendState extends State<S05SendPanel> {
 
   Future<void> load() async {
     final (raw, transfer) = await widget.vault.readTransfer();
+    final (snapshot, routes) = await widget.vault.readRoutes();
     if (!mounted) return;
+    routeSnapshot = snapshot;
+    if (routes != null) profile.text = rememberedRoutes = jsonEncode(routes);
     previous = raw;
     signed = transfer;
     peer = transfer?.peer;
@@ -119,8 +216,41 @@ class _S05SendState extends State<S05SendPanel> {
     }
   }
 
+  Future<void> rememberRoute(Json directory, S05Peer endpoint) async {
+    final nodes = List<Json>.from(directory['payment_peers'] ?? []);
+    if (endpoint.host != directory['host'] ||
+        endpoint.port != directory['port'] ||
+        endpoint.member != directory['member']) {
+      if (!nodes.any(
+            (p) =>
+                p['host'] == endpoint.host &&
+                p['port'] == endpoint.port &&
+                p['member'] == endpoint.member,
+          ) &&
+          nodes.length < 128) {
+        nodes.add({
+          'host': endpoint.host,
+          'port': endpoint.port,
+          'member': endpoint.member,
+          'network': endpoint.network,
+        });
+      }
+    }
+    final saved = {...directory, if (nodes.isNotEmpty) 'payment_peers': nodes};
+    final raw = jsonEncode(saved);
+    if (routeSnapshot != null && raw == rememberedRoutes) return;
+    routeSnapshot = await widget.vault.saveRoutes(routeSnapshot, saved);
+    rememberedRoutes = raw;
+    if (mounted) profile.text = raw;
+  }
+
+  String? rememberedRoutes;
   Future<void> preview() async {
-    final endpoint = S05Peer.fromJson(jsonDecode(profile.text) as Json);
+    final directory = jsonDecode(profile.text) as Json;
+    if (mode == _PaymentMode.shopOpen) {
+      await openShop(directory);
+      return;
+    }
     if (mode == _PaymentMode.pay) {
       final raw = jsonDecode(requestText.text.trim()) as Json;
       if (raw.length != 2 ||
@@ -134,16 +264,28 @@ class _S05SendState extends State<S05SendPanel> {
       final request = S05Order(widget.vault.address, payee, intent);
       final approval = raw['recipient_sig'] as String;
       await request.checkRecipient(approval);
+      final endpoint = await selectPaymentPeer(
+        directory,
+        area: area,
+        request: request,
+      );
       await request.checkFresh(endpoint);
+      await rememberRoute(directory, endpoint);
       if (!mounted) return;
       peer = endpoint;
       order = request;
       recipientSignature = approval;
       return;
     }
+    final target = readReceivingAddress(destination.text.trim());
+    if (issuing && target.atoms != null) {
+      throw FormatException(
+        hu ? "A fizető címét add meg." : "Enter the payer address.",
+      );
+    }
     final int atoms;
     try {
-      atoms = unit.parse(amount.text);
+      atoms = target.atoms ?? unit.parse(amount.text);
     } on FormatException {
       throw FormatException(amountError);
     }
@@ -166,20 +308,47 @@ class _S05SendState extends State<S05SendPanel> {
         );
       }
     }
+
+    if (target.network != null && target.network != directory['network']) {
+      throw const FormatException(
+        'Másik UCSN-hálózat / Foreign payment network',
+      );
+    }
+    final fixed = target.request;
+    if (fixed != null) {
+      await fixed.verify(target.signature!);
+    }
+    final endpoint = await selectPaymentPeer(
+      directory,
+      area: area,
+      preferredMember: mode == _PaymentMode.send ? target.member : null,
+      receiving: issuing,
+    );
+    if (fixed != null) {
+      final notice = await incomingNotice(
+        endpoint,
+        fixed.address,
+        fixed.durable ? 0 : fixed.height - 1,
+        waitMs: 0,
+        requestId: fixed.durable ? fixed.id : null,
+        requestAtoms: fixed.atoms,
+      );
+      if (fixed.matches(notice)) {
+        if (mounted) shopNotice = notice;
+        return;
+      }
+    }
     final quote = await endpoint.quote(
-      mode == _PaymentMode.request
-          ? destination.text.trim()
-          : widget.vault.address,
-      mode == _PaymentMode.request
-          ? widget.vault.address
-          : destination.text.trim(),
+      issuing ? target.address : widget.vault.address,
+      issuing ? widget.vault.address : target.address,
       atoms,
       requestedBps: bps,
       shared: mode == _PaymentMode.request,
     );
+    await rememberRoute(directory, endpoint);
     if (mounted) {
       peer = endpoint;
-      order = quote;
+      order = fixed?.bind(quote) ?? quote;
     }
   }
 
@@ -188,6 +357,24 @@ class _S05SendState extends State<S05SendPanel> {
     if (mode == _PaymentMode.request) {
       recipientSignature = await vault.approveSharedRequest(peer!, order!);
       return;
+    }
+    if (order!.intent['receiver_request'] case final String id) {
+      final notice = await incomingNotice(
+        peer!,
+        order!.recipient,
+        0,
+        waitMs: 0,
+        requestId: id,
+        requestAtoms: order!.amount,
+      );
+      if (notice['status'] != 'idle') {
+        if (mounted)
+          setState(() {
+            order = null;
+            shopNotice = notice;
+          });
+        return;
+      }
     }
     final transfer = await vault.signPayment(
       peer!,
@@ -203,15 +390,148 @@ class _S05SendState extends State<S05SendPanel> {
     await deliver();
   }
 
+  Future<bool> requestAlreadyHeld(
+    SignedTransfer transfer,
+    S05Peer entry,
+  ) async {
+    final id = transfer.order.intent['receiver_request'] as String?;
+    if (id == null) return false;
+    final notice = await incomingNotice(
+      entry,
+      transfer.order.recipient,
+      0,
+      waitMs: 0,
+      requestId: id,
+      requestAtoms: transfer.order.amount,
+    );
+    if (!mounted || notice['status'] == 'idle') return false;
+    final other = notice['payment'] != await transfer.order.paymentId;
+    if (mounted)
+      setState(() {
+        shopNotice = notice;
+        covered = other;
+        retryQuote = null;
+      });
+    return true;
+  }
+
+  Future<void> retrySaved({bool approve = false}) async {
+    final original = signed!;
+    final id = original.order.intent['receiver_request'] as String;
+    final via = receiptPeer ?? original.peer;
+    if (await requestAlreadyHeld(original, via)) return;
+    if ((await original.receipt(via: via))['status'] != 'not-included') {
+      throw StateError(
+        'A korábbi megbízás még nincs lezárva. / Prior attempt unresolved.',
+      );
+    }
+    if (!approve) {
+      final directory = profile.text.trim().isEmpty
+          ? original.peer.profile
+          : jsonDecode(profile.text) as Json;
+      if (directory['network'] != original.peer.network)
+        throw StateError('Foreign payment network');
+      final next = await selectPaymentPeer(directory, area: area);
+      final fresh = await next.quote(
+        original.order.sender,
+        original.order.recipient,
+        original.order.amount,
+        requestedBps: original.order.basisPoints,
+      );
+      retryQuote = (
+        peer: next,
+        order: S05Order(fresh.sender, fresh.recipient, {
+          ...fresh.intent,
+          'nonce': id,
+          'receiver_request': id,
+        }),
+      );
+      return;
+    }
+    final choice = retryQuote!;
+    if (await requestAlreadyHeld(original, choice.peer)) return;
+    final replacement = await widget.vault.signPayment(
+      choice.peer,
+      choice.order,
+    );
+    final raw = await widget.vault.saveTransfer(previous, replacement);
+    if (!mounted) return;
+    setState(() {
+      previous = raw;
+      signed = replacement;
+      order = choice.order;
+      peer = choice.peer;
+      receiptPeer = null;
+      receipt = null;
+      retryQuote = null;
+      shopNotice = null;
+      covered = false;
+    });
+    await deliver();
+  }
+
   Future<void> deliver() async {
-    receipt = await signed!.receipt(submit: true);
+    final transfer = signed!;
+    if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer)) {
+      if (!covered && mounted) await checkReceipt();
+      return;
+    }
+    try {
+      receipt = await transfer.receipt(submit: true);
+    } on StateError {
+      if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer) &&
+          covered)
+        return;
+      rethrow;
+    }
     if (mounted) await checkReceipt();
+  }
+
+  Future<void> reconnectReceipt() async {
+    final transfer = signed!;
+    final directory = jsonDecode(profile.text) as Json;
+    final entry = S05Peer.fromJson(directory);
+    if (entry.network != transfer.peer.network)
+      throw const FormatException('Foreign payment network');
+    if (await requestAlreadyHeld(transfer, entry) && covered) {
+      receiptPeer = entry;
+      return;
+    }
+    final reply = await transfer.receipt(via: entry);
+    if (!mounted) return;
+    receiptPeer = entry;
+    receipt = reply;
+    if (reply['status'] == 'unknown') {
+      final producer = await selectPaymentPeer(
+        directory,
+        preferredMember: transfer.peer.member,
+        requiredMember: transfer.peer.member,
+      );
+      if (producer.member == transfer.peer.member) {
+        final next = SignedTransfer(
+          producer,
+          transfer.order,
+          transfer.signature,
+          transfer.recipientSignature,
+        );
+        final data = await next.receipt();
+        final saved = await widget.vault.saveTransfer(previous, next);
+        if (!mounted) return;
+        signed = next;
+        previous = saved;
+        receiptPeer = producer;
+        receipt = data;
+      }
+    }
   }
 
   Future<void> checkReceipt() async {
     final transfer = signed!;
+    if (await requestAlreadyHeld(transfer, receiptPeer ?? transfer.peer) &&
+        covered)
+      return;
     for (var i = 0; i < 12 && mounted; i++) {
-      final reply = await transfer.receipt();
+      final reply = await transfer.receipt(via: receiptPeer);
       if (!mounted) return;
       setState(() => receipt = reply);
       if (reply['status'] != 'pending' || i == 11) return;
@@ -219,14 +539,22 @@ class _S05SendState extends State<S05SendPanel> {
     }
   }
 
-  bool isWalletAddress(String value) {
+  ReceivingAddress? get enteredAddress {
     try {
-      publicHex(value);
-      return true;
+      return readReceivingAddress(destination.text.trim());
     } on FormatException {
-      return false;
+      return null;
     }
   }
+
+  Widget shopDetails(ShopRequest request) => SelectableText(
+    [
+      '${hu ? "Bolt csomópontja" : "Shop node"}: ${request.member}',
+      if (request.reference.isNotEmpty)
+        '${hu ? "Bolti hivatkozás" : "Shop reference"}: ${request.reference}',
+      '${request.order.recipient} · ${TransferUnit.ucsn.format(request.order.amount, hu)} UCSN',
+    ].join('\n'),
+  );
 
   @override
   void dispose() {
@@ -250,7 +578,7 @@ class _S05SendState extends State<S05SendPanel> {
             'recipient_sig': recipientSignature,
           })
         : null;
-    final status = receipt?['status'];
+    final status = covered ? 'covered' : receipt?['status'];
     final rate = quote == null
         ? ''
         : (quote.basisPoints / 100)
@@ -269,12 +597,26 @@ class _S05SendState extends State<S05SendPanel> {
         if (loaded && quote == null) ...[
           TextField(
             controller: profile,
-            onChanged: (_) => setState(() => lookup = false),
+            onChanged: (_) => setState(() {
+              lookup = false;
+              resetShop();
+            }),
             enabled: !busy,
             decoration: const InputDecoration(
               labelText: 'S05 kapcsolati profil (JSON)',
             ),
           ),
+          if (Platform.isIOS) ...[
+            TextButton(
+              onPressed: busy ? null : () => run(locate),
+              child: Text(
+                hu
+                    ? 'Közeli csomópontok keresése hozzávetőleges hellyel'
+                    : 'Find nearby nodes using approximate location',
+              ),
+            ),
+            if (areaStatus.isNotEmpty) Text(areaStatus),
+          ],
           DropdownButton<_PaymentMode>(
             value: mode,
             items: [
@@ -289,6 +631,12 @@ class _S05SendState extends State<S05SendPanel> {
                 ),
               ),
               DropdownMenuItem(
+                value: _PaymentMode.shopOpen,
+                child: Text(
+                  hu ? 'Korábbi bolti kód megnyitása' : 'Open legacy shop code',
+                ),
+              ),
+              DropdownMenuItem(
                 value: _PaymentMode.pay,
                 child: Text(
                   hu ? '50/50-es kérelem fizetése' : 'Pay 50/50 request',
@@ -299,6 +647,7 @@ class _S05SendState extends State<S05SendPanel> {
                 ? null
                 : (value) => setState(() {
                     mode = value!;
+                    resetShop();
                     lookup = false;
                     recipientSignature = null;
                     destination.clear();
@@ -306,9 +655,10 @@ class _S05SendState extends State<S05SendPanel> {
                     error = '';
                   }),
           ),
-          if (mode == _PaymentMode.pay)
+          if (opening)
             TextField(
               controller: requestText,
+              onChanged: (_) => setState(resetShop),
               enabled: !busy,
               decoration: InputDecoration(
                 labelText: hu
@@ -319,15 +669,38 @@ class _S05SendState extends State<S05SendPanel> {
           else ...[
             TextField(
               controller: destination,
-              onChanged: (_) => setState(() => lookup = false),
+              onChanged: (_) => setState(() {
+                lookup = false;
+                resetShop();
+              }),
               enabled: !busy,
               decoration: InputDecoration(
-                labelText: mode == _PaymentMode.request
+                labelText: issuing
                     ? (hu ? 'Fizető WS03 próbacíme' : 'Payer WS03 address')
                     : 'Címzett WS03 próbacíme',
               ),
             ),
-            if (isWalletAddress(destination.text.trim()) && !lookup)
+            if (mode == _PaymentMode.send && widget.scanQr != null)
+              TextButton.icon(
+                icon: const Icon(Icons.qr_code_scanner),
+                label: Text(hu ? 'Fizetési QR beolvasása' : 'Scan payment QR'),
+                onPressed: busy
+                    ? null
+                    : () => run(() async {
+                        final code = await widget.scanQr!(context);
+                        if (!mounted || code == null || code.isEmpty) return;
+                        readReceivingAddress(code);
+                        setState(() {
+                          destination.text = code;
+                          lookup = false;
+                          resetShop();
+                        });
+                        if (enteredAddress?.request != null &&
+                            profile.text.trim().isNotEmpty)
+                          await preview();
+                      }),
+              ),
+            if (enteredAddress != null && !lookup)
               TextButton(
                 onPressed: busy ? null : () => setState(() => lookup = true),
                 child: Text(
@@ -340,39 +713,51 @@ class _S05SendState extends State<S05SendPanel> {
               CommunityPanel(
                 widget.vault,
                 connection: profile.text,
-                lookupAddress: destination.text.trim(),
+                lookupAddress: readReceivingAddress(
+                  destination.text.trim(),
+                ).address,
                 openSource: widget.openSource,
               ),
-            SegmentedButton<TransferUnit>(
-              segments: [
-                ButtonSegment(
-                  value: TransferUnit.atoms,
-                  label: Text(hu ? 'atom' : 'atoms'),
-                ),
-                const ButtonSegment(
-                  value: TransferUnit.ucsn,
-                  label: Text('UCSN'),
-                ),
-              ],
-              selected: {unit},
-              onSelectionChanged: busy
-                  ? null
-                  : (units) => changeUnit(units.single),
-            ),
-            TextField(
-              controller: amount,
-              enabled: !busy,
-              keyboardType: TextInputType.numberWithOptions(
-                decimal: unit == TransferUnit.ucsn,
+            if (mode == _PaymentMode.send && enteredAddress?.atoms != null)
+              Text(
+                hu
+                    ? 'Bolti vételár: ${ucsn(enteredAddress!.atoms!)}'
+                    : 'Shop price: ${ucsn(enteredAddress!.atoms!)}',
+              )
+            else ...[
+              SegmentedButton<TransferUnit>(
+                segments: [
+                  ButtonSegment(
+                    value: TransferUnit.atoms,
+                    label: Text(hu ? 'atom' : 'atoms'),
+                  ),
+                  const ButtonSegment(
+                    value: TransferUnit.ucsn,
+                    label: Text('UCSN'),
+                  ),
+                ],
+                selected: {unit},
+                onSelectionChanged: busy
+                    ? null
+                    : (units) => changeUnit(units.single),
               ),
-              decoration: InputDecoration(
-                labelText: mode == _PaymentMode.request
-                    ? '${hu ? "Kért bruttó összeg" : "Gross request"} (${unit.name})'
-                    : unit == TransferUnit.ucsn
-                    ? (hu ? 'Küldendő összeg (UCSN)' : 'Amount to send (UCSN)')
-                    : 'Küldendő összeg (atom)',
+              TextField(
+                controller: amount,
+                enabled: !busy,
+                keyboardType: TextInputType.numberWithOptions(
+                  decimal: unit == TransferUnit.ucsn,
+                ),
+                decoration: InputDecoration(
+                  labelText: mode == _PaymentMode.request
+                      ? '${hu ? "Kért bruttó összeg" : "Gross request"} (${unit.name})'
+                      : unit == TransferUnit.ucsn
+                      ? (hu
+                            ? 'Küldendő összeg (UCSN)'
+                            : 'Amount to send (UCSN)')
+                      : 'Küldendő összeg (atom)',
+                ),
               ),
-            ),
+            ],
             if (mode == _PaymentMode.send)
               TextField(
                 controller: commission,
@@ -395,6 +780,9 @@ class _S05SendState extends State<S05SendPanel> {
             child: const Text('Utalás ellenőrzése'),
           ),
         ],
+        if (quote == null && shopNotice != null && shop != null) ...[
+          shopDetails(shop!),
+        ],
         if (quote != null) ...[
           SelectableText(
             hu
@@ -405,6 +793,7 @@ class _S05SendState extends State<S05SendPanel> {
                       'Amount: ${quote.amount} atoms\nCommunity commission ($rate%): ${quote.commission} atoms\n'
                       'Operating fee: ${quote.operations} atoms\nTotal debit: ${quote.total} atoms',
           ),
+          if (shop case final request?) shopDetails(request),
           if (signed == null && unit == TransferUnit.ucsn)
             Text(
               hu
@@ -431,6 +820,11 @@ class _S05SendState extends State<S05SendPanel> {
             ),
           if (signed == null) ...[
             if (export != null) ...[
+              if (widget.requestQr case final buildQr?)
+                buildQr(
+                  export,
+                  hu ? 'Aláírt fizetési kérelem' : 'Signed payment request',
+                ),
               SelectableText(export),
               TextButton(
                 onPressed: () => Clipboard.setData(ClipboardData(text: export)),
@@ -442,7 +836,7 @@ class _S05SendState extends State<S05SendPanel> {
               FilledButton(
                 onPressed: busy ? null : () => run(approve),
                 child: Text(
-                  mode == _PaymentMode.request
+                  issuing
                       ? (hu ? 'Kérelem aláírása' : 'Sign request')
                       : 'Jóváhagyás, aláírás és küldés',
                 ),
@@ -452,6 +846,7 @@ class _S05SendState extends State<S05SendPanel> {
                   ? null
                   : () => setState(() {
                       order = null;
+                      resetShop();
                       recipientSignature = null;
                     }),
               child: const Text('Vissza a szerkesztéshez'),
@@ -460,6 +855,10 @@ class _S05SendState extends State<S05SendPanel> {
             Text(switch (status) {
               'finalized' => 'Végleges nyugta',
               'pending' => 'Függőben – véglegesítésre vár',
+              'covered' =>
+                hu
+                    ? 'A kérelmet már teljesítették.'
+                    : 'This request is already covered.',
               'not-included' => 'Másik megbízás került a blokkba',
               'unknown' => 'A csomópont még nem ismeri a megbízást',
               _ => 'Az aláírt megbízás mentve',
@@ -475,6 +874,33 @@ class _S05SendState extends State<S05SendPanel> {
                           'Community commission: ${ucsn(receipt!['commission'])}\n'
                           'Operating fee: ${ucsn(receipt!['operations'])}\n'
                           'Debited from sender: ${ucsn(receipt!['debit'])}',
+              ),
+            if (status != 'finalized' && status != 'not-included')
+              ExpansionTile(
+                title: Text(
+                  hu
+                      ? 'Kapcsolódás másik csomóponthoz'
+                      : 'Connect through another node',
+                ),
+                children: [
+                  TextField(
+                    controller: profile,
+                    enabled: !busy,
+                    decoration: InputDecoration(
+                      labelText: hu
+                          ? 'S05 kapcsolati profil (JSON)'
+                          : 'S05 connection profile (JSON)',
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: busy ? null : () => run(reconnectReceipt),
+                    child: Text(
+                      hu
+                          ? 'Eredeti megbízás keresése'
+                          : 'Find original payment',
+                    ),
+                  ),
+                ],
               ),
             if (receipt != null)
               SelectableText(
@@ -492,7 +918,33 @@ class _S05SendState extends State<S05SendPanel> {
                 onPressed: busy ? null : () => run(deliver),
                 child: const Text('Az eredeti megbízás újraküldése'),
               ),
-            if (status == 'finalized' || status == 'not-included')
+            if (status == 'not-included' &&
+                signed?.order.intent['receiver_request'] != null) ...[
+              TextButton(
+                onPressed: busy ? null : () => run(() => retrySaved()),
+                child: Text(
+                  hu
+                      ? 'Új ajánlat a mentett kérelemhez'
+                      : 'Get a fresh quote for saved request',
+                ),
+              ),
+              if (retryQuote case final choice?) ...[
+                Text(
+                  '${choice.order.recipient} · ${ucsn(choice.order.amount)} · ${hu ? "Teljes terhelés" : "Total debit"}: ${ucsn(choice.order.total)}',
+                ),
+                FilledButton(
+                  onPressed: busy
+                      ? null
+                      : () => run(() => retrySaved(approve: true)),
+                  child: Text(
+                    hu ? 'Újrapróbálás jóváhagyása' : 'Approve retry',
+                  ),
+                ),
+              ],
+            ],
+            if (status == 'covered' ||
+                status == 'finalized' ||
+                status == 'not-included')
               TextButton(
                 onPressed: busy
                     ? null
@@ -501,16 +953,33 @@ class _S05SendState extends State<S05SendPanel> {
                           previous,
                           null,
                         );
+                        resetShop();
                         mode = _PaymentMode.send;
                         recipientSignature = null;
                         requestText.clear();
                         signed = null;
+                        covered = false;
+                        retryQuote = null;
+                        receiptPeer = null;
                         order = null;
                         receipt = null;
                       }),
                 child: const Text('Új utalás'),
               ),
           ],
+        ],
+        if (shopNotice case final notice?) ...[
+          Text(switch (notice['status']) {
+            'held' => hu ? 'Foglalás igazolva' : 'Verified hold',
+            'finalized' =>
+              hu ? 'Fizetés véglegesen jóváírva' : 'Payment credited',
+            _ =>
+              hu
+                  ? 'Ehhez a kódhoz még nincs igazolt fizetés'
+                  : 'No verified payment for this code',
+          }),
+          if (notice['payment'] case final String id)
+            SelectableText('${hu ? "Fizetési azonosító" : "Payment ID"}: $id'),
         ],
         if (busy) const LinearProgressIndicator(),
         if (error.isNotEmpty) Text(error),

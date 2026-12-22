@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../lib/ucsn_lab/ws03/account_panel.dart';
+import '../lib/ucsn_lab/ws03/payment_route.dart';
 import '../lib/ucsn_lab/ws03/s05.dart';
 import '../lib/ucsn_lab/ws03/vault.dart';
 
@@ -17,6 +18,8 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final dir = Directory.systemTemp.createTempSync('ws08-');
       late SignedTransfer signed;
+      late VaultSession payer, receiver;
+      late S05Peer peer;
       late Json profile;
       late String recipient;
       late Future<dynamic> Function(String) command;
@@ -37,11 +40,11 @@ void main() {
       }
 
       await tester.runAsync(() async {
-        final payer = await VaultSession.create(
+        payer = await VaultSession.create(
           VaultFile(File('${dir.path}/payer')),
           'Disposable payer passphrase',
         );
-        final receiver = await VaultSession.create(
+        receiver = await VaultSession.create(
           VaultFile(File('${dir.path}/recipient')),
           'Disposable recipient passphrase',
         );
@@ -75,18 +78,19 @@ void main() {
           receiver.close();
           dir.deleteSync(recursive: true);
         });
-        final peer = S05Peer.fromJson(await next() as Json);
-        signed = await payer.signPayment(
-          peer,
-          await peer.quote(payer.address, recipient, 1000000),
-        );
+        peer = S05Peer.fromJson(await next() as Json);
         profile = await command('notice-links') as Json;
       });
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: SingleChildScrollView(
-              child: AccountPanel(recipient, collapsible: true),
+              child: AccountPanel(
+                recipient,
+                collapsible: true,
+                signRequest: receiver.signReceiveRequest,
+                buildQr: (uri, label) => Text(uri, key: const Key('shop-qr')),
+              ),
             ),
           ),
         ),
@@ -96,12 +100,40 @@ void main() {
       await tester.enterText(find.byType(TextField), jsonEncode(profile));
       await tester.runAsync(() => tester.tap(find.text('Refresh')));
       await waitText('Confirmed balance: 0.00000000 UCSN');
+      await tester.tap(find.text('Receive QR with my node'));
+      await tester.pumpAndSettle();
+      final price = find.widgetWithText(TextField, 'Price in UCSN (optional)');
+      await tester.enterText(price, '0.000000001');
+      await tester.pump();
+      final qr = find.byKey(const Key('shop-qr'));
+      expect(qr, findsNothing);
+      await tester.enterText(price, '0,01');
+      await tester.pump();
+      await tester.runAsync(() => tester.tap(find.text('Create payment QR')));
+      final deadline = DateTime.now().add(const Duration(seconds: 10));
+      while (qr.evaluate().isEmpty && DateTime.now().isBefore(deadline)) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 40)),
+        );
+        await tester.pump();
+      }
+      final request = readReceivingAddress(tester.widget<Text>(qr).data!);
+      expect(request.address, recipient);
+      expect(request.atoms, 1000000);
+      late String paymentId;
       await tester.runAsync(() async {
-        await signed.receipt(submit: true);
+        signed = await payer.signPayment(
+          peer,
+          request.request!.bind(
+            await peer.quote(payer.address, request.address, request.atoms!),
+          ),
+        );
+        paymentId = (await signed.receipt(submit: true))['payment'] as String;
       });
       const held = 'Incoming transfer held · 0.01000000 UCSN · #1';
       const credited = 'Incoming transfer credited · 0.01000000 UCSN · #1';
       await waitText(held);
+      expect(find.text('Payment ID: $paymentId'), findsOneWidget);
       await tester.runAsync(() async {
         expect(await command('cut'), 'cut');
       });

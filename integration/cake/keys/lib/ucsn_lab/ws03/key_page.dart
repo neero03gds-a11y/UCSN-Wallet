@@ -46,11 +46,13 @@ class UcsnKeyPage extends StatefulWidget {
     this.submitButton,
     this.openSource,
     this.addressQr,
+    this.scanQr,
     this.deviceUnlock,
   });
   final Widget Function(BuildContext, String, VoidCallback?)? submitButton;
   final Future<bool> Function(Uri)? openSource;
   final Widget Function(String address, String label)? addressQr;
+  final Future<String?> Function(BuildContext)? scanQr;
   final CakeDeviceUnlock? deviceUnlock;
   final VaultFile? store;
 
@@ -353,6 +355,8 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                 s.address,
                 key: ValueKey('account-${s.address}'),
                 collapsible: true,
+                buildQr: widget.addressQr,
+                signRequest: s.signReceiveRequest,
               ),
               ExpansionTile(
                 key: ValueKey('ws06-${s.address}'),
@@ -367,7 +371,14 @@ class _UcsnKeyPageState extends State<UcsnKeyPage> with WidgetsBindingObserver {
                 key: ValueKey(s.address),
                 maintainState: false,
                 title: const Text('Utalás az S05 teszthálózaton'),
-                children: [S05SendPanel(s, openSource: widget.openSource)],
+                children: [
+                  S05SendPanel(
+                    s,
+                    openSource: widget.openSource,
+                    requestQr: widget.addressQr,
+                    scanQr: widget.scanQr,
+                  ),
+                ],
               ),
               TextButton(
                 onPressed: busy ? null : () => _run(s.addWallet),

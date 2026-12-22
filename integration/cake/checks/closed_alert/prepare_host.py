@@ -18,4 +18,7 @@ assert s.count(anchor) == 1
 s = s.replace(anchor, anchor+'\n    installUcsnPush(engineBridge.applicationRegistrar.messenger())')
 pos=s.rindex('}')
 delegate.write_text('import UserNotifications\n'+s[:pos]+(cake/'push/receiver.swift.inc').read_text()+'\n'+s[pos:])
+sys.path.insert(0, str(cake / 'tool'))
+from prepare import stage_route_area
+stage_route_area(host)
 subprocess.run([sys.executable,str(here/'stage_test.py'),str(host)],check=True)

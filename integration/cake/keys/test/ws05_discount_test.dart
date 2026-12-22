@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../lib/ucsn_lab/ws03/account.dart';
 import '../lib/ucsn_lab/ws03/s05.dart';
+import '../lib/ucsn_lab/ws03/payment_route.dart';
 import '../lib/ucsn_lab/ws03/send_panel.dart';
 import '../lib/ucsn_lab/ws03/vault.dart';
 
@@ -20,7 +21,7 @@ void main() {
       final dir = Directory.systemTemp.createTempSync('ws05-cake-');
       addTearDown(() => dir.deleteSync(recursive: true));
       late VaultSession vault;
-      late String payer, payee;
+      late String payer, payee, code;
       late Process server;
       late StreamIterator<String> lines;
       late Json profile;
@@ -32,7 +33,6 @@ void main() {
         payer = vault.address;
         await vault.addWallet();
         payee = vault.address;
-        await vault.select(0);
         server = await Process.start('python3', [
           '-B',
           'tool/s05_test_network.py',
@@ -47,10 +47,21 @@ void main() {
         );
         expect(await lines.moveNext(), isTrue);
         profile = jsonDecode(lines.current) as Json;
+        final shop = S05Peer.fromJson(profile);
+        final request = ReceiveRequest.issue(
+          payee,
+          shop,
+          1000000,
+          await shop.balance(payee),
+        );
+        code = await vault.signReceiveRequest(request);
+        await vault.select(0);
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
-              body: SingleChildScrollView(child: S05SendPanel(vault)),
+              body: SingleChildScrollView(
+                child: S05SendPanel(vault, scanQr: (_) async => code),
+              ),
             ),
           ),
         );
@@ -85,11 +96,16 @@ void main() {
 
       final inputs = find.byType(TextField);
       await waitFor(inputs);
-      await tester.enterText(inputs.at(0), jsonEncode(profile));
-      await tester.enterText(inputs.at(1), payee);
-      await tester.enterText(inputs.at(2), '1000000');
+      await tester.enterText(
+        inputs.at(0),
+        jsonEncode({
+          ...profile,
+          'port': 1,
+          'payment_peers': [profile],
+        }),
+      );
       await tester.enterText(inputs.at(3), '0,25');
-      await press('Utalás ellenőrzése');
+      await press('Scan payment QR');
       await waitFor(find.textContaining('temporarily excludes you'));
       final preview = tester
           .widget<SelectableText>(find.byType(SelectableText))
@@ -102,6 +118,8 @@ void main() {
       await tester.runAsync(() async {
         final transfer = (await vault.readTransfer()).$2!;
         expect(transfer.order.basisPoints, 25);
+        expect(transfer.peer.port, profile['port']);
+        expect((await vault.readRoutes()).$2!['payment_peers'], isNotEmpty);
         expect((await transfer.receipt())['status'], 'pending');
         server.stdin.writeln('quorum');
         expect(await lines.moveNext(), isTrue);
@@ -129,6 +147,31 @@ void main() {
         expect(verified['height'], 1);
         expect(verified['checkpoint'], receipt['checkpoint']);
         expect(verified['receipt'], receipt);
+        server.stdin.writeln('second-producer');
+        expect(await lines.moveNext(), isTrue);
+        final second = jsonDecode(lines.current) as Json;
+        final destination = readReceivingAddress(
+          receivingUri(payee, S05Peer.fromJson(second)),
+        );
+        final nextPeer = await selectPaymentPeer({
+          ...profile,
+          'payment_peers': [second],
+        }, preferredMember: destination.member);
+        expect(nextPeer.member, second['member']);
+        expect(nextPeer.member, isNot(transfer.peer.member));
+        final quote = await nextPeer.quote(payer, payee, 1000);
+        final next = await vault.signPayment(nextPeer, quote);
+        await next.receipt(submit: true);
+        Json result = {};
+        for (var i = 0; i < 100; i++) {
+          result = await next.receipt();
+          if (result['status'] == 'finalized') break;
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+        }
+        expect(result['status'], 'finalized');
+        expect(result['height'], 2);
+        expect(result['payment'], isNot(receipt['payment']));
+        expect((await nextPeer.balance(payee))['confirmed'], 1101000);
       });
     },
     skip: coin.isEmpty,
