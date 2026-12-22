@@ -149,7 +149,10 @@ void main() {
               matching: find.byType(TextField),
             )
             .first,
-        jsonEncode(peer.profile),
+        jsonEncode({
+          ...peer.profile,
+          'receiving_nodes': [profile],
+        }),
       );
       Future<void> press(String label) async {
         final button = find.text(label);
@@ -160,12 +163,16 @@ void main() {
         await tester.pump();
       }
 
+      await tester.runAsync(() => command('metrics-start'));
+      final scan = Stopwatch()..start();
       await press('Scan payment QR');
       const approve = 'Jóváhagyás, aláírás és küldés';
       await waitText(approve);
+      scan.stop();
       await tester.runAsync(() async {
         expect((await peer.balance(payer.address))['reserved'], 0);
       });
+      final approval = Stopwatch()..start();
       await press(approve);
       await waitText('Függőben – véglegesítésre vár');
       late String paymentId;
@@ -177,29 +184,38 @@ void main() {
       const held = 'Incoming transfer held · 0.01000000 UCSN · #1';
       const credited = 'Incoming transfer credited · 0.01000000 UCSN · #1';
       await waitText(held);
+      final heldUs = approval.elapsedMicroseconds;
       expect(find.text('Payment ID: $paymentId'), findsOneWidget);
-      await tester.runAsync(() async {
-        expect(await command('cut'), 'cut');
-      });
-      await waitText(
-        'Disconnected. Showing the last known state. Reconnecting…',
-      );
-      expect(find.text(held), findsOneWidget);
-      expect(find.text('Pending incoming: 0.01000000 UCSN'), findsOneWidget);
-      expect(find.text(credited), findsNothing);
-      expect(find.text('Confirmed balance: 0.00000000 UCSN'), findsOneWidget);
-      expect(
-        find.text('No finalized transfers in this direction.'),
-        findsOneWidget,
-      );
-      late Json outage, finalState;
-      await tester.runAsync(() async {
-        await command('isolated');
-        await Future<void>.delayed(const Duration(seconds: 3));
-        outage = await command('restore') as Json;
-        expect(outage['elapsed_s'], greaterThanOrEqualTo(3));
-      });
+      final cut = Platform.environment['UCSN_ROUTE_TRACE'] != 'healthy';
+      Json? outage;
+      late Json finalState;
+      if (cut) {
+        await tester.runAsync(() async {
+          expect(await command('cut'), 'cut');
+        });
+        await waitText(
+          'Disconnected. Showing the last known state. Reconnecting…',
+        );
+        expect(find.text(held), findsOneWidget);
+        expect(find.text('Pending incoming: 0.01000000 UCSN'), findsOneWidget);
+        expect(find.text(credited), findsNothing);
+        expect(find.text('Confirmed balance: 0.00000000 UCSN'), findsOneWidget);
+        expect(
+          find.text('No finalized transfers in this direction.'),
+          findsOneWidget,
+        );
+
+        await tester.runAsync(() async {
+          await command('isolated');
+          await Future<void>.delayed(const Duration(seconds: 3));
+          outage = await command('restore') as Json;
+          expect(outage!['elapsed_s'], greaterThanOrEqualTo(3));
+        });
+      } else {
+        await tester.runAsync(() => command('healthy-join'));
+      }
       await waitText(credited);
+      final creditedUs = approval.elapsedMicroseconds;
       await waitText('Confirmed balance: 0.01000000 UCSN');
       await waitText('Pending incoming: 0.00000000 UCSN');
       expect(find.text(held), findsNothing);
@@ -220,9 +236,16 @@ void main() {
                   'outage': outage,
                   'final_state': finalState,
                   'replayed_receipt': before,
-                  'held_visible_before_cut': true,
-                  'held_visible_offline': true,
-                  'offline_confirmed_atoms': 0,
+                  'trace': cut ? 'cut' : 'healthy',
+                  'probe_enabled': const bool.fromEnvironment('UCSN_PING01'),
+                  'scan_to_approval_ready_us': scan.elapsedMicroseconds,
+                  'approval_to_held_ui_us': heldUs,
+                  'approval_to_credited_ui_us': creditedUs,
+                  'producer': signed.peer.member,
+                  'metrics': await command('route-metrics'),
+                  'held_visible_before_cut': cut,
+                  'held_visible_offline': cut,
+                  if (cut) 'offline_confirmed_atoms': 0,
                   'final_recipient_atoms': 1000000,
                 }) +
                 '\n',

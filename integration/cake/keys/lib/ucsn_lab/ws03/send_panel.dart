@@ -315,13 +315,20 @@ class _S05SendState extends State<S05SendPanel> {
       );
     }
     final fixed = target.request;
+    String? suggested;
     if (fixed != null) {
       await fixed.verify(target.signature!);
+      if (const bool.fromEnvironment('UCSN_PING01') &&
+          mode == _PaymentMode.send) {
+        suggested = await probeReceiverRoute(directory, fixed);
+      }
     }
     final endpoint = await selectPaymentPeer(
       directory,
       area: area,
-      preferredMember: mode == _PaymentMode.send ? target.member : null,
+      preferredMember: mode == _PaymentMode.send
+          ? (suggested ?? target.member)
+          : null,
       receiving: issuing,
     );
     if (fixed != null) {

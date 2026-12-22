@@ -132,6 +132,81 @@ typedef _Reply = ({
   int ms,
 });
 
+/// Optional preflight uses one authenticated, read-only request to a known
+/// endpoint. The QR supplies its identity only. Normal quote checks still run.
+Future<String?> probeReceiverRoute(
+  Json directory,
+  ReceiveRequest request,
+) async {
+  final entries = directory['payment_peers'] ?? const [];
+  final receivers = directory['receiving_nodes'] ?? const [];
+  if (entries is! List ||
+      receivers is! List ||
+      entries.length + receivers.length > 128)
+    return null;
+  try {
+    final known = [
+      directory,
+      ...entries.whereType<Json>(),
+      ...receivers.whereType<Json>(),
+    ];
+    final endpoint = known
+        .where(
+          (p) =>
+              p['network'] == request.network && p['member'] == request.member,
+        )
+        .firstOrNull;
+    if (endpoint == null) return null;
+    final peer = S05Peer.fromJson(endpoint);
+    final clock = Stopwatch()..start();
+    final reply = await peer
+        .call('route-probe', {})
+        .timeout(const Duration(milliseconds: 1500));
+    if (reply['network'] != request.network ||
+        reply['member'] != request.member ||
+        reply['height'] is! int ||
+        reply['height'] < request.height - 1 ||
+        (reply['height'] == request.height - 1 &&
+            reply['checkpoint'] != request.prev))
+      return null;
+    final load = reply['active_other'];
+    final neighbours = reply['neighbours'];
+    if (load is! int ||
+        load < 0 ||
+        neighbours is! List ||
+        neighbours.length > 3)
+      return null;
+    if (load == 0 && clock.elapsedMilliseconds < 100) return request.member;
+    final trusted = [directory, ...entries.whereType<Json>()]
+        .where((p) => p['network'] == request.network)
+        .map((p) => p['member'])
+        .toSet();
+    final candidates =
+        neighbours
+            .whereType<Json>()
+            .where(
+              (n) =>
+                  trusted.contains(n['member']) &&
+                  n['age_ms'] is int &&
+                  n['age_ms'] >= 0 &&
+                  n['age_ms'] <= 2000 &&
+                  n['rtt_us'] is int &&
+                  n['rtt_us'] >= 0,
+            )
+            .toList()
+          ..sort((a, b) => (a['rtt_us'] as int).compareTo(b['rtt_us'] as int));
+    return candidates.isEmpty
+        ? request.member
+        : candidates.first['member'] as String;
+  } on Exception {
+    return null;
+  } on StateError {
+    return null;
+  } on TypeError {
+    return null;
+  }
+}
+
 Future<S05Peer> selectPaymentPeer(
   Json profile, {
   RouteArea? area,

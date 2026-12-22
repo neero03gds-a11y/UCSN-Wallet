@@ -49,6 +49,17 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
                                                    **({"wallet_economy": v2.payment.WALLET_ECONOMY} if discounted else {}),
                                                    **({"community": "ws06-v2", "profile_rates": [[1, 17], [5, 23]]} if community else {})))))
 
+    processes = []
+
+    def cpu_seconds():
+        if not sys.platform.startswith("linux"):
+            return None
+        ticks = os.sysconf("SC_CLK_TCK")
+        def used(proc):
+            fields = Path(f"/proc/{proc.pid}/stat").read_text().rsplit(")", 1)[1].split()
+            return (int(fields[11]) + int(fields[12])) / ticks
+        return sum(used(p) for p in processes)
+
     def start(name, peers=()):
         args = [*cli, "serve", "--config", str(config), "--dir", str(root / str(name)), "--listen", "127.0.0.1:0"]
         if discover:
@@ -56,6 +67,7 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
         for port in peers:
             args.extend(["--peer", f"127.0.0.1:{port}"])
         p = stack.enter_context(subprocess.Popen(args, stdout=subprocess.PIPE, text=True))
+        processes.append(p)
         stack.callback(p.kill)
         return json.loads(p.stdout.readline())
 
@@ -65,6 +77,9 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
     binding = [v2.VERSION, v2.identity(scenario, "r2_v2"), roster, v2.payment.DOMAIN, policy]
     emit(dict(host="127.0.0.1", port=a["port"], network=a["network"], member=a["node"], binding=binding))
     measurements = []
+    def read(port, op, **args):
+        return asyncio.run(v2.call(("127.0.0.1", port), a["network"], op, **args))[1]
+
     for cmd in sys.stdin:
         if cmd.strip() == "paired-links" and second_sender:
             from s05_test_link import link
@@ -114,14 +129,23 @@ with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
             wallet_link = stack.enter_context(link(second["port"]))
             emit(dict(host="127.0.0.1", port=wallet_link.server_address[1], member=second["node"],
                       network=a["network"], binding=binding))
+        elif cmd.strip() == "metrics-start":
+            cpu_start = cpu_seconds()
+            emit("started")
+        elif cmd.strip() == "healthy-join":
+            ports.append(start(2, ports[:1])["port"])
+            ports.append(start("reader", ports[1:2])["port"])
+            emit("joined")
+        elif cmd.strip() == "route-metrics":
+            emit(dict(node_cpu_s=None if cpu_start is None else cpu_seconds()-cpu_start, wallet=wallet_link.metrics(),
+                      backbone=backbone.metrics()))
         elif cmd.strip() == "cut":
             backbone.cut()
             wallet_link.cut()
             cut_at = time.monotonic()
             emit("cut")
         elif cmd.strip() in {"isolated", "restore"}:
-            def read(port, op, **args):
-                return asyncio.run(v2.call(("127.0.0.1", port), a["network"], op, **args))[1]
+
 
             frozen = [read(port, "wallet-balance", owner=recipient) for port in ports]
             assert all(b["height"] == 0 and b["confirmed"] == 0 for b in frozen)
