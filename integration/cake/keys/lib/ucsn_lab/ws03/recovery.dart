@@ -98,17 +98,11 @@ class ReadRoutes {
   }
 }
 
-Duration receiptDelay(int attempt) => Duration(
-  milliseconds: const [
-    100,
-    200,
-    350,
-    600,
-    1000,
-    1600,
-    2500,
-  ][attempt.clamp(0, 6)],
-);
+// Four short reads cover normal LAN settlement before backing off under load.
+Duration receiptDelay(int attempt) {
+  const ms = [95, 95, 95, 95, 150, 250, 450, 750, 1200, 1800, 2500];
+  return Duration(milliseconds: ms[attempt.clamp(0, ms.length - 1)]);
+}
 
 /// Never equate a transport timeout with non-inclusion. Keep the signed outbox.
 Future<Json> waitForReceipt(

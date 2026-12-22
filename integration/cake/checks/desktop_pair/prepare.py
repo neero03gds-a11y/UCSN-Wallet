@@ -27,6 +27,9 @@ for name in ['DebugProfile','Release']:
 project = target / 'macos/Runner.xcodeproj/project.pbxproj'
 project.write_text(project.read_text().replace('MACOSX_DEPLOYMENT_TARGET = 10.15;', 'MACOSX_DEPLOYMENT_TARGET = 12.0;'))
 podfile = target / 'macos/Podfile'
+if not podfile.exists():
+    flutter=Path(shutil.which('flutter')).resolve().parents[1]
+    shutil.copy2(flutter / "packages/flutter_tools/templates/cocoapods/Podfile-macos",podfile)
 if podfile.exists():
     podfile.write_text(podfile.read_text().replace("platform :osx, '10.15'", "platform :osx, '12.0'").replace(
         "flutter_additional_macos_build_settings(target)",
