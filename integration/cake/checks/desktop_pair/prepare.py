@@ -9,7 +9,7 @@ keys = here.parents[1] / 'keys'
 target = Path(sys.argv[1]).resolve()
 if target.exists():
     raise SystemExit("Choose an empty build location")
-subprocess.run(['flutter', 'create', '--no-pub', '--platforms=windows,macos', '--org', 'org.ucsn',
+subprocess.run([shutil.which('flutter') or 'flutter', 'create', '--no-pub', '--platforms=windows,macos', '--org', 'org.ucsn',
                 '--project-name', 'ucsn_s05_trial', str(target)], check=True)
 shutil.copytree(keys / 'lib/ucsn_lab', target / 'lib/ucsn_lab')
 shutil.copy2(here / 'main.dart', target / 'lib/main.dart')
