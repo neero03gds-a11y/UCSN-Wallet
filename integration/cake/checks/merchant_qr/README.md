@@ -41,3 +41,32 @@ dart tool/check_restart.dart
 ```
 
 A futtató ellenőrzi a két Git-verziót a célzott próba előtt és után. Az új tárcák, kérések és tranzakciók minden futásban új azonosítókat kapnak. A nyertes sorrendje változhat.
+
+## Natív Cake · 2026. december 22.
+
+[A natív jegyzőkönyv](2026-12-22-native.json) két új, külön hálózatú próbát tartalmaz. A készülékmodell iPhone 16e, az iOS-szimulátor verziója 27.2. A teljes Cake alkalmazás saját navigációjával nyitottuk meg a tárcát a Beállításokból. Minden szereplő külön alkalmazáspéldányt, új tesztkulcsot és külön szimulátort kapott. A Cake fogadófelületén megjelenített QR-kódot a teszt képernyőképről ZXinggel dekódolta, majd a szöveget a fizető címmezőjébe írta. A kamera és a kameraengedély kezelése külön fizikai készülékes ellenőrzést igényel. A jóváhagyást a vezérlő a „Jóváhagyás, aláírás és küldés” gomb tényleges megérintésével automatizálta.
+
+| Eset | Fizető és bolt | Ellenőrzés |
+|---|---|---|
+| Két vásárló ugyanarra az egyszeri kérésre | A végleges nyugtát kapott, B a foglaltságot látta. A bolt egy jóváírást mutatott. | A fizetőknél 3 994 995 és 5 000 000 atom maradt. A bolt végleges egyenlege 1 000 000 atom. |
+| Kapcsolat megszakítása az igazolt foglalás után | 3,639 másodpercig 1 000 000 atom függőben, 0 végleges. A tárca és a csomópont kapcsolata is megszakadt. | Helyreállás után ugyanaz a nyugta tért vissza az eltárolt aláírás újbóli beadására. Négy külön folyamat, mindegyiken egy jóváírás ugyanahhoz az azonosítóhoz. A függő összeg 0. |
+
+A kapcsolatvesztéskor két szavazó működött. A harmadik szavazó és az olvasó a helyreállításkor csatlakozott. A versenytesztben két külön befogadóhoz és egy tanúhoz kapcsolódott a három alkalmazás. Az időtúllépéssel megszakadt korábbi indítások és az első képkimentési hiba a jóváhagyás előtt történtek. Az első képkimentéskor a simctl a megadott jelet fájlnévnek vette. A végleges teszt külön ideiglenes PNG-fájlba kéri a képet, az olvasás után ezt eltávolítja.
+
+### Ismétlés az eredeti forráson
+
+A Wallet `61d72c78b531cf9403beba63f1f02aa647309ffd` a korábbi méréshez képest csak a jegyzőkönyvvel bővült. A Coin `841bc6f863d05e21760c95f4684ae94d307d0dbb`, a Cake `aca188cc41874c86157f5bfa88364626188861b5`. A JSON a Dart-vezérlő és a futtatott kernel SHA-256 lenyomatát is rögzíti.
+
+1. Az eredeti SHA-kon használj külön, tiszta Wallet- és Coin-példányt. A [natív vezérlőt](native.py) és a [Dart-tesztet](merchant_native_test.dart) ebből a dokumentációs változatból vedd át külön mappába.
+2. A [teljes Cake-próba](../full_ui/run.py) stage lépésével készítsd elő a fenti Cake-revíziót. A generált források és az iOS-függőségek telepítése után a Dart-tesztet az `integration_test` mappába másold a `ws03_ui_test.dart` mellé. A használt Flutter 3.41.9, a Python képolvasó függőségei Pillow 13.0.0 és zxing-cpp 3.2.2. A Python-környezet tartalmazza a Coin rendszerlabor követelményeit is.
+3. A Cake gyökerében az integrációs belépési ponttal fordíts. A vezérlő külön szimulátorkészletet használ. Az alábbi változók abszolút útvonalak, az OUT új fájlnév.
+
+```sh
+flutter build ios --simulator --debug --no-pub \
+  --target=integration_test/merchant_native_test.dart \
+  --dart-define=UCSN_LAB=true --dart-define=CI_BUILD=true
+python3 -B "$DRIVER/native.py" --wallet "$WALLET" --coin "$COIN" \
+  --upstream "$CAKE" --devices "$DEVICES" --output "$OUT"
+```
+
+A képernyőképek, a feloldási adatok, a kulcsok és az eszközök helyi azonosítói nem részei a jegyzőkönyvnek. Az ismétlések hálózat- és fizetésazonosítói változnak.
