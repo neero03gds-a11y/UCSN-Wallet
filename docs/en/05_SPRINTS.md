@@ -109,6 +109,9 @@ After address or QR entry show the amount, levy, any U fee, total debit and net 
 
 **Ballot test (negative / positive)** – Show both percentages and counts. Finalise 51/49 as exclusion, 49/51 and 50/50 without exclusion, and 0/0 without a rating. Reopening the same alert must reach the same case. Neither the alert nor an interim negative majority can activate a veto.
 
+<a id="eco-r005-pairs"></a>
+**Private address activity · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-pairs)** – In the case view, show the observation window and both addresses with separate rows for the count and total paid from A to B and from B to A. Open the corresponding final entries from each count. Distinguish unknown classification and incomplete history from zero settlements. Keep local contact names on the device. Test the equal-volume examples at different cadences, duplicate receipts and a pending transfer reaching finality. Opening the case must not publish the entire contact network.
+
 <a id="eco-r005-evidence"></a>
 **Ledger evidence · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-evidence)** – Before signing, show the allegation, target wallet, window, rule version and transactions verifiable from the receipt. Distinguish pending data, rejection with reason and a verified pattern. Explain beside “Verified pattern” that the community decides whether fraud occurred. The affected owner must see the same evidence when appealing. Resubmission must reopen the original record even after an accepted appeal. Test a genuine but unrelated transaction and two customers making legitimate payments to one shop.
 

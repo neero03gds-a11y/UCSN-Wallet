@@ -109,6 +109,9 @@ Cím vagy QR megadása után mutassuk az összeget, a jutalékot, az esetleges U
 
 **Szavazási próba (negatív / pozitív)** – Mutassuk a két arányt és a darabszámokat. 51/49 esetén a végleges döntés kizárás, 49/51 és 50/50 esetén nincs kizárás. A 0/0 eredmény értékelés nélkül marad. Ugyanazt a jelzést másodszor megnyitva ugyanahhoz az ügyhöz jussunk. A jelzés és az ideiglenes negatív többség nem aktiválhat vétót.
 
+<a id="eco-r005-pairs"></a>
+**Magáncímek közötti forgalom · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-pairs)** – Az ügyben a vizsgált időszak és a két cím mellett külön sorban jelenjen meg, hogy A hányszor és összesen mennyit utalt B-nek, illetve B A-nak. A darabszámból a megfelelő végleges tételek nyíljanak meg. Az ismeretlen besorolás és a hiányos előzmény különüljön el a nulla teljesítéstől. A saját névjegyzékben szereplő név maradjon helyben. Próbáljuk ki az azonos összegű, eltérő ütemű példákat, az ismételt nyugtát és a függőből véglegessé váló fizetést. Az ügy megnyitása ne tegyen közzé teljes kapcsolati listát.
+
 <a id="eco-r005-evidence"></a>
 **Főkönyvi bizonyíték · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-evidence)** – Aláírás előtt mutassuk meg a kifogást, az érintett tárcát, az időszakot, a szabály változatát és a nyugtából ellenőrizhető tranzakciókat. A nézet külön jelezze az adatok pótlását, az elutasítás okát vagy az igazolt mintát. Az „Igazolt minta” mellett szerepeljen, hogy a csalás kérdéséről a közösség dönt. Az érintett az óvásból ugyanazt az eseménysort láthassa. Újraküldéskor és elfogadott óvás után is az eredeti ügy nyíljon meg. Próbáljuk ki a valódi, de más tárcához tartozó hivatkozást és két vásárló szabályos bolti fizetését.
 
