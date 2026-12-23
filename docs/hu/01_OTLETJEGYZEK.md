@@ -483,7 +483,7 @@ Az aktuális állapotot az adott időpontban hatályos szabály és az igazolt t
 
 <a id="w05-4"></a>
 ### W05.4 – Nyilatkozat és belépés a közösségi visszaosztásba
-2026-12-23 · PROPOSED · Tervezett Wallet-feladat · [WS07](05_SPRINTEK.md#ws07) · [Coin ECO-R005](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/research/hu/2026-12-23_onkentes_jutalekfelajanlas.md)
+2026-12-23 · Pontosítva 2026-12-24 · Sprintkövetelmény · [WS07](05_SPRINTEK.md#ws07) · [Coin ECO-R005](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/research/hu/2026-12-23_onkentes_jutalekfelajanlas.md)
 
 Minden tárca semleges állapotból indul. A saját Profilban a **Visszaosztás** nézetből lehessen elolvasni, aláírni és közzétenni a részvételi nyilatkozatot. A közzététel a belépés feltétele. A pénzügyi műveletekhez és az egyenleg eléréséhez nincs szükség nyilatkozatra.
 
@@ -492,6 +492,31 @@ Minden tárca semleges állapotból indul. A saját Profilban a **Visszaosztás*
 A Wallet az aláírás előtt mutassa meg a nyilvános szöveget, a verziót, a tárcaazonosítót és a választás szerinti nevet. Jelezze, hogy a név és a tárca összekapcsolhatóvá válik, és a főkönyvi előzmény később is olvasható maradhat. Visszalépéskor ne történjen közzététel. Az aláírás terjedjen ki a névhasználati választásra és a megjelenített névre is. A nyilvános nyilatkozat ne tartalmazzon egyenleget, fizetési előzményeket vagy felajánlási beállításokat.
 
 A Wallet csak igazolt közzététel után mutasson aktív részvételt. Csalás gyanúja miatt a közösség felülvizsgálhatja a részvételt. A kizárást a Wallet csak igazolt közösségi szavazási döntés alapján jelezze. A segélyszervezeti felajánlás külön választható, egy évre szól. A lejárata önmagában nem szünteti meg a részvételt.
+
+<a id="w05-5"></a>
+### W05.5 – Közösségi vétó és kizárás a visszaosztásból
+
+2026-12-24 · Sprintkövetelmény · [WS06](05_SPRINTEK.md#ws06) · [WS07](05_SPRINTEK.md#ws07) · [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-records)
+
+A szokásfigyelő algoritmus jelzéséből lehessen megnyitni az érintett nyilatkozatot és az ügyet. Az előnézetben látszódjon a vizsgált időszak, a jelzés oka és az ellenőrizhető főkönyvi hivatkozás. A jelzés önmagában nem bizonyít csalást és nem számít szavazatnak. Az ügy megnyitásakor a kezdeményező ellenőrizze a célzott tárcát és írja alá a kérelmet. A felülvizsgálat alatt a részvétel változatlan.
+
+A szavazólap két egyértelmű választ adjon. **Negatív (−) – kizárás a visszaosztásból. Pozitív (+) – részvétel fenntartása.** A jogosult szavazó a kiválasztott álláspontot az ügyazonosítóval és az érintett tárcával együtt hagyja jóvá. A névjegy értékeléseitől elkülönítve mutassuk mindkét oldal érvényes szavazatszámát és százalékát, az összes érvényes voksot, az érintett válaszát és az ügy állapotát.
+
+A szabályosan lezárt szavazásban a **negatív többlet** dönt. Ha több a negatív, mint a pozitív voks, a közösségi vétó kizárást eredményez. Pozitív többség vagy döntetlen mellett nincs kizárás. Nulla érvényes voksnál „Nincs érvényes szavazat” jelenjen meg százalékok nélkül. A szavazás lezárása előtt az arányok tájékoztató jellegűek.
+
+Az elutasított indítvány lezárja az ügyet. Az elfogadott, végleges vétó a hatálybalépéstől csak a visszaosztást érinti. A saját egyenleg, küldés, fogadás és helyreállítás elérhető marad. Ugyanazon tárca helyreállítása vagy újra aláírt nyilatkozata nem írhatja felül az érvényes kizárást.
+
+<a id="w05-6"></a>
+### W05.6 – Egyéves felajánlás segélyszervezeteknek és bányászoknak
+
+2026-12-24 · Sprintkövetelmény · [WS07](05_SPRINTEK.md#ws07) · [WS08](05_SPRINTEK.md#ws08) · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-settlement)
+
+A résztvevő a teljes járandóságát megtarthatja, vagy egyéves felajánlást tehet. A választható arány **25%, 50%, 75% vagy 100%**. Az alap a ténylegesen neki járó közösségi visszaosztás. A választott százalék az összes kedvezményezettre együtt vonatkozik.
+
+- **Hitelesített segélyszervezet** – a cím és az ellenőrzött névjegy alapján, a [W06.1](#w06-1) szerinti címellenőrzéssel.
+- **A hálózatot fenntartó bányászok** – a rendszer által igazolt bányászati kedvezményezett megjelölésével. A bányászok kiválasztása és a köztük történő felosztás szabálya nyitott. A támogatás külön tétel az alapjutalomtól és az üzemeltetési díjtól.
+
+Az előnézetben látszódjon a kedvezményezett típusa és azonosítója, a teljes arány, az esetleges megosztás, a saját rész, a kezdet és a lejárat. A felajánló a nyilatkozattól függetlenül, külön jóváhagyással adhat meg nyilvános nevet. Alapból név nélkül szerepel. A Wallet sem a profilból, sem a nyilatkozatból nem emel át nevet. A név a tárcához kapcsolható és a főkönyvben megmaradhat. A tulajdonos az előnézet tartalmát írja alá. A rendelkezés lejárta önmagában nem szünteti meg a részvételt.
 
 <a id="w06"></a>
 ## W06 – Segélyezés és hitelesítés

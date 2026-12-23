@@ -33,6 +33,7 @@ Cake development branch feature status on 21 December 2026.
 | [WS05](#ws05) | 0.25% transfer | Cake requests a 25-basis-point quote from a v2 wallet-economy network, shows the total debit and temporary exclusion, and refreshes the quote before signing. [Send form to final receipt test](../../integration/cake/keys/test/ws05_discount_test.dart) |
 | [WS05](#ws05) | Fixed 50/50 payment request | The recipient signs and exports the request as JSON. The payer checks it against their node and approves. Both histories display the fee split and the incoming list shows net credit. [Two-wallet network test](../../integration/cake/keys/test/ws05_shared_test.dart) |
 | [WS07](#ws07) | Personal economic statement | Cake verifies and shows incoming and outgoing reference turnover, the reference basis, eligibility, remaining exclusion and earned, paid and pending entitlements at the balance checkpoint. [Three payments, two wallets](../../integration/cake/keys/test/ws07_economy_test.dart) |
+| [WS06](#ws06) · [WS07](#ws07) · [WS08](#ws08) | ECO-R005 · 2026-12-24 | Open work. Declaration, community veto, exclusion, one-year donations, optional public names and [network lookups](#ws04). |
 
 ## Reviewed baseline
 
@@ -82,6 +83,8 @@ Design creation, import, backup, recovery and switching between owned wallets. M
 <a id="ws04"></a>
 ## WS04 · UCSN connectivity and shared API
 
+**ECO-R005 · 2026-12-24** – Use [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-records) identifiers to retrieve current participation, wallet history, a declaration, case, decision, donation instruction or settlement receipt. Restore the view from the network on reinstall. If a query fails, show the last verified state and time, or explicitly mark the state unknown on first use.
+
 [Joint trial with Coin](07_CAKE_INTEGRATION_SPRINT.md#coin) · Once the base version is ready, use two test wallets to check network state, signed sending, exactly-once credit and reconnection.
 
 [W02](01_IDEA_REGISTER.md#w02) · [W03.12](01_IDEA_REGISTER.md#w03-12) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W05.3](01_IDEA_REGISTER.md#w05-3) · [W09](01_IDEA_REGISTER.md#w09) · [WQ09](06_QUESTIONS.md#wq09) · [WQ10](06_QUESTIONS.md#wq10) · [WQ24](06_QUESTIONS.md#wq24)
@@ -101,6 +104,10 @@ After address or QR entry show the amount, levy, any U fee, total debit and net 
 
 <a id="ws06"></a>
 ## WS06 · Public profile and community voting
+
+**Community veto · [W05.5](01_IDEA_REGISTER.md#w05-5) · 2026-12-24** – Open the reason and verifiable event history from the algorithm’s alert. Separate the reasoned motion, the target’s response, voting and decision lookup. Preview the target declaration and case ID before signing. Card trust and data-verification votes do not count. Test rejection, adoption, resubmission and an unauthorised vote. Reopen a closed case from its receipt.
+
+**Ballot test (negative / positive)** – Show both percentages and counts. Finalise 51/49 as exclusion, 49/51 and 50/50 without exclusion, and 0/0 without a rating. Reopening the same alert must reach the same case. Neither the alert nor an interim negative majority can activate a veto.
 
 2026-12-17 · The development wallet can submit signed profile messages and two independent kinds of vote to the S05 test network. The [feature list and test guide](13_COMMUNITY_PROFILE.md) covers eligibility, history and remaining release work.
 
@@ -145,7 +152,9 @@ Check retention of earlier trust ratings. Test sending, receiving a credit and s
 
 [W04](01_IDEA_REGISTER.md#w04) · [W05](01_IDEA_REGISTER.md#w05) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [WQ17](06_QUESTIONS.md#wq17) · [WQ18](06_QUESTIONS.md#wq18) · [W02.1](01_IDEA_REGISTER.md#w02-1) · [WQ26](06_QUESTIONS.md#wq26)
 
-**Planned work · [W05.4 – Declaration and activation](01_IDEA_REGISTER.md#w05-4)** · 2026-12-23. Provide a separate redistribution enrolment flow in Profile. This requires a verifiable network response from Coin covering the declaration and participation status.
+**Redistribution · 2026-12-24** – [W05.4](01_IDEA_REGISTER.md#w05-4) declaration, [W05.5](01_IDEA_REGISTER.md#w05-5) community veto and exclusion, [W05.6](01_IDEA_REGISTER.md#w05-6) donations. In Profile → Redistribution, preview, sign and publish the [ECO-R005 declaration](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/research/en/2026-12-23_voluntary_redistribution_donation.md#eco-r005-declaration). Show neutral, participating or excluded status separately from pending review, M03/M05 economic restrictions and donation validity.
+
+Donations may remain off. A one-year instruction offers **25%, 50%, 75%, 100%**. Beneficiaries can be verified aid organisations or miners maintaining the network. The declaration and donation each require independent consent to publish a name. Open history from the [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-records) receipt after confirmation.
 
 **Acceptance tests**
 
@@ -167,6 +176,8 @@ Completion includes reviewing the [eligibility inventory](#eligibility).
 
 <a id="ws08"></a>
 ## WS08 · Automation and notifications
+
+**One-year donations · [W05.6](01_IDEA_REGISTER.md#w05-6) · 2026-12-24** – Show allocated and retained amounts, start and expiry from [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-settlement) receipts. Test each beneficiary type at all four rates with and without a public name. Include mixed recipients, zero entitlement, both sides of expiry and offline settlement. On reconnect, fetch missing receipts only. The Wallet must not originate a second transfer.
 
 [W01](01_IDEA_REGISTER.md#w01) · [W04.6](01_IDEA_REGISTER.md#w04-6) · [W07](01_IDEA_REGISTER.md#w07) · [W09](01_IDEA_REGISTER.md#w09) · [WQ19](06_QUESTIONS.md#wq19) · [WQ20](06_QUESTIONS.md#wq20)
 
@@ -208,6 +219,7 @@ The [W05.2](01_IDEA_REGISTER.md#w05-2) overview will be available in the wallet.
 | Trust vote | Individuals may also rate businesses, aid organizations or states after at least one completed transfer between the two wallets. Individuals cannot receive ratings. Transfers completed before a change of activity count. | [W03.25](01_IDEA_REGISTER.md#w03-25) · [W03.17](01_IDEA_REGISTER.md#w03-17) · Network evidence of completion |
 | Vote revision and withdrawal | The latest accepted response counts per wallet pair and type until withdrawn. A voter can withdraw it at any time. Inactivity alone leaves previous votes valid. Count data verification votes only for the current card version. Trust votes carry over only for the same activity. | [W03.15](01_IDEA_REGISTER.md#w03-15) · [W03.25](01_IDEA_REGISTER.md#w03-25) · [W03.26](01_IDEA_REGISTER.md#w03-26) · [WQ25](06_QUESTIONS.md#wq25) |
 | Community redistribution | M05 suspends eligibility after 30 continuous days of economic inactivity. Show any M03 exclusion separately. | Timing and status from the API |
+| ECO-R005 · [W05.4](01_IDEA_REGISTER.md#w05-4)–[W05.6](01_IDEA_REGISTER.md#w05-6) | Track verified declaration, community decision and one-year instruction independently. Name and donation are optional. | Voting rules, effect and anniversary under [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-settlement). |
 | Profile publication and updates | The publisher previews the card and approves the data cost. | [W05.1](01_IDEA_REGISTER.md#w05-1) · Fee preview and available funds |
 | Shared-levy request | Network support and payer approval are separate conditions. | ECO-R004 and unavailable state |
 
