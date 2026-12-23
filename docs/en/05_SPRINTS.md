@@ -145,6 +145,15 @@ Check retention of earlier trust ratings. Test sending, receiving a credit and s
 
 [W04](01_IDEA_REGISTER.md#w04) · [W05](01_IDEA_REGISTER.md#w05) · [W05.1](01_IDEA_REGISTER.md#w05-1) · [WQ17](06_QUESTIONS.md#wq17) · [WQ18](06_QUESTIONS.md#wq18) · [W02.1](01_IDEA_REGISTER.md#w02-1) · [WQ26](06_QUESTIONS.md#wq26)
 
+**Planned work · [W05.4 – Declaration and activation](01_IDEA_REGISTER.md#w05-4)** · 2026-12-23. Provide a separate redistribution enrolment flow in Profile. This requires a verifiable network response from Coin covering the declaration and participation status.
+
+**Acceptance tests**
+
+- A neutral wallet can pay without a declaration. Cancelling approval publishes nothing and does not activate participation.
+- Test signing both without a name and with a separately approved name. The published content must match the preview. If the owner deselects the name option, omit any previously entered name from the public message.
+- After disconnection, keep the approved request pending until publication is verified. Retrying or restoring must result in only one participation record.
+- Suspicion alone must not trigger exclusion. Owners retain access to their funds after verified exclusion. Test expiry of the one-year donation independently of participation.
+
 <a id="wallet-coin-icon"></a>
 **UCSN coin icon** · Approved 2026-12-16. When building the Wallet interface, use the [official copper-to-cyan coin artwork](../images/UCSN-Coin_rez-cian.png) wherever the UCSN-Coin icon appears. Scale this image proportionally for each icon size so the full circular rim and the left-to-right copper-to-cyan transition remain visible.
 

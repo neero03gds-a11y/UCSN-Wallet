@@ -481,6 +481,18 @@ Genesis could record initial network eligibility rules or a version and digest o
 
 Current eligibility follows from rules in effect at the relevant time and verified wallet data. For example, network history establishes whether a prior transfer qualifies for a trust vote. Genesis stays unchanged. Rule activation and version verification remain open. The Wallet can update and translate the W05.2 explanations locally.
 
+<a id="w05-4"></a>
+### W05.4 – Declaration and enrolment in community redistribution
+2026-12-23 · PROPOSED · Planned Wallet work · [WS07](05_SPRINTS.md#ws07) · [Coin ECO-R005](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/research/en/2026-12-23_voluntary_redistribution_donation.md)
+
+Every wallet starts neutral. In the owner’s Profile, the **Redistribution** view should let the owner read, sign and publish the participation declaration. Publication is required for enrolment. Financial transactions and access to the balance require no declaration.
+
+**Optional public name.** Owners may publish the declaration under the wallet identifier alone or include their name alongside it. The default omits the name. “Publish my name too” requires separate approval. The Wallet must not automatically copy a profile name. Supplying a name does not verify identity or affect eligibility or the amount due.
+
+Before signing, preview the public text, version, wallet identifier and optional name. Explain that publication links the name to the wallet and that the ledger history may remain readable. Cancelling must publish nothing. The signature must cover the choice and any displayed name. Keep balances, payment history and donation settings out of the public declaration.
+
+Show active participation only after verifying publication. Suspected fraud may trigger community review. Display exclusion only on evidence of a verified community vote to exclude. A donation to aid organisations is a separate, optional one-year instruction. Its expiry alone does not end participation.
+
 <a id="w06"></a>
 ## W06 – Aid and verification
 - BASELINE: voluntary donations without automatic special rewards or privileges; common economic terms.

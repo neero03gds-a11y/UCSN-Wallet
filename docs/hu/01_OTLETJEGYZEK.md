@@ -481,6 +481,18 @@ A genezis rögzíthetné a hálózati jogosultságok induló szabályait vagy a 
 
 Az aktuális állapotot az adott időpontban hatályos szabály és az igazolt tárcaadatok együtt határozzák meg. Például a bizalmi szavazáshoz szükséges korábbi utalást a hálózati előzmény igazolja. A genezis változatlan marad. A későbbi szabályváltozások érvényesítéséről és a verziók ellenőrzéséről még dönteni kell. A W05.2 nézet szövege a tárcában fordítható és frissíthető.
 
+<a id="w05-4"></a>
+### W05.4 – Nyilatkozat és belépés a közösségi visszaosztásba
+2026-12-23 · PROPOSED · Tervezett Wallet-feladat · [WS07](05_SPRINTEK.md#ws07) · [Coin ECO-R005](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/research/hu/2026-12-23_onkentes_jutalekfelajanlas.md)
+
+Minden tárca semleges állapotból indul. A saját Profilban a **Visszaosztás** nézetből lehessen elolvasni, aláírni és közzétenni a részvételi nyilatkozatot. A közzététel a belépés feltétele. A pénzügyi műveletekhez és az egyenleg eléréséhez nincs szükség nyilatkozatra.
+
+**Nyilvános névvállalás.** A tulajdonos választhat, hogy a nyilatkozatot a tárcaazonosítójával vagy a tárcaazonosítója mellett a nevével együtt teszi közzé. Az alapbeállítás név nélküli. A „Nevemet is közzéteszem” lehetőség külön jóváhagyást igényel. A Wallet ne vegyen át automatikusan nevet a profilból. A név önkéntes megadása nem igazol személyazonosságot, és nem változtat a jogosultságon vagy az összegen.
+
+A Wallet az aláírás előtt mutassa meg a nyilvános szöveget, a verziót, a tárcaazonosítót és a választás szerinti nevet. Jelezze, hogy a név és a tárca összekapcsolhatóvá válik, és a főkönyvi előzmény később is olvasható maradhat. Visszalépéskor ne történjen közzététel. Az aláírás terjedjen ki a névhasználati választásra és a megjelenített névre is. A nyilvános nyilatkozat ne tartalmazzon egyenleget, fizetési előzményeket vagy felajánlási beállításokat.
+
+A Wallet csak igazolt közzététel után mutasson aktív részvételt. Csalás gyanúja miatt a közösség felülvizsgálhatja a részvételt. A kizárást a Wallet csak igazolt közösségi szavazási döntés alapján jelezze. A segélyszervezeti felajánlás külön választható, egy évre szól. A lejárata önmagában nem szünteti meg a részvételt.
+
 <a id="w06"></a>
 ## W06 – Segélyezés és hitelesítés
 - ALAP: önkéntes adományozás, nincs automatikus külön jutalom vagy kiváltság; egységes gazdasági feltételek.

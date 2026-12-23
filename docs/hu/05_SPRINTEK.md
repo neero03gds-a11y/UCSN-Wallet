@@ -145,6 +145,15 @@ Ellenőrizzük a korábbi bizalmi értékelések megőrzését. Próbáljuk ki a
 
 [W04](01_OTLETJEGYZEK.md#w04) · [W05](01_OTLETJEGYZEK.md#w05) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [WQ17](06_KERDESEK.md#wq17) · [WQ18](06_KERDESEK.md#wq18) · [W02.1](01_OTLETJEGYZEK.md#w02-1) · [WQ26](06_KERDESEK.md#wq26)
 
+**Tervezett feladat · [W05.4 – Nyilatkozat és aktiválás](01_OTLETJEGYZEK.md#w05-4)** · 2026-12-23. A Profilban legyen külön belépési folyamat a visszaosztáshoz. A megvalósítás a Coin nyilatkozatot és részvételi állapotot igazoló hálózati válaszát igényli.
+
+**Elfogadási próbák**
+
+- Semleges tárca nyilatkozat nélkül is fizethet. Megszakított jóváhagyáskor nincs közzététel vagy aktiválás.
+- Ellenőrizzük a név nélküli és a külön jóváhagyott névvel történő aláírást. A közzétett tartalom egyezzen az előnézettel. A név kikapcsolása után a korábban beírt név se kerüljön a nyilvános üzenetbe.
+- Szakadáskor a jóváhagyott kérelem függő marad a közzététel igazolásáig. Újrapróbálás vagy helyreállítás után egyetlen részvétel látszódjon.
+- A gyanú önmagában ne okozzon kizárást. Igazolt kizárás után a saját pénz használható maradjon. Az egyéves felajánlás lejártát külön teszteljük a részvételtől.
+
 <a id="wallet-coin-icon"></a>
 **Az UCSN érmeikonja** · Elfogadva 2026-12-16. A Wallet felületének kialakításakor mindenhol, ahol az UCSN-Coin ikonja megjelenik, a [hivatalos réz–cián érmetervet](../images/UCSN-Coin_rez-cian.png) használjuk. Az ikonméretekhez ezt a képet arányosan kicsinyítsük, hogy a teljes kör alakú perem és a balról jobbra futó réz–cián átmenet látható maradjon.
 
