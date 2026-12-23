@@ -1,0 +1,126 @@
+name: Place verified WS03 ZIPs in the platform folders
+on:
+  workflow_dispatch:
+  push:
+    branches: [ws03/cake-native-trial-packages]
+    paths: [.github/workflows/ws03-prototype-folders.yml]
+permissions: {}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: windows-x64, folder: Windows, build: '49906859504', smoke: '49921499033'}
+          - {target: macos-arm64, folder: macOS, build: '49937796840', smoke: '49937856513'}
+          - {target: ios-simulator-arm64, folder: IOS, build: '49926481465', smoke: '49927902831'}
+    env:
+      TARGET: ${{ matrix.target }}
+      FOLDER: ${{ matrix.folder }}
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Check the native launch result for this package
+        uses: actions/github-script@v7
+        id: check
+        with:
+          script: |
+            const build = ${{ matrix.build }};
+            const smoke = ${{ matrix.smoke }};
+            const target = process.env.TARGET;
+            const requested = context.payload.head_commit?.message?.match(/^catalog\(([^)]+)\):/);
+            if (requested && requested[1] !== target) return;
+            const source = (await github.rest.actions.getWorkflowRun({...context.repo, run_id: build})).data;
+            if (source.head_branch !== 'ws03/cake-native-trial-packages' || !source.path.endsWith('/ws03-packages.yml'))
+              throw new Error('Unexpected package source.');
+            for (;;) {
+              const result = await github.rest.actions.listJobsForWorkflowRun({...context.repo, run_id: smoke});
+              const job = result.data.jobs.find(j => j.name.startsWith('launch (' + target + ',') &&
+                (target === 'windows-x64' || j.name.endsWith(', ' + build + ')')));
+              if (job?.conclusion === 'success') {
+                core.setOutput('passed', 'true');
+                core.setOutput('url', job.html_url);
+                return;
+              }
+              const checkRun = (await github.rest.actions.getWorkflowRun({...context.repo, run_id: smoke})).data;
+              if (job?.conclusion || checkRun.status === 'completed') {
+                core.notice('No passed launch check for ' + target + '. Leaving the folder unchanged.');
+                return;
+              }
+              await new Promise(resolve => setTimeout(resolve, 45000));
+            }
+      - if: steps.check.outputs.passed == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - if: steps.check.outputs.passed == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.build }}
+          name: ucsn-ws03-${{ matrix.target }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/package
+      - name: Verify and place the package and manifest in its folder
+        if: steps.check.outputs.passed == 'true'
+        env:
+          TEST_URL: ${{ steps.check.outputs.url }}
+        run: |
+          git lfs install --local
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, zipfile
+          from pathlib import Path
+          source = Path(os.environ["RUNNER_TEMP"]) / "package"
+          folder = Path("Tárca prototípus") / os.environ["FOLDER"]
+          manifest = source / "manifest.json"
+          data = json.loads(manifest.read_text())
+          target = os.environ["TARGET"]
+          name = f"ucsn-ws03-{target}.zip"
+          if (data["target"], data["file"], data["walletRevision"], data["cakeRevision"]) != (
+              target, name, "3107ece533c7aaec78d660b5792825e39b3aa966", "aca188cc41874c86157f5bfa88364626188861b5"):
+              raise ValueError("Unexpected package or source revision")
+          archive = source / name
+          with archive.open("rb") as f:
+              digest = hashlib.file_digest(f, "sha256").hexdigest()
+          if digest != data["sha256"]:
+              raise ValueError("Incorrect archive digest")
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip() is not None:
+                  raise ValueError("Corrupted ZIP")
+          dst = folder / name
+          shutil.copyfile(archive, dst)
+          shutil.copyfile(manifest, folder / "manifest.json")
+          readme = folder / "README.md"
+          sections = readme.read_text().split("\n\n")
+          sections[1] = (f"**[A {target} ZIP letöltése](./{name}?raw=1)** · "
+                         f"[Csomagadatok és SHA-256](./manifest.json) · "
+                         f"[Natív indítási próba]({os.environ['TEST_URL']})")
+          readme.write_text("\n\n".join(sections))
+          PY
+          dir="Tárca prototípus/$FOLDER"
+          archive="$dir/ucsn-ws03-$TARGET.zip"
+          git add -- "$archive" "$dir/README.md" "$dir/manifest.json"
+          # Assert that Git indexed the small pointer to the verified ZIP.
+          test "$(git cat-file -s ":$archive")" -lt 256
+          git cat-file blob ":$archive" | git lfs pointer --check --stdin
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "packages: place verified $TARGET trial in its download folder"
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then break; fi
+              test "$attempt" -lt 3
+              git pull --rebase origin main
+            done
+          fi
+          # Fetch the published binary into a fresh LFS cache and compare bytes.
+          git fetch origin main
+          digest=$(jq -r .sha256 "$dir/manifest.json")
+          git show "origin/main:$archive" | grep -Fx "oid sha256:$digest"
+          cache="$RUNNER_TEMP/readback-lfs"
+          git -c lfs.storage="$cache" lfs fetch --include="$archive" origin origin/main
+          object="$cache/objects/${digest:0:2}/${digest:2:2}/$digest"
+          echo "$digest  $object" | sha256sum -c -

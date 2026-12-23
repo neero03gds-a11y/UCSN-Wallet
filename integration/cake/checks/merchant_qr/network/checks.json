@@ -1,0 +1,77 @@
+{
+  "coin_sha": "841bc6f863d05e21760c95f4684ae94d307d0dbb",
+  "wallet_sha": "61d72c78b531cf9403beba63f1f02aa647309ffd",
+  "standalone": {
+    "suite": "test_v2_node.Standalone",
+    "passed": [
+      "test_empty_peer_live_catchup_restart_and_relay",
+      "test_native_proposal_empty_reader_waits_for_debit_quorum",
+      "test_incoming_transfers_resume_on_recovered_and_lagging_readers",
+      "test_durable_request_recovery_at_hold_and_after_credit",
+      "test_network_reservation_restart_and_exactly_once",
+      "test_all_voters_restart_between_certified_debit_and_credit",
+      "test_two_competing_submissions_only_one_debit"
+    ],
+    "seconds": 37.497
+  },
+  "flutter_widget_variants": {
+    "files": [
+      "tool/s05_ui_test.dart",
+      "tool/ws06_ui_test.dart"
+    ],
+    "passed": 8
+  },
+  "ws03_raised_rate_vault_reopen_and_replay": "passed",
+  "timing_attempts": [
+    {
+      "attempt": 1,
+      "simulators": true,
+      "result": "incomplete",
+      "phase": "initial wallet-balance",
+      "timeout_s": 8
+    },
+    {
+      "attempt": 2,
+      "simulators": true,
+      "result": "verified",
+      "sample": 1
+    },
+    {
+      "attempt": 3,
+      "simulators": true,
+      "result": "incomplete",
+      "phase": "payment-receipt after participation_on",
+      "timeout_s": 8,
+      "full_payment_outcomes_before_timeout": 10,
+      "final_state": "unknown"
+    },
+    {
+      "attempt": 4,
+      "simulators": false,
+      "result": "verified",
+      "sample": 2
+    },
+    {
+      "attempt": 5,
+      "simulators": false,
+      "result": "verified",
+      "sample": 3
+    },
+    {
+      "attempt": 6,
+      "simulators": false,
+      "result": "verified",
+      "sample": 4
+    }
+  ],
+  "q18": {
+    "suite": "test_v2_node.Standalone",
+    "passed": [
+      "test_native_q18_independent_sibling_miners",
+      "test_native_late_q18_after_first_ballot",
+      "test_native_late_q18_with_new_transfer"
+    ],
+    "seconds": 15.164,
+    "scope": "isolated local processes, synthetic lab work only"
+  }
+}

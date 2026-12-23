@@ -1,0 +1,1072 @@
+{
+  "date": "2026-12-22",
+  "wallet_sha": "7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2",
+  "coin_sha": "841bc6f863d05e21760c95f4684ae94d307d0dbb",
+  "historical_slow_poll": {
+    "normal_us": {
+      "n": 11,
+      "median": 772042,
+      "p95": 855891,
+      "max": 855891
+    },
+    "delayed_qr_us": {
+      "n": 1,
+      "median": 840905,
+      "p95": 840905,
+      "max": 840905
+    },
+    "system_us": {
+      "n": 4,
+      "median": 438484.5,
+      "p95": 442909,
+      "max": 442909
+    },
+    "normal_receipt_reads": 20
+  },
+  "adjusted_before_tls": {
+    "normal_us": {
+      "n": 33,
+      "median": 552482,
+      "p95": 826190,
+      "max": 849092
+    },
+    "delayed_qr_us": {
+      "n": 3,
+      "median": 713488,
+      "p95": 1215446,
+      "max": 1215446
+    },
+    "system_us": {
+      "n": 12,
+      "median": 417192.0,
+      "p95": 511052,
+      "max": 511052
+    },
+    "normal_receipt_reads": 81
+  },
+  "adjusted_tls": {
+    "normal_us": {
+      "n": 33,
+      "median": 552510,
+      "p95": 827892,
+      "max": 847741
+    },
+    "delayed_qr_us": {
+      "n": 3,
+      "median": 746742,
+      "p95": 759970,
+      "max": 759970
+    },
+    "system_us": {
+      "n": 12,
+      "median": 493712.0,
+      "p95": 1199054,
+      "max": 1199054
+    },
+    "normal_receipt_reads": 68
+  },
+  "added_rtt_ms": 188,
+  "live_network": {
+    "tls_version": "TLSv1.3",
+    "certificate_matched": true,
+    "ledger_height": 2,
+    "unchanged_audits": 4,
+    "balances_atoms": [
+      4094995,
+      899495
+    ],
+    "database_backups": 8,
+    "read_only_fallback_ms": {
+      "macos": {
+        "silent": 993,
+        "closed": 48
+      },
+      "windows": {
+        "silent": 968,
+        "closed": 968
+      }
+    },
+    "new_submissions": 0
+  },
+  "separate_coin_fixture": {
+    "reopen_count": 2,
+    "credits": 1,
+    "delayed_first_read_ms": 8000,
+    "retry_total_ms": 8247,
+    "automatic_resubmits": 0,
+    "alternate_read_ms": 982
+  },
+  "q19": {
+    "test": "test_pool_aux_restart_and_finality",
+    "passed": true,
+    "hosts": 1,
+    "mode": "synthetic aux"
+  },
+  "builds": {
+    "ios": "arm64 unsigned",
+    "testflight_uploaded": false,
+    "cellular_test": false,
+    "physical_camera": false
+  },
+  "runs": [
+    {
+      "wallet_sha": "c21765d2a24b8a04dad153a388f060bea9dd0adc",
+      "kernel_sha256": "36006f0295465a6ba4f7ca20d9e53df71e61e97a50f9e0e80ee004e62a3b2c4f",
+      "transport": "earlier LAN TCP",
+      "checked_nodes": 4,
+      "normal_receipt_reads": 20,
+      "records": [
+        {
+          "system": "publish",
+          "sign_to_final_us": 442909,
+          "height": 1
+        },
+        {
+          "system": "withdraw",
+          "sign_to_final_us": 419997,
+          "height": 2
+        },
+        {
+          "mode": "address",
+          "submit_final_us": 781290,
+          "request_final_us": 937553,
+          "replay_us": 19600,
+          "height": 3,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr",
+          "submit_final_us": 417057,
+          "request_final_us": 551401,
+          "replay_us": 20355,
+          "height": 4,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr_amount",
+          "submit_final_us": 745595,
+          "request_final_us": 869603,
+          "replay_us": 16607,
+          "height": 5,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v1",
+          "submit_final_us": 763739,
+          "request_final_us": 895510,
+          "replay_us": 22289,
+          "height": 6,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v2",
+          "submit_final_us": 855891,
+          "request_final_us": 1011264,
+          "replay_us": 81458,
+          "height": 7,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shop",
+          "submit_final_us": 412714,
+          "request_final_us": 528369,
+          "replay_us": 19658,
+          "height": 8,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shared",
+          "submit_final_us": 756328,
+          "request_final_us": 887560,
+          "replay_us": 17516,
+          "height": 9,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "raised",
+          "submit_final_us": 787875,
+          "request_final_us": 970285,
+          "replay_us": 16176,
+          "height": 10,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "discount",
+          "submit_final_us": 780785,
+          "request_final_us": 914109,
+          "replay_us": 18850,
+          "height": 11,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_off",
+          "sign_to_final_us": 437851,
+          "height": 12
+        },
+        {
+          "mode": "exit_zero",
+          "submit_final_us": 782237,
+          "request_final_us": 902877,
+          "replay_us": 15251,
+          "height": 13,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_on",
+          "sign_to_final_us": 439118,
+          "height": 14
+        },
+        {
+          "mode": "returned",
+          "submit_final_us": 772042,
+          "request_final_us": 900238,
+          "replay_us": 21308,
+          "height": 15,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "delayed_qr",
+          "submit_final_us": 840905,
+          "request_final_us": 1948347,
+          "replay_us": 459906,
+          "height": 16,
+          "proof_matches": true,
+          "replay_equal": true
+        }
+      ]
+    },
+    {
+      "wallet_sha": "abc68a0b804559e26df65dbc2343323cda70352f",
+      "kernel_sha256": "bac7689433036e3c10173b4ef7023181ed6af8524410cb49c146b29248d8d3dd",
+      "transport": "earlier LAN TCP",
+      "checked_nodes": 4,
+      "normal_receipt_reads": 26,
+      "records": [
+        {
+          "system": "publish",
+          "sign_to_final_us": 438805,
+          "height": 1
+        },
+        {
+          "system": "withdraw",
+          "sign_to_final_us": 415952,
+          "height": 2
+        },
+        {
+          "mode": "address",
+          "submit_final_us": 707814,
+          "request_final_us": 880044,
+          "replay_us": 13768,
+          "height": 3,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr",
+          "submit_final_us": 527965,
+          "request_final_us": 1272771,
+          "replay_us": 13376,
+          "height": 4,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr_amount",
+          "submit_final_us": 708537,
+          "request_final_us": 857824,
+          "replay_us": 16650,
+          "height": 5,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v1",
+          "submit_final_us": 516745,
+          "request_final_us": 704639,
+          "replay_us": 17138,
+          "height": 6,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v2",
+          "submit_final_us": 826190,
+          "request_final_us": 964774,
+          "replay_us": 81879,
+          "height": 7,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shop",
+          "submit_final_us": 552482,
+          "request_final_us": 681536,
+          "replay_us": 18584,
+          "height": 8,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shared",
+          "submit_final_us": 702497,
+          "request_final_us": 842321,
+          "replay_us": 22189,
+          "height": 9,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "raised",
+          "submit_final_us": 539796,
+          "request_final_us": 703363,
+          "replay_us": 13978,
+          "height": 10,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "discount",
+          "submit_final_us": 390642,
+          "request_final_us": 513650,
+          "replay_us": 16458,
+          "height": 11,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_off",
+          "sign_to_final_us": 414116,
+          "height": 12
+        },
+        {
+          "mode": "exit_zero",
+          "submit_final_us": 512054,
+          "request_final_us": 637754,
+          "replay_us": 14340,
+          "height": 13,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_on",
+          "sign_to_final_us": 416629,
+          "height": 14
+        },
+        {
+          "mode": "returned",
+          "submit_final_us": 522894,
+          "request_final_us": 636403,
+          "replay_us": 13855,
+          "height": 15,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "delayed_qr",
+          "submit_final_us": 696676,
+          "request_final_us": 1781568,
+          "replay_us": 452872,
+          "height": 16,
+          "proof_matches": true,
+          "replay_equal": true
+        }
+      ]
+    },
+    {
+      "wallet_sha": "abc68a0b804559e26df65dbc2343323cda70352f",
+      "kernel_sha256": "bac7689433036e3c10173b4ef7023181ed6af8524410cb49c146b29248d8d3dd",
+      "transport": "earlier LAN TCP",
+      "checked_nodes": 4,
+      "normal_receipt_reads": 29,
+      "records": [
+        {
+          "system": "publish",
+          "sign_to_final_us": 428926,
+          "height": 1
+        },
+        {
+          "system": "withdraw",
+          "sign_to_final_us": 397786,
+          "height": 2
+        },
+        {
+          "mode": "address",
+          "submit_final_us": 485273,
+          "request_final_us": 613191,
+          "replay_us": 15820,
+          "height": 3,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr",
+          "submit_final_us": 663064,
+          "request_final_us": 781384,
+          "replay_us": 14433,
+          "height": 4,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr_amount",
+          "submit_final_us": 685125,
+          "request_final_us": 810190,
+          "replay_us": 15728,
+          "height": 5,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v1",
+          "submit_final_us": 701219,
+          "request_final_us": 830089,
+          "replay_us": 16007,
+          "height": 6,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v2",
+          "submit_final_us": 558272,
+          "request_final_us": 703134,
+          "replay_us": 69473,
+          "height": 7,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shop",
+          "submit_final_us": 499576,
+          "request_final_us": 620884,
+          "replay_us": 19372,
+          "height": 8,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shared",
+          "submit_final_us": 686492,
+          "request_final_us": 876793,
+          "replay_us": 19168,
+          "height": 9,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "raised",
+          "submit_final_us": 512562,
+          "request_final_us": 691536,
+          "replay_us": 18041,
+          "height": 10,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "discount",
+          "submit_final_us": 849092,
+          "request_final_us": 980874,
+          "replay_us": 21724,
+          "height": 11,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_off",
+          "sign_to_final_us": 511052,
+          "height": 12
+        },
+        {
+          "mode": "exit_zero",
+          "submit_final_us": 684966,
+          "request_final_us": 819015,
+          "replay_us": 15985,
+          "height": 13,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_on",
+          "sign_to_final_us": 417427,
+          "height": 14
+        },
+        {
+          "mode": "returned",
+          "submit_final_us": 726609,
+          "request_final_us": 855968,
+          "replay_us": 19879,
+          "height": 15,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "delayed_qr",
+          "submit_final_us": 1215446,
+          "request_final_us": 2319796,
+          "replay_us": 453092,
+          "height": 16,
+          "proof_matches": true,
+          "replay_equal": true
+        }
+      ]
+    },
+    {
+      "wallet_sha": "abc68a0b804559e26df65dbc2343323cda70352f",
+      "kernel_sha256": "bac7689433036e3c10173b4ef7023181ed6af8524410cb49c146b29248d8d3dd",
+      "transport": "earlier LAN TCP",
+      "checked_nodes": 4,
+      "normal_receipt_reads": 26,
+      "records": [
+        {
+          "system": "publish",
+          "sign_to_final_us": 419135,
+          "height": 1
+        },
+        {
+          "system": "withdraw",
+          "sign_to_final_us": 399117,
+          "height": 2
+        },
+        {
+          "mode": "address",
+          "submit_final_us": 490183,
+          "request_final_us": 628970,
+          "replay_us": 19658,
+          "height": 3,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr",
+          "submit_final_us": 672781,
+          "request_final_us": 805506,
+          "replay_us": 17121,
+          "height": 4,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr_amount",
+          "submit_final_us": 684817,
+          "request_final_us": 816587,
+          "replay_us": 15594,
+          "height": 5,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v1",
+          "submit_final_us": 509205,
+          "request_final_us": 658494,
+          "replay_us": 17564,
+          "height": 6,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v2",
+          "submit_final_us": 769483,
+          "request_final_us": 909192,
+          "replay_us": 79695,
+          "height": 7,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shop",
+          "submit_final_us": 691282,
+          "request_final_us": 865017,
+          "replay_us": 24507,
+          "height": 8,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shared",
+          "submit_final_us": 506678,
+          "request_final_us": 641424,
+          "replay_us": 16108,
+          "height": 9,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "raised",
+          "submit_final_us": 528716,
+          "request_final_us": 797616,
+          "replay_us": 15382,
+          "height": 10,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "discount",
+          "submit_final_us": 386159,
+          "request_final_us": 507666,
+          "replay_us": 16743,
+          "height": 11,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_off",
+          "sign_to_final_us": 416957,
+          "height": 12
+        },
+        {
+          "mode": "exit_zero",
+          "submit_final_us": 386697,
+          "request_final_us": 500188,
+          "replay_us": 22609,
+          "height": 13,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_on",
+          "sign_to_final_us": 433424,
+          "height": 14
+        },
+        {
+          "mode": "returned",
+          "submit_final_us": 402180,
+          "request_final_us": 526359,
+          "replay_us": 14846,
+          "height": 15,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "delayed_qr",
+          "submit_final_us": 713488,
+          "request_final_us": 1798427,
+          "replay_us": 451632,
+          "height": 16,
+          "proof_matches": true,
+          "replay_equal": true
+        }
+      ]
+    },
+    {
+      "wallet_sha": "7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2",
+      "kernel_sha256": "8aa9f42c42e44280991eb792a51ef2697db4912938108302930d2f1663f53d95",
+      "transport": "TLSv1.3",
+      "checked_nodes": 4,
+      "normal_receipt_reads": 23,
+      "records": [
+        {
+          "system": "publish",
+          "sign_to_final_us": 538092,
+          "height": 1
+        },
+        {
+          "system": "withdraw",
+          "sign_to_final_us": 519301,
+          "height": 2
+        },
+        {
+          "mode": "address",
+          "submit_final_us": 641968,
+          "request_final_us": 986622,
+          "replay_us": 76098,
+          "height": 3,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr",
+          "submit_final_us": 535783,
+          "request_final_us": 882136,
+          "replay_us": 77645,
+          "height": 4,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr_amount",
+          "submit_final_us": 827892,
+          "request_final_us": 1207384,
+          "replay_us": 80342,
+          "height": 5,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v1",
+          "submit_final_us": 560013,
+          "request_final_us": 900660,
+          "replay_us": 78548,
+          "height": 6,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v2",
+          "submit_final_us": 702111,
+          "request_final_us": 989976,
+          "replay_us": 146933,
+          "height": 7,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shop",
+          "submit_final_us": 546320,
+          "request_final_us": 895856,
+          "replay_us": 39264,
+          "height": 8,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shared",
+          "submit_final_us": 515954,
+          "request_final_us": 726460,
+          "replay_us": 91643,
+          "height": 9,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "raised",
+          "submit_final_us": 548251,
+          "request_final_us": 925753,
+          "replay_us": 40620,
+          "height": 10,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "discount",
+          "submit_final_us": 606727,
+          "request_final_us": 867368,
+          "replay_us": 84847,
+          "height": 11,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_off",
+          "sign_to_final_us": 478644,
+          "height": 12
+        },
+        {
+          "mode": "exit_zero",
+          "submit_final_us": 599874,
+          "request_final_us": 847055,
+          "replay_us": 77410,
+          "height": 13,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_on",
+          "sign_to_final_us": 1199054,
+          "height": 14
+        },
+        {
+          "mode": "returned",
+          "submit_final_us": 505885,
+          "request_final_us": 799774,
+          "replay_us": 37205,
+          "height": 15,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "delayed_qr",
+          "submit_final_us": 737643,
+          "request_final_us": 1884161,
+          "replay_us": 477246,
+          "height": 16,
+          "proof_matches": true,
+          "replay_equal": true
+        }
+      ]
+    },
+    {
+      "wallet_sha": "7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2",
+      "kernel_sha256": "8aa9f42c42e44280991eb792a51ef2697db4912938108302930d2f1663f53d95",
+      "transport": "TLSv1.3",
+      "checked_nodes": 4,
+      "normal_receipt_reads": 23,
+      "records": [
+        {
+          "system": "publish",
+          "sign_to_final_us": 494664,
+          "height": 1
+        },
+        {
+          "system": "withdraw",
+          "sign_to_final_us": 481373,
+          "height": 2
+        },
+        {
+          "mode": "address",
+          "submit_final_us": 552510,
+          "request_final_us": 894436,
+          "replay_us": 77645,
+          "height": 3,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr",
+          "submit_final_us": 543488,
+          "request_final_us": 851270,
+          "replay_us": 77410,
+          "height": 4,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr_amount",
+          "submit_final_us": 847741,
+          "request_final_us": 1183777,
+          "replay_us": 63693,
+          "height": 5,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v1",
+          "submit_final_us": 634221,
+          "request_final_us": 926939,
+          "replay_us": 76505,
+          "height": 6,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v2",
+          "submit_final_us": 748472,
+          "request_final_us": 1085087,
+          "replay_us": 130497,
+          "height": 7,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shop",
+          "submit_final_us": 675539,
+          "request_final_us": 893836,
+          "replay_us": 67452,
+          "height": 8,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shared",
+          "submit_final_us": 524236,
+          "request_final_us": 703802,
+          "replay_us": 75996,
+          "height": 9,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "raised",
+          "submit_final_us": 567540,
+          "request_final_us": 1060688,
+          "replay_us": 78701,
+          "height": 10,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "discount",
+          "submit_final_us": 483549,
+          "request_final_us": 823758,
+          "replay_us": 75971,
+          "height": 11,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_off",
+          "sign_to_final_us": 511602,
+          "height": 12
+        },
+        {
+          "mode": "exit_zero",
+          "submit_final_us": 519806,
+          "request_final_us": 760469,
+          "replay_us": 76966,
+          "height": 13,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_on",
+          "sign_to_final_us": 520038,
+          "height": 14
+        },
+        {
+          "mode": "returned",
+          "submit_final_us": 517437,
+          "request_final_us": 806934,
+          "replay_us": 84600,
+          "height": 15,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "delayed_qr",
+          "submit_final_us": 759970,
+          "request_final_us": 1912107,
+          "replay_us": 486095,
+          "height": 16,
+          "proof_matches": true,
+          "replay_equal": true
+        }
+      ]
+    },
+    {
+      "wallet_sha": "7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2",
+      "kernel_sha256": "8aa9f42c42e44280991eb792a51ef2697db4912938108302930d2f1663f53d95",
+      "transport": "TLSv1.3",
+      "checked_nodes": 4,
+      "normal_receipt_reads": 22,
+      "records": [
+        {
+          "system": "publish",
+          "sign_to_final_us": 452352,
+          "height": 1
+        },
+        {
+          "system": "withdraw",
+          "sign_to_final_us": 469044,
+          "height": 2
+        },
+        {
+          "mode": "address",
+          "submit_final_us": 538608,
+          "request_final_us": 884516,
+          "replay_us": 35303,
+          "height": 3,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr",
+          "submit_final_us": 625744,
+          "request_final_us": 955455,
+          "replay_us": 77541,
+          "height": 4,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "qr_amount",
+          "submit_final_us": 544625,
+          "request_final_us": 802755,
+          "replay_us": 74293,
+          "height": 5,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v1",
+          "submit_final_us": 520161,
+          "request_final_us": 806518,
+          "replay_us": 76660,
+          "height": 6,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "signed_v2",
+          "submit_final_us": 699844,
+          "request_final_us": 952083,
+          "replay_us": 154609,
+          "height": 7,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shop",
+          "submit_final_us": 648765,
+          "request_final_us": 881105,
+          "replay_us": 82651,
+          "height": 8,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "shared",
+          "submit_final_us": 538306,
+          "request_final_us": 776342,
+          "replay_us": 79714,
+          "height": 9,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "raised",
+          "submit_final_us": 548421,
+          "request_final_us": 969915,
+          "replay_us": 33189,
+          "height": 10,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "discount",
+          "submit_final_us": 540087,
+          "request_final_us": 836906,
+          "replay_us": 79357,
+          "height": 11,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_off",
+          "sign_to_final_us": 481591,
+          "height": 12
+        },
+        {
+          "mode": "exit_zero",
+          "submit_final_us": 688527,
+          "request_final_us": 1040360,
+          "replay_us": 76256,
+          "height": 13,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "system": "participation_on",
+          "sign_to_final_us": 492760,
+          "height": 14
+        },
+        {
+          "mode": "returned",
+          "submit_final_us": 561215,
+          "request_final_us": 847770,
+          "replay_us": 39767,
+          "height": 15,
+          "proof_matches": true,
+          "replay_equal": true
+        },
+        {
+          "mode": "delayed_qr",
+          "submit_final_us": 746742,
+          "request_final_us": 1932612,
+          "replay_us": 486114,
+          "height": 16,
+          "proof_matches": true,
+          "replay_equal": true
+        }
+      ]
+    }
+  ]
+}

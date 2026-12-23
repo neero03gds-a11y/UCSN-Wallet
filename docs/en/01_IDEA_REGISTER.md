@@ -17,7 +17,13 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 
 <a id="w02"></a>
 ## W02 – Wallet identity and keys
-- BASELINE: general user identification is not mandatory; role verification is separate.
+**2026-12-22 · Requirement for new wallets.** Personal details are required before issuing a valid UCSN identifier. At first registration the user chooses which supported provider and account to link for quick sign-in.
+
+- Activation must stop if name, date of birth or residential address is missing. Completing the form alone does not verify its contents.
+- The registrar must recognize the same verified person across providers. Only one active economic entitlement may be issued per person, including concurrent requests.
+- On a new device or wallet the user returns to the existing registration using the same account at the originally linked provider. A different account or matching email address alone cannot establish entitlement or authorize relinking.
+- Quick sign-in grants access to registration. Transfers still require wallet-key approval. Personal details and the persistent identity identifier must stay out of payment QRs and the public ledger.
+- The current prototype's local wallet creation flow does not implement activation. Selecting an identity verifier, recovering a lost quick sign-in account and migrating existing wallets remain open.
 - OPEN: consensus-verifiable creation, wallet identity/address relationship, multiple addresses, recovery, address privacy, signature scheme.
 - IDEA: HD keys, encrypted local storage, backups, local biometric/PIN protection, QR addressing and address book; standards and compatibility to be assessed.
 
@@ -55,7 +61,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - The owner's selected status is externally visible, together with the public data associated with the wallet.
 - In the first release the card links to company and organization documents ([W03.23](#w03-23)). See [W03.18](#w03-18) for the source requirement.
 - Community verification is indicated by a separate, externally visible marker. A selected status alone is not equivalent to community verification. Individual cards are exempt ([W03.17](#w03-17)).
-- [W03.16](#w03-16) defines the status list. General identity verification does not become mandatory (W02); status alone does not grant economic entitlements.
+- [W03.16](#w03-16) defines the status list. New wallet registration follows [W02](#w02). Status alone does not grant economic entitlements.
 - OPEN: storage format for fields and links, publication and update rules, and the community verification process, evidence and revocability.
 - IDEA: separate the public wallet profile from private keys, local data and network financial entitlements; distinguish verification states (e.g. self-declared and community-verified).
 
@@ -104,7 +110,7 @@ Labels: BASELINE = approved UCSN-Coin principle; IDEA = research proposal; OPEN 
 - The W03.3 voting-majority principle remains an accepted design direction for data verification decisions; calculation of the trust index is separate. See [W03.7](#w03-7) and [W03.26](#w03-26) for tally rules.
 - IDEA: display the number of data verifiers and the number of trust ratings separately; allow re-evaluation of the validity of prior verification for modified published data.
 - OPEN: criteria for verifiable sources and matches, verification scope and freshness, verifiable binding to the wallet address, eligibility/review rules for verification and trust votes, and trust-index formula and scale.
-- The common wallet, optional general identity verification and owner control remain unchanged. The W03.4 alternative of replacing the verification marker is SUPERSEDED by this decision; the numeric trust index idea remains.
+- The common wallet and owner control apply. New wallet registration follows [W02](#w02). The W03.4 alternative of replacing the verification marker is SUPERSEDED by this decision; the numeric trust index idea remains.
 
 <a id="w03-6"></a>
 ### W03.6 – Simple recipient contact card presentation
@@ -474,6 +480,53 @@ The obligation survives outages. Completion requires available evidence, connect
 Genesis could record initial network eligibility rules or a version and digest of their precise definition. In the latter case the wallet needs separate access to the definition to verify and explain it. [Lab code](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address.py) includes the initial economic configuration in the genesis digest. The [reviewed configuration](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address_scenario.json) does not yet include a complete eligibility rule set.
 
 Current eligibility follows from rules in effect at the relevant time and verified wallet data. For example, network history establishes whether a prior transfer qualifies for a trust vote. Genesis stays unchanged. Rule activation and version verification remain open. The Wallet can update and translate the W05.2 explanations locally.
+
+<a id="w05-4"></a>
+### W05.4 – Declaration and enrolment in community redistribution
+2026-12-23 · Updated 2026-12-24 · Sprint requirement · [WS07](05_SPRINTS.md#ws07) · [Coin ECO-R005](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/research/en/2026-12-23_voluntary_redistribution_donation.md)
+
+Every wallet starts neutral. In the owner’s Profile, the **Redistribution** view should let the owner read, sign and publish the participation declaration. Publication is required for enrolment. Financial transactions and access to the balance require no declaration.
+
+**Optional public name.** Owners may publish the declaration under the wallet identifier alone or include their name alongside it. The default omits the name. “Publish my name too” requires separate approval. The Wallet must not automatically copy a profile name. Supplying a name does not verify identity or affect eligibility or the amount due.
+
+Before signing, preview the public text, version, wallet identifier and optional name. Explain that publication links the name to the wallet and that the ledger history may remain readable. Cancelling must publish nothing. The signature must cover the choice and any displayed name. Keep balances, payment history and donation settings out of the public declaration.
+
+Show active participation only after verifying publication. Suspected fraud may trigger community review. Display exclusion only on evidence of a verified community vote to exclude. A donation to aid organisations or network miners is a separate, optional one-year instruction. Its expiry alone does not end participation.
+
+<a id="w05-5"></a>
+### W05.5 – Community veto and exclusion from redistribution
+
+2026-12-24 · Sprint requirement · [WS06](05_SPRINTS.md#ws06) · [WS07](05_SPRINTS.md#ws07) · [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-records)
+
+Open the target declaration and case from a behavioural alert. Preview the observation period, reason and verifiable ledger reference. The alert alone neither proves fraud nor counts as a vote. On opening a case the initiator checks the target wallet and signs the request. The first valid negative vote confirming the suspicion suspends redistribution eligibility upon ledger confirmation, regardless of earlier positive votes. Offer the [W05.7](#w05-7) appeal action at that point.
+
+Offer two explicit choices. **Negative (−) – exclude from redistribution. Positive (+) – retain participation.** Eligible voters confirm the choice together with the case ID and target wallet. Show valid counts and percentages for each side, the total valid count, the target’s response and case status separately from profile ratings.
+
+A **strict excess of negative votes** decides a validly closed ballot. More negative than positive votes means a community veto and exclusion. A positive majority or a tie does not result in exclusion. With no valid votes display “No valid votes” without percentages. Interim percentages are informational only.
+
+A rejected motion closes the case. A final, adopted veto affects only redistribution from its effective time. Funds, sending, receiving and recovery remain available. Restoring the same wallet or signing a fresh declaration cannot override an effective exclusion.
+
+<a id="w05-6"></a>
+### W05.6 – One-year donations to aid organisations and miners
+
+2026-12-24 · Sprint requirement · [WS07](05_SPRINTS.md#ws07) · [WS08](05_SPRINTS.md#ws08) · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-settlement)
+
+Participants may keep their full share or donate **25%, 50%, 75% or 100%** of their actual community redistribution for one year. The chosen percentage is the aggregate across all beneficiaries.
+
+- **Verified aid organisation** – use the address and verified card, following the [W06.1](#w06-1) address check.
+- **Miners maintaining the network** – use a network-verified mining beneficiary. Selection and allocation among miners remain open. Track donations separately from base rewards and operating fees.
+
+Preview beneficiary type and identifier, total percentage, any split, retained share, start and expiry. Donors may opt into a public name separately from the declaration. Omit it by default. Never copy a name from the profile or declaration. Explain that publication may permanently link the name to the wallet. The owner signs the previewed details. Expiry alone does not end participation.
+
+<a id="w05-7"></a>
+### W05.7 – Internal messages, public appeal and retroactive credit
+
+2026-12-24 · Sprint requirement · [WS06](05_SPRINTS.md#ws06) · [WS07](05_SPRINTS.md#ws07) · [WS08](05_SPRINTS.md#ws08)
+
+1. **Notice.** Show the case, reason, effective time and available actions in the affected owner’s Wallet inbox. “Open” leads to the verified case. Suspension affects only community redistribution. Funds, payments and recovery remain available.
+2. **Public appeal.** Let the affected owner select “File appeal” from the case, write a reason and add ledger references. Preview the message and warn about permanent public visibility. After separate approval, sign and publish the text on the ledger linked to the case. Never copy the private notice or personal statement into the appeal. Cancelling sends nothing.
+3. **Reconsideration.** For a substantive appeal, show previous voters the appeal and their own vote. They may keep it or sign a revision. Preserve prior ballots in history and count only the latest valid version. Filing and acceptance are distinct events.
+4. **Credit.** Acceptance lifts the suspension for that case. Show retroactive levy entitlements by original period with the credit receipt. Pending amounts remain unavailable to spend.
 
 <a id="w06"></a>
 ## W06 – Aid and verification

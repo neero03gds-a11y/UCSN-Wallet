@@ -17,7 +17,13 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 
 <a id="w02"></a>
 ## W02 – Tárcaazonosítás és kulcskezelés
-- ALAP: általános felhasználói személyazonosítás nem kötelező; szerepköri hitelesítés elkülönítve.
+**2026-12-22 · Követelmény az új tárcákhoz.** A személyes adatok megadása kötelező az érvényes UCSN-azonosító kiadásához. Az első regisztrációkor a felhasználó maga választja ki, melyik támogatott szolgáltató melyik fiókját kapcsolja hozzá gyorsbelépéshez.
+
+- A név, születési dátum és lakcím hiányában az aktiválás megáll. A kitöltött űrlap önmagában még nem igazolja az adatokat.
+- A regisztrációs szolgáltatásnak ugyanazt az igazolt személyt szolgáltatótól függetlenül fel kell ismernie. Egy személyhez egyszerre egy aktív gazdasági jogosultság adható ki, egyidejű kérelmek esetén is.
+- Új készüléken vagy új tárcával a korábban kapcsolt szolgáltató ugyanazon fiókjával lehet visszatérni a meglévő regisztrációhoz. Egy másik fiók vagy azonos e-mail-cím önmagában nem alap új jogosultságra vagy átkötésre.
+- A gyorsbelépés a regisztrációhoz ad hozzáférést. Az utalás jóváhagyása továbbra is a tárcakulccsal történik. Személyes adatok és állandó személyazonosító nem kerülhetnek a fizetési QR-ba vagy a nyilvános főkönyvbe.
+- A prototípus jelenlegi helyi tárcalétrehozása még nem valósítja meg az aktiválást. Nyitott a hitelesítő kiválasztása, az elveszett gyorsbelépési fiók helyreállítása és a korábban létrehozott tárcák átvezetése.
 - NYITOTT: konszenzusszinten igazolható tárcalétrehozás, tárcaazonosító és címek kapcsolata, több cím, helyreállítás, címadatvédelem, aláírási séma.
 - ÖTLET: HD kulcskezelés, titkosított helyi tárolás, biztonsági mentés, helyi biometrikus vagy PIN-védelem, QR-címzés, címjegyzék; szabványok és kompatibilitás vizsgálandó.
 
@@ -55,7 +61,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A tulajdonos választott státusza kívülről megtekinthető, a tárcához kapcsolt nyilvános adatokkal együtt.
 - A névjegyen a cég- és szervezeti dokumentumok az első kiadásban hivatkozásként érhetők el ([W03.23](#w03-23)). A kötelező forrás szabályát a [W03.18](#w03-18) rögzíti.
 - A közösségi hitelesítés ténye külön, kívülről látható jelzéssel jelenik meg. A választott státusz önmagában nem azonos a közösségi hitelesítéssel. A Magánszemély státusz kivétel ([W03.17](#w03-17)).
-- A státuszlistát a [W03.16](#w03-16) rögzíti. Az általános személyazonosítás nem válik kötelezővé (W02); a státusz önmagában nem ad gazdasági jogosultságot.
+- A státuszlistát a [W03.16](#w03-16) rögzíti. Az új tárca regisztrációját a [W02](#w02) szabályozza. A státusz önmagában nem ad gazdasági jogosultságot.
 - NYITOTT: az adatmezők és a hivatkozások tárolási formátuma, közzétételi és módosítási szabályai, a közösségi hitelesítés folyamata, bizonyítéka és visszavonhatósága.
 - ÖTLET: a nyilvános tárcaprofil elkülönítése a privát kulcsoktól, helyi adatoktól és a hálózati pénzügyi jogosultságoktól; a hitelesítés állapotainak megkülönböztetése (pl. önbevallott, közösségileg hitelesített).
 
@@ -104,7 +110,7 @@ Jelölések: ALAP = az UCSN-Coin elfogadott elve; ÖTLET = megvizsgálandó java
 - A W03.3 szavazati többlet elve az adathitelesítési döntésre vonatkozó elfogadott tervezési irányként marad meg; az index számítása ettől elkülönül. Az összesítést a [W03.7](#w03-7) és a [W03.26](#w03-26) részletezi.
 - ÖTLET: az adathitelesítők számát és a bizalmi értékelések számát külön jelenítse meg a névjegy; a közzétett adatok módosítása esetén az érintett adatok korábbi hitelesítésének érvényességét újra lehessen vizsgálni.
 - NYITOTT: az ellenőrizhető források és egyezés kritériumai, a hitelesítés hatóköre és aktualitása, a tárcacímhez való bizonyítható összerendelés, a hitelesítési és bizalmi szavazatok jogosultsági/felülvizsgálati feltételei, illetve a bizalmi index képlete és skálája.
-- Az egységes tárca, az általános személyazonosítás önkéntessége és a tulajdonosi rendelkezés változatlan. A W03.4 hitelesítési jelzés kiváltására vonatkozó alternatívája e döntéssel SUPERSEDED; a számszerű bizalmi index ötlete megmarad.
+- Az egységes tárca és a tulajdonosi rendelkezés elve érvényes. Az új tárcák regisztrációját a [W02](#w02) szabályozza. A W03.4 hitelesítési jelzés kiváltására vonatkozó alternatívája e döntéssel SUPERSEDED; a számszerű bizalmi index ötlete megmarad.
 
 <a id="w03-6"></a>
 ### W03.6 – Fogadói névjegy egyszerű megjelenítése
@@ -474,6 +480,53 @@ A kötelezettség a kiesés alatt is fennmarad. A teljesítéshez elérhető biz
 A genezis rögzíthetné a hálózati jogosultságok induló szabályait vagy a pontos szabályleírás verzióját és lenyomatát. A második megoldásnál a leírást a tárcának külön el kell érnie, hogy ellenőrizni és magyarázni tudja. A [labor kódja](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address.py) a kezdeti gazdasági konfigurációt már beleszámítja a genezis lenyomatába. A [vizsgált konfiguráció](https://github.com/neero03gds-a11y/UCSN-Coin/blob/99b02eb4355eb6dcc973cef4c49af327d3d0c0f7/simulations/computational/system_lab/system_address_scenario.json) még nem tartalmaz teljes jogosultsági szabályjegyzéket.
 
 Az aktuális állapotot az adott időpontban hatályos szabály és az igazolt tárcaadatok együtt határozzák meg. Például a bizalmi szavazáshoz szükséges korábbi utalást a hálózati előzmény igazolja. A genezis változatlan marad. A későbbi szabályváltozások érvényesítéséről és a verziók ellenőrzéséről még dönteni kell. A W05.2 nézet szövege a tárcában fordítható és frissíthető.
+
+<a id="w05-4"></a>
+### W05.4 – Nyilatkozat és belépés a közösségi visszaosztásba
+2026-12-23 · Pontosítva 2026-12-24 · Sprintkövetelmény · [WS07](05_SPRINTEK.md#ws07) · [Coin ECO-R005](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/research/hu/2026-12-23_onkentes_jutalekfelajanlas.md)
+
+Minden tárca semleges állapotból indul. A saját Profilban a **Visszaosztás** nézetből lehessen elolvasni, aláírni és közzétenni a részvételi nyilatkozatot. A közzététel a belépés feltétele. A pénzügyi műveletekhez és az egyenleg eléréséhez nincs szükség nyilatkozatra.
+
+**Nyilvános névvállalás.** A tulajdonos választhat, hogy a nyilatkozatot a tárcaazonosítójával vagy a tárcaazonosítója mellett a nevével együtt teszi közzé. Az alapbeállítás név nélküli. A „Nevemet is közzéteszem” lehetőség külön jóváhagyást igényel. A Wallet ne vegyen át automatikusan nevet a profilból. A név önkéntes megadása nem igazol személyazonosságot, és nem változtat a jogosultságon vagy az összegen.
+
+A Wallet az aláírás előtt mutassa meg a nyilvános szöveget, a verziót, a tárcaazonosítót és a választás szerinti nevet. Jelezze, hogy a név és a tárca összekapcsolhatóvá válik, és a főkönyvi előzmény később is olvasható maradhat. Visszalépéskor ne történjen közzététel. Az aláírás terjedjen ki a névhasználati választásra és a megjelenített névre is. A nyilvános nyilatkozat ne tartalmazzon egyenleget, fizetési előzményeket vagy felajánlási beállításokat.
+
+A Wallet csak igazolt közzététel után mutasson aktív részvételt. Csalás gyanúja miatt a közösség felülvizsgálhatja a részvételt. A kizárást a Wallet csak igazolt közösségi szavazási döntés alapján jelezze. A segélyszervezeteknek és a hálózatot fenntartó bányászoknak szóló felajánlás külön választható, egy évre szól. A lejárata önmagában nem szünteti meg a részvételt.
+
+<a id="w05-5"></a>
+### W05.5 – Közösségi vétó és kizárás a visszaosztásból
+
+2026-12-24 · Sprintkövetelmény · [WS06](05_SPRINTEK.md#ws06) · [WS07](05_SPRINTEK.md#ws07) · [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-records)
+
+A szokásfigyelő algoritmus jelzéséből lehessen megnyitni az érintett nyilatkozatot és az ügyet. Az előnézetben látszódjon a vizsgált időszak, a jelzés oka és az ellenőrizhető főkönyvi hivatkozás. A jelzés önmagában nem bizonyít csalást és nem számít szavazatnak. Az ügy megnyitásakor a kezdeményező ellenőrizze a célzott tárcát és írja alá a kérelmet. Az első érvényes, a gyanút megerősítő negatív szavazat főkönyvi rögzítésével a visszaosztási jogosultság ideiglenesen felfüggesztődik, az addigi pozitív voksok számától függetlenül. A [W05.7](#w05-7) szerinti óvási lehetőség ekkor jelenjen meg.
+
+A szavazólap két egyértelmű választ adjon. **Negatív (−) – kizárás a visszaosztásból. Pozitív (+) – részvétel fenntartása.** A jogosult szavazó a kiválasztott álláspontot az ügyazonosítóval és az érintett tárcával együtt hagyja jóvá. A névjegy értékeléseitől elkülönítve mutassuk mindkét oldal érvényes szavazatszámát és százalékát, az összes érvényes voksot, az érintett válaszát és az ügy állapotát.
+
+A szabályosan lezárt szavazásban a **negatív többlet** dönt. Ha több a negatív, mint a pozitív voks, a közösségi vétó kizárást eredményez. Pozitív többség vagy döntetlen mellett nincs kizárás. Nulla érvényes voksnál „Nincs érvényes szavazat” jelenjen meg százalékok nélkül. A szavazás lezárása előtt az arányok tájékoztató jellegűek.
+
+Az elutasított indítvány lezárja az ügyet. Az elfogadott, végleges vétó a hatálybalépéstől csak a visszaosztást érinti. A saját egyenleg, küldés, fogadás és helyreállítás elérhető marad. Ugyanazon tárca helyreállítása vagy újra aláírt nyilatkozata nem írhatja felül az érvényes kizárást.
+
+<a id="w05-6"></a>
+### W05.6 – Egyéves felajánlás segélyszervezeteknek és bányászoknak
+
+2026-12-24 · Sprintkövetelmény · [WS07](05_SPRINTEK.md#ws07) · [WS08](05_SPRINTEK.md#ws08) · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-settlement)
+
+A résztvevő a teljes járandóságát megtarthatja, vagy egyéves felajánlást tehet. A választható arány **25%, 50%, 75% vagy 100%**. Az alap a ténylegesen neki járó közösségi visszaosztás. A választott százalék az összes kedvezményezettre együtt vonatkozik.
+
+- **Hitelesített segélyszervezet** – a cím és az ellenőrzött névjegy alapján, a [W06.1](#w06-1) szerinti címellenőrzéssel.
+- **A hálózatot fenntartó bányászok** – a rendszer által igazolt bányászati kedvezményezett megjelölésével. A bányászok kiválasztása és a köztük történő felosztás szabálya nyitott. A támogatás külön tétel az alapjutalomtól és az üzemeltetési díjtól.
+
+Az előnézetben látszódjon a kedvezményezett típusa és azonosítója, a teljes arány, az esetleges megosztás, a saját rész, a kezdet és a lejárat. A felajánló a nyilatkozattól függetlenül, külön jóváhagyással adhat meg nyilvános nevet. Alapból név nélkül szerepel. A Wallet sem a profilból, sem a nyilatkozatból nem emel át nevet. A név a tárcához kapcsolható és a főkönyvben megmaradhat. A tulajdonos az előnézet tartalmát írja alá. A rendelkezés lejárta önmagában nem szünteti meg a részvételt.
+
+<a id="w05-7"></a>
+### W05.7 – Belső üzenetek, nyilvános óvás és visszamenőleges jóváírás
+
+2026-12-24 · Sprintkövetelmény · [WS06](05_SPRINTEK.md#ws06) · [WS07](05_SPRINTEK.md#ws07) · [WS08](05_SPRINTEK.md#ws08)
+
+1. **Értesítés.** A Wallet belső üzenetében az érintett az ügyet, az okot, a hatály kezdetét és az elérhető műveleteket lássa. A „Megnyitás” az igazolt ügyhöz vezessen. A felfüggesztés kizárólag a közösségi visszaosztást érinti. A tárca egyenlege, fizetései és helyreállítása elérhetők maradnak.
+2. **Nyilvános óvás.** Az érintett az ügyből indíthassa az „Óvás benyújtása” műveletet. Írhasson indoklást és csatolhasson főkönyvi hivatkozásokat. Az előnézet figyelmeztessen a tartós nyilvánosságra. Külön jóváhagyás után a tárca aláírja és az ügyhöz kapcsolva közzéteszi a szöveget a főkönyvön. A privát értesítést és a személyes pénzügyi kimutatást ne másolja át. Megszakításkor ne küldjön semmit.
+3. **Újraértékelés.** Érdemi óvás esetén a korábbi szavazó lássa az óvást és saját korábbi voksát. Megtarthatja a voksát vagy új aláírással módosíthatja. Az eredeti szavazat az előzményben marad, az összesítésben csak az utolsó érvényes változat szerepel. Az óvás benyújtása és az elfogadása két külön esemény.
+4. **Jóváírás.** Elfogadott óváskor az ügyhöz tartozó felfüggesztés megszűnik. A Wallet az eredeti időszakokra bontva mutassa a visszamenőleg járó jutalékot és a jóváírás nyugtáját. A még függő összeget ne mutassa elkölthetőként.
 
 <a id="w06"></a>
 ## W06 – Segélyezés és hitelesítés

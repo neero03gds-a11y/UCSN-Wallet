@@ -3,6 +3,7 @@ import 'package:cake_wallet/core/auth_service.dart';
 import 'package:cake_wallet/generated/i18n.dart';
 import 'package:cake_wallet/new-ui/pages/settings_page.dart';
 import 'package:cake_wallet/ucsn_lab/lab_page.dart';
+import 'package:cake_wallet/ucsn_lab/ws03/key_page.dart';
 import 'package:cake_wallet/view_model/dashboard/dashboard_view_model.dart';
 import 'package:cw_core/balance.dart';
 import 'package:cw_core/transaction_history.dart';
@@ -55,6 +56,11 @@ Future<void> exerciseSettings(
     of: settings,
     matching: find.byType(UcsnLabTile),
   );
+  final keyTile = find.descendant(
+    of: settings,
+    matching: find.text('UCSN • Tartós próbatárcák'),
+  );
+  expect(keyTile, enabled ? findsOneWidget : findsNothing);
   if (!enabled) {
     expect(find.byType(UcsnLabTile, skipOffstage: false), findsNothing);
     expect(find.text('UCSN • Helyi próba', skipOffstage: false), findsNothing);

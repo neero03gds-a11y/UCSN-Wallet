@@ -1,0 +1,235 @@
+{
+  "verified_utc": "2026-12-22T11:04:37+00:00",
+  "unit": "atom",
+  "scope": "Isolated Flutter S05 desktop apps, automatic disposable wallets, signed requests over private LAN TCP, no camera or manual approval",
+  "wallet_core_sha": "61d72c78b531cf9403beba63f1f02aa647309ffd",
+  "coin_sha": "841bc6f863d05e21760c95f4684ae94d307d0dbb",
+  "builds": {
+    "macos": {
+      "sha": "62b08ab5b503c86734e751162902ba06a3f05e81",
+      "run": 51038749299,
+      "zip_sha256": "e5223324979194cbadcc08e731ba7e99404f4cac7c4544693eb09ef492918ed8"
+    },
+    "windows": {
+      "sha": "482334098fce66db0a37f494e069d9b64ded3fc9",
+      "run": 51039543953,
+      "zip_sha256": "255337dfc45fb7d62ebcaec0221bf09377be05de22eed40dfd6b2ff75817cf92"
+    }
+  },
+  "network": "e6320c142d8f7ee41e79bfa6a69e1ee89a584dcfe9a0d3ae02b6a254d9c54450",
+  "profile": "q15-active48-v2-lab-v1",
+  "work_parent": "synthetic lab only",
+  "macos": [
+    "V0",
+    "reader"
+  ],
+  "windows": [
+    "V1",
+    "V2"
+  ],
+  "opening": {
+    "macos": 5000000,
+    "windows": 0
+  },
+  "confirmed": {
+    "macos": 4094995,
+    "windows": 899495
+  },
+  "blocks": [
+    {
+      "sender": "macos",
+      "recipient": "windows",
+      "amount": 1000000,
+      "block": "7f0748df822e5d084b9fe6badf57ba51bd73c121aa8a3575b6dc4ce44ad3357b",
+      "checkpoint": "0e41756390f9ea296a291e25bb3bc24133f7391aebbee451c4ad65f2d7e30729",
+      "commission": 5000,
+      "debit": 1005005,
+      "height": 1,
+      "operations": 5,
+      "payment": "4b512d179be214de0d03fb08f0875c8224ef416fed421e404eb5653a13b0a9e0",
+      "status": "finalized",
+      "prev": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+      "producer": "V0",
+      "work": "aux",
+      "votes": [
+        "V0",
+        "V1"
+      ]
+    },
+    {
+      "sender": "windows",
+      "recipient": "macos",
+      "amount": 100000,
+      "block": "0ac74e31beba43ba5bc0daca1ac97fb10a372d3a6a94e9ef222c54f530307388",
+      "checkpoint": "9f2c4d3c56b027aeeabc4151c0ffad764646bf9100526746f9d5f9fe6f3e8123",
+      "commission": 500,
+      "debit": 100505,
+      "height": 2,
+      "operations": 5,
+      "payment": "e2dd7d16b1c242767553a5ccc73a4988b2774f9496a2240586527343afde63c3",
+      "status": "finalized",
+      "prev": "0e41756390f9ea296a291e25bb3bc24133f7391aebbee451c4ad65f2d7e30729",
+      "producer": "V0",
+      "work": "aux",
+      "votes": [
+        "V0",
+        "V1"
+      ]
+    }
+  ],
+  "verified_on_all_four": {
+    "equal_receipts": true,
+    "matching_received_ids": true,
+    "linked_checkpoints": true,
+    "height": 2,
+    "credits_per_payment": 1,
+    "reserved": 0,
+    "required_votes": 2
+  },
+  "nodes": {
+    "mac-v0": {
+      "member": "856784bbc2cce070ed294e2802f5c71abe778059508f466ec0fa14f2436e5069",
+      "phases_by_height": [
+        {
+          "credit": [
+            "V0",
+            "V2"
+          ],
+          "debit": [
+            "V0",
+            "V2"
+          ],
+          "hold": [
+            "V0",
+            "V1",
+            "V2"
+          ]
+        },
+        {
+          "credit": [
+            "V0",
+            "V2"
+          ],
+          "debit": [
+            "V0",
+            "V2"
+          ],
+          "hold": [
+            "V0",
+            "V1",
+            "V2"
+          ]
+        }
+      ]
+    },
+    "mac-reader": {
+      "member": "14f0dcadfacdddc0d6990a7e5ae1d8e84d05a36ab4fe6b16686fa175cfaadc25",
+      "phases_by_height": [
+        {
+          "credit": [
+            "V0",
+            "V2"
+          ],
+          "debit": [
+            "V0",
+            "V2"
+          ],
+          "hold": [
+            "V0",
+            "V1",
+            "V2"
+          ]
+        },
+        {
+          "credit": [
+            "V0",
+            "V2"
+          ],
+          "debit": [
+            "V0",
+            "V2"
+          ],
+          "hold": [
+            "V0",
+            "V1",
+            "V2"
+          ]
+        }
+      ]
+    },
+    "win-v1": {
+      "member": "0ec432ddc7edfd249f4b5cd8e8dc998d8bdef21e09790f789de0af3e37f3195f",
+      "phases_by_height": [
+        {
+          "credit": [
+            "V0",
+            "V1",
+            "V2"
+          ],
+          "debit": [
+            "V0",
+            "V1",
+            "V2"
+          ],
+          "hold": [
+            "V0",
+            "V1",
+            "V2"
+          ]
+        },
+        {
+          "credit": [
+            "V0",
+            "V1",
+            "V2"
+          ],
+          "debit": [
+            "V0",
+            "V1",
+            "V2"
+          ],
+          "hold": [
+            "V0",
+            "V1",
+            "V2"
+          ]
+        }
+      ]
+    },
+    "win-v2": {
+      "member": "08c3af8d770c73a4ee79e47d99b3f4a2e54432d948b3cf2b255873e2bd3d74d2",
+      "phases_by_height": [
+        {
+          "credit": [
+            "V0",
+            "V2"
+          ],
+          "debit": [
+            "V0",
+            "V2"
+          ],
+          "hold": [
+            "V0",
+            "V1",
+            "V2"
+          ]
+        },
+        {
+          "credit": [
+            "V0",
+            "V2"
+          ],
+          "debit": [
+            "V0",
+            "V2"
+          ],
+          "hold": [
+            "V0",
+            "V1",
+            "V2"
+          ]
+        }
+      ]
+    }
+  }
+}

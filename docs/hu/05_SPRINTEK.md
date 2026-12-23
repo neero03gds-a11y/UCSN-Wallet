@@ -4,7 +4,7 @@
 
 2026-12-15 · A projektgazda által elfogadott WS01–WS10 munkaterv. A részfeladatok és lezárási próbák tervezési javaslatok. A helyi fejlesztés a hálózattal párhuzamosan megkezdődött.
 
-**Aktív a [WS01](#ws01), a [WS02](#ws02) és a [WS03](#ws03).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). Magánszemélynél a nyilvános profil önkéntes, adathitelesítés és bizalmi index nincs ([W03.17](01_OTLETJEGYZEK.md#w03-17)). A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező ([W03.18](01_OTLETJEGYZEK.md#w03-18)). A vállalkozásoknál és segélyszervezeteknél az adószám és a nyilvántartási szám megadása az adott azonosító meglététől függ ([W03.19](01_OTLETJEGYZEK.md#w03-19)). Az állami névjegy adatai és a tárcacím hivatalos közzététele elfogadva ([W03.20](01_OTLETJEGYZEK.md#w03-20)). A vállalkozásoknak és segélyszervezeteknek erősen ajánlott a tárcacímet saját felületeiken feltüntetni ([W03.21](01_OTLETJEGYZEK.md#w03-21)). A segélyszervezeteknek elegendő a hivatalos nyilvántartási adatlapjukra hivatkozniuk ([W03.22](01_OTLETJEGYZEK.md#w03-22)). Az első kiadás a dokumentumokat kizárólag hivatkozással kapcsolja a névjegyhez ([W03.23](01_OTLETJEGYZEK.md#w03-23)). A nyilvános profil visszavonásáról döntés született ([W03.24](01_OTLETJEGYZEK.md#w03-24)). A tulajdonos maga jelzi a tevékenységváltást, ekkor mindkét értékelés újraindul ([W03.25](01_OTLETJEGYZEK.md#w03-25)). Az önkéntes kilépés után a tárca pénzügyi alapfunkciói megmaradnak ([W02.1](01_OTLETJEGYZEK.md#w02-1)). A gazdasági motor döntéseinek megjelenítését a [WQ26](06_KERDESEK.md#wq26) követi. A [WQ25](06_KERDESEK.md#wq25) lezárult. A részvételt, a visszavonást és a döntetlent a [W03.26](01_OTLETJEGYZEK.md#w03-26) szabályozza. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
+**Aktív a [WS01](#ws01), a [WS02](#ws02), a [WS03](#ws03) és a [WS06](#ws06).** A követelmények és a függőségek első összerendelése elkészült. A [WQ01](06_KERDESEK.md#wq01) és a [WQ02](06_KERDESEK.md#wq02) lezárult. A négy nyilvános státusz közül egyszerre egy választható ([W03.16](01_OTLETJEGYZEK.md#w03-16)). Magánszemélynél a nyilvános profil önkéntes, adathitelesítés és bizalmi index nincs ([W03.17](01_OTLETJEGYZEK.md#w03-17)). A három szervezeti státusznál legalább egy ellenőrizhető nyilvános forrás kötelező ([W03.18](01_OTLETJEGYZEK.md#w03-18)). A vállalkozásoknál és segélyszervezeteknél az adószám és a nyilvántartási szám megadása az adott azonosító meglététől függ ([W03.19](01_OTLETJEGYZEK.md#w03-19)). Az állami névjegy adatai és a tárcacím hivatalos közzététele elfogadva ([W03.20](01_OTLETJEGYZEK.md#w03-20)). A vállalkozásoknak és segélyszervezeteknek erősen ajánlott a tárcacímet saját felületeiken feltüntetni ([W03.21](01_OTLETJEGYZEK.md#w03-21)). A segélyszervezeteknek elegendő a hivatalos nyilvántartási adatlapjukra hivatkozniuk ([W03.22](01_OTLETJEGYZEK.md#w03-22)). Az első kiadás a dokumentumokat kizárólag hivatkozással kapcsolja a névjegyhez ([W03.23](01_OTLETJEGYZEK.md#w03-23)). A nyilvános profil visszavonásáról döntés született ([W03.24](01_OTLETJEGYZEK.md#w03-24)). A tulajdonos maga jelzi a tevékenységváltást, ekkor mindkét értékelés újraindul ([W03.25](01_OTLETJEGYZEK.md#w03-25)). Az önkéntes kilépés után a tárca pénzügyi alapfunkciói megmaradnak ([W02.1](01_OTLETJEGYZEK.md#w02-1)). A gazdasági motor döntéseinek megjelenítését a [WQ26](06_KERDESEK.md#wq26) követi. A [WQ25](06_KERDESEK.md#wq25) lezárult. A részvételt, a visszavonást és a döntetlent a [W03.26](01_OTLETJEGYZEK.md#w03-26) szabályozza. A jogosultsági nézet a Coin módosítása nélkül tervezhető.
 
 **[Cake Wallet integrációs sprint](07_CAKE_INTEGRACIOS_SPRINT.md)** · A [W-R002](08_CAKE_KOMPATIBILITAS.md) forrásvizsgálata elkészült. [UCSN-próbatárca](10_UCSN_PROBATARCA.md) · 20 sikeres teszt. A Wallet és a Coin pénzügyi kódja 18 helyi esetben egyezett. A működő csomóponttal közös próba nyitott.
 
@@ -12,14 +12,28 @@
 |---|---|---|---|
 | [WS01](#ws01) | Követelmények és nyitott kérdések | Folyamatban | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
 | [WS02](#ws02) | Cake Wallet integrációs sprint és kompatibilitás | Fejlesztés folyamatban, helyi próba sikeres | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
-| [WS03](#ws03) | Tárcák és kulcsok kezelése | Fejlesztés alatt, tesztazonosítókkal | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
+| [WS03](#ws03) | Tárcák és kulcsok kezelése | Tartós helyi próbatárcák ellenőrizve | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
 | [WS04](#ws04) | UCSN-kapcsolat és közös API | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) |
-| [WS05](#ws05) | Küldés, fogadás és fizetési kérelmek | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
-| [WS06](#ws06) | Nyilvános profil és közösségi értékelés | Tervezett | [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
-| [WS07](#ws07) | Gazdasági adatok és jogosultságok | Tervezett | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
-| [WS08](#ws08) | Automatizálás és értesítések | Tervezett | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
+| [WS05](#ws05) | Küldés, fogadás és fizetési kérelmek | Részben integrálva · lásd az alábbi funkciólistát | [S01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s01) · [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S07](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s07) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
+| [WS06](#ws06) | Nyilvános profil és közösségi értékelés | Aktív | [S02](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s02) · [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
+| [WS07](#ws07) | Gazdasági adatok és jogosultságok | Saját gazdasági kimutatás integrálva a fejlesztői ágon | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s08) |
+| [WS08](#ws08) | Fogadói értesítés és ütemezés | Az **Egyenleg és előzmények** nézetben a kapcsolati profil megadása és az első frissítés után a tárca automatikusan figyeli az igazolt foglalást és a végleges jóváírást. A jelzés összecsukott nézetben is látható. Szakadáskor az utolsó ismert állapotot jelöli, visszatéréskor frissíti az egyenleget és az előzményeket. Bezárt iOS-tárcához elkészült az [APNs-regisztráció és a saját közvetítő](../../integration/cake/push/README.md). A fizikai készülékes kézbesítés, az ütemezés és a visszavonás nyitott. [Fogadói szakadáspróba](../../integration/cake/keys/test/ws08_notice_test.dart) |
 | [WS09](#ws09) | Biztonsági és platformpróbák | Tervezett | [S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s05) · [S06](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s06) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
 | [WS10](#ws10) | Teszthálózati kiadás | Tervezett | [S06](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s06) · [S10](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#s10) |
+
+<a id="wallet-tasks"></a>
+## Nyitott tárcaoldali programozási feladatok
+
+A Cake fejlesztői ág funkcióinak állása 2026. december 21-én.
+
+| Sprint | Funkció | Mi van kész, és mit kell még megírni a Cake-ben? |
+| --- | --- | --- |
+| [WS05](#ws05) | Címzett QR-kódjának beolvasása | A saját cím QR-kódja megjeleníthető. A küldési képernyőn még be kell kötni a beolvasást, a cím ellenőrzését és a címzettmező kitöltését. |
+| [WS08](#ws08) | Értesítések és ütemezés | Nyitott az UCSN-események értesítése, a tulajdonos által engedélyezett ütemezés és a visszavonás kezelése. Offline visszatéréskor és ismételt értesítéskor is egyszer teljesülhet a jóváhagyott művelet. |
+| [WS05](#ws05) | 0,25%-os utalás | A Cake a gazdasági profilt támogató v2 hálózattól kéri a 25 bázispontos ajánlatot. A teljes terhelést és az átmeneti kizárást megjeleníti, majd aláírás előtt ellenőrzi a friss ajánlatot. [Próba a küldőfelülettől a végleges nyugtáig](../../integration/cake/keys/test/ws05_discount_test.dart) |
+| [WS05](#ws05) | Rögzített 50/50-es fizetési kérelem | A fogadó aláírja és JSON-ként átadja a kérelmet. A fizető a saját profiljával ellenőrzi és jóváhagyja. A két tárca előzményeiben láthatók a jutalékrészek és a nettó jóváírás. [Két tárca hálózati próbája](../../integration/cake/keys/test/ws05_shared_test.dart) |
+| [WS07](#ws07) | Saját gazdasági elszámolás | A Cake az egyenleggel azonos végleges blokkon ellenőrzi és megjeleníti a bejövő és kimenő referenciaforgalmat, a referenciaalapot, a jogosultságot, a hátralévő kizárást és a megszerzett, kifizetett, függő járandóságot. [Három utalás, két tárca](../../integration/cake/keys/test/ws07_economy_test.dart) |
+| [WS06](#ws06) · [WS07](#ws07) · [WS08](#ws08) | ECO-R005 · 2026-12-24 | Nyitott fejlesztés. Nyilatkozat, értesítés, felfüggesztés, nyilvános óvás, közösségi vétó, kizárás, visszamenőleges jóváírás, egyéves felajánlás, névválasztás és [hálózati visszakeresés](#ws04). |
 
 ## Ellenőrzött kiindulópont
 
@@ -52,6 +66,10 @@ A W-R001 felmérésből induljunk ki. Rögzítsük a vizsgált verziót, a licen
 <a id="ws03"></a>
 ## WS03 · Tárcák és kulcsok kezelése
 
+2026-12-16 · Két saját próbatárca mentése és helyreállítása Windows x64 → iPhone 16 Pro szimulátor → Windows x64 útvonalon sikerült. [Mérési eredmény](11_TARTOS_PROBATARCAK.md#windows-és-ios-közötti-helyreállítás).
+
+2026-12-16 · [Tartós helyi próbatárcák ellenőrizve](11_TARTOS_PROBATARCAK.md) · Titkosított tárcatár, tárcaváltás, újranyitás, helyi próbaaláírás és mentésből visszaállítás második Linux-profilba ellenőrizve.
+
 2026-12-16 · [UCSN-próbatárca](10_UCSN_PROBATARCA.md) · Két tárca helyi váltása és a hozzájuk tartozó tesztkulcsok kiválasztása ellenőrizve. A végleges címformátum és az eszközök közötti helyreállítás nincs lezárva.
 
 [W01](01_OTLETJEGYZEK.md#w01) · [W02](01_OTLETJEGYZEK.md#w02) · [WQ07](06_KERDESEK.md#wq07) · [WQ08](06_KERDESEK.md#wq08) · [W02.1](01_OTLETJEGYZEK.md#w02-1) · [WQ26](06_KERDESEK.md#wq26)
@@ -64,6 +82,8 @@ Tervezzük meg a létrehozást, importálást, mentést, helyreállítást és a
 
 <a id="ws04"></a>
 ## WS04 · UCSN-kapcsolat és közös API
+
+**ECO-R005 · 2026-12-24** – A [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-records) azonosítóival kérjük le a tárca aktuális részvételét és időrendi előzményeit, továbbá az egyedi nyilatkozatot, ügyet, felfüggesztést, óvást, szavazatváltozatot, döntést, visszamenőleges jóváírást, felajánlást és elszámolási nyugtát. Újratelepítéskor a hálózatról építsük vissza a nézetet. Sikertelen lekérdezésnél az utolsó igazolt állapot és időpont látszódjon, első lekérdezéskor az ismeretlen állapotot külön jelöljük.
 
 [Közös próba a Coinnal](07_CAKE_INTEGRACIOS_SPRINT.md#coin) · Amint az alapváltozat elkészül, két teszttárcával ellenőrizzük a hálózati állapotot, az aláírt küldést, az egyszeri jóváírást és az újracsatlakozást.
 
@@ -84,6 +104,20 @@ Cím vagy QR megadása után mutassuk az összeget, a jutalékot, az esetleges U
 
 <a id="ws06"></a>
 ## WS06 · Nyilvános profil és közösségi értékelés
+
+**Közösségi vétó · [W05.5](01_OTLETJEGYZEK.md#w05-5) · 2026-12-24** – Az algoritmus jelzéséből nyíljon meg az indoklás és az ellenőrizhető eseménysor. Külön művelet legyen az indokolt kezdeményezés, az érintett válasza, a szavazat és a döntés megtekintése. Az aláírás előtt mutassuk meg a célzott nyilatkozatot és az ügyazonosítót. A névjegy bizalmi és adathitelesítési szavazatai nem számítanak bele. Próbáljuk ki az elutasított és az elfogadott indítványt, az ismételt beadást és a jogosulatlan szavazatot. A lezárt ügy döntése a nyugtáról újra megnyitható legyen.
+
+**Szavazási próba (negatív / pozitív)** – Mutassuk a két arányt és a darabszámokat. 51/49 esetén a végleges döntés kizárás, 49/51 és 50/50 esetén nincs kizárás. A 0/0 eredmény értékelés nélkül marad. Ugyanazt a jelzést másodszor megnyitva ugyanahhoz az ügyhöz jussunk. A jelzés és az ideiglenes negatív többség nem aktiválhat vétót.
+
+<a id="eco-r005-pairs"></a>
+**Magáncímek közötti forgalom · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-pairs)** – Az ügyben a vizsgált időszak és a két cím mellett külön sorban jelenjen meg, hogy A hányszor és összesen mennyit utalt B-nek, illetve B A-nak. A darabszámból a megfelelő végleges tételek nyíljanak meg. Az ismeretlen besorolás és a hiányos előzmény különüljön el a nulla teljesítéstől. A saját névjegyzékben szereplő név maradjon helyben. Próbáljuk ki az azonos összegű, eltérő ütemű példákat, az ismételt nyugtát és a függőből véglegessé váló fizetést. Az ügy megnyitása ne tegyen közzé teljes kapcsolati listát.
+
+<a id="eco-r005-evidence"></a>
+**Főkönyvi bizonyíték · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-evidence)** – Aláírás előtt mutassuk meg a kifogást, az érintett tárcát, az időszakot, a szabály változatát és a nyugtából ellenőrizhető tranzakciókat. A nézet külön jelezze az adatok pótlását, az elutasítás okát vagy az igazolt mintát. Az „Igazolt minta” mellett szerepeljen, hogy a csalás kérdéséről a közösség dönt. Az érintett az óvásból ugyanazt az eseménysort láthassa. Újraküldéskor és elfogadott óvás után is az eredeti ügy nyíljon meg. Próbáljuk ki a valódi, de más tárcához tartozó hivatkozást és két vásárló szabályos bolti fizetését.
+
+**Nyilvános óvás · [W05.7](01_OTLETJEGYZEK.md#w05-7)** – A felfüggesztett tárca az ügyazonosítóhoz kapcsolt üzenetben tehessen óvást. Az aláírt főkönyvi üzenet nyugtából visszakereshető legyen. Érdemi óvás után próbáljuk ki a saját szavazat megtartását és módosítását. A 3 negatív és 2 pozitív voksból egy negatív módosítása után 2 negatív és 3 pozitív legyen, összesen továbbra is 5.
+
+2026-12-17 · A fejlesztői tárcából aláírt profilüzenetet és kétféle szavazatot lehet küldeni az S05 teszthálózatra. A [funkciólista és próbaútmutató](13_KOZOSSEGI_PROFIL.md) tartalmazza a jogosultságokat, az előzményeket és a kiadásig nyitott feladatokat.
 
 [W03](01_OTLETJEGYZEK.md#w03) · [W03.7](01_OTLETJEGYZEK.md#w03-7) · [W03.8](01_OTLETJEGYZEK.md#w03-8) · [W03.9](01_OTLETJEGYZEK.md#w03-9) · [W03.10](01_OTLETJEGYZEK.md#w03-10) · [W03.11](01_OTLETJEGYZEK.md#w03-11) · [W03.12](01_OTLETJEGYZEK.md#w03-12) · [W03.13](01_OTLETJEGYZEK.md#w03-13) · [W03.14](01_OTLETJEGYZEK.md#w03-14) · [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.16](01_OTLETJEGYZEK.md#w03-16) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · [W03.18](01_OTLETJEGYZEK.md#w03-18) · [W03.19](01_OTLETJEGYZEK.md#w03-19) · [W03.20](01_OTLETJEGYZEK.md#w03-20) · [W03.21](01_OTLETJEGYZEK.md#w03-21) · [W03.22](01_OTLETJEGYZEK.md#w03-22) · [W03.23](01_OTLETJEGYZEK.md#w03-23) · [W03.24](01_OTLETJEGYZEK.md#w03-24) · [W03.25](01_OTLETJEGYZEK.md#w03-25) · [W03.26](01_OTLETJEGYZEK.md#w03-26) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [W06.1](01_OTLETJEGYZEK.md#w06-1) · [WQ14](06_KERDESEK.md#wq14) · [WQ15](06_KERDESEK.md#wq15) · [WQ16](06_KERDESEK.md#wq16) · [WQ25](06_KERDESEK.md#wq25)
 
@@ -126,6 +160,18 @@ Ellenőrizzük a korábbi bizalmi értékelések megőrzését. Próbáljuk ki a
 
 [W04](01_OTLETJEGYZEK.md#w04) · [W05](01_OTLETJEGYZEK.md#w05) · [W05.1](01_OTLETJEGYZEK.md#w05-1) · [WQ17](06_KERDESEK.md#wq17) · [WQ18](06_KERDESEK.md#wq18) · [W02.1](01_OTLETJEGYZEK.md#w02-1) · [WQ26](06_KERDESEK.md#wq26)
 
+**Visszaosztás · 2026-12-24** – [W05.4](01_OTLETJEGYZEK.md#w05-4) nyilatkozat, [W05.5](01_OTLETJEGYZEK.md#w05-5) közösségi vétó és kizárás, [W05.6](01_OTLETJEGYZEK.md#w05-6) felajánlás. A Profil → Visszaosztás nézetben az [ECO-R005 nyilatkozatát](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/research/hu/2026-12-23_onkentes_jutalekfelajanlas.md#eco-r005-declaration) lehessen átnézni, aláírni és közzétenni. Mutassuk külön a semleges, résztvevő, felfüggesztett és kizárt állapotot, a folyamatban lévő ügyet, az M03/M05 gazdasági korlátozást és a felajánlás érvényességét.
+
+A részvételhez nem kötelező felajánlást tenni. Az egyéves rendelkezés választható arányai **25%, 50%, 75%, 100%**. Kedvezményezett lehet hitelesített segélyszervezet vagy a hálózatot fenntartó bányászok. A nyilatkozat és a felajánlás névmezője egymástól független, mindkettő külön jóváhagyást igényel. A megerősítés után a [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-records) nyugtájából lehessen megnyitni az előzményeket.
+
+**Elfogadási próbák**
+
+- Semleges tárca nyilatkozat nélkül is fizethet. Megszakított jóváhagyáskor nincs közzététel vagy aktiválás.
+- Ellenőrizzük az aláírást név nélkül és külön jóváhagyott névvel. A közzétett tartalom egyezzen az előnézettel. A név kikapcsolása után a korábban beírt név se kerüljön a nyilvános üzenetbe.
+- Szakadáskor a jóváhagyott kérelem függő marad a közzététel igazolásáig. Újrapróbálás vagy helyreállítás után egyetlen részvétel látszódjon.
+- A gyanú önmagában ne okozzon kizárást. Igazolt kizárás után a saját pénz használható maradjon. Az egyéves felajánlás lejártát külön teszteljük a részvételtől.
+- Az első igazolt negatív szavazatnál már „Felfüggesztve” jelenjen meg, akkor is, ha a pozitív voksok vannak többségben. A saját nézetben látszódjon a felfüggesztés kezdete és az egyes ciklusokban visszatartott összeg. Elfogadott óvás után ellenőrizzük a jogosultság helyreállítását és az egyszeri visszamenőleges elszámolást a [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-appeal) próbájával.
+
 <a id="wallet-coin-icon"></a>
 **Az UCSN érmeikonja** · Elfogadva 2026-12-16. A Wallet felületének kialakításakor mindenhol, ahol az UCSN-Coin ikonja megjelenik, a [hivatalos réz–cián érmetervet](../images/UCSN-Coin_rez-cian.png) használjuk. Az ikonméretekhez ezt a képet arányosan kicsinyítsük, hogy a teljes kör alakú perem és a balról jobbra futó réz–cián átmenet látható maradjon.
 
@@ -139,6 +185,11 @@ A [jogosultsági lista](#eligibility) ellenőrzése a lezárás része.
 
 <a id="ws08"></a>
 ## WS08 · Automatizálás és értesítések
+
+<a id="eco-r005-inbox"></a>
+**Belső üzenetek · [W05.7](01_OTLETJEGYZEK.md#w05-7)** – A Wallet értesítse az érintettet az ügy megnyitásáról, a felfüggesztésről, az óvás közzétételéről, a döntésről és a jóváírásról. Az ügy szavazói kapjanak értesítést az óvásról és a szavazat újraértékelésének lehetőségéről. A címzettnek szóló titkosított üzeneteket különítsük el a nyilvános főkönyvi óvástól. Legyen olvasatlan jelzés és ügyenkénti előzmény. Offline visszatéréskor a kimaradt események sorrendben, ismétlés nélkül jelenjenek meg. Az olvasás nem változtat a döntésen.
+
+**Egyéves felajánlás · [W05.6](01_OTLETJEGYZEK.md#w05-6) · 2026-12-24** – A Wallet a [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-settlement) nyugtáiból mutassa a kedvezményezetteknek jutó és a tárcánál maradó részt, a kezdőnapot és a lejáratot. Ellenőrizzük mindkét kedvezményezetti típust mind a négy aránnyal, névvel és név nélkül. Kipróbálandó a vegyes megosztás, a nulla járandóság, a lejárat két oldala és az offline elszámolás. Újracsatlakozáskor csak a hiányzó nyugtákat olvassuk vissza. A Wallet ne indítson újabb utalást.
 
 [W01](01_OTLETJEGYZEK.md#w01) · [W04.6](01_OTLETJEGYZEK.md#w04-6) · [W07](01_OTLETJEGYZEK.md#w07) · [W09](01_OTLETJEGYZEK.md#w09) · [WQ19](06_KERDESEK.md#wq19) · [WQ20](06_KERDESEK.md#wq20)
 
@@ -180,6 +231,7 @@ A [W05.2](01_OTLETJEGYZEK.md#w05-2) szerinti összesítés a tárcában lesz el�
 | Bizalmi szavazat | Magánszemély is szavazhat vállalkozásról, segélyszervezetről vagy államról, ha a két tárca között legalább egy utalás teljesült. Magánszemélyről nem lehet szavazni. A tevékenységváltás előtti utalás is számít. | [W03.25](01_OTLETJEGYZEK.md#w03-25) · [W03.17](01_OTLETJEGYZEK.md#w03-17) · A teljesítés hálózati igazolása |
 | Szavazat módosítása és visszavonása | Tárcapáronként és típusonként az utolsó elfogadott válasz számít a visszavonásáig. A saját szavazat bármikor visszavonható. Az inaktivitás önmagában nem törli a korábbi szavazatot. Az adathitelesítésnél csak az aktuális névjegyverzió szavazatai számítanak. A bizalmi szavazatok csak azonos tevékenységnél vihetők tovább. | [W03.15](01_OTLETJEGYZEK.md#w03-15) · [W03.25](01_OTLETJEGYZEK.md#w03-25) · [W03.26](01_OTLETJEGYZEK.md#w03-26) · [WQ25](06_KERDESEK.md#wq25) |
 | Közösségi visszaosztás | M05 szerint 30 nap folyamatos gazdasági inaktivitás után szünetel. Meg kell jeleníteni az esetleges M03 kizárást is. | Határidő és állapot az API-ból |
+| ECO-R005 · [W05.4](01_OTLETJEGYZEK.md#w05-4)–[W05.7](01_OTLETJEGYZEK.md#w05-7) | Az igazolt nyilatkozat, az ideiglenes felfüggesztés, az óvás, a közösségi döntés és az egyéves rendelkezés külön állapot. A név és a támogatás önkéntes. | Szavazási feltételek, hatály és évforduló az [S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-settlement) szerint. |
 | Profil közzététele és frissítése | A közzétevő előnézetben ellenőrzi a névjegyet, majd jóváhagyja az adatköltséget. | [W05.1](01_OTLETJEGYZEK.md#w05-1) · Díjelőnézet és elérhető fedezet |
 | Megosztott jutalékú kérelem | A hálózati támogatás és a fizető jóváhagyása külön feltétel. | ECO-R004 és az elérhetetlenség jelzése |
 
