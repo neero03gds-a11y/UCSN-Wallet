@@ -491,14 +491,14 @@ Minden tárca semleges állapotból indul. A saját Profilban a **Visszaosztás*
 
 A Wallet az aláírás előtt mutassa meg a nyilvános szöveget, a verziót, a tárcaazonosítót és a választás szerinti nevet. Jelezze, hogy a név és a tárca összekapcsolhatóvá válik, és a főkönyvi előzmény később is olvasható maradhat. Visszalépéskor ne történjen közzététel. Az aláírás terjedjen ki a névhasználati választásra és a megjelenített névre is. A nyilvános nyilatkozat ne tartalmazzon egyenleget, fizetési előzményeket vagy felajánlási beállításokat.
 
-A Wallet csak igazolt közzététel után mutasson aktív részvételt. Csalás gyanúja miatt a közösség felülvizsgálhatja a részvételt. A kizárást a Wallet csak igazolt közösségi szavazási döntés alapján jelezze. A segélyszervezeti felajánlás külön választható, egy évre szól. A lejárata önmagában nem szünteti meg a részvételt.
+A Wallet csak igazolt közzététel után mutasson aktív részvételt. Csalás gyanúja miatt a közösség felülvizsgálhatja a részvételt. A kizárást a Wallet csak igazolt közösségi szavazási döntés alapján jelezze. A segélyszervezeteknek és a hálózatot fenntartó bányászoknak szóló felajánlás külön választható, egy évre szól. A lejárata önmagában nem szünteti meg a részvételt.
 
 <a id="w05-5"></a>
 ### W05.5 – Közösségi vétó és kizárás a visszaosztásból
 
 2026-12-24 · Sprintkövetelmény · [WS06](05_SPRINTEK.md#ws06) · [WS07](05_SPRINTEK.md#ws07) · [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-records)
 
-A szokásfigyelő algoritmus jelzéséből lehessen megnyitni az érintett nyilatkozatot és az ügyet. Az előnézetben látszódjon a vizsgált időszak, a jelzés oka és az ellenőrizhető főkönyvi hivatkozás. A jelzés önmagában nem bizonyít csalást és nem számít szavazatnak. Az ügy megnyitásakor a kezdeményező ellenőrizze a célzott tárcát és írja alá a kérelmet. A felülvizsgálat alatt a részvétel változatlan.
+A szokásfigyelő algoritmus jelzéséből lehessen megnyitni az érintett nyilatkozatot és az ügyet. Az előnézetben látszódjon a vizsgált időszak, a jelzés oka és az ellenőrizhető főkönyvi hivatkozás. A jelzés önmagában nem bizonyít csalást és nem számít szavazatnak. Az ügy megnyitásakor a kezdeményező ellenőrizze a célzott tárcát és írja alá a kérelmet. Az első érvényes, a gyanút megerősítő negatív szavazat főkönyvi rögzítésével a visszaosztási jogosultság ideiglenesen felfüggesztődik, az addigi pozitív voksok számától függetlenül. A [W05.7](#w05-7) szerinti óvási lehetőség ekkor jelenjen meg.
 
 A szavazólap két egyértelmű választ adjon. **Negatív (−) – kizárás a visszaosztásból. Pozitív (+) – részvétel fenntartása.** A jogosult szavazó a kiválasztott álláspontot az ügyazonosítóval és az érintett tárcával együtt hagyja jóvá. A névjegy értékeléseitől elkülönítve mutassuk mindkét oldal érvényes szavazatszámát és százalékát, az összes érvényes voksot, az érintett válaszát és az ügy állapotát.
 
@@ -517,6 +517,16 @@ A résztvevő a teljes járandóságát megtarthatja, vagy egyéves felajánlás
 - **A hálózatot fenntartó bányászok** – a rendszer által igazolt bányászati kedvezményezett megjelölésével. A bányászok kiválasztása és a köztük történő felosztás szabálya nyitott. A támogatás külön tétel az alapjutalomtól és az üzemeltetési díjtól.
 
 Az előnézetben látszódjon a kedvezményezett típusa és azonosítója, a teljes arány, az esetleges megosztás, a saját rész, a kezdet és a lejárat. A felajánló a nyilatkozattól függetlenül, külön jóváhagyással adhat meg nyilvános nevet. Alapból név nélkül szerepel. A Wallet sem a profilból, sem a nyilatkozatból nem emel át nevet. A név a tárcához kapcsolható és a főkönyvben megmaradhat. A tulajdonos az előnézet tartalmát írja alá. A rendelkezés lejárta önmagában nem szünteti meg a részvételt.
+
+<a id="w05-7"></a>
+### W05.7 – Belső üzenetek, nyilvános óvás és visszamenőleges jóváírás
+
+2026-12-24 · Sprintkövetelmény · [WS06](05_SPRINTEK.md#ws06) · [WS07](05_SPRINTEK.md#ws07) · [WS08](05_SPRINTEK.md#ws08)
+
+1. **Értesítés.** A Wallet belső üzenetében az érintett az ügyet, az okot, a hatály kezdetét és az elérhető műveleteket lássa. A „Megnyitás” az igazolt ügyhöz vezessen. A felfüggesztés kizárólag a közösségi visszaosztást érinti. A tárca egyenlege, fizetései és helyreállítása elérhetők maradnak.
+2. **Nyilvános óvás.** Az érintett az ügyből indíthassa az „Óvás benyújtása” műveletet. Írhasson indoklást és csatolhasson főkönyvi hivatkozásokat. Az előnézet figyelmeztessen a tartós nyilvánosságra. Külön jóváhagyás után a tárca aláírja és az ügyhöz kapcsolva közzéteszi a szöveget a főkönyvön. A privát értesítést és a személyes pénzügyi kimutatást ne másolja át. Megszakításkor ne küldjön semmit.
+3. **Újraértékelés.** Érdemi óvás esetén a korábbi szavazó lássa az óvást és saját korábbi voksát. Megtarthatja a voksát vagy új aláírással módosíthatja. Az eredeti szavazat az előzményben marad, az összesítésben csak az utolsó érvényes változat szerepel. Az óvás benyújtása és az elfogadása két külön esemény.
+4. **Jóváírás.** Elfogadott óváskor az ügyhöz tartozó felfüggesztés megszűnik. A Wallet az eredeti időszakokra bontva mutassa a visszamenőleg járó jutalékot és a jóváírás nyugtáját. A még függő összeget ne mutassa elkölthetőként.
 
 <a id="w06"></a>
 ## W06 – Segélyezés és hitelesítés

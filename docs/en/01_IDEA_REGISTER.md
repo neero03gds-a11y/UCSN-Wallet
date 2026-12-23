@@ -491,18 +491,18 @@ Every wallet starts neutral. In the owner’s Profile, the **Redistribution** vi
 
 Before signing, preview the public text, version, wallet identifier and optional name. Explain that publication links the name to the wallet and that the ledger history may remain readable. Cancelling must publish nothing. The signature must cover the choice and any displayed name. Keep balances, payment history and donation settings out of the public declaration.
 
-Show active participation only after verifying publication. Suspected fraud may trigger community review. Display exclusion only on evidence of a verified community vote to exclude. A donation to aid organisations is a separate, optional one-year instruction. Its expiry alone does not end participation.
+Show active participation only after verifying publication. Suspected fraud may trigger community review. Display exclusion only on evidence of a verified community vote to exclude. A donation to aid organisations or network miners is a separate, optional one-year instruction. Its expiry alone does not end participation.
 
 <a id="w05-5"></a>
 ### W05.5 – Community veto and exclusion from redistribution
 
 2026-12-24 · Sprint requirement · [WS06](05_SPRINTS.md#ws06) · [WS07](05_SPRINTS.md#ws07) · [Coin S05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md#eco-r005-records)
 
-Open the target declaration and case from a behavioural alert. Preview the observation period, reason and verifiable ledger reference. The alert alone neither proves fraud nor counts as a vote. On opening a case the initiator checks the target wallet and signs the request. Participation continues during review.
+Open the target declaration and case from a behavioural alert. Preview the observation period, reason and verifiable ledger reference. The alert alone neither proves fraud nor counts as a vote. On opening a case the initiator checks the target wallet and signs the request. The first valid negative vote confirming the suspicion suspends redistribution eligibility upon ledger confirmation, regardless of earlier positive votes. Offer the [W05.7](#w05-7) appeal action at that point.
 
 Offer two explicit choices. **Negative (−) – exclude from redistribution. Positive (+) – retain participation.** Eligible voters confirm the choice together with the case ID and target wallet. Show valid counts and percentages for each side, the total valid count, the target’s response and case status separately from profile ratings.
 
-A **strict excess of negative votes** decides a validly closed ballot. More negative than positive votes means a community veto and exclusion. A positive majority or a tie leaves participation unchanged. With no valid votes display “No valid votes” without percentages. Interim percentages are informational only.
+A **strict excess of negative votes** decides a validly closed ballot. More negative than positive votes means a community veto and exclusion. A positive majority or a tie does not result in exclusion. With no valid votes display “No valid votes” without percentages. Interim percentages are informational only.
 
 A rejected motion closes the case. A final, adopted veto affects only redistribution from its effective time. Funds, sending, receiving and recovery remain available. Restoring the same wallet or signing a fresh declaration cannot override an effective exclusion.
 
@@ -517,6 +517,16 @@ Participants may keep their full share or donate **25%, 50%, 75% or 100%** of th
 - **Miners maintaining the network** – use a network-verified mining beneficiary. Selection and allocation among miners remain open. Track donations separately from base rewards and operating fees.
 
 Preview beneficiary type and identifier, total percentage, any split, retained share, start and expiry. Donors may opt into a public name separately from the declaration. Omit it by default. Never copy a name from the profile or declaration. Explain that publication may permanently link the name to the wallet. The owner signs the previewed details. Expiry alone does not end participation.
+
+<a id="w05-7"></a>
+### W05.7 – Internal messages, public appeal and retroactive credit
+
+2026-12-24 · Sprint requirement · [WS06](05_SPRINTS.md#ws06) · [WS07](05_SPRINTS.md#ws07) · [WS08](05_SPRINTS.md#ws08)
+
+1. **Notice.** Show the case, reason, effective time and available actions in the affected owner’s Wallet inbox. “Open” leads to the verified case. Suspension affects only community redistribution. Funds, payments and recovery remain available.
+2. **Public appeal.** Let the affected owner select “File appeal” from the case, write a reason and add ledger references. Preview the message and warn about permanent public visibility. After separate approval, sign and publish the text on the ledger linked to the case. Never copy the private notice or personal statement into the appeal. Cancelling sends nothing.
+3. **Reconsideration.** For a substantive appeal, show previous voters the appeal and their own vote. They may keep it or sign a revision. Preserve prior ballots in history and count only the latest valid version. Filing and acceptance are distinct events.
+4. **Credit.** Acceptance lifts the suspension for that case. Show retroactive levy entitlements by original period with the credit receipt. Pending amounts remain unavailable to spend.
 
 <a id="w06"></a>
 ## W06 – Aid and verification
