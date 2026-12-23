@@ -109,6 +109,9 @@ Cím vagy QR megadása után mutassuk az összeget, a jutalékot, az esetleges U
 
 **Szavazási próba (negatív / pozitív)** – Mutassuk a két arányt és a darabszámokat. 51/49 esetén a végleges döntés kizárás, 49/51 és 50/50 esetén nincs kizárás. A 0/0 eredmény értékelés nélkül marad. Ugyanazt a jelzést másodszor megnyitva ugyanahhoz az ügyhöz jussunk. A jelzés és az ideiglenes negatív többség nem aktiválhat vétót.
 
+<a id="eco-r005-evidence"></a>
+**Főkönyvi bizonyíték · [Coin S08](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md#eco-r005-evidence)** – Aláírás előtt mutassuk meg a kifogást, az érintett tárcát, az időszakot, a szabály változatát és a nyugtából ellenőrizhető tranzakciókat. A nézet külön jelezze az adatok pótlását, az elutasítás okát vagy az igazolt mintát. Az „Igazolt minta” mellett szerepeljen, hogy a csalás kérdéséről a közösség dönt. Az érintett az óvásból ugyanazt az eseménysort láthassa. Újraküldéskor és elfogadott óvás után is az eredeti ügy nyíljon meg. Próbáljuk ki a valódi, de más tárcához tartozó hivatkozást és két vásárló szabályos bolti fizetését.
+
 **Nyilvános óvás · [W05.7](01_OTLETJEGYZEK.md#w05-7)** – A felfüggesztett tárca az ügyazonosítóhoz kapcsolt üzenetben tehessen óvást. Az aláírt főkönyvi üzenet nyugtából visszakereshető legyen. Érdemi óvás után próbáljuk ki a saját szavazat megtartását és módosítását. A 3 negatív és 2 pozitív voksból egy negatív módosítása után 2 negatív és 3 pozitív legyen, összesen továbbra is 5.
 
 2026-12-17 · A fejlesztői tárcából aláírt profilüzenetet és kétféle szavazatot lehet küldeni az S05 teszthálózatra. A [funkciólista és próbaútmutató](13_KOZOSSEGI_PROFIL.md) tartalmazza a jogosultságokat, az előzményeket és a kiadásig nyitott feladatokat.
